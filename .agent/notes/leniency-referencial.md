@@ -1,0 +1,22 @@
+# Leniency papers in `Artigos/trabalho/` (2026-11-30)
+
+Review (Portuguese, user request): `Artigos/trabalho/revisao-artigos-leniencia.{tex,pdf}`.
+Detailed page-cited notes: `.agent/notes/leniency/notes-{2-motta-polo,3-blatter,4-leslie,6-marvao-spagnolo}.md`.
+Papers 1 (Sabino) and 5 (Nunes) were read directly; Sabino's findings are also in `short-paper-articles.md`.
+NotebookLM prompts (English; rewritten from Portuguese on user correction): `NotebookLM/audio/artigo-0{1..6}-*.md`, `extra-*.md`.
+Quizzes (English, 10 hard Qs each, validator PASS): `Simulados/quiz-paper-0{1..6}-*-2026-11-30.md`, `Simulados/quiz-extra-*-2026-11-30.md`.
+Notation: the guide uses θ (reporter share of RC), σ* (confidence index), p̄ (detection threshold); review, prompts and quizzes follow it.
+
+Facts worth not re-deriving:
+- `Artigos/7589-...pdf` is byte-identical to `trabalho/1` (Sabino).
+- trabalho/2 is the Motta–Polo working paper of 10 May 1999, not IJIO 21(3) 347–379; its pages differ.
+- trabalho/3 is the SSRN accepted manuscript; published RIO 52(3) 403–427 (2018), doi 10.1007/s11151-017-9586-8.
+- trabalho/4 (Leslie, J. Corp. L. 31, 453–488) is a scan with no text layer.
+- trabalho/6: SITE WP 39 (2016); published Handbook of Game Theory and IO vol. II, ch. 4, pp. 57–90 (Elgar 2018).
+- Leslie's Table 3 is a stag hunt (R > T > P > S); he says distrust "cannot create a true prisoner's dilemma" (p. 471).
+  His costs of confessing do not include criminal exposure (securities law instead).
+- Blatter et al. and Motta–Polo select the silent equilibrium by Pareto dominance; the group uses risk dominance.
+- Marvão–Spagnolo support "first only" (with limited reductions for later reporters allowed, p. 27) but do not
+  state "a generous second place slows the race".
+- Guide's two-reporter model drops L from F and T but keeps it in O; with L in all branches, at the paper's numbers
+  S − F = −13 < 0 and proposing is dominant under current law (σ* ≈ 0.54 result no longer holds).

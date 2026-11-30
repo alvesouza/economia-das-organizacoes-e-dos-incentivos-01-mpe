@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\pag}[1]{(p.~#1)}
+
+\title{Revisão crítica dos artigos do referencial\\[2pt]
+\large Leniência, cartéis e teoria dos jogos --- os seis artigos de \texttt{Artigos/trabalho/}}
+\author{Economia das Organizações e dos Incentivos --- MPE Insper 2026}
+\date{30 de novembro de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Objetivo e como ler}
+
+Esta revisão avalia os seis artigos que sustentam o trabalho ``Dois delatores: quanto vale chegar em
+segundo?'' (guia de estudo \texttt{Guia\_de\_estudo\_jogo\_Sabino\_dois\_delatores.pdf}). Para cada artigo
+há seis partes: referência, pergunta, modelo ou método, resultados, avaliação crítica e uso no
+trabalho. A última seção junta os seis, aponta o que o referencial sustenta e o que não sustenta, e
+lista pontos do guia que a banca pode explorar.
+
+As páginas citadas são as impressas, salvo indicação. Duas fontes da pasta não são a versão
+publicada: o PDF de Motta e Polo é o working paper de 1999, e o de Blatter et al.\ é o manuscrito
+aceito no SSRN. As páginas desses dois se referem ao arquivo que está na pasta.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}cP{3.6cm}P{2.2cm}YP{2.3cm}@{}}
+\toprule
+ & Artigo & Tipo & Contribuição central & Papel no trabalho \\
+\midrule
+1 & Sabino, Lara e Sarto (2024) & Jogo sequencial, revista de direito & Sem imunidade civil, a empresa não propõe leniência & Jogo-base e lacuna \\
+2 & Motta e Polo (2003) & Teoria formal, jogo repetido & Leniência ótima só com orçamento intermediário; regra da primeira & Fundamento teórico \\
+3 & Blatter, Emons e Sticher (2018) & Teoria formal, jogo repetido & Provas cumulativas e assimétricas; padrões de prova, marker & Regra do sorteio \\
+4 & Leslie (2006) & Argumento verbal, revista de direito & Leniência funciona criando desconfiança & Origem da ideia \\
+5 & Nunes (2016) & Exemplo bayesiano, revista de direito & Sair do cartel e fazer leniência no CADE, não na CGU & Contexto institucional \\
+6 & Marvão e Spagnolo (2016) & Survey & Canal do risco estratégico; evidência fraca mas favorável & Revisão de literatura \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=============================================================
+\section{Sabino, Lara e Sarto (2024): o jogo de leniência do CADE}
+
+\paragraph{Referência.} SABINO, D. M.; LARA, F. T. R.; SARTO, E. S. C. Game theory applied to the
+Brazilian antitrust leniency program / Teoria dos jogos aplicada ao programa de leniência antitruste
+brasileiro. \emph{Direito Público (RDP)}, Brasília, v.~21, n.~111, p.~330--357, ago./set.\ 2024.
+DOI 10.11117/rdp.v21i111.7589. (O arquivo \texttt{Artigos/7589-...pdf} é idêntico a este.)
+
+\paragraph{Pergunta.} Os benefícios do programa de leniência da Lei 12.529/11 (arts.\ 86--87) bastam
+para que um membro de cartel proponha o acordo? E se o signatário tivesse imunidade à reparação civil?
+
+\paragraph{Modelo.} Jogo sequencial de informação perfeita com dois jogadores: a Requerente propõe ou
+não; o CADE aceita ou rejeita \pag{344}. A Requerente é uma empresa de alimentos, em seu segundo ano
+num cartel clássico com quatro outros membros idênticos, com receita de US\$\,100 milhões
+\pag{346}. Os parâmetros, em US\$ milhões, são $L=20$ (lucro do cartel), $M=20$ (multa, $M\ge L$
+pelo art.~37, I), $A=5$ (sanção administrativa, art.~38), $C=1$ (litígio), $I=0{,}1M$ (custo de
+investigação), $M_i=4L$ (multas dos demais membros) e $RC=L$, devida em dobro sem acordo
+(art.~47, \S\,1º). A detecção vale $p=0{,}5$, hipótese que os autores dizem não ter base empírica
+\pag{346}. A Natureza fica dentro dos payoffs, como valor esperado:
+\[
+X=p(L-A-M-2RC-C)+(1-p)L=-13,\qquad Y=p(A+M_i+M-I)+(1-p)(-L)=41{,}5 .
+\]
+Com o acordo aceito, a Requerente fica com $-RC=-20$ no jogo 1 e com $0$ no jogo 2 (imunidade civil);
+o CADE fica com $M_i=80$.
+
+\paragraph{Resultados.} O CADE sempre aceita ($80>41{,}5$). No jogo 1 o EPS é (Não propõe, Aceita),
+porque $-20<-13$; no jogo 2 é (Propõe, Aceita), porque $0>-13$ \pag{351--353}. Os autores concluem
+que estimular ações de dano sem dar imunidade ao signatário, como faz a Lei 14.470/22, pode reduzir o
+incentivo a delatar \pag{354}.
+
+\paragraph{Avaliação crítica.}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{O resultado depende do $p$ escolhido.} Com $K=A+M+2RC+C=66$, propor compensa quando
+$p\ge (L+RC)/K=40/66\approx0{,}61$ no jogo 1 e $p\ge 20/66\approx0{,}30$ no jogo 2. Como $p=0{,}5$ cai
+entre os dois limiares, a conclusão vem da calibração, não da estrutura. O artigo não faz estática
+comparativa, embora o limiar em $p$ seja o objeto interessante.
+\item \textbf{Contabilidade do lucro $L$.} O lucro entra nos dois ramos sem acordo, inclusive no ramo
+em que a empresa é detectada e condenada, mas some do ramo da leniência. Contado da mesma forma em
+todos os ramos, o payoff da leniência seria $L-RC=0$ no jogo 1; com $p=0{,}5$, a empresa já
+proporia, e a conclusão principal se inverte. A leitura alternativa (``a delatora abre mão do lucro
+do ano'') precisa ser dita e justificada; o artigo não o faz.
+\item \textbf{Incoerências de texto.} $A$ é descrito como ``um quarto da receita bruta'' \pag{345},
+o que daria 25, mas a conta usa 5. O payoff do CADE aparece como 40,5 no jogo 2 \pag{350}; a conta
+correta dá 41,5. Na p.~343 o artigo atribui a Leslie a ``exposição a persecução por crimes
+conexos'' como custo de confessar; Leslie fala de responsabilidade pela legislação de valores
+mobiliários (ver seção~4).
+\item \textbf{Só uma empresa decide.} Os outros quatro membros são passivos; não há corrida para
+delatar, que é o núcleo da literatura (Motta e Polo, Spagnolo, Harrington). A detecção é exógena, e a
+formação do cartel não é modelada, embora a conclusão fale em dissuasão.
+\item \textbf{O CADE como jogador.} Aceitar é fracamente dominante, então o lance do CADE é trivial. O
+payoff soma multas arrecadadas e perda social ($-L$), grandezas de natureza diferente; o CADE não
+maximiza bem-estar.
+\item \textbf{Equilíbrios de Nash.} O artigo reconhece os dois equilíbrios de Nash do jogo 2, mas não
+os do jogo 1, onde (Não propõe, Rejeita) também é Nash. Um equilíbrio é um perfil, e a ação do CADE
+fora do caminho faz parte dele.
+\end{enumerate}
+
+\paragraph{Uso no trabalho.} É o único modelo da literatura feito para o CADE com variáveis tiradas da
+lei, e suas lacunas (uma só empresa, $p$ fixo, nenhuma estática comparativa) são exatamente a porta
+de entrada do jogo com dois delatores. Recomenda-se apresentar o limiar $\bar p$ como generalização do
+grupo, dizer explicitamente qual contabilidade de $L$ se adota e citar os números com as correções
+acima.
+
+%=============================================================
+\section{Motta e Polo (2003): leniência como instrumento de acusação}
+
+\paragraph{Referência.} MOTTA, M.; POLO, M. Leniency programs and cartel prosecution.
+\emph{International Journal of Industrial Organization}, v.~21, n.~3, p.~347--379, 2003. O arquivo da
+pasta é o working paper de 10 de maio de 1999 (EUI ECO 99/23; também IGIER WP 150 e CEPR DP 2349);
+as páginas abaixo são as dele e não coincidem com as da revista.
+
+\paragraph{Pergunta.} A leniência tem dois efeitos opostos: ajuda a desmontar cartéis depois de
+aberta a investigação (desistência), mas, ao baixar a punição esperada, pode estimular a colusão antes
+dela. Quando uma autoridade com orçamento limitado deve usá-la \pag{1--3}?
+
+\paragraph{Modelo.} A autoridade se compromete com uma multa reduzida $R\le F$ para quem revela, a
+probabilidade de abrir investigação $\alpha$ e a probabilidade de condenar sem delação $p$, sob o
+orçamento $B=w_\alpha\alpha+w_p p$ \pag{5}. As $n$ empresas idênticas jogam um jogo repetido
+infinitamente com gatilho implacável e lucros $\pi_N<\pi_M<\pi_D$. Aberta a investigação, decidem
+simultaneamente revelar ou não; a prova de uma empresa condena todas \pag{4, nota~12}. O conceito é
+EPS, com a autoridade como líder de Stackelberg.
+
+\paragraph{Resultados.}
+\begin{itemize}
+\item \textbf{Lema 1} \pag{7}: revelar é sempre equilíbrio do subjogo. Não revelar também é se
+$pF<R$ ou se
+\[
+\delta\ \ge\ \tilde\delta=1-\frac{(1-p)(\pi_M-\pi_N)}{pF-R},
+\]
+e esse equilíbrio, Pareto superior para as empresas, é o escolhido. O silêncio só se sustenta pelas
+rendas futuras do cartel.
+\item \textbf{Proposição 2} \pag{8}: três resultados (não coludir, coludir e revelar, coludir e não
+revelar). O limiar de ``coludir e revelar'' é
+$\delta_{CR}=(\pi_D-\pi_M)/[(1-\alpha)(\pi_D-\pi_N)-\alpha R]$; $R$ menor o reduz, e ``uma política de
+leniência generosa pode estimular a colusão ex ante'' \pag{8}.
+\item \textbf{Proposição 4} \pag{12--13}: com orçamento grande, multa cheia e nenhum programa; com
+orçamento intermediário, $R=0$, $p=\tilde p$ e o restante em monitoramento; com orçamento pequeno ou
+acusação cara, o programa volta a não compensar.
+\item \textbf{Extensões.} Leniência só antes da investigação nunca produz ``coludir e revelar'', logo
+deve valer também depois \pag{15}. Restringir o desconto à primeira, que o obtém com chance $1/n$
+quando todas revelam, reduz o efeito pró-colusão sem enfraquecer a revelação \pag{16--17}. Reservá-lo a
+uma empresa designada de antemão é ainda melhor \pag{17}.
+\end{itemize}
+
+\paragraph{Avaliação crítica.} É o artigo fundador e o mais rigoroso do conjunto: dá condições de
+equilíbrio fechadas e um problema de política bem posto. Os limites:
+\begin{enumerate}[label=(\alph*)]
+\item não há reparação civil; os autores só a mencionam como problema de política \pag{23, nota~28};
+\item a unicidade da Proposição 3 depende de escolher o equilíbrio Pareto superior; se as empresas
+coordenassem na revelação, sempre um equilíbrio, a leniência desmontaria todo cartel investigado;
+\item $R=0$ é um canto criado por provas binárias e tecnologia linear, como os autores admitem
+\pag{15, nota~22};
+\item quem desvia não pode desviar e delatar ao mesmo tempo; esse canal (``proteção contra multas'')
+é o que Spagnolo explora depois, e por isso Marvão e Spagnolo criticam o modelo;
+\item estados absorventes (condenadas competem para sempre, absolvidas nunca mais são investigadas),
+empresas simétricas, nenhum exemplo numérico;
+\item deslizes do working paper: o sinal ``$\ge$'' da equação (12) contradiz o texto, e a ordem dos
+intervalos em (9) está trocada.
+\end{enumerate}
+
+\paragraph{Uso no trabalho.} O sorteio $\tfrac12$ do grupo é a regra da primeira empresa de Motta e Polo
+com $n=2$ (eq.~11). Duas diferenças precisam ser ditas. Primeiro, em Motta e Polo a segunda paga a
+multa cheia; o desconto do TCC devolve parte do efeito pró-colusão que essa regra eliminava. Segundo,
+num jogo de um período as rendas futuras $(1-p)(\pi_M-\pi_N)$ desaparecem, e revelar passa a ser
+dominante sempre que $pF>R$; o modelo do grupo captura a corrida depois do cartel formado, não a
+decisão de formá-lo. O artigo também justifica a leniência depois de aberta a investigação, como
+admite o CADE.
+
+%=============================================================
+\section{Blatter, Emons e Sticher (2018): provas cumulativas e assimétricas}
+
+\paragraph{Referência.} BLATTER, M.; EMONS, W.; STICHER, S. Optimal leniency programs when firms have
+cumulative and asymmetric evidence. \emph{Review of Industrial Organization}, v.~52, n.~3,
+p.~403--427, 2018. DOI 10.1007/s11151-017-9586-8. O arquivo da pasta é o manuscrito aceito (SSRN
+2474998, julho de 2017); o guia cita ``2017'' e pede para conferir volume e páginas, que são estes.
+
+\paragraph{Pergunta.} Como uma autoridade que quer dissuasão total ao menor custo deve usar padrões
+mínimos de prova, sistema de senha (\emph{marker}) e exclusão do líder, quando as provas das
+empresas são imperfeitas, cumulativas e assimétricas \pag{1, 3--4}?
+
+\paragraph{Modelo.} Duas empresas, $a$ e $b$, num jogo repetido infinitamente de Bertrand com gatilho
+implacável (sem autoridade o cartel é estável se $\delta>1/2$) \pag{11}. A autoridade escolhe $\alpha$
+e $p$; a multa $F$ é exógena, com leniência total só para a primeira e nada para a segunda (regra
+americana) \pag{8}. A probabilidade de condenação é $p$ sem delação,
+$p_i=1-(1-p)(1-\rho_i)$ se só $i$ delata e $p_2=1-(1-p)(1-\rho_a)(1-\rho_b)$ se ambas delatam,
+com $\rho_a\le\rho_b$ \pag{9--10}. Se as duas delatam, a Natureza sorteia a ordem com chance $\tfrac12$,
+e a multa esperada de cada uma é $p_2F/2$ \pag{8}: a multa não é dividida, é uma média sobre o
+sorteio.
+
+\paragraph{Resultados.}
+\begin{itemize}
+\item A empresa com mais provas, ao delatar junto, eleva a condenação de $p_a$ para $p_2$ mas divide
+sua multa esperada por dois. (Delata, Delata) é equilíbrio do subjogo de investigação sse $p_2\le2p_a$,
+isto é, $p\ge\hat p=1-1/[(1-\rho_a)(1+\rho_b)]$, com $\hat p\le1/2$ \pag{14}. Abaixo de $\hat p$, só a
+empresa com menos provas delata, o que torna mais caro dissuadir cartéis assimétricos \pag{21}.
+\item Proposição 1 \pag{19}: $\alpha$ e $p$ ótimos conforme $F$ cresce.
+\item Um padrão mínimo de prova que só a empresa com mais provas alcança reduz o custo da dissuasão
+\pag{23}.
+\item Proposição 2 \pag{26}: o \emph{marker} só ajuda com assimetria e $F$ grandes, porque com senha a
+segunda empresa retém suas provas; com um bom padrão mínimo ele é redundante \pag{27}.
+\item Excluir o líder só ajuda com empresas quase simétricas \pag{28--29}.
+\end{itemize}
+
+\paragraph{Avaliação crítica.} Contribuição clara e original (primeira análise formal de padrões de
+prova e de \emph{markers}). Os limites:
+\begin{enumerate}[label=(\alph*)]
+\item tudo é informação completa, embora as provas de cada empresa sejam o tipo de coisa que deveria
+ser privada (um jogo bayesiano);
+\item não há corrida de verdade: as delações são simultâneas e a ordem é um sorteio;
+\item quando silêncio e delação são ambos equilíbrios, os autores escolhem o silêncio por dominância
+de Pareto \pag{14--15}, sem discutir dominância de risco;
+\item só a multa administrativa entra nos payoffs; não há reparação civil;
+\item a Proposição 2 não é provada, e há deslizes: falta um $\alpha$ na restrição do \emph{marker}
+\pag{25}, e a prova da Proposição 1 termina com $p_{N,R}>p_{R,R}$ onde o argumento exige
+$p_{R,N}>p_{R,R}$ \pag{33};
+\item o artigo nunca modela desconto para a segunda empresa; a nota 11 \pag{10} apenas distingue o
+acordo com confissão de culpa (\emph{settlement}) da leniência.
+\end{enumerate}
+
+\paragraph{Uso no trabalho.} O grupo pode citar o artigo para a regra do sorteio e para a lógica de
+melhor resposta da segunda empresa. Mas, com condenação certa após uma delação, $p_a=p_2=1$: a
+assimetria e o padrão de provas desaparecem, e o jogo do grupo é o caso de prova perfeita do qual o
+artigo se afasta. Com o TCC, a média do sorteio deixa de ser $p_2F/2$ e passa a ser a média entre
+ser a primeira e ser a segunda com desconto, o $B=(F+T)/2$ do guia. E o grupo precisa justificar por
+que seleciona equilíbrios por dominância de risco, e não por Pareto como os autores.
+
+%=============================================================
+\section{Leslie (2006): anistia, desconfiança e estabilidade do cartel}
+
+\paragraph{Referência.} LESLIE, C. R. Antitrust amnesty, game theory, and cartel stability.
+\emph{Journal of Corporation Law}, v.~31, p.~453--488, 2006. SSRN 924376. (O volume não aparece no
+PDF digitalizado; vem da citação padrão.)
+
+\paragraph{Pergunta e tese.} Como a política de leniência americana desestabiliza cartéis? A tese:
+ela funciona criando desconfiança entre os membros \pag{454}. O artigo nasce de um simpósio de 2005 e
+desenvolve um texto anterior do autor (82 Tex.\ L.\ Rev.\ 515, 2004).
+
+\paragraph{Argumento.} Parte do dilema dos prisioneiros clássico em anos de prisão (Tabela 1), em que
+confessar é dominante \pag{455--456}. Sem a ``alavanca'' de um crime menor provável, não há estratégia
+estritamente dominante (Tabela 2, \pag{458}). Os custos de confessar que o dilema ignora são: perda
+dos lucros do cartel e exclusão de cartéis futuros; ações privadas de reparação (o dano simples
+continua mesmo após o fim do dano triplo para o primeiro confessor, em 2004); responsabilidade pela
+legislação de valores mobiliários; processos em outros países; o transtorno do processo; e o dano à
+reputação \pag{458--460}. Com esses custos, a Tabela 3 \pag{460}, em postos de preferência, tem
+calar enquanto o outro confessa como pior resultado e o silêncio mútuo como melhor. Leslie a chama de
+``jogo de coordenação'' com dois equilíbrios \pag{460--461} e afirma que a desconfiança ``não pode
+criar um verdadeiro dilema dos prisioneiros'', apenas mudar a probabilidade percebida de cada
+resultado \pag{471}. Premiar só o primeiro, com descontos decrescentes para os seguintes, cria a
+corrida, que ``só começa quando há desconfiança suficiente'' \pag{466--470}.
+
+\paragraph{Propostas.} (A) tornar os líderes elegíveis à anistia, com penas maiores para eles,
+porque num cartel de duas empresas a exclusão do líder deixa o seguidor sem motivo para correr
+\pag{478--481}; (B) anistia ao primeiro confessor qualquer que seja o estado da investigação, até a
+denúncia \pag{481--485}; (C) fim da exigência de ``ação imediata'' \pag{485--487}; (D) nenhuma
+leniência não merecida, com pena máxima para quem não coopera \pag{487--488}.
+
+\paragraph{Avaliação crítica.}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Não há modelo formal}: nenhuma derivação de equilíbrio nem estática comparativa em
+equações. A única álgebra, a nota 136 \pag{487}, trata tempo de prisão (um custo) como se fosse
+ganho, com o sinal da desigualdade trocado.
+\item \textbf{O jogo é uma caça ao cervo, não um dilema.} A ordenação da Tabela 3 é $R>T>P>S$, a da
+caça ao cervo (o dilema é $T>R>P>S$). Leslie percebe a estrutura de coordenação, mas não usa os
+termos, omite o equilíbrio em estratégias mistas e não usa dominância de risco, embora sua prosa
+descreva exatamente um limiar de crença: confessar compensa quando a probabilidade de o parceiro
+confessar supera $(R-T)/[(R-T)+(P-S)]$ (leitura nossa).
+\item O título e o roteiro falam em ``criar um dilema dos prisioneiros'', o que contradiz a própria
+conclusão da p.~471.
+\item A dinâmica da corrida é argumentada em palavras; a literatura formal (Motta e Polo, Spagnolo)
+não é citada. Vários ``motivos de desconfiança'' são crenças equivocadas \pag{472--473}, o que se
+ajusta mal ao equilíbrio de Nash.
+\item Não propõe recompensas a delatores, nem trata do Brasil; ``exposição penal'' não está entre os
+custos de confessar, e ``corrida ao tribunal'' não é expressão dele (ele fala em ``corrida para
+confessar'').
+\end{enumerate}
+O mérito é real: reconhece cedo que, com todos os custos, o jogo da leniência é de coordenação;
+separa o dilema de trapacear no cartel do dilema de delatá-lo; e mostra por que a exclusão do líder
+é contraproducente.
+
+\paragraph{Uso no trabalho.} O jogo do grupo, com dois equilíbrios, índice de confiança $\sigma^*$ e
+dominância de risco, é a formalização da Tabela 3 de Leslie. Por isso o guia deve evitar chamar o
+jogo de dilema dos prisioneiros quando há dois equilíbrios (só é dilema na região em que propor é
+dominante e $B<S$). A contribuição do grupo frente a Leslie é a que o guia já diz: payoffs cardinais
+com as regras do CADE e um limiar explícito. Um passo natural é traduzir as propostas (A)--(D) em
+deslocamentos de $\sigma^*$.
+
+%=============================================================
+\section{Nunes (2016): quanto vale um acordo de leniência?}
+
+\paragraph{Referência.} NUNES, L. G. Teoria dos jogos e cartéis: quanto vale um acordo de leniência?
+\emph{Revista do IBRAC}, v.~22, n.~1, p.~140--160, 2016 (Prêmio IBRAC--TIM 2015).
+
+\paragraph{Pergunta.} Num cartel em licitações, vale mais sair e firmar leniência com o CADE (Lei
+12.529/11) ou com a CGU (Lei 12.846/13 e Decreto 8.420/15) \pag{140}?
+
+\paragraph{Método e resultados.}
+\begin{itemize}
+\item \textbf{Quadro 1} \pag{145}: as empresas escolhem cartel simples ou cartel em licitação, com
+payoffs (4,4), (4,8), (8,4), (8,8). A conclusão é que o cartel em licitação é penalmente mais
+brando (pena máxima de 4 anos no art.~90 da Lei 8.666/93 contra 7 anos e 6 meses no cartel simples).
+\item \textbf{Jogo bayesiano} \pag{151--153}: a ``líder'' decide expandir o cartel e a ``leniente
+potencial'', ao mesmo tempo, permanecer ou sair; só a líder conhece seu custo de expansão, alto com
+probabilidade $1/3$. Com custo baixo, expandir é dominante para a líder ($2>1$, $4>3$); com custo
+alto, não expandir é dominante ($1>-1$, $3>0$). Contra (Expandir, Não expandir), permanecer vale
+$\tfrac23(-1)+\tfrac13(1)=-\tfrac13<0$, e o equilíbrio de Nash bayesiano é
+(Sair, (Expandir, Não expandir)).
+\item \textbf{CADE contra CGU} \pag{154--158}: tabelas de ganhos e custos. Só a leniência do CADE
+suspende a prescrição, impede a denúncia e extingue a punibilidade penal (art.~87); nenhuma das duas
+afeta a esfera civil. Conclusão: sair do cartel e fazer a leniência no CADE \pag{158}.
+\end{itemize}
+
+\paragraph{Avaliação crítica.}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{O Quadro 1 não é um jogo.} O payoff de cada empresa depende só da própria escolha; não
+há interação estratégica, e perfis como (simples, licitação) não descrevem um cartel possível.
+\item \textbf{A conclusão geral sai de um exemplo numérico.} Permanecer passa a compensar quando a
+probabilidade do tipo de custo alto supera $1/2$; o resultado vem do prior $1/3$, não da lei.
+Nenhum payoff é derivado de multas, detecção ou reparação; os números parecem adaptados do exemplo
+de Bierman (2011, p.~251--252), citado para o método.
+\item ``Sair'' é identificado com leniência por hipótese \pag{151, nota~9}: não há multa, desconto,
+detecção nem corrida entre empresas. A fórmula $R=G-(P\times E)$ \pag{151}, uma versão do modelo de
+Becker, não é ligada aos jogos.
+\item A comparação CADE--CGU é análise jurídica de dominância, não um jogo resolvido.
+\item \textbf{Afirmação frágil sobre a esfera civil}: ``não há falar em jogo'' porque a decisão dos
+outros não afetaria a responsabilidade de cada um \pag{150, nota~7}. A responsabilidade solidária
+liga as empresas, e desde a Lei 14.470/22 o signatário de leniência ou TCC responde só pelo dano que
+causou, sem dobro e sem solidariedade. O argumento era fraco em 2016 e está superado.
+\item Deslizes: o texto troca as probabilidades na frase da p.~153 (``$-1$ com probabilidade $1/3$'')
+mas acerta a conta; ``Lei nº 8.13/90'' por 8.137/90 \pag{142}; ``Lei nº 12.486/13'' por 12.846/13
+\pag{150}; redução ``de 1 (um) a 2/3'' por 1/3 a 2/3 \pag{146--147}.
+\end{enumerate}
+
+\paragraph{Uso no trabalho.} Útil como mapa das esferas penal, administrativa e civil, e da
+sobreposição CADE--CGU. Como teoria, serve de contraexemplo: mostra o risco de tirar regra de
+política de um exemplo com números arbitrários, que é exatamente o que o grupo evita ao resolver o
+jogo com variáveis.
+
+%=============================================================
+\section{Marvão e Spagnolo (2016): o que aprendemos sobre leniência}
+
+\paragraph{Referência.} SPAGNOLO, G.; MARVÃO, C. Cartels and leniency: taking stock of what we
+learnt. SITE Working Paper n.~39, Stockholm School of Economics, out.\ 2016. Publicado como MARVÃO,
+C.; SPAGNOLO, G. In: CORCHÓN, L. C.; MARINI, M. A. (ed.). \emph{Handbook of Game Theory and
+Industrial Organization}, v.~II, cap.~4, p.~57--90. Edward Elgar, 2018. O arquivo da pasta não tem
+páginas impressas; abaixo, páginas do PDF.
+
+\paragraph{Conteúdo.} Survey narrativo, sem modelo próprio, em três blocos: teoria, evidência
+econométrica e experimentos.
+\begin{itemize}
+\item \textbf{Teoria.} Motta e Polo como primeiro modelo dinâmico, criticado por supor que quem desvia
+deixa de ser responsável \pag{5--6}. Os dois canais de Spagnolo (2000, 2004): a ``proteção contra
+multas'' de quem desvia e delata, e o ``risco estratégico'', o medo de ser traído quando a primeira
+ganha imunidade e as parceiras sofrem sanções duras \pag{6}. Cinco resultados: leniência antes da
+investigação é sempre ótima; leniência total só para a primeira; dissuasão completa com multas
+finitas; recompensas podem levar ao primeiro ótimo; o efeito extra se lê como dominância de risco de
+Harsanyi e Selten \pag{6}. Harrington (2008): desconto mais generoso desestabiliza o cartel, sob
+condições da nota 4 \pag{7}. Chen e Rey (2013), Harrington (2013, preempção), Gärtner (2013,
+preempção maior quando quem não se antecipa é punido com dureza) \pag{10}. Riscos: leniência
+explorável por reincidentes e usada como ameaça para punir desvios \pag{7, 22, 27}.
+\item \textbf{Evidência.} Na Comissão Europeia, 52\% das multas de cartel de 1998 a 2014 tiveram
+redução por leniência, com média de 4 beneficiários por cartel \pag{4, 27} e redução média de 26\%
+\pag{13}. Miller (2009) é ``provavelmente'' o estudo empírico mais importante \pag{15}; Brenner
+(2009) não acha dissuasão na política europeia de 1996 \pag{14--15}; Gärtner e Zhou (2012): 40\% dos
+pedidos vieram atrasados, muitas vezes mais de 10 meses \pag{18}.
+\item \textbf{Experimentos.} Hinloopen e Soetevent (2008b), com imunidade total para a primeira, 50\%
+para a segunda e nada para as demais, acham dissuasão substancial \pag{20--21}; na versão explorável
+(90\% se as duas delatam), 70\% dos pares delataram juntos e o bem-estar caiu \pag{21}. Bigoni et
+al.: dissuasão movida por desconfiança mesmo com detecção externa zero \pag{23}.
+\item \textbf{Reparação civil} \pag{12}: Buccirossi, Marvão e Spagnolo concluem que ações de dano
+ajudam a leniência se a responsabilidade civil do beneficiário da imunidade for mínima e as vítimas
+tiverem acesso às provas.
+\item \textbf{Recomendações} \pag{27}: anistia total e responsabilidade limitada só para a primeira;
+reduções limitadas para as seguintes quando a autoridade não tem provas ou orçamento para garantir a
+condenação; líderes elegíveis; reincidentes punidos com mais força; previsibilidade; talvez
+recompensas a delatores individuais. Veredito dos autores: a evidência é ``em geral bastante fraca''
+\pag{28}.
+\end{itemize}
+
+\paragraph{Avaliação crítica.} Boa organização (efeitos ex ante contra ex post) e disciplina de bem-estar
+(delações não são bem-estar; preços e formação de cartéis são). Mas é em boa parte uma defesa do
+arcabouço dos próprios autores, sem síntese formal nem tabela comparando hipóteses; trata acordos
+(\emph{settlements}) numa frase, não fala de proibição de contratar nem do Brasil; é de 2016; e tem
+deslizes de citação (``Motta and Polo (2004)'', Bigoni et al.\ datado de 2014 e de 2015, referências
+citadas e ausentes da lista).
+
+\paragraph{Uso no trabalho.} O survey sustenta ``concentrar o prêmio na primeira'', com a ressalva de que
+ele próprio admite descontos limitados para as seguintes, que é a justificativa usual do TCC. Ele
+\textbf{não} sustenta que ``um segundo lugar generoso freia a corrida'': seu argumento contra a
+generosidade passa pela dissuasão e pela exploração, não pela velocidade das delações, e a evidência
+experimental que relata vai no sentido oposto (generosidade gera delações simultâneas). Esse
+resultado deve ser apresentado como do modelo do grupo, ou apoiado em Gärtner (2013) e Spagnolo
+(2004). A estrutura de Hinloopen e Soetevent (2008b) é um bom paralelo empírico da regra do CADE.
+
+%=============================================================
+\section{Síntese: o que o referencial sustenta}
+
+\paragraph{Duas tradições.} Os artigos formam dois grupos. Os de economia (Motta e Polo; Blatter et al.;
+o survey) modelam a leniência dentro de um jogo repetido, com condições de equilíbrio e política
+ótima, mas sem reparação civil e sem as instituições brasileiras. Os de direito (Sabino et al.;
+Nunes; Leslie) trazem as instituições e a intuição, mas com modelos de brinquedo, calibrações
+arbitrárias ou nenhum modelo. O trabalho do grupo fica no meio: usa as instituições do CADE com um
+jogo resolvido em variáveis. É uma contribuição honesta, desde que apresentada como tal.
+
+\paragraph{Linha do tempo das ideias.} Motta e Polo (1999/2003) fundam a análise e recomendam a regra
+da primeira; Spagnolo (2000, 2004) acrescenta o risco estratégico e a leniência antes da
+investigação; Leslie (2006) traduz a desconfiança para juristas; Blatter et al.\ (2017/2018)
+introduzem provas imperfeitas; Marvão e Spagnolo (2016) fazem o balanço; Nunes (2016) e Sabino et
+al.\ (2024) trazem o tema ao Brasil.
+
+\paragraph{Lacunas que o trabalho preenche.} (i) Nenhum artigo modela o TCC, isto é, um desconto
+explícito para a segunda empresa; (ii) nenhum combina leniência com dano em dobro para quem não fez
+acordo (Lei 14.470/22); (iii) nenhum dos textos brasileiros tem duas empresas decidindo.
+
+\paragraph{Pontos do guia que a banca pode explorar.}
+\begin{enumerate}
+\item \textbf{Contabilidade de $L$ no modelo do grupo.} Com $S=L-pK$, $F=-\theta RC$,
+$T=-(1-s)M-RC$ e $O=L-K$, o lucro some de $F$ e $T$ mas fica em $O$, embora a empresa de fora também
+seja detectada com certeza. Se $L$ entrar em todos os ramos ($F=L-\theta RC$, $T=L-(1-s)M-RC$),
+$\bar p$ cai para $\theta RC/K\approx0{,}30$, $S-F=\theta RC-pK=-13<0$ com os números do artigo, e
+propor passa a ser dominante já na regra atual; o índice $\sigma^*\approx0{,}54$ e a conclusão de que o
+silêncio domina em risco deixam de valer. A escolha precisa ser justificada, como em Sabino.
+\item \textbf{Dilema dos prisioneiros.} O guia associa o dilema a Leslie; Leslie conclui que o jogo é
+de coordenação. O modelo do grupo só é dilema na região em que propor é dominante e $B<S$.
+\item \textbf{Regra de seleção.} Motta e Polo e Blatter et al.\ escolhem o silêncio por dominância de
+Pareto; o grupo usa dominância de risco (Harsanyi e Selten, como no canal de Spagnolo). Vale dizer
+por quê.
+\item \textbf{Atribuição de resultados.} ``Segundo lugar generoso freia a corrida'' é resultado do
+modelo do grupo, não de Marvão e Spagnolo.
+\item \textbf{Modelo de um período.} Motta e Polo mostram que o silêncio se sustenta pelas rendas
+futuras do cartel; um jogo de um período fala da corrida depois do cartel formado, não da sua
+formação nem da dissuasão.
+\item \textbf{Referências.} Citar Motta e Polo (2003) com as páginas da revista ou declarar o working
+paper; completar Blatter et al.\ com v.~52, n.~3, p.~403--427 (2018); usar o capítulo de 2018 de
+Marvão e Spagnolo ou o working paper, de forma consistente.
+\end{enumerate}
+
+\section*{Referências}
+\begin{itemize}[leftmargin=*]
+\item BLATTER, M.; EMONS, W.; STICHER, S. Optimal leniency programs when firms have cumulative and
+asymmetric evidence. \emph{Review of Industrial Organization}, v.~52, n.~3, p.~403--427, 2018.
+\item LESLIE, C. R. Antitrust amnesty, game theory, and cartel stability. \emph{Journal of
+Corporation Law}, v.~31, p.~453--488, 2006.
+\item MARVÃO, C.; SPAGNOLO, G. Cartels and leniency: taking stock of what we learnt. In: CORCHÓN,
+L. C.; MARINI, M. A. (ed.). \emph{Handbook of Game Theory and Industrial Organization}, v.~II.
+Cheltenham: Edward Elgar, 2018. p.~57--90. Versão lida: SITE Working Paper n.~39, 2016.
+\item MOTTA, M.; POLO, M. Leniency programs and cartel prosecution. \emph{International Journal of
+Industrial Organization}, v.~21, n.~3, p.~347--379, 2003. Versão lida: working paper de 1999.
+\item NUNES, L. G. Teoria dos jogos e cartéis: quanto vale um acordo de leniência? \emph{Revista do
+IBRAC}, v.~22, n.~1, p.~140--160, 2016.
+\item SABINO, D. M.; LARA, F. T. R.; SARTO, E. S. C. Teoria dos jogos aplicada ao programa de
+leniência antitruste brasileiro. \emph{Direito Público (RDP)}, v.~21, n.~111, p.~330--357, 2024.
+\end{itemize}
+
+\end{document}

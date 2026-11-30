@@ -1,0 +1,15 @@
+Explain and discuss CADE/DEE Working Paper 003, by Oliveira and Lima (2025), "Estimativa de sobrepreço em cartéis: evidências do cartel do cimento no Brasil", and read its results through the lens of repeated games. Use the sources `Extra_CADE DEE DT003 2025 - Sobrepreco cartel do cimento.pdf` (the study), `Aula_Lecture05 - Repeated Games.pdf` (grim trigger, critical discount factor), `Livro_Luis M. B. Cabral - Introduction to Industrial Organization, second edition (2017, MIT Press) - libgen.li.pdf` (collusion and market structure), `Revisao_Artigos de leniencia.pdf` and `Guia_Jogo de Sabino e dois delatores.pdf`. The listener is a master's student in game theory who will use the case as motivation in a theoretical project on leniency.
+
+The case: the cement cartel, convicted by CADE in 2014 with R$ 3.1 billion in fines, the largest ever, active since at least 1987. It was exposed by an employee whistleblower, not by corporate leniency; comment on what this says about the reporting game.
+
+The method, explained for someone who knows little econometrics: difference-in-differences with an event study. Treated: CP II-E-32 cement per kg. Controls: CA-50 and CA-60 steel bars and hydrated lime. Monthly median prices by state from SINAPI-IBGE, 13 months before and 7 to 8 months after the dawn raids of February 2007; the window avoids the PAC programme, launched in January 2007. Explain the parallel-trends assumption and what the event study shows about it.
+
+The results: a price fall of 1.40% to 2.35%, preferred estimate 2.02%, robustness range 1.55% to 2.74%, no pre-trends. Savings to consumers from 2007 to 2022: about R$ 11.8 billion at 2.02%; with alternative windows and overcharges of 10% or 20%, from R$ 2.1 to 88.7 billion. The authors read the estimate as a lower bound.
+
+Now the core, the theory behind the small number, which the study itself invokes. First, Harrington (2004a): after detection, firms keep prices high to raise the counterfactual and reduce damages. Second, Harrington (2004b, 2005): cartels price below monopoly to avoid detection. Third, post-cartel tacit collusion: prices rise again from September 2007, as Turner (2024) shows in air cargo. Fourth, price wars à la Green–Porter and Rotemberg–Saloner. Explain each as a repeated-game prediction and say which equilibrium lies behind it.
+
+Explain why the market is a textbook case for sustainable collusion: high transport costs, a homogeneous product, high entry barriers, seven firms with about 85% of the market. Use the grim-trigger condition to show how few firms and a homogeneous product lower the critical discount factor.
+
+Build the bridge to the group's model: the case gives motivation and orders of magnitude, but the project is theoretical. Discuss two consequences: if civil damages are measured on inflated post-cartel prices, they are underestimated, which affects the guide's RC; and a cartel that was stable without leniency shows why the detection threshold p* matters.
+
+Close with a question for debate: is a measured overcharge of 2% evidence that the cartel did little harm, or that the firms' post-detection strategy contaminated the measurement?
