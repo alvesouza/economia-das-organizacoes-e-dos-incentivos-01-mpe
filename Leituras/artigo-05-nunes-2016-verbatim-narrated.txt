@@ -1,0 +1,289 @@
+How to listen. This is a narration script of Luciana Gonçalves Nunes, "Teoria dos jogos e cartéis: quanto vale um acordo de leniência?", Revista do IBRAC, volume 22, number 1, 2016, pages 140 to 160. The full text follows word for word in the original Portuguese, with only the math, legal abbreviations and law numbers turned into spoken words. The payoff boxes and the gains and costs tables are read aloud cell by cell. Footnotes are read right after the paragraph that cites them, announced as "Nota" and their number, and the reference list at the end is left out.
+
+Teoria dos jogos e cartéis: quanto vale um acordo de leniência?
+
+Luciana Gonçalves Nunes.
+
+Prêmio IBRAC, TIM 2015.
+
+Resumo. O artigo busca aplicar a teoria dos jogos aos cartéis. O objetivo precípuo é demonstrar o custo-benefício da formação e de seu desfazimento com a celebração de acordo de leniência. Adota-se, como marco teórico, o equilíbrio de Nash bayesiano, de modo a se demonstrar que os custos para uma empresa se manter em determinado cartel são mais altos do que firmar um acordo de leniência. A hipótese sustentada é de que a melhor estratégia de uma empresa participante de cartel em licitações é sua saída e a celebração do acordo de leniência perante o CADE, e não junto à CGU.
+
+Palavras-chave: Teoria dos jogos; Cartel; Acordo de leniência; CADE; CGU.
+
+Keywords: Game theory; Cartel; Leniency agreement; CADE; CGU.
+
+Seção 1. Introdução. Página 140.
+
+O presente trabalho busca aplicar a teoria dos jogos ao cartel, de modo a se encontrar estratégias racionais em situações em que o resultado depende não só da estratégia própria de um agente econômico e das condições de mercado, mas também das estratégias escolhidas por outros agentes que, possivelmente, possuem estratégias diferentes e, mesmo, objetivos comuns.
+
+O enfoque será dado a jogos envolvendo cartel em licitações e a possibilidade de celebração de acordos de leniência. Indaga-se, face à atual disciplina normativa conferida ao tema, se seria mais vantajoso ao agente econômico, firmar acordo de leniência perante o Conselho Administrativo de Defesa Econômica (CADE) ou a Controladoria Geral da União (CGU). Isso porque tanto a Lei número 12.529, de 2011, quanto a Lei número 12.846, de 2013, regulamentada pelo Decreto número 8.420, de 2015, preveem a possibilidade desse acordo, em caso de cartel em licitações e contratos. A discussão torna-se atual, vez que, no caso “Lava Jato”, acordos de leniência já foram firmados perante o CADE e algumas outras propostas estão sendo analisadas pela CGU.
+
+Seção 2. A teoria dos jogos. Página 141.
+
+A teoria dos jogos tem como escopo a análise de situações em que o resultado da ação de indivíduos, de grupos ou instituições depende, substancialmente, das ações dos outros envolvidos. Nas palavras de Bierman (2011, página 4), “a teoria dos jogos preocupa-se com o modo como os indivíduos tomam decisões quando estão cientes de que suas ações afetam uns aos outros e quando cada indivíduo leva isso em conta”.
+
+A teoria dos jogos, embora ainda pouco aplicada ao Direito, pode ser de grande valia, vez que constitui importante instrumento na definição da estratégia ótima adotada por cada agente econômico. Assim, por meio da teoria dos jogos, é possível prever qual será a decisão racional a ser adotada pelo agente e, portanto, antever seu comportamento no mercado.
+
+Nota 1. Observa-se que a estratégia ótima depende do que cada jogador acha que seus oponentes farão. De acordo com Bierman (2011, página 22), “essas crenças, por sua vez, dependem do que ele acredita que todos os seus oponentes acreditam que os outros jogadores, incluindo ele próprio, farão. Esse problema de regressão infinita dificulta a determinação das estratégias ótimas dos jogadores”.
+
+Este artigo busca, adiante, aplicar a teoria dos jogos aos cartéis em licitações e ao acordo de leniência, considerando as possíveis estratégias dos diferentes agentes econômicos. Dessarte, nos próximos capítulos, serão aprofundados os referidos pontos.
+
+Seção 3. O cartel. Página 141.
+
+Neste Capítulo, serão trabalhados os aspectos particulares com relação ao cartel. Para tanto, serão expostos o conceito de cartel, o tratamento penal, administrativo e civil dispensado à matéria.
+
+Seção 3.1. O conceito de cartel. Páginas 141 a 142.
+
+Conforme os ensinamentos de João Bosco Leopoldino da Fonseca (2008, página 22):
+
+Os cartéis podem conceituar-se como um acordo entre empresas que são concorrentes, para reduzir sua produção, para acordar a respeito de níveis, ou para vender a um preço ajustado entre elas. O objetivo de um cartel é o de manter as posições de cada integrante do mercado e alcançar quer a estabilidade dos preços quer o seu aumento.
+
+Na mesma linha, Eduardo Gaban e Juliana Domingues (2009, página 162) escrevem que “em sentido amplo, cartel representa a restrição e até eliminação da concorrência entre um conjunto de empresas, com a finalidade de auferir lucros”.
+
+Ademais, Paula Forgioni (2008, página 398) destaca que “os acordos celebrados entre empresas concorrentes (que atuam, pois, no mesmo mercado relevante geográfico e material) e que visam a neutralizar a concorrência existente entre elas são denominados cartéis”.
+
+Embora a maioria das definições de cartel, encontradas na doutrina, faça referência a acordo entre empresas, a conceituação deve ser dada à luz do artigo 31 da Lei número 12.529, de 2011, que se encontra no Título V, “das infrações da ordem econômica”. Verbis:
+
+Artigo 31. Esta Lei aplica-se às pessoas físicas ou jurídicas de direito público ou privado, bem como a quaisquer associações de entidades ou pessoas, constituídas de fato ou de direito, ainda que temporariamente, com ou sem personalidade jurídica, mesmo que exerçam atividade sob regime de monopólio legal.
+
+Destaca-se que a Lei número 12.529, de 2011, não limita o sujeito ativo das infrações da ordem econômica às empresas. Por consequente, não apenas elas podem orquestrar cartéis, mas também físicas ou jurídicas de direito público e associações de entidades ou pessoas, com ou sem personalidade jurídica, mesmo que exerçam atividade sob regime de monopólio legal.
+
+Portanto, entende-se que a melhor definição é aquela encontrada no sítio eletrônico do CADE, que dispõe ser o cartel “um acordo ou prática concertada entre concorrentes para fixar preços, dividir mercados, estabelecer quotas ou restringir produção, ou adotar posturas pré-combinadas em licitação pública”.
+
+Hodiernamente, o cartel não é apenas considerado um ilícito administrativo e civil, mas também crime, previsto na Lei número 8.13, de 1990, e na Lei número 8.666, de 1993. Não obstante a alegada “independência entre instâncias” ver-se-á que, a exemplo do acordo de leniência, há interdependência e reflexos da esfera administrativa na penal, de modo a permitir ao agente econômico tomar decisões que dão ensejo à formação de jogos.
+
+Seção 3.2. A regulamentação penal. Páginas 143 a 145.
+
+Nos termos do artigo quarto da Lei número 8.137, de 1990, constitui crime contra a ordem econômica formar acordo, convênio, ajuste ou aliança entre ofertantes, visando: (1) à fixação artificial de preços ou quantidades vendidas ou produzidas; (2) ao controle regionalizado do mercado por empresa ou grupo de empresas; (3) ao controle, em detrimento da concorrência, de rede de distribuição ou de fornecedores. A sanção penal prevista é de pena de reclusão, de 2 (dois) a 5 (cinco) anos e multa.
+
+Observa-se que o artigo nono da referida Lei autoriza que a pena reclusão possa ser convertida em multa de valor equivalente a 200.000 (duzentos mil) até 5.000.000 (cinco milhões) de BTN, no caso de cartel. Ademais, considerando o ganho ilícito e a situação econômica do réu, é possível ao juiz diminuir as penas pecuniárias até a décima parte ou elevá-las ao décuplo.
+
+Nota 2. Atualmente existem duas correntes com relação ao cálculo do valor monetário referente à extinta BTN: (1) utilização do critério geral do artigo 49 do Código Penal, fixando-se a multa em salários mínimos (T R F 4, A C R 2000.04.01.016014-0, oitava Turma, Relator Élcio Pinheiro de Castro, D J de 10 de abril de 2002); (2) atualização monetária do último valor da BTN. Assim, o valor da multa seria o da BTN antes da supressão, atualizado monetariamente e efetuada a conversão para ser atingido o padrão monetário em vigor, denominado de REAL (T J P R, A C 1080042, segunda Câmara Criminal, Relator Desembargador Carlos A. Hoffmann, 23 de agosto de 2001).
+
+A Lei ainda prevê causas de aumento de pena no seu artigo 12, que variam de um terço (um terço) até a metade. São elas: (1) quando o delito ocasionar grave dano à coletividade; (2) ser o crime cometido por servidor público no exercício de suas funções; (3) ser o crime praticado em relação à prestação de serviços ou ao comércio de bens essenciais à vida ou à saúde.
+
+Por fim, no artigo 16, parágrafo único, é prevista a chamada delação premiada, ao dispor que “nos crimes previstos nesta Lei, cometidos em quadrilha ou co-autoria, o co-autor ou partícipe que através de confissão espontânea revelar à autoridade policial ou judicial toda a trama delituosa terá a sua pena reduzida de um a dois terço”.
+
+A Lei número 8.666, de 1993, a seu turno, no artigo 90, prevê o crime de cartel em licitações públicas, ao estabelecer a conduta de “frustrar ou fraudar, mediante ajuste, combinação ou qualquer outro expediente, o caráter competitivo do procedimento licitatório, com o intuito de obter, para si ou para outrem, vantagem decorrente da adjudicação do objeto da licitação”. O delito estipula pena de detenção, de 2 (dois) a 4 (quatro) anos, e multa.
+
+Nos termos do artigo 99 da referida Lei, a pena de multa deve ser calculada em índices percentuais, cuja base corresponderá ao valor da vantagem efetivamente obtida ou potencialmente auferível pelo agente, não podendo ser inferiores a dois por cento (dois por cento), nem superiores a cinco por cento (cinco por cento) do valor do contrato licitado ou celebrado com dispensa ou inexigibilidade de licitação.
+
+Ao contrário da Lei número 8.137, de 1990, a Lei número 8.666, de 1993, não prevê: (1) a possibilidade de conversão da pena de detenção em multa; (2) a possibilidade de aumento ou redução da pena de multa em razão do ganho ilícito e a situação econômica do réu; (3) causas de aumento de pena; (4) a delação premiada. Ademais, apesar do cartel em licitações ser, em regra, mais grave, visto que atinge o interesse público, as penas previstas no preceito secundário do tipo penal são mais tênues.
+
+Note-se que, da comparação entre os dois diplomas penais, em termos estratégicos, soa, em tese, mais vantajoso realizar cartel em licitações do que um cartel simples. Isso porque o preceito secundário do tipo penal prevê uma pena privativa de liberdade máxima de até 4 (quatro) anos, sem causas de aumento de pena. Assim, por mais grave que seja o crime, ainda que atinja bens essenciais à vida ou à saúde, o acusado não poderá ser submetido a regime fechado, por expressa vedação do artigo 33, caput, do CP.
+
+Nota 3. A dosimetria da pena não constitui operação simples, porquanto exige a análise de 3 (três) fases. Na primeira, são consideradas as circunstâncias judiciais do artigo 59 do CP; na segunda, as agravantes e atenuantes; na terceira, as causas de aumento e diminuição de pena. Os cálculos apresentados, neste trabalho, são simplórios, sem a consideração das peculiaridades do caso concreto. Os resultados encontrados de 4 (quatro) anos de detenção, para o crime de cartel em licitações, e, adiante, de 7 (sete) anos e 6 (seis) meses de reclusão, para o crime de cartel simples, baseiam-se tão somente na adoção do critério da “pior hipótese”.
+
+Ao contrário, no caso de cartel simples, o acusado poderá ser condenado a uma pena privativa de liberdade de até 7 (sete) anos e 6 (seis) meses, considerando a incidência de causas de aumento de pena, bem como ser submetido ao regime fechado, por exemplo, se reincidente.
+
+Portanto, numa análise abstrata, partindo-se da premissa de que uma empresa irá constituir um cartel com outra, parece mais vantajoso aos agentes formar o cartel num contexto licitatório, em razão da maior brandura das penas possivelmente aplicadas.
+
+Nota 4. Elucida-se que não se quer, de maneira alguma, fomentar a formação de cartéis em licitações. A análise não considera os custos envolvidos na formação, manutenção e possíveis reprimendas administrativa e ou civil. Parte-se da premissa hipotética de que o agente apenas considera as possíveis penas aplicadas, no âmbito penal, tópico analisado.
+
+Quadro 1. Recompensa das penas aplicadas.
+
+O quadro tem duas linhas, as estratégias da Empresa A: cartel simples e cartel em licitação. E duas colunas, as estratégias da Empresa B: cartel simples e cartel em licitação. As recompensas nas penas são dadas na ordem Empresa A, Empresa B.
+
+Se a Empresa A forma cartel simples e a Empresa B forma cartel simples, A recebe 4 e B recebe 4.
+
+Se a Empresa A forma cartel simples e a Empresa B forma cartel em licitação, A recebe 4 e B recebe 8.
+
+Se a Empresa A forma cartel em licitação e a Empresa B forma cartel simples, A recebe 8 e B recebe 4.
+
+Se a Empresa A forma cartel em licitação e a Empresa B forma cartel em licitação, A recebe 8 e B recebe 8.
+
+Fonte: própria autora.
+
+Conclui-se que, sem se considerar outras variáveis, decidindo os agentes econômicos por firmar um cartel, as penalidades aplicadas pelo crime previsto no artigo 90 da Lei número 8.666, de 1993, são mais brandas. Todavia, conforme elucidado, o cartel não é penalizado apenas no âmbito penal, mas também administrativo e civil. Dessarte, a interação entre os jogadores e as variáveis a serem consideradas tornam-se mais complexas.
+
+Neste trabalho, em razão da extensão do tema, opta-se por estritamente analisar as regulamentações administrativa e civil, no que diz respeito à celebração do chamado “acordo de leniência”.
+
+Nota 5. Adiante, serão retomados os possíveis impactos penais com a celebração do acordo de leniência. Elucidou-se todo o aspecto penal, sem antes ser mencionado o acordo de leniência, visto que, para este ser firmado, pressupõe-se a consumação do crime, ou seja, a existência do cartel.
+
+Seção 3.3. A regulamentação administrativa. Páginas 145 a 146.
+
+Atualmente, o cartel é disciplinado, no âmbito administrativo, por duas Leis, quais sejam, Lei número 12.529, de 2011, e Lei número 12.846, de 2013, regulamentada pelo Decreto número 8.420, de 2015. As legislações apresentam pontos convergentes e divergentes com relação a condutas, competência, penalidades, dentre outros. Neste trabalho, contudo, o enfoque será dado tão-somente ao acordo de leniência, previsto em ambas.
+
+Seção 3.3.1. O acordo de leniência na Lei número 12.529, de 2011. Páginas 146 a 147.
+
+Nos termos do artigo 86 da Lei número 12.529, de 2011, o CADE, por intermédio da Superintendência-Geral, poderá celebrar acordo de leniência, com pessoas físicas e jurídicas que forem autoras de infração à ordem econômica.
+
+Para tanto, a teor do artigo 86, parágrafo primeiro e parágrafo segundo, da referida Lei, o acordo somente poderá ser celebrado se preenchidos, cumulativamente, os seguintes requisitos: (1) a empresa seja a primeira a se qualificar com respeito à infração noticiada ou sob investigação; (2) a empresa cesse completamente seu envolvimento na infração noticiada ou sob investigação a partir da data de propositura do acordo; (3) a Superintendência-Geral não disponha de provas suficientes para assegurar a condenação da empresa ou pessoa física por ocasião da propositura do acordo; e (4) a empresa confesse sua participação no ilícito e coopere plena e permanentemente com as investigações e o processo administrativo, comparecendo, sob suas expensas, sempre que solicitada, a todos os atos processuais, até seu encerramento. Com relação às pessoas físicas, elas poderão celebrar acordos de leniência desde que cumpridos todos os requisitos, com exceção do primeiro.
+
+Na Lei número 12.529, de 2011, ao contrário da Lei número 12.846, de 2013, não existe prazo para propositura do acordo nem para sua negociação.
+
+O leniente deverá colaborar efetivamente com as investigações e o processo administrativo, devendo resultar dessa colaboração: (1) a identificação dos demais envolvidos na infração; e (2) a obtenção de informações e documentos que comprovem a infração noticiada ou sob investigação.
+
+Verificado o cumprimento do acordo de leniência, compete ao Tribunal por ocasião do julgamento do processo administrativo: (1) decretar a extinção da ação punitiva da administração pública em favor do infrator, nas hipóteses em que a proposta de acordo tiver sido apresentada à Superintendência-Geral sem que essa tivesse conhecimento prévio da infração noticiada; ou (2) nas demais hipóteses, reduzir de 1 (um) a dois terços (dois terços) as penas aplicáveis, cujo fator redutor não poderá ser superior a menor das penas aplicadas aos demais coautores da infração, relativamente aos percentuais fixados para a aplicação das multas previstas no inciso primeiro do artigo 37 da Lei número 12.529, de 2011.
+
+Note-se que a celebração e o cumprimento do acordo de leniência produzem efeitos na esfera penal, conforme estabelecido no artigo 87 da Lei número 12.529, de 2011. Nesse sentido, a celebração de acordo de leniência, nos crimes contra a ordem econômica, tipificados na Lei número 8.137, de 1990, e nos demais crimes diretamente relacionados à prática de cartel, tais como os tipificados na Lei número 8.666, de 1993, e os tipificados no artigo 288 do Código Penal, determina a suspensão do curso do prazo prescricional e impede o oferecimento da denúncia com relação ao agente beneficiário da leniência. Ademais, cumprido o acordo de leniência pelo agente, extingue-se automaticamente a punibilidade dos aludidos crimes.
+
+Outrossim, os efeitos do acordo de leniência serão estendidos às empresas do mesmo grupo, de fato ou de direito, e aos seus dirigentes, administradores e empregados envolvidos na infração, desde que o firmem em conjunto, respeitadas as condições impostas.
+
+Em caso de descumprimento do acordo, o beneficiário ficará impedido de celebrar novo acordo de leniência pelo prazo de 3 (três) anos, contado da data de seu julgamento.
+
+Seção 3.3.2. O acordo de leniência na Lei número 12.846, de 2013, e no Decreto número 8.420, de 2015. Páginas 147 a 148.
+
+Nos termos do artigo 28 do Decreto número 8.420, de 2015, combinado com o artigo 16 da Lei número 12.846, de 2013, a autoridade máxima de cada órgão ou entidade pública poderá celebrar acordo de leniência com as pessoas jurídicas responsáveis pela prática dos atos lesivos previstos na Lei número 12.846, de 2013, e dos ilícitos administrativos previstos na Lei número 8.666, de 1993.
+
+Nota 6. No âmbito do Poder Executivo federal e nos casos de atos lesivos contra a administração pública estrangeira, compete à Controladoria-Geral da União celebrar acordos de leniência.
+
+Para tanto, a teor do artigo 30 do referido Decreto, a pessoa jurídica deverá preencher os seguintes requisitos: (1) ser a primeira a manifestar interesse em cooperar para a apuração de ato lesivo específico, quando tal circunstância for relevante; (2) ter cessado completamente seu envolvimento no ato lesivo a partir da data da propositura do acordo; (3) admitir sua participação na infração administrativa; (4) cooperar plena e permanentemente com as investigações e o processo administrativo e comparecer, sob suas expensas e sempre que solicitada, aos atos processuais, até o seu encerramento; e (5) fornecer informações, documentos e elementos que comprovem a infração administrativa.
+
+O acordo de leniência será proposto pela pessoa jurídica, por seus representantes, na forma de seu estatuto ou contrato social, ou por meio de procurador com poderes específicos para tal ato, podendo ser proposto até a conclusão do relatório, a ser elaborado no processo administrativo de responsabilização (PAR).
+
+A negociação a respeito da proposta do acordo de leniência deverá ser concluída no prazo de 180 (cento e oitenta) dias, contado da data de apresentação da proposta, podendo ser prorrogado a critério da CGU, caso presentes circunstâncias que o exijam.
+
+A pessoa jurídica deverá colaborar efetivamente com as investigações e o processo administrativo, devendo resultar dessa colaboração: (1) a identificação dos demais envolvidos na infração administrativa, quando couber; e (2) a obtenção célere de informações e documentos que comprovem a infração sob apuração.
+
+Cumprido o acordo de leniência pela pessoa jurídica colaboradora, serão declarados em favor da pessoa jurídica signatária, nos termos previamente firmados no acordo, um ou mais dos seguintes efeitos: (1) isenção da publicação extraordinária da decisão administrativa sancionadora; (2) isenção da proibição de receber incentivos, subsídios, subvenções, doações ou empréstimos de órgãos ou entidades públicos e de instituições financeiras públicas ou controladas pelo Poder Público; (3) redução do valor final da multa aplicável, observado o disposto no artigo 23; ou (4) isenção ou atenuação das sanções administrativas previstas nos artigos 86 a 88 da Lei número 8.666, de 1993, ou de outras normas de licitações e contratos.
+
+Outrossim, os efeitos do acordo de leniência serão estendidos às pessoas jurídicas que integrarem o mesmo grupo econômico, de fato e de direito, desde que tenham firmado o acordo em conjunto, respeitadas as condições nele estabelecidas.
+
+Em caso de descumprimento do acordo, a pessoa jurídica ficará impedida de celebrar novo acordo pelo prazo de 3 (três) anos contados do conhecimento pela administração pública do referido descumprimento.
+
+Seção 3.3.3. Comparação entre os diferentes acordos de leniência. Páginas 149 a 150.
+
+Conforme visto, são vários os pontos de convergência e divergência entre os diplomas normativos. Todavia, cumpre delimitar o que seria mais vantajoso para o agente econômico: celebrar um acordo de leniência perante o CADE ou a CGU, tratando-se de crime de cartel em âmbito nacional. Analisa-se.
+
+Por um lado, a leniência celebrada, nos termos da Lei número 12.529, de 2011, é cabível nos casos de infrações à ordem econômica, conferindo imunidade na esfera administrativa e penal. Por outro, a leniência, prevista na Lei número 12.846, de 2013, é cabível em caso de atos lesivos previstos na Lei número 12.846, de 2013, e dos ilícitos administrativos previstos na Lei número 8.666, de 1993, atribuindo tão-somente imunidade na esfera administrativa, porquanto inexistir qualquer previsão relacionada ao âmbito penal. Destaca-se que nenhum dos diplomas prevê qualquer imunidade no âmbito civil. Ao contrário, permanece, em todo caso, a obrigação de reparar o dano.
+
+A questão polêmica encontra-se na(s) conduta(s) prevista(s) tanto na Lei número 12.529, de 2011, como na Lei número 12.846, de 2013. Esse é o caso do cartel em licitações e contratos. Nos termos do artigo 36, parágrafo terceiro, da primeira Lei, caracterizam infração da ordem econômica:
+
+Inciso primeiro: acordar, combinar, manipular ou ajustar com concorrente, sob qualquer forma: alínea a, os preços de bens ou serviços ofertados individualmente; alínea b, a produção ou a comercialização de uma quantidade restrita ou limitada de bens ou a prestação de um número, volume ou frequência restrita ou limitada de serviços; alínea c, a divisão de partes ou segmentos de um mercado atual ou potencial de bens ou serviços, mediante, dentre outros, a distribuição de clientes, fornecedores, regiões ou períodos; alínea d, preços, condições, vantagens ou abstenção em licitação pública.
+
+(Trecho omitido.)
+
+Inciso oitavo: regular mercados de bens ou serviços, estabelecendo acordos para limitar ou controlar a pesquisa e o desenvolvimento tecnológico, a produção de bens ou prestação de serviços, ou para dificultar investimentos destinados à produção de bens ou serviços ou à sua distribuição (grifo acrescido).
+
+Ademais, a teor do artigo quinto, inciso quarto, alínea a, da Lei número 12.846, de 2013, constitui ato lesivo à administração pública, nacional ou estrangeira, no tocante a licitações e contratos “frustrar ou fraudar, mediante ajuste, combinação ou qualquer outro expediente, o caráter competitivo de procedimento licitatório público” (grifo acrescido).
+
+Note-se que ambas as condutas configuram cartel. A primeira refere-se a qualquer modalidade de cartel; a segunda, especificamente, a cartel em licitações e contratos. Da leitura conjunta dos dois diplomas, conclui-se pela possibilidade de serem celebrados acordos de leniência tanto junto ao CADE como perante a CGU, no caso de cartel em licitações.
+
+Seção 3.4. A regulamentação civil. Páginas 150 a 151.
+
+Nos termos do artigo 186 do Código Civil, “aquele que, por ação ou omissão voluntária, negligência ou imprudência, violar direito e causar dano a outrem, ainda que exclusivamente moral, comete ato ilícito”.
+
+No caso de cartel, a teor do artigo 47 da Lei número 12.529, de 2011, podem os prejudicados, por si ou pelos legitimados referidos no artigo 82 da Lei número 8.078, de 1990, ingressar em juízo para o recebimento de indenização por perdas e danos sofridos, independentemente do inquérito ou processo administrativo, que não será suspenso em virtude do ajuizamento de ação.
+
+Ademais, conforme disposto no artigo sexto, parágrafo terceiro, da Lei número 12.486, de 2013, a aplicação das sanções administrativas “não exclui, em qualquer hipótese, a obrigação da reparação integral do dano causado” (grifo acrescido).
+
+Em síntese, prevê-se a reparação dos danos sofridos em virtude da formação de cartel. Dessarte, no estabelecimento de uma estratégia racional, o agente econômico deve sopesar os ganhos ilícitos advindos do cartel com uma possível condenação indenizatória, na esfera civil. Lembre-se, ainda, que “a indenização mede-se pela extensão do dano”, em consonância ao disposto no artigo 944 do Código Civil, devendo esta guardar não apenas um caráter sancionador, mas também educativo.
+
+Com relação especificamente ao acordo de leniência, conforme pontuado no tópico 3.3, este não reverbera sobre a esfera civil. Por conseguinte, não se propõe a formação de um determinado jogo. Noutro giro, entende-se que o agente econômico, para avaliar o Resultado (R) da (des)vantagem de formação de um cartel, deve mensurar, de um lado, os Ganhos (G), de outro, as Perdas (P) que, possivelmente, pode aferir. Estas devem, ainda, ser agregadas à probabilidade de aplicação da sanção. Isso porque, se a Efetividade (E) da norma for baixa, independentemente das sanções previstas em lei, o agente não se sentirá coagido a respeitar o ordenamento jurídico.
+
+Nota 7. Conforme visto, a teoria dos jogos trata de situações em que nenhum indivíduo pode convenientemente tomar decisão sem levar em conta as possíveis decisões dos outros. Como, no âmbito civil, a decisão dos outros jogadores não impacta na responsabilidade civil de cada um, não há falar em jogo.
+
+Nota 8. A efetividade refere-se à conduta dos destinatários das normas legais em conformidade com o modelo normativo ou não (MADER, 1991, página 42).
+
+Portanto, a análise pode ser resumida na seguinte equação: R igual a G menos, abre parênteses, P vezes E, fecha parênteses, não havendo qualquer benefício, no âmbito civil, para o agente econômico, na celebração de um acordo de leniência.
+
+Seção 4. A teoria dos jogos aplicada ao cartel. Página 151.
+
+Neste capítulo, aplicar-se-á a teoria dos jogos ao cartel em licitações. Em primeiro plano, será analisada qual a decisão mais vantajosa para uma empresa participante de cartel: permanecer ou sair. Ademais, a partir do resultado obtido no referido jogo, será examinado qual a decisão mais vantajosa a ser tomada por uma empresa leniente.
+
+Seção 4.1. Vale a pena permanecer em um cartel? Páginas 151 a 154.
+
+Valendo-se da teoria dos jogos, busca-se analisar o seguinte jogo. Há dois jogadores, uma empresa “líder do cartel” e outra “leniente potencial”. A líder deve decidir se expande o cartel. Simultaneamente, a leniente potencial deve decidir se sai ou permanece no cartel. A ampliação do cartel permitirá que a líder produza menos com maior preço. Por causa disso, será vantajoso para a leniente potencial permanecer no cartel se, e somente se, a líder não expandir o cartel, caso contrário, a produção será menor, independentemente de sua eficiência produtiva-alocativa, ao mesmo tempo em que os lucros aferidos pela empresa serão reduzidos, porquanto divididos com as novas integrantes do cartel.
+
+Nota 9. O intuito de sair do cartel é celebrar acordo de leniência, objeto de estudo deste artigo. Afinal, a celebração de acordo oferta muito mais ganhos do que o simples abandono da prática ilícita.
+
+Contudo, as recompensas da líder dependem de duas coisas: de a leniente potencial permanecer no cartel ou não e do custo de expansão do cartel. Esses custos podem ser altos ou baixos. Se forem baixos, as recompensas dos dois jogadores são mostradas no Quadro 2; se forem altos, as recompensas são mostradas no Quadro 3. A líder conhece esses custos; mas a leniente potencial não. Em outros termos, a leniente potencial tem informação incompleta sobre qual jogo está sendo jogado.
+
+Quadro 2. Recompensas do jogo. Custos de expansão são baixos.
+
+O quadro tem duas linhas, as estratégias da leniente potencial: permanecer e sair. E duas colunas, as estratégias da líder: expandir e não expandir. As recompensas são dadas na ordem leniente potencial, líder.
+
+Se a leniente potencial permanece e a líder expande, a leniente recebe menos um e a líder recebe dois.
+
+Se a leniente potencial permanece e a líder não expande, a leniente recebe um e a líder recebe um.
+
+Se a leniente potencial sai e a líder expande, a leniente recebe zero e a líder recebe quatro.
+
+Se a leniente potencial sai e a líder não expande, a leniente recebe zero e a líder recebe três.
+
+Fonte: própria autora.
+
+Quadro 3. Recompensas do jogo. Custos de expansão são altos.
+
+Mesmas linhas e colunas: a leniente potencial escolhe permanecer ou sair; a líder escolhe expandir ou não expandir. As recompensas são dadas na ordem leniente potencial, líder.
+
+Se a leniente potencial permanece e a líder expande, a leniente recebe menos um e a líder recebe menos um.
+
+Se a leniente potencial permanece e a líder não expande, a leniente recebe um e a líder recebe um.
+
+Se a leniente potencial sai e a líder expande, a leniente recebe zero e a líder recebe zero.
+
+Se a leniente potencial sai e a líder não expande, a leniente recebe zero e a líder recebe três.
+
+Fonte: própria autora.
+
+De acordo com Harsanyi (apud BIERMAN, 2011, página 252), o jogo deve ser remodelado, formando-se um novo jogo com 3 jogadores: a leniente potencial, a líder e a Natureza. A líder pode ser de 2 tipos, baixo custo ou alto custo, referindo-se ao custo de expandir o cartel. As recompensas da líder dependem desse custo e, portanto, do seu tipo. No novo jogo, a Natureza move-se em primeiro lugar e determina o tipo da líder. Assim, a líder sabe qual é seu tipo (ou seja, sabe quais são suas recompensas), mas a leniente potencial não. Por outro lado, as recompensas da leniente potencial são de conhecimento comum. A probabilidade da Natureza escolher o tipo de alto custo é chamada de crença prévia e é de conhecimento comum. Nesse exemplo, supõe-se que essa probabilidade é de um terço.
+
+Nota 10. “John Harsanyi encontrou um meio de modelar e estudar jogos nos quais os jogadores têm informações incompletas. Sua solução (…) é transformar jogos com informação incompleta em jogos com informação completa, porém imperfeita. A transformação de Harsanyi trata jogadores que têm recompensas diferentes como tipos distintos de jogador. Harsanyi propôs que tais jogos sejam modelados do seguinte modo: Natureza move-se em primeiro lugar e ‘escolhe’ o tipo de cada jogador; os jogadores começam sabendo qual é o seu tipo, mas não conhecem de seus competidores. Os jogadores compartilham a mesma crença sobre como Natureza faz sua escolha probabilística. O novo jogo é denominado jogo bayesiano (…)” (BIERMAN, 2011, página 251).
+
+A estratégia para a leniente potencial continua sendo um único movimento: permanecer ou sair. Todavia, agora, a estratégia para a líder consiste em um par de movimentos: (1) movimento a fazer quando seu tipo é de baixo custo; (2) movimento a fazer quando seu tipo é de alto custo. Um exemplo de estratégia é (expandir, não expandir), que significa expandir quando os custos são baixos e não expandir quando são altos.
+
+Se a estratégia da leniente potencial é permanecer, e da líder é (expandir, não expandir), a recompensa da leniente potencial é menos um com probabilidade um terço ou um com probabilidade dois terços. Portanto, a recompensa esperada é dois terços vezes menos um, mais um terço vezes um, igual a menos um terço. De modo semelhante, a recompensa esperada de sair é zero. Essa estratégia é a ótima para a líder, no sentido de que lhe assegura a recompensa mais alta em cada uma das duas possibilidades.
+
+Embora a leniente potencial possa prever o que a líder fará dentre as possibilidades, só saberá qual após a líder se mover. Conforme elucida Bierman (2011, página 252), se a leniente potencial é uma maximizadora de utilidade esperada e as recompensas dos Quadros 2 e 3 são “suas utilidades de Von Neumann-Morgenstern dos resultados, então ela escolherá a loteria que rende a recompensa esperada mais alta”. Assim, sair é a melhor resposta para (expandir, não expandir). Portanto, (sair, (expandir, não expandir)) é um equilíbrio de Nash para esse jogo.
+
+Partindo-se, pois, da premissa de que seja vantajoso sair do cartel para celebrar um acordo de leniência, indaga-se o que seria mais vantajoso para o agente econômico. Nesse ponto, busca-se quantificar os ganhos e os custos enfrentados pelo leniente, com base na Lei número 12.529, de 2011, e na Lei número 12.846, de 2013, regulamentada pelo Decreto número 8.420, de 2015.
+
+Seção 4.2. Vale a pena celebrar um acordo de leniência junto ao CADE? Páginas 154 a 155.
+
+Busca-se observar os ganhos e custos, a partir do disposto na Lei número 12.529, de 2011, considerando o período de vigência do acordo de leniência. Salienta-se que o quadro abaixo é uma tentativa, não exaustiva, de sistematizar o conteúdo normativo. Veja-se:
+
+Quadro de ganhos e custos do acordo de leniência junto ao CADE. O quadro tem três colunas, período, ganhos e custos, e três períodos.
+
+Período: durante o cumprimento do acordo. Ganhos: Suspensão do curso do prazo prescricional e não oferecimento da denúncia, em caso de crime. Custos, três itens. Primeiro: Cessação completa do seu envolvimento no ato lesivo. Segundo: Colaboração na identificação dos demais envolvidos na infração, e na obtenção de informações e documentos que comprovem a infração noticiada ou sob investigação. Terceiro: Confissão.
+
+Período: cumprido o acordo. Ganhos, três itens. Primeiro: Extinção da ação punitiva da administração pública ou redução de 1 (um) a dois terços (dois terços) das penas aplicáveis. Segundo: Extinção automática da punibilidade dos crimes relacionados à conduta. Terceiro: Os efeitos do acordo de leniência serão estendidos às empresas do mesmo grupo, de fato ou de direito, e aos seus dirigentes, administradores e empregados envolvidos na infração, desde que o firmem em conjunto, respeitadas as condições impostas. Custos: apenas um traço, ou seja, nenhum.
+
+Período: descumprido o acordo. Ganhos: célula vazia. Custos: O beneficiário ficará impedido de celebrar novo acordo de leniência pelo prazo de 3 (três) anos, contado da data de seu julgamento.
+
+Fonte: própria autora.
+
+Seção 4.3. Vale a pena celebrar um acordo de leniência junto à CGU? Páginas 155 a 156.
+
+Busca-se observar os ganhos e custos, a partir do disposto na Lei número 12.846, de 2013, e no Decreto número 8.420, de 2015, considerando o período de vigência do acordo de leniência. Salienta-se que o quadro abaixo é uma tentativa, não exaustiva, de sistematizar o conteúdo normativo. Veja-se:
+
+Quadro de ganhos e custos do acordo de leniência junto à CGU. O quadro tem três colunas, período, ganhos e custos, e três períodos.
+
+Período: durante o cumprimento do acordo. Ganhos: apenas um traço, ou seja, nenhum. Custos, três itens. Primeiro: Cessação completa do seu envolvimento no ato lesivo. Segundo: Colaboração na identificação dos demais envolvidos na infração, e na obtenção de informações e documentos que comprovem a infração noticiada ou sob investigação. Terceiro: Confissão.
+
+Período: cumprido o acordo. Ganhos, cinco itens. Primeiro: Isenção da publicação extraordinária da decisão administrativa sancionadora. Segundo: Isenção da proibição de receber incentivos, subsídios, subvenções, doações ou empréstimos de órgãos ou entidades públicos e de instituições financeiras públicas ou controladas pelo Poder Público. Terceiro: Redução do valor final da multa aplicável. Quarto: Isenção ou atenuação das sanções administrativas previstas nos artigos 86 a 88 da Lei número 8.666, de 1993. Quinto: Os efeitos do acordo de leniência serão estendidos às pessoas jurídicas que integrarem o mesmo grupo econômico, de fato e de direito, desde que tenham firmado o acordo em conjunto, respeitadas as condições nele estabelecidas. Custos: Possibilidade de haver persecução criminal, a partir da confissão realizada no âmbito administrativo, em caso de crime.
+
+Período: descumprido o acordo. Ganhos: apenas um traço, ou seja, nenhum. Custos: O beneficiário ficará impedido de celebrar novo acordo de leniência pelo prazo de 3 (três) anos, contado da data de seu julgamento.
+
+Fonte: própria autora.
+
+Seção 4.4. Qual a decisão mais vantajosa a ser tomada pelo agente econômico? Páginas 156 a 158.
+
+Demonstrada, pela teoria dos jogos, que a melhor estratégia de uma empresa participante de cartel é sua saída, resta definir perante qual entidade será mais vantajosa a celebração do acordo de leniência. Conforme visto, existem ganhos e custos que devem ser ponderados pelo agente econômico, de acordo com seu período de vigência. Veja-se na tabela comparativa:
+
+Tabela comparativa. A primeira coluna é o período. Depois vêm o CADE, com ganhos e custos, e a CGU, com ganhos e custos. São três períodos.
+
+Período: durante o cumprimento. CADE, ganhos: Suspensão do prazo prescricional e não oferecimento da denúncia. CADE, custos: Iguais. CGU, ganhos: Sem correspondência. CGU, custos: Iguais.
+
+Período: cumprido. CADE, ganhos, dois itens. Primeiro: Extinção da ação punitiva da administração pública ou redução das penas aplicáveis. Segundo: Extinção automática da punibilidade dos crimes relacionados à conduta. CADE, custos: apenas um traço, ou seja, nenhum. CGU, ganhos, quatro itens. Primeiro: Isenção da publicação extraordinária da decisão administrativa sancionadora. Segundo: Isenção da proibição de receber incentivos, subsídios, subvenções, doações ou empréstimos de órgãos ou entidades públicos e de instituições financeiras públicas ou controladas pelo Poder Público. Terceiro: Redução do valor final da multa aplicável. Quarto: Isenção ou atenuação das sanções administrativas previstas nos artigos 86 a 88 da Lei número 8.666, de 1993. CGU, custos: Possibilidade de haver persecução criminal, a partir da confissão realizada no âmbito administrativo, em caso de crime.
+
+Período: descumprido. CADE, ganhos: apenas um traço. CADE, custos: Iguais. CGU, ganhos: apenas um traço. CGU, custos: Iguais.
+
+Fonte: própria autora.
+
+Insta analisar, separadamente, os efeitos surtidos em cada esfera. No âmbito administrativo, independentemente se perante o CADE ou a CGU, o processo administrativo pode ser extinto ou haver uma redução das sanções aplicadas. Já na esfera penal, apenas o acordo de leniência firmado perante o CADE garante a suspensão do curso do prazo prescricional e o não oferecimento da denúncia, durante seu cumprimento, e, quando cumprido, a extinção automática da punibilidade do(s) crime(s) relacionado(s) à conduta. Por fim, na seara civil, conforme já pontuado, não há qualquer benefício, devendo haver reparação integral do dano ocasionado pelo cartel.
+
+Conclui-se, de modo simples, que, a princípio, compensa a celebração de acordo de leniência perante o CADE. No caso concreto, todavia, várias dúvidas podem ser suscitadas. A título ilustrativo: (1) pode o agente econômico propor, simultaneamente, um acordo de leniência perante o CADE e a CGU? (2) pode um acordo firmado entre as partes, no âmbito da CGU e com a anuência do Ministério Público Federal, prever impacto(s) na esfera penal? (3) pode o agente econômico, livremente, escolher entre o CADE ou a CGU, sem qualquer limite legal? (4) pode haver a instauração de diferentes processos administrativos para a punição de uma mesma conduta, uma no CADE e outra na CGU? (5) pode o agente econômico, caso tenha a proposta de acordo negada perante uma entidade, propor em outra?
+
+Considerando a novidade da regulamentação da Lei número 12.846, de 2013, ocorrida em março deste ano, e algumas sobreposições normativas, o debate ainda não encontra respaldo legal, restringindo-se, apenas, a indagações e proposições doutrinárias.
+
+Seção 5. Conclusão. Página 158.
+
+Não se pretende, neste artigo, esgotar o tema, mas apenas problematizar a escolha de se formar um cartel e, adiante, delatá-lo, por meio da celebração de um acordo de leniência. A partir da teoria dos jogos, analisou-se se em determinado jogo com informações incompletas compensaria para o agente permanecer ou sair de um determinado cartel em licitações.
+
+Concluiu-se que a melhor estratégia de uma empresa participante de cartel em licitações é sua saída e a celebração do acordo de leniência perante o Conselho Administrativo de Defesa Econômica (CADE), e não junto à Controladoria Geral da União (CGU).
+
+Seção 6. Referências, páginas 159 a 160. A lista de referências bibliográficas foi omitida nesta leitura.
+
+Fim do artigo.

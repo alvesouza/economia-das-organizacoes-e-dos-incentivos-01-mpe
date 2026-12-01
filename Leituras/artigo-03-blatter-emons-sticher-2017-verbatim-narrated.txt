@@ -1,0 +1,579 @@
+How to listen. This is the full text of the paper, read word for word in its original order, including the appendix proofs. It follows the accepted manuscript posted on SSRN in July 2017, so the page numbers announced here are those of the manuscript and differ from the journal version in the Review of Industrial Organization. Mathematics is spoken in words, figures are described, and footnotes with substantive text are read right after the paragraph that cites them, while pure citation footnotes, web addresses and the reference list are left out.
+
+Forthcoming in Review of Industrial Organization.
+
+Optimal Leniency Programs when Firms Have Cumulative and Asymmetric Evidence.
+
+By Marc Blatter, Winand Emons, and Silvio Sticher. July 2017.
+
+Affiliations. Marc Blatter: Universität Bern, and Swiss National Bank. Winand Emons: Universität Bern, CEPR, and Swiss Competition Commission. Silvio Sticher: Swiss Federal Railways.
+
+Title footnote. We thank Andreas Bachmann, Juan Beccuti, Caroline Buts, Giacomo Calzolari, Alain Egli, Rodrigo Londoño, Evgenia Motchenkova, Tom Ross, Giancarlo Spagnolo, Tobias Wenzel, Larry White, and two referees for helpful comments. The usual disclaimer applies. Authors’ address: Departement Volkswirtschaftslehre, Universität Bern, Schanzeneckstrasse 1, Postfach 8573, CH-3001 Bern, Switzerland.
+
+Abstract. Page 1.
+
+An antitrust authority deters collusion with the use of fines and a leniency program. Firms have imperfect cumulative evidence of the collusion. That is, cartel conviction is not automatic if one firm reports. Reporting makes conviction only more likely: The more that firms report, the more likely is conviction.
+
+Furthermore, the evidence is distributed asymmetrically among firms. This set-up allows us meaningfully to analyze three typical features of leniency programs: minimum-evidence standards; ringleader discrimination; and marker systems.
+
+Minimum-evidence standards provide high-evidence firms with proper incentives to report. They are better at deterring than is ringleader discrimination. Under a marker system only one firm reports so that the antitrust authority never gets the entire available evidence. Appropriate minimum-evidence standards make a marker system redundant.
+
+Keywords: antitrust, cartels, deterrence, leniency, evidence. JEL codes: D43, K21, K42, L40.
+
+Section 1. Introduction. Pages 3 to 7.
+
+A corporate leniency program reduces the sanctions for self-reporting cartel members. In 1993 the US Department of Justice significantly clarified its first-informant rule that guarantees amnesty for the first reporting firm even when an investigation has already started. This program has been so effective that many other countries followed suit.
+
+The theoretical literature on leniency typically makes the following two assumptions: First, if one firm reports the illegal behavior, the cartel is convicted for sure; each firm thus possesses perfect evidence. Inducing one firm to report, no matter which one, is sufficient for the antitrust authority (AA) to convict the cartel. Second, if each firm has perfect evidence, the distribution of the evidence is automatically symmetric.
+
+We relax both assumptions: Our firms have imperfect and cumulative evidence. The evidence of one firm increases the probability of conviction, but not necessarily to one; the evidence of two firms leads to a higher probability of conviction than the evidence of one firm alone.
+
+With imperfect evidence we can allow for asymmetric evidence: One firm may have more evidence than does another firm. This framework allows us meaningfully to analyze minimum-evidence standards, a marker system, and ringleader discrimination — three typical features of leniency programs.
+
+We first show that without these features the asymmetry of the evidence may indeed make it more difficult to deter collusion as compared to symmetric evidence. The high-evidence firm may prefer to remain silent while the low-evidence firm reports.
+
+We then look at a minimum standard of evidence which a firm has to meet to get leniency. A standard such that the high-evidence firm qualifies while the low-evidence firm does not lowers the AA’s enforcement cost. It provides the high-evidence firm with strong incentives to report.
+
+Next we analyze a marker system. After a firm applies for the marker, the AA informs the firm about its position in line. If the firm is first in line, it gets the marker and thus receives leniency if it chooses to report. The marker system allows firms to report conditionally: They reveal their information if the marker is available and they do not reveal if the marker is no longer available.
+
+When both firms conditionally report, the AA gets only one report: It gets less evidence than in the no-marker case where both firms report. If firms are sufficiently asymmetric, the marker can, however, be useful. Yet, with appropriate minimum-evidence standards the marker system is ineffective. If only the high-evidence firm qualifies for leniency, it can be sure to avoid the fine, and a marker is not necessary for that privilege.
+
+Finally, we assume that the high-evidence firm is the ringleader of the cartel and analyze the effects of denying leniency to the ringleader. If the ringleader’s evidence is similar to the evidence of the other cartel members, ringleader discrimination lowers deterrence costs: Without leniency it is less attractive for the ringleader to collude in the first place.
+
+Yet, if the ringleader has sufficiently more evidence than the other firms, ringleader discrimination is ineffective: The ringleader plans not to report anyway. Ringleader discrimination is less effective than minimum-evidence standards: Shutting out the high evidence firm from leniency generates less deterrence than barring the low evidence firms.
+
+Subsection 1.1. Related Literature. Pages 4 to 6.
+
+Our paper builds on the analysis of leniency programs by Motta and Polo (2003), Spagnolo (2003), Aubert et al. (2006), and Harrington (2008). This literature analyzes the effects of leniency on the frequency of collusion and derives optimal fine structures.
+
+Footnote 1. Further theoretical research includes Cyrenne (1999), Harrington and Chang (2009), Harrington (2013), Sauvagnat (2015), and Harrington and Chang (2015); empirical and experimental research includes Bigoni et al. (2010, 2015), Brenner (2009), and Miller (2009). For a survey, see Spagnolo and Marvão (2016).
+
+Our basic set-up is closest to Motta and Polo (2003). Besides in the nature of evidence, our framework differs from theirs in two other respects: First, we focus mainly on cartel deterrence. By contrast, they also consider the possibility that a leniency program may temporarily interrupt collusion which we deal with briefly in the Appendix. Second, in our setting the AA fully deters at minimum cost whereas in Motta and Polo (2003) the AA faces a budget constraint so that it may not be able to achieve complete deterrence.
+
+The novel feature of our set-up is the cumulative and asymmetric nature of the evidence. Imperfect evidence has already been addressed, yet from a different angle. In Aubert et al. (2006) firms can destroy their evidence, thereby reducing the cartel’s risk of being convicted. In our setting, the firms’ evidence is exogenously given and if a firm blows the whistle it has to reveal everything. Yet, our firms may not possess all the evidence necessary that is to convict the cartel.
+
+In Harrington (2008) the AA’s stand-alone evidence varies over time, which affects the value of additional evidence that is provided by the firms. However, as in all of the above-mentioned papers, a cartel is convicted for sure as soon as one member turns in. By contrast, in our setting a firm that submits evidence increases the probability of conviction, but not necessarily to one.
+
+Feess and Walzl (2010), Silbye (2010), Herre et al. (2012), and Charistos and Constantatos (2016) address asymmetric evidence. As in our framework, Feess and Walzl (2010) and Silbye (2010) consider two firms that possess different amounts of evidence. The AA chooses a fine structure that decreases with the amount of provided evidence.
+
+We touch on the issue of the optimal fine structure by considering minimum standards of evidence and ringleader discrimination. Nevertheless, following the winner-takes-all characteristics of the US leniency program, in our setting firms either get full or no leniency at all. We do not consider leniency as depending in a more subtle way on the amount of evidence to be of further interest due to the difficulties to implement such rules in practice.
+
+Charistos and Constantatos (2016) study the effects of a marker system. In their set-up the AA does worse with a marker system than without because with a marker it does not get the entire available evidence.
+
+As to ringleader discrimination, in Herre et al. (2012) the ringleader possesses perfect information, while the other cartel members possess incomplete (and identical across firms) evidence. They analyze whether or not the ringleader should be granted leniency. Similar to our results they find that excluding the ringleader from leniency has a deterring effect when firms are sufficiently symmetric. A further comparison of their results with ours is difficult because they allow for side payments between members to stabilize the cartel, which we do not.
+
+In Chen et al. (2015) the ringleader and his follower both posses perfect evidence. Ringleader discrimination can lead to increased or decreased levels of cartel conduct. On the one hand, ringleader discrimination undoes some of the destabilizing benefit of the leniency program. On the other hand, under discrimination the ringleader faces a more severe punishment which can reduce the incentive to instigate in the first place.
+
+Footnote 2. Perfect and symmetric evidence is a special case of our set-up. Yet, we do not find a negative effect of ringleader discrimination. This is due to the different sequencing. In Chen et al. (2015) firms set quantities and later decide whether to reveal or not. In our framework firms decide simultaneously about quantities and their reporting strategy; these decisions are thus perfectly coordinated. Therefore, we do not encounter many of the subgames that Chen et al. have to deal with.
+
+To the best of our knowledge, we are the first to analyze minimum standards of evidence formally.
+
+Subsection 1.2. Institutional Background. Pages 6 to 7.
+
+In both the US and the EU, the institutional details of a leniency program are not determined by competition law, but instead by the internal policies of the AAs. This implies that the AA can revise its leniency program as to what it sees fit.
+
+Typically, leniency programs include the following features: 1) the assignment of leniency to the first applicant who reports participation in a cartel; 2) a marker system that allows an applicant to secure its position in line; 3) the requirement of full disclosure of evidence; 4) an ongoing requirement to cooperate fully with the AA; 5) a requirement to cease collusive behavior; and 6) ringleader discrimination.
+
+Footnote 4. The US system does not allow for leniency for a second-reporting firm. By contrast, the EU program offers reduced leniency also to all other firms that are not first to come forward, provided that the additional information is sufficiently valuable.
+
+We take all of these features into account. In line with the US leniency program, in our model only the first evidence-providing firm receives leniency. We require the firms to reveal all evidence in their possession. Furthermore, a reporting firm has to cease its collusive conduct.
+
+Both the US and the EU leniency programs specify requirements with respect to the evidence that an applicant has to provide. The Antitrust Division of the US Department of Justice requires the applicant to report “the wrongdoing with candor and completeness” and to provide “cooperation that advances the Division in its investigation.” In Section 4, we deal with these requirements by introducing minimum standards of evidence.
+
+Footnote 5. See US Department of Justice (2008). Likewise, the European Commission requires that the evidence has to enable the Commission to find an infringement of Article 101 TFEU (European Commission, 2006).
+
+We also analyze the effects of a marker system: a standard element of most leniency programs, under which the AA informs the firm whether it is the first to seek leniency. Common arguments for its use are legal certainty and transparency, and that it encourages a “race to the courthouse.” In possession of the marker, a firm has, e.g., 30 days to collect the evidence necessary to “perfect the marker.” For reasons of tractability, we ignore the time dimension of the marker system. In our model, the AA immediately informs a firm whether leniency is available.
+
+Footnote 6. “The Division frequently gives a leniency applicant a “marker” for a finite period of time to hold its place at the front of the line for leniency while counsel gathers additional information through an internal investigation to perfect the client’s leniency application. While the marker is in effect, no other company can ‘leapfrog’ over the applicant that has the marker” (Department of Justice, 2008).
+
+In the US it is not possible for ringleaders to obtain a fine reduction. By contrast, in the EU ringleaders benefit from leniency as long as the undertaking did not take “steps to coerce other undertakings to join the cartel or to remain in it” (European Commission, 2006, 13). We deal with the effects of ringleader discrimination in Section 6.
+
+The rest of this paper is organized as follows: The next section describes the model. In Section 3 we derive the equilibria for the reference scenario. In Section 4 we extend the model to minimum standards of evidence, in Section 5 to the marker system, and in Section 6 to ringleader discrimination. Section 7 concludes.
+
+Section 2. Model. Pages 8 to 13.
+
+Each industry consists of two potentially colluding firms. The legislator specifies the antitrust framework that we take as exogenously given. Within this framework the AA chooses its policy so as to deter any collusion at minimal cost.
+
+At the outset the legislator announces the fine F, greater than zero, that a convicted firm pays whenever it communicated with the other firm in the period under consideration. The legislator grants leniency to the first reporting firm. To receive leniency, the reporting firm has to provide evidence of the conspiracy and it has to stop the collusive conduct immediately.
+
+If both firms choose to report, nature determines with equal probability who is first. Accordingly, in expectation each firm obtains half the leniency. We look at the case of full leniency so that the reporting firm ends up with no fine while the nonreporting firm pays F; if both firms report, each of them pays in expectation F over two.
+
+The AA’s choice consists of two elements: First, the AA starts an investigation with probability alpha, in the closed interval from zero to one; second, the AA decides how much effort p, in the closed interval from zero to one, it puts into the investigation. This effort gives rise to the probability P of detecting and convicting a cartel; we will specify P as we move along. Moreover, in Section 4 the AA communicates the minimum standard of evidence that guarantees leniency. In Section 5 it announces the use of a marker system, and in Secion 6 it establishes ringleader discrimination.
+
+Footnote 7. Actually, the AA determines alpha and p by the choice of the size and the allocation of its personnel; see Section 2.1.
+
+Then an infinitely repeated game starts. The stage game in each period t equals zero, and so on, has the following structure: Knowing alpha and p, first firm i, i equals a, b, decides whether it wants to communicate with the other firm or not. If both firms choose to communicate, they create evidence that — if detected — leads to a conviction by the AA; unless both firms communicate, they do not engage in illegal behavior, and there is thus no evidence thereof. The evidence dissolves at the end of the period.
+
+Footnote 8. The AA thus does not make type I errors, i.e., punish non-colluding firms. See, e.g., Block and Sidak (1980) for a discussion of antitrust enforcement when courts make errors.
+
+Footnote 9. Communication, even when it is not followed by anti-competitive behavior, is considered illegal.
+
+Then the AA starts an investigation with probability alpha, which leads to the investigation subgame; with probability one minus alpha the game continues with the no-investigation subgame. In both subgames the firms choose “classical” economic conduct variables such as prices under Bertrand competition, quantities under Cournot competition, or where to sell under exclusive territories. We will use prices under Bertrand competition to describe our framework. Simultaneously, the firms decide whether they report any communication (R) or not (N); firms make this decision knowing whether an investigation is ongoing or not.
+
+If there is an investigation, the firms’ reporting behavior together with the AA’s investigation effort determines the probability of conviction. Capital P equals: p, if no firm reports; p i, if firm i reports, i equals a, b; and p two, if both firms report.
+
+To derive the specific form of P, suppose that the firms’ communication has created sufficient evidence that, if totally uncovered, results in a certain conviction. Through its choice of effort the AA uncovers evidence; we describe the details thereof in the next section. Let p be the probability of conviction based on the AA’s stand-alone evidence.
+
+Besides the AA, each firm also possesses evidence. Let rho i denote the probability of conviction generated by firm i’s stand-alone evidence, i equals a, b. Let the pieces of evidence be independently distributed. Then we have for the joint evidence (AA and one firm, or AA and both firms):
+
+p i is defined as one minus, open bracket, one minus p, close bracket, times, open bracket, one minus rho i, close bracket, for i equals a, b; and p two is defined as one minus the product of one minus p, one minus rho a, and one minus rho b.
+
+Footnote 10. The assumption of independence is less restrictive than it perhaps seems. Suppose all of the evidence is in the firms’ possession, scattered on hard drives. Through a dawn raid the AA seizes the hard drives. Yet, the relevant pieces of information are hidden in tons of terabytes that the AA has to scan tediously using its personnel. For example, in the recent Libor, Euribor and Tibor cases, the Swiss Competition Commission (COMCO) scanned more than 9 million pages of communication (web address omitted). We rule out strategic destruction of evidence; see also Footnote 25. Accordingly, a firm submits either all of its available evidence, or it does not report at all.
+
+If, say, only firm b reports, p b equals p plus rho b minus p times rho b; in terms of evidence, expected total evidence is given by the evidence that is uncovered by the AA plus the evidence that is provided by firm b, minus the expected value of the evidence that is in joint possession.
+
+Note that we have p less than or equal to p i, less than or equal to p two, for i equals a, b, and subadditivity: p two is less than or equal to p a plus p b. Furthermore, the probability of conviction is equal to one if and only if either the AA has perfect evidence (p equals one) or at least one of the firms submits perfect evidence (rho i equals one, i equals a, b). Put differently, if p is less than one and both firms submit imperfect evidence, the probability of conviction is less than one.
+
+We think p two less than one rather than p two equal to one is the interesting case to consider. Leniency is an instrument for gathering evidence to prove an infringement. The AA requires that the reporting firm submits all of the evidence in its possession. Yet, it does not require that the reporting firm pleads guilty. The AA still has to prove an infringement, the success of which is typically not guaranteed. Moreover, the reporting firms do not have to waive their right to appeal the AA’s decision; an appellate court may overturn its ruling.
+
+Footnote 11. By contrast, settlement is a tool to speed up the procedure to reach a decision. Both the US Department of Justice and the European Commission require that the parties plead guilty to settle a cartel case.
+
+Footnote 12. The US Department of Justice requires that leniency applicants “confess participation in a criminal antitrust violation” (Department of Justice (2008)). However, the Department of Justice has to carry out the investigation and prove an infringement.
+
+Footnote 13. In the air cargo cartel Lufthansa received full immunity from fines under the European Commission’s leniency program because it was the first to provide information about the cartel (web address omitted). Nevertheless, Lufthansa filed an appeal “based on legal considerations” (web address omitted).
+
+Without a loss of generality we assume rho a less than or equal to rho b, which implies p a less than or equal to p b. There are various reasons why firms may possess evidence of different quality. The employees of one firm may be particularly diligent in documenting their communication related to the cartel.
+
+Furthermore, a cartel member might have little evidence because an employee involved in the cartel has left the firm in the meantime and all his documents containing information about the cartel have disappeared. Finally, if we view our two-member model as a shortcut for a larger cartel, the more informed firm could be the ringleader that coordinates the other participants. Thus, in practice, the overlap of the evidence in possession of the firms is typically not perfect and the AA has to rely upon the evidence of different firms in order to prove an infringement.
+
+Footnote 14. In the road construction bid-rigging cartel of the Swiss Canton of Argau one cartel member had painstakingly kept records of the ex ante agreed upon bids; see (web address omitted).
+
+Footnote 15. In the gas insulated switchgear case the leniency applicant ABB informed the European Commission about a market sharing agreement between European and Japanese producers. In its decision the Commission relies not only on the evidence submitted by ABB, but additionally on the statements of Mr M., a former employee who had represented ABB at the operational level during the cartel period. Accordingly, ABB was not in possession of all the evidence due to staff turnover; see (web address omitted).
+
+Footnote 17. In the airfreight cartel decision the European Commission writes: “Accordingly, many contacts which do not amount to decisive evidence of an infringement in themselves are nevertheless relevant, when assessed with other contacts, to establishing the single and continuous infringement”; see (web address omitted).
+
+Next let us describe how firms collude: By communicating, firms fix prices: They set the monopoly price q M. This leads to a stage profit of pi M for each firm, which is half the monopoly profit of the industry. Firms support the collusive behavior with grim-trigger strategies.
+
+If a firm deviates from q M, Nash punishment with price q C equal to marginal cost starts and continues forever; each firm makes the static Nash profit pi C equals zero. If a firm deviates while the other firm colludes, the deviating firm slightly undercuts q M with q D and its profit is pi D equals two pi m; the non-deviating firm’s profit is pi underbar equals zero.
+
+Footnote 18. Using the Bertrand example greatly simplifies the notation because pi underbar equals pi C equals zero, and pi D equals two pi M. All of our results hold for the general case with pi underbar less than or equal to pi C, less than pi M, less than pi D; see the earlier version of the paper: (web address omitted).
+
+The cartel is stable in the absence of the AA. If delta denotes the firms’ common discount rate, this means that pi M over, open bracket, one minus delta, close bracket, is greater than two pi M, or delta greater than one half: getting pi M forever is better than getting two pi M in the first round and from then on nothing.
+
+Recall that to receive leniency, a reporting firm has to cease its collusive conduct. Therefore, reporting automatically triggers punishment because the reporting firm has to cease setting q M.
+
+Footnote 19. In Motta and Polo (2003) firms can also collude on the reporting strategy. They agree ex ante to collude by setting q M if there is no investigation and by reporting and setting q C if there is an investigation. After an investigation with agreed upon reporting, they continue to play their collusive strategy. Through an investigation the AA temporarily “interrupts” collusion: what is called “cartel desistence” in the literature.
+
+We have chosen the harshest punishment, mainly for reasons of tractability; for a similar approach see, e.g., Harrington (2008). Allowing firms to collude on their reporting strategy makes it more difficult to deter collusion. Our qualitative results do not, however, change. See the Appendix for an analysis of this collude and reveal strategy. End of footnote 19.
+
+Subsection 2.1. Enforcement Technology. Pages 12 to 13.
+
+Legislation stipulates the fine F as well as full leniency. The AA strives to deter all cartels at minimum cost. It chooses the size of its staff L; normalizing the wage to 1, L also measures the AA’s cost. Given N industries, the AA determines the n, less than or equal to N, ones to be investigated: alpha equals n over N. The AA then allocates L over n staff to each industry.
+
+Footnote 20. See Motta and Polo (2003) for a similar approach; in their set-up the staff size is exogenously given, so that the AA may not be able completely to deter collusion.
+
+The stand-alone probability of conviction p increases linearly with the personnel that is allocated to that industry: p of L and n equals gamma L over n, if L over n is less than or equal to one over gamma; and it equals one otherwise, with gamma greater than zero.
+
+If the AA uses manpower efficiently — L over n less than or equal to one over gamma — then alpha times p equals gamma L over N. Therefore, the AA’s cost is L equals alpha p N over gamma, which is defined as C of alpha p. With this enforcement technology it is, for example, possible to monitor all industries (alpha equals one) with very low p. This policy implies that the no-investigation subgame is never reached.
+
+Footnote 21. As we will show later, this policy is, however, not optimal.
+
+To summarize the model:
+
+The legislator determines the fine F and grants full leniency for the first reporting firm; this antitrust framework is exogenously given.
+
+The AA announces alpha and p. (In Section 4 it additionally announces the minimum standard of evidence. In Section 5 it also announces the use of a marker system, and in Section 6 it establishes ringleader discrimination.)
+
+Then the stage game begins: Firms decide whether they communicate or not. The AA starts an investigation with probability alpha, which results in an investigation or a no-investigation subgame. In both subgames firms choose prices and whether they report or not. If firms communicated, they are convicted with probability P.
+
+Firms maximize profits with respect to their communication, price, and reporting decision. The AA chooses alpha and p so as to achieve full deterrence at minimal cost.
+
+Footnote 22. Following the literature we assume that the deadweight loss from the cartel exceeds enforcement costs so that full deterrence maximizes total surplus.
+
+Section 3. Equilibrium Analysis. Pages 13 to 22.
+
+In this section we look at the scenario without a minimum standard of evidence, without a marker system, and without ringleader discrimination: Any amount of evidence is sufficient to be granted leniency, and at the time of reporting a firm does not know whether it will get leniency or not.
+
+We will first derive the firms’ behavior in the investigation and the no-investigation subgames. Then we analyze under which conditions firms collude and how the AA can deter communication. Finally, we determine the cost-minimizing deterrence policy as a function of the fine F.
+
+Subsection 3.1. The Firms’ Behavior. Pages 14 to 18.
+
+Investigation Subgame.
+
+Let us now analyze the subgame that begins after the firms have communicated and the AA has started its investigation. Firms choose their prices. Simultaneously, they decide whether to report or not. As we will see below, their reporting strategies determine their prices.
+
+Therefore, we identify the firms’ strategies only by their reporting behavior and examine the following equilibrium candidates: Both firms report (R, R); both firms do not report (N, N); and one firm reports while the other does not (R, N) and (N, R). We will next determine under which conditions each candidate can indeed be an equilibrium; if several possible equilibria exist, we pick the Pareto-superior one.
+
+If both firms report (R, R), the probability of conviction is p two. The fact that both firms report triggers competition in all future periods. Therefore, their prices are determined solely by the stage game, the only equilibrium of which is the competitive one with both firms setting q C. Accordingly, (R, R) yields minus p two F over two for each firm.
+
+For (R, R) to be an equilibrium, firm b (say) must have no incentive to deviate. If b deviates while a reports, the firms still compete from the next period onward; thus, b sets q C in the current period. Therefore, if firm b deviates to N, it chooses q C, which yields zero. Its payoff from deviating is thus minus p a F.
+
+Firm b pays the fine for sure rather than with probability one half; in return it reduces the probability of conviction from p two to p a. Accordingly, a necessary condition for (R, R) to be a Nash equilibrium in the subgame is p two less than or equal to two p i, for i equals a, b. Since p a is less than or equal to p b, (R, R) is an equilibrium if
+
+p two is less than or equal to two p a, or p is greater than or equal to one minus one over, open bracket, one minus rho a, times one plus rho b, close bracket, which is defined as p hat. This is equation 1.
+
+Note that p hat is less than or equal to one half.
+
+If no firm reports (N, N), the probability of conviction is p. Both firms collude with respect to q M because this Pareto dominates (N, N) together with q C. Moreover, if it is optimal to collude in the current period, it is also optimal to not report and collude in future periods. Thus, a firm’s payoff is pi M minus p F, plus the sum from t equals one to infinity of delta to the t, times, open bracket, pi M minus alpha p F, close bracket.
+
+Footnote 23. This assumes that firms also play (N, N) in the no-investigation subgame. In the next section we show that this is indeed the case.
+
+If a firm deviates to R and q D, it earns two pi M and pays no penalty in the current period. From the next period onward the firms compete so that there is no risk to pay the fine. The firm’s deviation profit is thus two pi M. A necessary condition for (N, N) to be a Nash equilibrium in the subgame is
+
+p is less than or equal to pi M times, open bracket, two delta minus one, close bracket, over, open bracket, one minus delta plus delta alpha, close bracket, times F, which is defined as p sub N N of alpha. This is equation 2.
+
+If a reports while b does not (R, N), the probability of conviction is p a. Firm a’s reporting triggers competition in all future periods. Thus, the stage game determines the equilibrium and both firms choose q C. Since a reports while b does not, a is granted full leniency, which yields a payoff zero.
+
+Suppose firm a unilaterally deviates to N. Then competition is still triggered from the next period onwards because firm b plays q C in the current period. Firm a would thus play N together with q C. However, this cannot be optimal because a loses the leniency.
+
+Firm b obtains minus p a F in (R, N). If b also reports, its payoff is minus p two F over two. Accordingly, a necessary and sufficient condition for (R, N) to be played in the subgame is that the expected fine for b when reporting exceeds the expected fine when not reporting, or
+
+p two is greater than two p a. This is equation 3.
+
+Analogously, as a condition for (N, R) to be played in the subgame we obtain p two greater than two p b. The assumption rho a less than or equal to rho b implies that this condition is never satisfied, so that (N, R) is never played. If (1) is satisfied, (3) does not hold. The two equilibrium candidates (R, R) and (R, N) thus exclude each other. Moreover, one of the candidates always exists.
+
+If (2) is satisfied, the equilibrium (N, N) also exists, so that the issue of equilibrium selection arises. Recall that for (N, N) to be an equilibrium, the equilibrium payoff must be greater or equal than the deviation payoff two pi M which in turn is greater than zero. In (R, R) both firms get minus p two F over two. In (R, N) firm a gets zero and firm b gets minus p a F. Both payoffs are less than the payoffs in (N, N) which, therefore, Pareto-dominates all other possible equilibria. Thus, if (2) is satisfied with strict inequality, the firms indeed play (N, N).
+
+Table 1 summarizes the investigation subgame via the reduced normal form:
+
+Table 1: Payoff matrix of the investigation subgame. Firm a chooses the row, R or N; firm b chooses the column, R or N. Payoffs are read as firm a’s payoff, then firm b’s payoff.
+
+Row R, column R: firm a gets minus p two F over two; firm b gets minus p two F over two.
+
+Row R, column N: firm a gets zero; firm b gets minus p a F.
+
+Row N, column R: firm a gets minus p b F; firm b gets zero.
+
+Row N, column N: each firm gets pi M minus p F, plus the sum from t equals one to infinity of delta to the t, times, open bracket, pi M minus alpha p F, close bracket.
+
+No-Investigation Subgame.
+
+As in the investigation subgame, it suffices to identify the firms’ strategies by their reporting behavior. Moreover, not all possible strategies are of interest: If firms choose to report in the no-investigation subgame, they will certainly not communicate in the first place so that there is no need to deter cartel formation. Therefore, we will only derive the necessary conditions for firms not to report in the no-investigation case.
+
+We follow the different cases of the investigation subgame, i.e., we analyze ((N, N), (R, R)); ((N, N), (R, N)); and ((N, N), (N, N)); in each of the three strategy combinations the first pair of strategies is played in the no-investigation subgame and the second pair in the investigation subgame.
+
+Let us start with the case where (R, R) is the equilibrium in the investigation subgame: (1) holds and (2) is violated. Suppose firms play (N, N) together with q M when there is no investigation. Then the ex-ante expected profit from communicating is
+
+pi of ((N, N), (R, R)) equals the sum from t equals zero to infinity of delta to the t, times one minus alpha to the t, times, open bracket, minus alpha p two F over two, plus, one minus alpha, times pi M, close bracket.
+
+Firms start with communication and continue to do so if there was no investigation in the preceding period; if there is an investigation, they stop to communicate and play q C. Now consider the no-investigation subgame. If a firm does not report, it makes profit pi M plus delta times pi of ((N, N); (R, R)). If it reports and chooses q D, its profit is two pi M. Accordingly, the firms play (N, N) in the no-investigation subgame if
+
+two pi M is less than pi M plus delta times pi of ((N, N), (R, R)); or, pi of ((N, N), (R, R)) is greater than pi M over delta. This is equation 4.
+
+If (4) is not satisfied, at least one firm reports and picks q C.
+
+Next consider the case where (R, N) is the equilibrium in the investigation case: (1) and (2) do not hold. Again, we want to determine under which condition both firms do not report in the no-investigation case. Recall that firm b which does not report in the investigation case does worse than the reporting firm a which gets leniency. Therefore, if the high-evidence firm b plays N in the no-investigation subgame, the low-evidence firm a will certainly do so too.
+
+Suppose that firms play (N, N) together with q M when there is no investigation. Then the ex-ante expected profit from communicating for firm b is
+
+pi sub b of ((N, N), (R, N)) equals the sum from t equals zero to infinity of delta to the t, times one minus alpha to the t, times, open bracket, minus alpha p a F, plus, one minus alpha, times pi M, close bracket.
+
+By the same reasoning as above, the firms play (N, N) in the no-investigation subgame if
+
+pi of ((N, N), (R, N)) is greater than pi M over delta. This is equation 5.
+
+Finally, consider the case in which (N, N) is the equilibrium of the investigation subgame: (2) is satisfied. Suppose that firms play (N, N) together with q M when there is no investigation. Then the ex-ante expected profit from communicating is pi of ((N, N), (N, N)) equals the sum from t equals zero to infinity of delta to the t, times, open bracket, alpha times, open bracket, pi M minus p F, close bracket, plus, one minus alpha, times pi M, close bracket.
+
+The preceding argument yields that the firms do not report in the no-investigation subgame if pi of ((N, N), (N, N)) is greater than pi M over delta. This condition is satisfied if (2) holds.
+
+Communication Stage and Deterrence.
+
+If a firm does not communicate, it obtains zero in the current period. Stationarity implies that the firm does not communicate in all future periods as well. The present value from not communicating is zero.
+
+Firms communicate and then play ((N, N), (R, R)) rather than not communicate if pi of ((N, N), (R, R)) is greater than zero. The AA rules out this communication profile if it makes sure that the inequality does not hold. Straightforward computations show that this is possible for sufficiently high values of alpha and p. In our set-up, however, alpha and p are costly.
+
+It is clearly cheaper to make sure that (4) is not satisfied: then firms report in the no-investigation subgame and this communication equilibrium does not exist. In the appendix we derive the function p sub R R of alpha such that if p is greater than or equal to p sub R R of alpha, (4) is not satisfied and this communication equilibrium does not exist.
+
+Footnote 24. A proper notation would be p sub (N, N), (R, R), of alpha, where (N, N) denotes the firms’ strategies in the no-investigation and (R, R) in the investigation subgame. Since for all relevant deterrence constraints firms play (N, N) in the no-investigation subgame, we suppress (N, N) and write as a shortcut p sub R R of alpha.
+
+Firms communicate and play ((N, N), (R, N)) if pi of ((N, N), (R, N)) is greater than zero. A similar argument as in the previous paragraph shows that the AA deters efficiently by making sure that (5) does not hold. It does so by setting p greater than or equal to p sub R N of alpha, which we also derive in the appendix.
+
+Firms communicate and play ((N, N), (N, N)) if pi of ((N, N), (N, N)) is greater than zero, which holds if p is less than pi M over alpha F. This condition is satisfied if (2) holds strictly. Thus, if p is greater than or equal to p sub N N of alpha, the firms report in the investigation subgame, and this communication equilibrium does not exist.
+
+To sum up: The AA achieves complete deterrence if
+
+p is greater than or equal to the maximum of p sub N N of alpha, p sub R R of alpha, and p sub R N of alpha. This is equation 6.
+
+where p sub R R of alpha and p sub R N of alpha are given by (A1) and (A3).
+
+Subsection 3.2. Optimal Deterrence. Pages 18 to 22.
+
+The AA’s optimal policy minimizes C of alpha p subject to (6). Proposition 1, which we prove in the appendix, characterizes the solution, alpha star and p star:
+
+Proposition 1. There exist F underbar and F bar, with zero less than F underbar less than F bar, such that:
+
+a) if F is less than F underbar, alpha star equals, open bracket, pi M times, open bracket, two delta minus one, close bracket, minus, open bracket, one minus delta, close bracket, times F, close bracket, over delta F; and p star equals one;
+
+b) if F is greater than or equal to F underbar, alpha star is in the open interval from zero to one and p star is in the open interval from zero to one:
+
+i) for p hat less than or equal to zero, alpha star is defined by p sub N N of alpha star equals p sub R R of alpha star, with p hat given by (1);
+
+ii) for p hat greater than zero and F in the half-open interval from F underbar, excluded, to F bar, included, alpha star is defined by p sub N N of alpha star equals p sub R R of alpha star;
+
+iii) for p hat greater than zero and F greater than F bar, p sub N N of alpha star equals p sub R N of alpha star defines alpha star.
+
+To explain this result, first note that the AA must always ensure that the communication equilibrium ((N, N), (N, N)) is not played by firms. To see this, suppose on the contrary that p greater than or equal to p sub N N of alpha is not binding. If the AA only has to deter the ((N, N), (R, R)) and ((N, N), (R, N)) communication equilibria, it can do so by setting, e.g., alpha equals one and p arbitrarily small, which results in arbitrarily small enforcement cost.
+
+With this policy the no-investigation subgame is never reached. In the investigation subgame firms make the competitive profit zero minus the expected fine. Hence, they do better by not communicating in the first place. Yet, with p small, firms prefer not to report in the investigation subgame: They play ((N, N), (N, N)).
+
+Part a) of Proposition 1 is illustrated in Figure 1. With small F the legislator endows the AA with limited punishment possibilities. Since fines are low, not reporting in the investigation subgame dominates reporting. Therefore, the AA only has to deter the ((N, N), (N, N)) communication equilibrium.
+
+To do so, high values of alpha and p are necessary: p sub N N of alpha is large. It is cheaper to deter (N, N) in the investigation subgame than in the no-investigation subgame. In the investigation subgame p has a stronger deterrence effect than alpha. Therefore, the AA optimally sets p star equals one and alpha star less than one.
+
+Increasing F allows the AA to reduce alpha star, which leads us to part b) of Proposition 1. With alpha small, the no-investigation subgame becomes sufficiently likely, which, in turn, induces firms to collude even though they know that collusion breaks down when there is an investigation.
+
+Figure 1. The deterrence region in case a).
+
+The figure is a square diagram with alpha on the horizontal axis, from zero to one, and p on the vertical axis, from zero to one. A dashed horizontal line marks the level p hat. Three downward-sloping curves are drawn: p sub R R of alpha, p sub R N of alpha, and p sub N N of alpha. The curves p sub R R and p sub R N lie toward the left and cross each other on the dashed p hat line. The curve p sub N N of alpha lies further to the right and is drawn in bold; the shaded deterrence region lies above it and to its right. The optimum, alpha star and p star, is marked by a dot on the top edge, where p equals one, at the point where the bold p sub N N curve meets that edge.
+
+The communication equilibria ((N, N), (R, R)) and ((N, N), (R, N)) are therefore attractive for firms: They do not report and make profits pi M in the no-investigation subgame. Firm b determines which of the two equilibria is played in the investigation subgame. If firm b reports, it increases the probability of conviction by, open bracket, p two minus p a, close bracket, while it reduces its expected fine by half. Thus, if p two is less than or equal to two p a, firm b reports.
+
+Recall that p two less than or equal to two p a is equivalent to p greater than or equal to p hat, with p hat given by (1); accordingly, if p is less than p hat, firm b prefers not to report and vice versa for p greater than or equal to p hat. Since p hat is less than or equal to one half, for large values of p, firm b reports and p greater than or equal to p sub R R of alpha defines the second binding constraint; see Figure 2. To deter ((N, N), (R, R)), the AA has to increase alpha; the higher fine F enables the AA to decrease p.
+
+Further increasing F allows the AA to lower p until eventually p is less than p hat (provided p hat is greater than zero); see Figure 3. The lower is p, the higher is the increase in the probability of conviction if b reports. Consequently, for low p firm b will not report in the investigation subgame, and p greater than or equal to p sub R N of alpha is the second binding constraint. If, however, p hat is less than or equal to zero, p greater than or equal to p sub R R of alpha continues to define the second binding constraint.
+
+The value of p hat thus plays a crucial role as to which constraint is binding.
+
+Figure 2. The deterrence region in case b) ii).
+
+The axes are the same as in Figure 1: alpha from zero to one horizontally and p from zero to one vertically, with a dashed horizontal line at p hat. The curves p sub R R of alpha, p sub N N of alpha and p sub R N of alpha are drawn again. The shaded deterrence region is bounded on the left by the steep curve p sub R R of alpha, drawn in bold from the top edge downward, and below by the bold curve p sub N N of alpha. The optimum, alpha star and p star, is marked by a dot where these two bold curves intersect, above the p hat line. The curves p sub R R and p sub R N cross on the p hat line.
+
+p hat is positive if rho b over, open bracket, one plus rho b, close bracket, is greater than rho a, which holds for rho b sufficiently larger than rho a. If the two stand-alone probabilities of conviction are of similar size, firm b will report in the investigation subgame like firm a. Call this the case of symmetric firms.
+
+Let us now make the firms asymmetric by increasing rho b while holding rho a constant. This exercise increases b’s expected fine when reporting while b’s fine when not reporting is unaffected. Thus, for rho b large enough firm b prefers not to report, and p greater than or equal to p sub R N of alpha defines the second binding constraint for the AA.
+
+p sub R N of alpha greater than p sub R R of alpha means that it is more difficult for the AA to deter cartels with asymmetric firms than cartels with symmetric firms. This case distinguishes our analysis from previous work.
+
+To push this point somewhat further: The enforcement cost C of alpha star p star decreases monotonically in F. If the legislator wants to minimize enforcement costs in the spirit of Becker (1968), it chooses a high F. If firms are asymmetric, we are in the case of Figure 3. The AA has to deter the firm with the greater evidence from not reporting in the investigation subgame.
+
+Figure 3. The deterrence region in case b) iii).
+
+The axes are again alpha from zero to one horizontally and p from zero to one vertically, with a dashed horizontal line at p hat. Here the curve p sub N N of alpha lies low, starting on the vertical axis just below p hat and declining gently. The shaded deterrence region is bounded on the left by the bold curve p sub R R of alpha above the p hat line, and below the p hat line by the bold curve p sub R N of alpha, which flattens out toward alpha equals one. The optimum, alpha star and p star, is marked by a dot below the p hat line, where p sub N N of alpha crosses the bold p sub R N curve.
+
+Section 4. Minimum Standards of Evidence. Pages 22 to 24.
+
+Let us now analyze a minimum standard of evidence rho hat. A firm is granted leniency if and only if the evidence provided is at least rho hat. If rho hat is less than rho a, the minimum standard has no bite, and our preceding analysis applies; rho hat greater than rho b corresponds to having no leniency at all, which makes deterrence more expensive than with leniency.
+
+This leaves us with the case rho a less than rho hat, less than or equal to rho b. Firm a can never avoid the fine so that firm b is the only one to obtain leniency. Accordingly, the communication equilibria ((N, N), (R, R)) and ((N, N), (R, N)) no longer exist.
+
+To deter the ((N, N), (N, N)) communication equilibrium, the AA efficiently induces firm b to report in the investigation subgame because it qualifies for leniency. Firm b’s payoffs from not reporting and deviating are as described above. Therefore, the AA deters this communication equilibrium by setting p greater than or equal to p sub N N of alpha, with p sub N N of alpha defined by (2).
+
+Next consider ((N, N), (N, R)). In the no-investigation subgame, both firms have the same deviation profit: two pi M. Firm a, however, has the smaller continuation profit since it does not qualify for leniency. Therefore, the AA optimally induces firm a to deviate.
+
+In the no-investigation subgame, firm a’s payoff from colluding is pi M plus the sum from t equals one to infinity of delta to the t, times one minus alpha to the power t minus one, times, open bracket, minus alpha p b F, plus, one minus alpha, times pi M, close bracket. Firm a deviates if
+
+p is greater than or equal to, open bracket, pi M times, open bracket, two delta times one minus alpha, minus one, close bracket, minus rho b delta alpha F, close bracket, over, open bracket, one minus rho b, close bracket, times delta alpha F, which is defined as p sub N R of alpha.
+
+Note that p sub N R of alpha equals p sub R N of alpha, with rho b substituted by rho a. Accordingly, p sub N R of alpha qualitatively has the same properties as p sub R N of alpha. The AA achieves complete deterrence if
+
+p is greater than or equal to the maximum of p sub N N of alpha and p sub N R of alpha. This is equation 7.
+
+As in Proposition 1, for F greater than or equal to F tilde, which is greater than F underbar, the AA’s optimal choice, alpha star and p star, satisfies p sub N N of alpha star equals p sub N R of alpha star: Both restrictions hold with equality. Straightforward computations show that p greater than or equal to p sub N R of alpha is less stringent than both p greater than or equal to p sub R R of alpha and p greater than or equal to p sub R N of alpha. Consequently, C of alpha star p star is lower with the minimum standard than without.
+
+Given that firm a cannot get leniency, firm b enjoys immunity whenever it reports. If firm b reports, the AA gets ample evidence. This, in turn, implies that firm a ex ante faces a high expected fine. By contrast, without minimum standards either both firms pay F over two when convicted along ((N, N), (R, R)); or the conviction rate is p a, less than p b, because only the low-evidence firm a reports along ((N, N), (R, N)).
+
+To sum up: A minimum standard reduces the AA’s enforcement cost if firms are asymmetric and the standard is such that firm b qualifies for leniency while firm a does not. Such a minimum standard provides the high-evidence firm with strong incentives to report: It can be sure to avoid the fine if it chooses to report; the low-evidence firm cannot interfere.
+
+Nevertheless, a minimum standard requires that the evidence is observable and verifiable. Moreover, the AA needs to know how much evidence the firms have, in order to get the standard right. If the AA faces, e.g., uncertainty as to the evidence that is possessed by the firms, it runs the risk of setting the standard too high so that it actually does worse than with no minimum standard at all.
+
+Footnote 25. Note that with minimum standards firms have an incentive to keep evidence in order to qualify for leniency (see also Aubert et al. (2006) and Agislaou (2012)). Therefore, our assumption that evidence cannot be destroyed is less restrictive with minimum standards than without. This may be seen as a further argument in favor of minimum standards of evidence.
+
+Section 5. Marker System. Pages 24 to 27.
+
+Subsection 5.1. Conditional Reporting. Pages 24 to 25.
+
+Under a marker system the AA informs a firm upon request about its position in line with respect to leniency. If the firm is the first one in line, it gets the marker and leniency if it chooses to report. By contrast, if the firm is second in line and the first firm reports, the AA informs the second firm that the marker and thus leniency are no longer available. If both firms ask for the marker simultaneously, each of them gets it with equal probability.
+
+The marker system creates additional strategies for firms as compared to the no-marker case. They can request the information and then condition their reporting behavior on whether they get the marker (m) or not (n).
+
+For example, a firm can play the following strategy: report if the marker is available, and do not report if the marker is not available: (R given m, N given n). This strategy weakly dominates unconditional reporting R. If, say, firm a is the first one to report, both strategies yield the same payoff. If, however, firm a is second in line, R yields a payoff that is strictly lower than (R given m, N given n).
+
+Since the firm does not get the marker, it has to pay the fine F if convicted under both strategies. If it does not report, the probability of conviction is lower than if it reports. Likewise, the strategy (N given m, R given n) is weakly dominated by unconditional not reporting N.
+
+Assuming that firms do not play weakly dominated strategies, we are left with the two strategies (R given m, N given n) and N for both the investigation and the no-investigation subgame. As a shortcut we will denote (R given m, N given n) by RN. The two communication equilibria ((N, N), (N, N)) and ((N, N), (RN, RN)) are thus of interest.
+
+The analysis of the ((N, N), (N, N)) equilibrium is along the same lines as in the no-marker case. The deviation to consider is RN rather than R. When first in line, the deviation to RN generates the same payoffs as the deviation to R. Thus, the AA deters this equilibrium if p is greater than or equal to p sub N N of alpha, where p sub N N of alpha is defined in (2). Let us now turn to the ((N, N), (RN, RN)) communication equilibrium.
+
+Subsection 5.2. The Firms’ Behavior. Page 25.
+
+Investigation Subgame.
+
+If both firms play RN, the probability of conviction is with equal probability p a or p b, depending on who is first in line. Firm b, for example, gets a payoff minus p a F over two; if b deviates to N, its payoff amounts to minus p a F. Consequently, (RN, RN) is always an equilibrium in the investigation subgame. If (N, N) is an equilibrium in the investigation subgame, it Pareto-dominates (RN, RN), and the firms play (N, N). This is the case if p is less than p sub N N of alpha.
+
+No-Investigation Subgame.
+
+Suppose firms play (N, N) together with q M when there is no investigation. Then firm a’s ex-ante expected profit from communicating is
+
+pi sub a of ((N, N), (RN, RN)) equals the sum from t equals zero to infinity of delta to the t, times one minus alpha to the t, times, open bracket, minus alpha p b F over two, plus, one minus alpha, times pi M, close bracket.
+
+Note that b’s profit is higher than a’s because p a is less than p b. Now consider the no-investigation subgame. If firm a does not report, it makes profit pi M plus delta times pi sub a of ((N, N), (RN, RN)). If it reports and chooses q D, its profit is two pi M. Accordingly, (N, N) is an equilibrium of the no-investigation subgame if
+
+pi sub a of ((N, N), (RN, RN)) is greater than or equal to pi M over delta. This is equation 8.
+
+If (8) is not satisfied, at least one firm reports and picks q C.
+
+Communication Stage and Deterrence.
+
+To deter ((N, N), (N, N)) the AA sets p greater than or equal to p sub N N of alpha. To deter ((N, N), (RN, RN)) the AA has to make sure that (8) is not satisfied: Then firms report in the no-investigation subgame and this communication equilibrium does not exist. This is the case if
+
+p is greater than or equal to, open bracket, two pi M times, open bracket, two delta times one minus alpha, minus one, close bracket, minus rho b delta F, close bracket, over, open bracket, one minus rho b, close bracket, times delta alpha F, which is defined as p sub RN RN of alpha.
+
+To sum up the marker case: The AA achieves complete deterrence if
+
+p is greater than or equal to the maximum of p sub N N of alpha and p sub RN RN of alpha. This is equation 9.
+
+Subsection 5.3. Optimal Deterrence. Pages 26 to 27.
+
+The optimal policy of the AA minimizes C of alpha p subject to (9). Proposition 2 characterizes the solution, alpha star and p star:
+
+Footnote 26. Since the proof of Proposition 2 is similar to the proof of Proposition 1, we skip it.
+
+Proposition 2. There exists F underbar greater than zero such that:
+
+a) if F is less than F underbar, alpha star equals, open bracket, pi M times, open bracket, two delta minus one, close bracket, minus, open bracket, one minus delta, close bracket, times F, close bracket, over delta F; and p star equals one;
+
+b) if F is greater than or equal to F underbar, alpha star is in the open interval from zero to one and p star is in the open interval from zero to one, with alpha star defined by p sub N N of alpha star equals p sub RN RN of alpha star.
+
+In Figure 4, the bold dashed line depicts the set of the optimal deterrence combinations, alpha star and p star; for the sake of clarity we have not included the p sub N N curve. Let us now compare the enforcement cost under the no-marker and the marker system. If F is less than F underbar so that p star equals one, the AA deters with the same, alpha star and p star, combinations under both systems. Accordingly, the AA’s deterrence costs are the same.
+
+Figure 4. The deterrence region in the marker scenario.
+
+The axes are alpha from zero to one horizontally and p from zero to one vertically, with a dashed horizontal line at p hat. Three downward-sloping curves are drawn: p sub R N of alpha, toward the left; p sub RN RN of alpha; and p sub R R of alpha. The shaded deterrence region lies to the right of the curve p sub RN RN of alpha. A bold dashed line runs along the top edge, where p equals one, and then down along the curve p sub RN RN of alpha. The curves p sub R N and p sub RN RN intersect low in the diagram, below the p hat line, at a value marked alpha bar on the horizontal axis.
+
+If F is greater than F underbar, p star equals p sub RN RN of alpha star, which is less than one. Furthermore, p sub R R of alpha is less than p sub RN RN of alpha whenever the latter is less than 1. This means that for the cases b) i) and ii) of Proposition 1 deterrence is more expensive in the marker scenario than in the no-marker scenario.
+
+In the no-marker scenario the AA deters the ((N, N), (R, R)) equilibrium where in the investigation subgame the probability of conviction is p two. In the marker scenario the AA deters the ((N, N), (RN, RN)) equilibrium where in the investigation subgame the expected probability of conviction is, open bracket, p a plus p b, close bracket, over two, which is less than p two. The expected payoff from colluding is thus higher in the marker than in the no-marker case and a higher p is necessary to deter firms from communicating.
+
+This leaves us with the case b) iii) of Proposition 1. Here the outcome depends on whether p sub RN RN of alpha and p sub R N of alpha intersect at some alpha bar greater than zero. If they do not intersect, a marker is detrimental. If they intersect, then for alpha star greater than alpha bar, p sub RN RN of alpha star is less than p sub R N of alpha star, and a marker is beneficial; see Figure 4.
+
+In the ((N, N), (R, N)) equilibrium, the probability of conviction is p a in the investigation subgame. In the ((N, N), (RN, RN)) equilibrium, the probability of conviction is, open bracket, p a plus p b, close bracket, over two, which is greater than p a, in the investigation subgame. The expected payoff is thus higher in the no-marker case than in the marker case and a higher p is necessary to deter firms from colluding.
+
+To sum up: Deterrence is cheaper under the marker than the no-marker system if and only if p hat and F are sufficiently large. p hat is large when firms are sufficiently asymmetric: rho b much greater than rho a. In the no-marker case, only firm a reports whereas in the marker case both firms report with equal probability. Colluding is thus less attractive in the marker case, and the AA has an easier time to deter firms from communicating. In all other cases the marker system does worse because the second-in-line firm withholds its evidence.
+
+Finally, let us look at a minimum standard of evidence rho hat under the marker system. If rho hat is less than rho a, the minimum standard has no bite, and the preceding analysis applies; rho hat greater than rho b corresponds to no leniency. If rho hat is in the half-open interval from rho a, excluded, to rho b, included, firm b is the only that can obtain leniency; firm a cannot interfere. Firm b does not need a marker to forestall being queue-jumped by firm a; therefore, our analysis from Section 4 applies.
+
+Section 6. Ringleader Discrimination. Pages 28 to 29.
+
+Finally, let us look at the case where the high-evidence firm b is the cartel’s ringleader. Moreover, suppose that, as in the US, the ringleader does not qualify for leniency. Accordingly, the communication strategies ((N, N), (R, R)) and ((N, N), (N, R)) no longer exist. Ringleader discrimination is orthogonal to minimum-evidence standards: Here the high-evidence firm is denied leniency; there the low-evidence firm is denied leniency.
+
+Footnote 27. One of the reasons that the Department of Justice denies leniency to ringleaders is its concern about recidivism. There is evidence that recidivism is a problem in the EU; see Zhou (2015) and Marvão (2016). A proper analysis of recidivism requires a dynamic model that includes the cartel formation process. We follow here the approach taken in the literature and employ a static framework.
+
+To deter ((N, N), (N, N)), the AA efficiently induces firm a to report in the investigation subgame because it qualifies for leniency. Firm a’s payoffs from not reporting and deviating are as described in Section 3. Therefore, the AA deters this communication equilibrium by setting p greater than or equal to p sub N N of alpha, with p sub N N of alpha defined by (2).
+
+Next consider ((N, N), (R, N)). In the no-investigation subgame, both firms have the same deviation profit two pi M. Firm b, however, has the smaller continuation profit since it does not qualify for leniency. Therefore, the AA optimally induces firm b to deviate.
+
+In the no-investigation subgame, firm b’s payoff from colluding is pi M plus the sum from t equals one to infinity of delta to the t, times one minus alpha to the power t minus one, times, open bracket, minus alpha p a F, plus, one minus alpha, times pi M, close bracket. The AA induces firm b to deviate by setting p greater than or equal to p sub R N of alpha with p sub R N of alpha given by (A3). Thus, the AA achieves complete deterrence if
+
+p is greater than or equal to the maximum of p sub N N of alpha and p sub R N of alpha. This is equation 10.
+
+(10) differs from (6) in that the constraint p greater than or equal to p sub R R of alpha is missing. Since p sub R N of alpha is less than p sub R R of alpha, the AA deters at lower cost with ringleader discrimination rather than without whenever p sub R R of alpha is binding in Proposition 1; see Figures 1 to 3. In all of the other cases of Proposition 1, the deterrence cost with and without ringleader discrimination is the same.
+
+Denying leniency to the ringleader is thus an especially good idea if the two firms are rather symmetric in terms of evidence so that p hat is less than zero. Without leniency it is less attractive for the ringleader to set up the cartel in the first place. If, by contrast, firms are sufficiently asymmetric, the ringleader intends not to report anyway, so denying leniency has no effect on deterrence.
+
+Footnote 28. Herre et al. (2012) also derive the deterring effect of ringleader discrimination when firms are sufficiently symmetric.
+
+Since p sub R N is greater than p sub N R, the AA fares better with minimum-evidence standards than with ringleader discrimination: Obtaining plenty of evidence from the ringleader provides more deterrence than getting little evidence from the other cartel members.
+
+Section 7. Conclusions. Pages 29 to 30.
+
+Nearly the entire literature on leniency examines the case where all members of a cartel have perfect evidence of the illegal conduct. This assumption implies that if one member reports, no matter which one, the cartel is convicted for sure. If all firms have perfect evidence, the distribution of evidence is symmetric, and either all firms apply for leniency or no firm applies; this is a feature that is typically not observed in practice. Moreover, within such a framework one cannot meaningfully analyze minimum-evidence standards, marker systems, and ringleader discrimination, which are three typical features of actual leniency programs.
+
+Our analysis highlights the importance of appropriate minimum standards of evidence. In a setting with high fines and asymmetric evidence, deterrence is costly since the high-evidence firm has no incentive to report. The AA can lower its enforcement cost by choosing a minimum standard of evidence such that the high-evidence firm qualifies for leniency while the low-evidence firm does not. Such a minimum standard restores the incentives to report for the high-evidence firm. It can be sure to avoid the fine, because the low-evidence firm is, in fact, denied leniency.
+
+The challenge for the AA in practice is to get the minimum standard right. If the standard is so low that both firms fulfill the conditions for leniency, it remains ineffective. By contrast, a standard so high that no firm reaches the threshold renders the whole leniency program ineffective.
+
+When minimum-evidence standards are feasible, there is no need for a marker system: The high-evidence firm is protected from being queue-jumped anyway. When they are not feasible, a marker system may make sense.
+
+Footnote 29. If the AA is constrained to use a uniform standard across all industries, for certain industries the standard may be so low that all firms qualify for leniency. Then the use of a marker may also make sense.
+
+With a marker, firms never reveal the entire evidence: The AA gets only one report: with equal probability the high- or the low-evidence report. This increases the deterrence cost compared to the no-marker set-up if both firms report without the marker; this is the case if the firms have similar evidence.
+
+If, however, without the marker only the low-evidence firm reports, the marker lowers the AA’s deterrence cost; this happens if firms possess sufficiently different evidence. Our model, therefore, suggests the use of a marker system if and only if the AA expects asymmetric distributions of the evidence that is in the possession of the colluding firms.
+
+We have provided the first theoretical analysis of marker systems. But we have not dealt with all the arguments made in favor of a marker system. For example, this instrument may create legal certainty and transparency, or the possibility to secure a marker with preliminary evidence may induce a race to the courthouse. The analysis of these arguments, perhaps with our framework as a cornerstone, is left for future research.
+
+As to policy implications: Minimum standards of evidence, if applicable, seem a good idea because they create proper incentives for the high-evidence firm to report. Ringleader discrimination may reduce deterrence costs. But minimum-evidence standards allow for better deterrence than does ringleader discrimination. Combining minimum-evidence standards with ringleader discrimination is not advisable because this may effectively result in no leniency at all.
+
+Under a marker system the AA never gets the entire evidence. This may increase or reduce deterrence costs depending on the distribution of the evidence. A marker system is redundant when appropriate minimum-evidence standards apply.
+
+Appendix. Pages 31 to 33.
+
+Properties of p sub R R and p sub R N.
+
+Using p two of p equals one minus the product of one minus p, one minus rho a, and one minus rho b, write (4) as
+
+p is greater than or equal to, open bracket, two pi M times, open bracket, two delta times one minus alpha, minus one, close bracket, minus, open bracket, rho a plus rho b minus rho a rho b, close bracket, times delta alpha F, close bracket, over, open bracket, one minus rho a, close bracket, times, open bracket, one minus rho b, close bracket, times delta alpha F, which is defined as p sub R R of alpha. This is equation A1.
+
+p sub R R of alpha is continuous and decreasing in alpha. Rewriting (A1) yields
+
+delta alpha F times, open bracket, p times one minus rho a times one minus rho b, plus, rho a plus rho b minus rho a rho b, close bracket, is greater than or equal to two pi M times, open bracket, two delta times one minus alpha, minus one, close bracket. This is equation A2.
+
+The LHS of (A2) equals zero for alpha equals zero and increases in alpha. The RHS is positive for alpha equals zero and negative for alpha equals one. Hence, (4) holds for values of alpha below some threshold and does not hold for values of alpha above this threshold.
+
+Using p a of p equals one minus, open bracket, one minus p, close bracket, times, open bracket, one minus rho a, close bracket, write (5) as
+
+p is greater than or equal to, open bracket, pi M times, open bracket, two delta times one minus alpha, minus one, close bracket, minus rho a delta alpha F, close bracket, over, open bracket, one minus rho a, close bracket, times delta alpha F, which is defined as p sub R N of alpha. This is equation A3.
+
+p sub R N of alpha is continuous and decreases in alpha for p sub R N of alpha greater than or equal to zero. Rewrite (A3) as
+
+delta alpha F times, open bracket, p times one minus rho a, plus rho a, close bracket, is greater than or equal to pi M times, open bracket, two delta times one minus alpha, minus one, close bracket. This is equation A4.
+
+(A4) holds for values of alpha close to one and is violated for values of alpha small. Hence, (5) holds for values of alpha below some threshold and does not hold for values of alpha above this threshold.
+
+Proof of Proposition 1.
+
+Rewrite the AA’s minimization problem as: alpha star and p star equal the arg min, over alpha and p, of C of alpha p,
+
+subject to: p greater than or equal to p sub N N of alpha, or alpha greater than or equal to alpha sub N N of p, which is condition A5;
+
+p greater than or equal to p sub R R of alpha, or alpha greater than or equal to alpha sub R R of p, which is condition A6;
+
+p greater than or equal to p sub R N of alpha, or alpha greater than or equal to alpha sub R N of p, which is condition A7;
+
+zero less than or equal to alpha less than or equal to one, and zero less than or equal to p less than or equal to one,
+
+where
+
+alpha sub N N of p is defined as pi M times, open bracket, two delta minus one, close bracket, over delta p F, minus, open bracket, one minus delta, close bracket, over delta;
+
+alpha sub R R of p is defined as pi M times, open bracket, two delta minus one, close bracket, over: delta times, open bracket, the quantity p times one minus rho a times one minus rho b, plus rho a plus rho b minus rho a rho b, that quantity times F over two, plus two pi M, close bracket;
+
+and alpha sub R N of p is defined as pi M times, open bracket, two delta minus one, close bracket, over: delta times, open bracket, the quantity p times one minus rho a, plus rho a, that quantity times F, plus two pi M, close bracket.
+
+First, note that p star is greater than or equal to p sub N N of one, which is greater than zero, because p sub N N is decreasing in alpha; alpha star is greater than or equal to alpha sub R R of one, which is greater than zero, because alpha sub R R is decreasing in p.
+
+Second, note that (A5) is always binding. Consider the relaxed problem of minimizing the cost subject to (A6) and (A7). Then alpha equals one and p equals epsilon, with epsilon positive and small, satisfy (A6) and (A7). The no-investigation subgame is never reached. In the investigation subgame firms always report. They earn zero and pay the fine with positive probability epsilon. They do better by not reporting in the first place.
+
+This policy gives rise to the cost C of one epsilon equals epsilon L over gamma. Obviously, C of alpha star p star is less than or equal to epsilon L over gamma. Now suppose (A5) is slack: Using alpha star greater than or equal to alpha sub R R of one, greater than zero, we have
+
+alpha star p star is greater than or equal to pi M times, open bracket, two delta minus one, close bracket, over: F times, open bracket, one minus delta, over alpha star, plus delta, close bracket; which is greater than pi M times, open bracket, two delta minus one, close bracket, over: F times, open bracket, one minus delta, over alpha sub R R of one, plus delta, close bracket; which is greater than zero,
+
+which means alpha star p star is greater than epsilon L over gamma for epsilon sufficiently small, which contradicts C of alpha star p star less than or equal to epsilon L over gamma.
+
+Third, note that alpha star and p star equal alpha hat and one, with alpha hat equal to, open bracket, pi M times, open bracket, two delta minus one, close bracket, minus, open bracket, one minus delta, close bracket, times F, close bracket, over delta F, if and only if (A6) and (A7) are not binding. Consider the Lagrangian of minimizing C subject to (A5). Solving the first-order conditions with respect to alpha and p yields one minus delta equals zero: a contradiction.
+
+Hence, either alpha star is in the set of zero and one, or p star is in the set of zero and one. We know already that alpha star is greater than zero and p star is greater than zero. Consequently, either alpha star or p star equals 1. Suppose alpha star equals one and p star equals pi M times, open bracket, two delta minus one, close bracket, over F: Straightforward computations show that decreasing alpha by d alpha and increasing p by d alpha times, open bracket, one minus epsilon, close bracket, times p over alpha reduces the cost without violating (A5). Therefore, p star equals one and alpha star equals alpha hat.
+
+Fourth, note that alpha star and p star equal alpha hat and one, or equivalently (A6) and (A7) do not hold, if and only if F is less than or equal to F underbar. Since alpha sub R R of one is greater than or equal to alpha sub R N of one, (A6) and (A7) are not binding at one, alpha hat, if
+
+two times pi M times, open bracket, two delta minus one, close bracket, times two pi M is greater than or equal to pi M times, open bracket, two delta minus one, close bracket, times F, plus, open bracket, one minus delta, close bracket, times F squared.
+
+The LHS is positive. The RHS is zero for F equals zero and strictly increasing in F. Thus, there exists a unique F underbar with the desired properties.
+
+Fifth, note that for F greater than F underbar, alpha star is in the open interval from zero to one and p star is in the open interval from zero to one. We know from the previous step that for F greater than F underbar either (A6) or (A7) is binding. Since alpha sub R N of p is in the open interval from zero to one and alpha sub R R of p is in the open interval from zero to one for all p in the closed interval from zero to one, alpha star is in the open interval from zero to one. From our first step we know that p star is greater than zero. From our third step we know that in this case alpha star equals alpha hat. In this case, however, if p star equals one, step 4 implies F less than F underbar: a contradiction.
+
+Sixth, straightforward computations show that alpha sub R R of p is greater than or equal to alpha sub R N of p, or equivalently p sub R R of alpha is greater than or equal to p sub R N of alpha, if and only if p is greater than or equal to p hat, with p hat defined in (1).
+
+Seventh, if F is greater than F underbar and p hat is less than or equal to zero, p star equals p sub N N of alpha star, which equals p sub R R of alpha star. From step 2 we know that p star equals p sub N N of alpha star, and steps 3 and 4 imply p star equals the maximum of p sub R R of alpha star and p sub R N of alpha star. By step 6, p star equals p sub R R of alpha star if and only if p star is greater than or equal to p hat. Since p hat is less than or equal to zero and p star is greater than zero, this is always true.
+
+Eighth, if p hat is greater than zero, p star equals p sub N N of alpha star, which equals p sub R R of alpha star, for F in the closed interval from F underbar to F bar; and p star equals p sub N N of alpha star, which equals p sub R N of alpha star, for F greater than or equal to F bar. For F greater than F underbar we have p star equals p sub N N of alpha star, which equals the maximum of p sub R R of alpha star and p sub R N of alpha star. As can be easily shown, the three functions have unique intersections. Therefore, p star is unique and, moreover, continuous and decreasing in F.
+
+For F equals F underbar, p star equals one. If we increase F slightly, by continuity p star falls slightly. Hence, p star is greater than one half, which is greater than or equal to p hat, and by step 6 p sub R R is greater than p sub R N. For F sufficiently large, p star is arbitrarily small, meaning p star is less than p hat. Consequently, p sub N R is greater than p sub R R. End of proof.
+
+The Collude and Reveal Strategy.
+
+Let us briefly discuss the collude and reveal strategy: Collude in each period; if there is no investigation, play q M and do not reveal; if there is an investigation, play q C and reveal; deviations are punished by grim-trigger strategies. Denote this collude and reveal strategy by ((N, N), (R bar, R bar)).
+
+This strategy yields each period profit pi M with probability one minus alpha and minus p two F over two with probability alpha. Hence, pi of ((N, N), (R bar, R bar)) equals, open bracket, one minus alpha, times pi M, minus alpha p two F over two, close bracket, over, open bracket, one minus delta, close bracket.
+
+In the no-investigation subgame playing N and q M yields profit pi M plus delta times pi of ((N, N), (R bar, R bar)). Deviating to R and q D yields profit two pi M. Firms play ((N, N), (R bar, R bar)) if two pi M is less than pi M plus delta times pi of ((N, N), (R bar, R bar)).
+
+The AA deters this collude and reveal strategy if
+
+alpha is greater than or equal to alpha sub R bar R bar of p, which is defined as pi M times, open bracket, two delta minus one, close bracket, over: delta times, open bracket, the quantity p times one minus rho a times one minus rho b, plus rho a plus rho b minus rho a rho b, that quantity times F over two, plus pi M, close bracket.
+
+Note that alpha sub R bar R bar is greater than alpha sub R R, which means that alpha sub R R is no longer binding: Deterrence is more expensive if firms use this strategy than if they do not. From alpha sub R bar R bar equals alpha sub R N we compute the intersection p bar equals p hat minus two pi M over, open bracket, F times one minus rho a times one plus rho b, close bracket. p bar is positive for p hat greater than zero and F sufficiently large. If p bar is greater than zero, alpha sub R N binds for p less than p bar.
+
+References. The reference list of the paper is omitted from this narration.
+
+End of the paper.

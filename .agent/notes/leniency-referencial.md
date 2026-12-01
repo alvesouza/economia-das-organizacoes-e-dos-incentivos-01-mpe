@@ -5,6 +5,7 @@ Detailed page-cited notes: `.agent/notes/leniency/notes-{2-motta-polo,3-blatter,
 Papers 1 (Sabino) and 5 (Nunes) were read directly; Sabino's findings are also in `short-paper-articles.md`.
 NotebookLM prompts (English; rewritten from Portuguese on user correction): `NotebookLM/audio/artigo-0{1..6}-*.md`, `extra-*.md`.
 Quizzes (English, 10 hard Qs each, validator PASS): `Simulados/quiz-paper-0{1..6}-*-2026-11-30.md`, `Simulados/quiz-extra-*-2026-11-30.md`.
+Word-for-word TTS scripts (original language; footnotes with text read inline, citation-only footnotes and reference lists skipped): `Leituras/artigo-0{1..6}-*-verbatim-narrated.txt`, `Leituras/extra-*-verbatim-narrated.txt` (~116k words, ~13 h at 150 wpm).
 Notation: the guide uses θ (reporter share of RC), σ* (confidence index), p̄ (detection threshold); review, prompts and quizzes follow it.
 
 Facts worth not re-deriving:
@@ -20,3 +21,10 @@ Facts worth not re-deriving:
   state "a generous second place slows the race".
 - Guide's two-reporter model drops L from F and T but keeps it in O; with L in all branches, at the paper's numbers
   S − F = −13 < 0 and proposing is dominant under current law (σ* ≈ 0.54 result no longer holds).
+
+Guide v2.0 (2026-12-01, pt-br on user request): concept TTS `Leituras/guia-dois-delatores-v2-conceitos-narrated.txt`,
+20-min talk script `Leituras/apresentacao-dois-delatores-20min-narrated.txt`, quiz linking guide to the six papers
+`Simulados/quiz-extra-guia-v2-dois-delatores-vinculos-2026-12-01.md` (13 Qs, validator PASS).
+- Guide v2.0 §1.9 still lists "exposição penal" among Leslie's costs (inherited from Sabino p. 343); Leslie has securities liability.
+- With theta = 1, p-bar falls in RC only if A + M + C < 2L (change log); race is risk dominant iff s < 0.3, i.e. never in CADE's 30-50% band.
+Articles-behind-the-talk TTS (pt-br): `Leituras/artigos-apresentacao-dois-delatores-narrated.txt` (6 papers + cement DT 003, per-slide use and cautions).

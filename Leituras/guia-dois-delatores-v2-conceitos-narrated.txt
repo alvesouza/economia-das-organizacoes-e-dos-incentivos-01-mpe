@@ -1,0 +1,229 @@
+Como ouvir. Este é um roteiro de narração para um aplicativo de leitura em voz alta. Ele explica, conceito por conceito, o Guia de estudo: o jogo de Sabino e o jogo com dois delatores, versão 2.0, de 30 de novembro de 2026.
+
+As fórmulas são faladas por extenso. As tabelas do guia foram transformadas em frases. Os valores em dinheiro estão em milhões de dólares, como no artigo de Sabino, Lara e Sarto.
+
+O roteiro tem nove partes. Primeiro, a notação. Depois, os conceitos de teoria dos jogos que o artigo de Sabino usa. Em seguida, a reconstrução do jogo de Sabino, passo a passo. Depois, o que muda quando há duas empresas que podem delatar. Então, o novo jogo resolvido em duas versões: com ordem visível e às cegas. Depois, o índice de confiança e a estática comparativa. Em seguida, a hipótese do lucro, que é a principal novidade desta versão. Depois, como cada um dos seis artigos do referencial entra no modelo. E, por fim, as conclusões e as perguntas que a banca pode fazer.
+
+Parte 1. A notação.
+
+O guia usa poucas letras, e vale a pena fixá-las antes de tudo.
+
+L é o lucro do cartel no ano, igual a 20 por cento da receita bruta. No artigo, L vale 20.
+
+A é a sanção administrativa do artigo 38 da Lei 12.529 de 2011. Vale 5.
+
+M é a multa. Pela lei, ela nunca é menor que a vantagem obtida, ou seja, M é maior ou igual a L. Vale 20.
+
+RC é a reparação civil simples, a indenização às vítimas. Quem é condenado sem ter feito acordo paga o dobro, dois RC. RC vale 20.
+
+C é o custo de litígio da empresa. Vale 1.
+
+I é o custo de investigação do CADE, igual a 10 por cento de M.
+
+M índice i são as multas dos outros quatro membros do cartel, iguais a quatro vezes L, ou seja, 80.
+
+p é a probabilidade de o cartel ser detectado sem delação. No artigo, p vale zero vírgula cinco, e os próprios autores dizem que é uma hipótese teórica, sem base empírica.
+
+Essas são as letras de Sabino. A proposta do grupo acrescenta cinco.
+
+K é o custo total da condenação: A mais M mais dois RC mais C. Com os números do artigo, K vale 5 mais 20 mais 40 mais 1, isto é, 66.
+
+p barra é o limiar de detecção: L mais teta vezes RC, tudo dividido por K. É uma novidade da versão 2.0, e voltaremos a ela várias vezes.
+
+s é o desconto na multa da segunda empresa, a que assina o Termo de Compromisso de Cessação, o TCC. Vai de 30 a 50 por cento; o exemplo usa 40 por cento.
+
+Teta é a parte da reparação civil paga pela primeira delatora. Teta igual a 1 é a regra atual, em que a delatora paga o dano simples. Teta igual a zero é a imunidade civil hipotética.
+
+Sigma é a probabilidade que uma empresa atribui à delação da outra.
+
+O guia faz dois alertas sobre o artigo de Sabino. Primeiro, o texto descreve a sanção A como um quarto da receita bruta, o que daria 25, mas a conta usa A igual a 5. Segundo, o payoff do CADE sem acordo aparece como 41 vírgula 5 no jogo 1 e como 40 vírgula 5 no jogo 2. A conta correta dá 41 vírgula 5.
+
+Parte 2. A teoria por trás do jogo de Sabino.
+
+Sabino, Lara e Sarto modelam a leniência como um jogo sequencial de informação perfeita, desenhado como árvore e resolvido por indução reversa. O resultado é um equilíbrio perfeito em subjogos. Vamos desmontar cada um desses termos.
+
+Primeiro conceito: o que é um jogo. Um jogo descreve decisores cujas escolhas afetam uns aos outros. Para escrever um jogo você precisa de cinco elementos. Um: os jogadores, isto é, quem decide. Em Sabino, a Requerente, que é uma empresa do cartel, e o CADE. Dois: as ações. A Requerente propõe ou não propõe a leniência; o CADE aceita ou rejeita. Três: a ordem. A Requerente joga primeiro, depois o CADE. Quatro: a informação. O CADE sabe se houve proposta. Cinco: os payoffs, o que cada um ganha em cada resultado.
+
+Por trás disso há a hipótese de racionalidade: cada jogador maximiza o próprio payoff e sabe que o outro faz o mesmo. A natureza, que representa sorteios com probabilidade conhecida, entra como um jogador não estratégico, sem payoff.
+
+Segundo conceito: jogo sequencial e árvore. Num jogo sequencial, os jogadores agem numa ordem fixa, e quem joga depois observa o que veio antes. A representação natural é a árvore, com nós de decisão, ramos que são as ações, e nós terminais com os payoffs escritos na ordem dos jogadores. Onde estudar: Tadelis, capítulo 7, e a Lecture 03.
+
+Terceiro conceito: informação perfeita e imperfeita. Na informação perfeita, todo jogador conhece toda a história do jogo quando decide. Na informação imperfeita, alguém decide sem saber em que nó está. Na árvore, uma linha tracejada liga esses nós, e esse grupo de nós se chama conjunto de informação. O jogo de Sabino tem informação perfeita. A versão às cegas do jogo com dois delatores, que veremos adiante, tem informação imperfeita.
+
+Quarto conceito: estratégia. Uma estratégia é um plano completo. Ela diz o que o jogador faria em cada nó em que pode agir, inclusive nos nós que não serão alcançados. Por isso o equilíbrio do jogo 1 de Sabino se escreve como o par Não propõe, Aceita, e não apenas Não propõe. O CADE nunca chega a decidir, porque não há proposta, mas sua estratégia precisa dizer o que ele faria se houvesse.
+
+Quinto conceito: equilíbrio de Nash. Um perfil de estratégias é equilíbrio de Nash quando a estratégia de cada jogador é a melhor resposta às estratégias dos outros. O limite do equilíbrio de Nash é que ele ignora a ordem das jogadas.
+
+Sexto conceito: ameaça não crível. É uma ação anunciada que o jogador não escolheria se o nó fosse de fato alcançado. No jogo 2 de Sabino, o par Não propõe, Rejeita é equilíbrio de Nash: se o CADE vai rejeitar, a Requerente não tem por que propor; e se ninguém propõe, rejeitar não custa nada ao CADE. Mas a ameaça de rejeitar não é crível. Se a proposta chegasse, o CADE ganharia 80 aceitando contra 41 vírgula 5 rejeitando.
+
+Sétimo conceito: indução reversa e equilíbrio perfeito em subjogos. A indução reversa resolve o jogo de trás para a frente. Nos últimos nós, escolhe-se a melhor ação de quem decide ali. Substitui-se o nó pelo payoff dessa ação. Sobe-se um nível e repete-se. Um subjogo é um nó com tudo o que vem depois dele, sem cortar conjuntos de informação. Um perfil é equilíbrio perfeito em subjogos quando é equilíbrio de Nash em cada subjogo. É a definição da Lecture 04, slide 17. Em jogos finitos de informação perfeita, os equilíbrios perfeitos em subjogos são exatamente as soluções por indução reversa, como diz a Lecture 03, slide 35. É esse refinamento que elimina a ameaça não crível.
+
+Oitavo conceito: valor esperado e risco de detecção. Sabino não desenha a natureza na árvore. Ele coloca o risco diretamente no payoff, como valor esperado. É o que a Lecture 04 chama de substituir a natureza por payoffs esperados. A fórmula geral é: o payoff esperado é igual a p vezes o payoff se a empresa for detectada, mais um menos p vezes o payoff se não for detectada. Isso supõe empresas neutras ao risco, como no modelo de crime de Becker, de 1968. Uma empresa neutra ao risco compara apenas valores esperados.
+
+Nono conceito: de onde vem a ideia. Leslie, em 2006, adapta o dilema dos prisioneiros à leniência e lista custos de confessar que o dilema clássico ignora: a perda dos lucros do cartel, a reparação civil, processos em outros países e a reputação. É desse argumento que sai a variável RC em Sabino. Um cuidado: o guia inclui exposição penal nessa lista, seguindo Sabino, mas a revisão dos artigos mostra que Leslie fala de responsabilidade pela legislação de valores mobiliários, não de exposição penal. Se a banca perguntar, vale citar Leslie com precisão.
+
+Parte 3. Montando o jogo de Sabino, passo a passo.
+
+O resultado em uma frase: com a regra atual, a Requerente não propõe leniência, porque menos 13 é melhor que menos 20. Com imunidade à reparação civil, ela propõe e o CADE aceita, porque zero é melhor que menos 13.
+
+Passos 1 e 2: jogadores, ações, ordem e variáveis. São dois jogadores. A Requerente é uma empresa de um cartel clássico do setor de alimentos, com outros quatro membros idênticos. O outro jogador é o CADE. A Requerente propõe ou não; o CADE vê e aceita ou rejeita. A base legal: a multa é pelo menos igual à vantagem, pelo artigo 37, inciso primeiro; dois RC para quem é condenado sem acordo, pelo artigo 47, parágrafo primeiro; RC simples para o signatário, pelo artigo 47, parágrafos segundo e terceiro; e a sanção A, pelo artigo 38. As sanções penais ficam fora porque atingem pessoas físicas, não a empresa.
+
+Passos 3 a 5: os payoffs. Sem acordo, o payoff da Requerente, que o artigo chama de X, é: p vezes, entre parênteses, L menos A menos M menos dois RC menos C, mais um menos p vezes L. Com os números: zero vírgula cinco vezes menos 46, mais zero vírgula cinco vezes 20. Dá menos 23 mais 10, ou seja, menos 13.
+
+Sem acordo, o payoff do CADE, que o artigo chama de Y, é: p vezes, entre parênteses, A mais M índice i mais M menos I, mais um menos p vezes menos L. Com os números: zero vírgula cinco vezes 103, mais zero vírgula cinco vezes menos 20. Dá 51 vírgula 5 menos 10, isto é, 41 vírgula 5.
+
+Com o acordo aceito, a Requerente paga só o dano simples: menos RC, igual a menos 20, no jogo 1. No jogo 2, com imunidade civil, recebe zero. O CADE recebe as multas dos outros membros, 80.
+
+Passo 6: a árvore. A Requerente está na raiz. Se não propõe, o jogo termina com payoffs menos 13 para ela e 41 vírgula 5 para o CADE. Se propõe, o CADE decide. Se aceita, os payoffs são menos 20 e 80 no jogo 1, ou zero e 80 no jogo 2. Se rejeita, voltam a ser menos 13 e 41 vírgula 5.
+
+Passos 7 e 8: a resolução. No jogo 1, o CADE aceita, porque 80 é maior que 41 vírgula 5. A Requerente compara menos 20 com menos 13 e não propõe. O equilíbrio perfeito em subjogos é Não propõe, Aceita, com payoffs menos 13 e 41 vírgula 5. No jogo 2, o CADE aceita, e a Requerente compara zero com menos 13 e propõe. O equilíbrio perfeito em subjogos é Propõe, Aceita, com payoffs zero e 80. O par Não propõe, Rejeita também é Nash no jogo 2, mas a indução reversa o elimina.
+
+O guia ainda observa que o jogo 1 também tem dois equilíbrios de Nash: Não propõe, Aceita, e Não propõe, Rejeita. Só o primeiro é perfeito em subjogos. E há uma leitura por dominância: para o CADE, aceitar domina fracamente rejeitar. Para a Requerente, não propor domina fracamente no jogo 1, e propor domina fracamente no jogo 2. Eliminando as estratégias fracamente dominadas, sobra exatamente o equilíbrio perfeito em subjogos de cada jogo.
+
+Passo 9: por que os dois jogos têm resultados opostos. Aqui entra a generalização do grupo. Com teta como a parte da reparação paga pela delatora e K como o custo total da condenação, propor compensa quando menos teta vezes RC é maior ou igual a X. Isso equivale a dizer que p é maior ou igual a p barra, onde p barra é L mais teta vezes RC, sobre K. No jogo 1, teta é 1, e p barra é 40 sobre 66, aproximadamente zero vírgula 61. No jogo 2, teta é zero, e p barra é 20 sobre 66, aproximadamente zero vírgula 30. Como o p do artigo, zero vírgula cinco, fica entre os dois limiares, a imunidade civil muda a decisão. Ou seja: a conclusão de Sabino vem da calibração, não da estrutura do jogo.
+
+Passo 10: os pontos frágeis. São quatro. Um: p é arbitrário, e o resultado depende de p estar entre zero vírgula 30 e zero vírgula 61. Dois: o lucro L entra no payoff de quem cala, mas não no de quem delata. Três: só uma empresa decide; os outros membros do cartel são passivos. É essa lacuna que a segunda parte do guia preenche. Quatro: o CADE como jogador tem um payoff que soma multas arrecadadas e perda social, que são grandezas de natureza diferente.
+
+Parte 4. Do jogo de Sabino ao jogo com dois delatores.
+
+No CADE, a leniência vai só para a primeira empresa, e quem chega depois ainda pode assinar um TCC com desconto. A proposta acrescenta uma segunda empresa e pergunta: quanto vale chegar em segundo?
+
+As regras do CADE que entram no modelo são três. A leniência, do artigo 86 da Lei 12.529, vai só para a primeira a se apresentar, pelo sistema de senha. Ela extingue a punição administrativa se o CADE não conhecia a infração, e a reduz de um terço a dois terços se já conhecia. O TCC vale para quem chega depois da leniência e dá desconto na multa. Pela política de TCC do CADE, de 2013, o desconto vai de 30 a 50 por cento para o primeiro compromissário, de 25 a 40 por cento para o segundo e até 25 por cento para os seguintes. Por fim, o dano simples: pela Lei 14.470 de 2022, que alterou o artigo 47, os signatários de leniência e de TCC respondem só pelo dano que causaram, sem o dobro e sem solidariedade. No modelo, a segunda delatora é o primeiro compromissário de TCC, com desconto s entre 30 e 50 por cento.
+
+As hipóteses do modelo são seis. Primeira: duas empresas simétricas, E1 e E2, com os mesmos L, A, M, RC e C de Sabino. Segunda: o CADE aceita leniência e TCC. Em Sabino, aceitar já era sua melhor resposta; aqui ele deixa de ser jogador estratégico. Terceira: a delação revela o cartel; depois de uma delação, a outra empresa é condenada com certeza. Quarta: empate por sorteio; se as duas propõem ao mesmo tempo, cada uma é a primeira com chance de um meio. É a mesma lógica da multa esperada p dois vezes F sobre dois em Blatter, Emons e Sticher. Quinta: teta generaliza os dois jogos de Sabino; teta igual a 1 é a regra atual, teta igual a zero é a imunidade civil. Sexta, e nova na versão 2.0: quem confessa, por leniência ou TCC, abre mão do lucro L do ano; quem é condenado sem confessar já o realizou. É uma hipótese herdada de Sabino, e voltaremos a ela.
+
+Agora, os quatro payoffs. Cada empresa termina em uma de quatro situações.
+
+Ninguém delata. O payoff é S, igual a L menos p vezes K. É o X de Sabino, reescrito. Com os números, menos 13.
+
+Primeira, com leniência. O payoff é F, igual a menos teta vezes RC. A delatora paga só o dano simples, ou nada com imunidade. Com teta igual a 1, menos 20; com teta igual a zero, zero.
+
+Segunda, com TCC. O payoff é T, igual a menos, entre parênteses, um menos s, vezes M, menos RC. É a multa com desconto mais o dano simples. Com s igual a 40 por cento, menos 12 menos 20, isto é, menos 32.
+
+Fica de fora. O payoff é O, igual a L menos K. A empresa é condenada com certeza depois da delação da outra. Com os números, 20 menos 66, menos 46.
+
+Antes de resolver, o guia antecipa as ferramentas que a segunda parte usa. Jogo simultâneo e forma normal: quando as empresas decidem sem ver a outra, o jogo se escreve como matriz. Conjunto de informação: na árvore, os nós que a empresa não distingue ficam ligados por linha tracejada. Melhor resposta e estratégia dominante. Dilema dos prisioneiros: cada um tem estratégia dominante, mas o resultado conjunto é pior para ambos. Índice de confiança sigma estrela, que sai da condição de indiferença, a mesma lógica das estratégias mistas da Lecture 03 e do capítulo 6 de Tadelis. E dominância de risco: entre dois equilíbrios, vence o que resiste melhor à dúvida sobre o que o outro vai fazer. É o critério de Harsanyi e Selten, de 1988, e é o canal de risco estratégico de Spagnolo. A versão 2.0 avisa que essas ferramentas só entram a partir do passo 6. Os passos 1 a 5 usam as mesmas ferramentas da primeira parte: árvore e indução reversa.
+
+Parte 5. O jogo com dois delatores, em duas versões.
+
+São duas versões do mesmo jogo: mesmas empresas, mesmas ações, mesmos payoffs. Muda só o que cada empresa sabe ao decidir.
+
+Na versão A, de ordem fixa, E1 joga primeiro e E2 vê a escolha. A informação é perfeita, a representação é a árvore e a solução é a indução reversa, que leva ao equilíbrio perfeito em subjogos. Na versão B, às cegas, as duas decidem ao mesmo tempo. A informação é imperfeita, a representação é a matriz, e a solução são as melhores respostas, que levam aos equilíbrios de Nash; o índice sigma estrela escolhe entre eles.
+
+A versão A é a ponte com Sabino, porque usa a mesma ferramenta, e serve de referência: mostra que, com ordem visível, o desconto s não decide se há delação. A versão B é a realista: a empresa não sabe se a outra já foi ao CADE, e é aí que s passa a importar. É a mesma ideia de comparar Stackelberg, que é sequencial, com Cournot, que é simultâneo. E E1 é só o rótulo de quem move primeiro; as empresas são simétricas.
+
+Passo 1: a árvore com ordem fixa. E1 decide na raiz se propõe. Se E1 propõe, E2 escolhe entre fazer TCC, o que dá F para E1 e T para E2, ou ficar de fora, o que dá F para E1 e O para E2. Se E1 cala, E2 decide se propõe. Se E2 propõe, E1 ainda pode fazer TCC, o que dá T para E1 e F para E2, ou ficar de fora, o que dá O para E1 e F para E2. Se E2 também cala, ninguém delata, e cada uma recebe S.
+
+Passo 2: os últimos nós. Quem chega depois faz TCC? Há dois nós assim: E2 depois que E1 propôs, e E1 depois que calou e E2 propôs. Nos dois, quem decide compara só os próprios payoffs: T, menos 32, contra O, menos 46. Escolhe o TCC. Em geral, T é maior ou igual a O quando L é menor ou igual a A mais C mais RC mais s vezes M. Com os números, 20 é menor ou igual a 34, e a condição vale. Leia a intuição: o TCC poupa a sanção, o litígio, a parte descontada da multa e um dos dois RC, já que o signatário ainda paga o dano simples. Ficar de fora só compensaria se o lucro guardado superasse tudo isso. A árvore reduzida fica assim: F e T se E1 propõe; T e F se E1 cala e E2 propõe; S e S se ninguém propõe.
+
+Passo 3: E2, quando E1 calou, propõe? Se E2 propõe, vira a primeira, e E1 fará TCC; E2 recebe F. Se não propõe, ninguém delata, e E2 recebe S. Ela propõe se F for maior ou igual a S, isto é, se menos teta RC for maior ou igual a L menos p K. Isso equivale a p maior ou igual a p barra, igual a L mais teta RC, sobre K.
+
+A versão 2.0 explica o que é p barra com uma imagem: é a nota de corte. p é um dado do mundo, a capacidade do CADE de detectar sozinho. p barra é calculado a partir dos payoffs e é o p que deixa a empresa indiferente entre calar e delatar primeiro. Com teta igual a 1, F vale menos 20 e S vale 20 menos 66 p. Veja quatro valores. Com p igual a zero vírgula 3, S vale zero vírgula 2, contra F de menos 20: compensa o silêncio. Com p igual a zero vírgula 5, S vale menos 13, contra menos 20: ainda compensa o silêncio. Com p igual a zero vírgula 61, S vale menos 20, igual a F: a empresa fica indiferente, e esse é o p barra. Com p igual a zero vírgula 8, S vale menos 32 vírgula 8, contra menos 20: compensa delatar. Com imunidade, teta igual a zero, F vale zero e p barra cai para 20 sobre 66, cerca de zero vírgula 30. A regra geral: tudo o que torna a delação mais atraente baixa a nota de corte. O guia usa p igual a zero vírgula 8 só como exemplo do outro lado do limiar. Como p igual a zero vírgula 5 é um chute de Sabino, o modelo precisa dizer o que acontece para qualquer p.
+
+Passo 4: na raiz, E1 propõe? Há dois casos. Se p é menor que p barra, por exemplo zero vírgula 5: se E1 calar, E2 também cala, e E1 recebe S, menos 13. Propondo, recebe F, menos 20. E1 não propõe. Se p é maior ou igual a p barra, por exemplo zero vírgula 8: se E1 calar, E2 propõe, e E1 termina em segundo, com T igual a menos 32. Propondo, recebe F, menos 20. E1 propõe. Com p alto, o silêncio nem está disponível: a escolha real é entre ser a primeira ou a segunda. E a diferença F menos T é igual a um menos s, vezes M, mais um menos teta, vezes RC, que é sempre positiva. Com os números, menos 20 menos menos 32 dá 12.
+
+Passo 5: o equilíbrio perfeito em subjogos, com estratégias completas. A versão 2.0 fixa a ordem dos nós. A estratégia de E1 diz o que ela faz na raiz e no nó do TCC. A estratégia de E2 diz o que ela faz no nó do TCC, se E1 propôs, e no nó depois de E1 calar.
+
+Caso p menor que p barra: E1 joga Não propõe na raiz e TCC no seu nó do TCC. E2 joga TCC no seu nó do TCC e Não propõe depois de E1 calar. O caminho é ninguém delata, com payoffs S e S, isto é, menos 13 e menos 13.
+
+Caso p maior ou igual a p barra: E1 joga Propõe e TCC. E2 joga TCC e Propõe. O caminho é E1 propõe e E2 faz TCC, com payoffs F e T, isto é, menos 20 e menos 32.
+
+O detalhe importante: no caso de p alto, o nó de E2 depois de E1 calar nunca é alcançado. Mas é a ação de E2 ali, Propõe, que faz E1 propor. É a ameaça: se você calar, eu delato e você vira a segunda. É a mesma lógica do par Não propõe, Aceita de Sabino: o que acontece fora do caminho sustenta o que acontece no caminho.
+
+A lição da versão A: com ordem visível, s aparece só em T, e T só decide quem fica em segundo. Se há delação depende apenas de p contra p barra. E p barra não contém s.
+
+Passo 6: tirar a observação, o jogo simultâneo. Na prática a empresa não sabe se a outra já procurou o CADE. As duas decidem ao mesmo tempo. Se ambas propõem, cada uma é a primeira com chance de um meio e ganha, em valor esperado, B igual a F mais T, sobre dois. Se só uma propõe, a outra faz TCC. A matriz tem quatro células. Se as duas não propõem, S e S. Se E1 não propõe e E2 propõe, T e F. Se E1 propõe e E2 não, F e T. Se as duas propõem, B e B. Na árvore, uma linha tracejada liga os dois nós de E2, porque ela não distingue se E1 propôs ou não. Quando as duas propõem, a natureza sorteia quem chega primeiro, e esse sorteio fica condensado em B.
+
+Passo 7: melhores respostas e equilíbrios. Primeiro, se a outra propõe: propor dá B, calar dá T. Como B menos T é igual a F menos T, sobre dois, que é positivo, propor é a melhor resposta. Logo, as duas proporem é sempre equilíbrio. Segundo, se a outra cala: propor dá F, calar dá S. A empresa propõe só se p for maior ou igual a p barra. Resultado: com p abaixo de p barra, há dois equilíbrios, o silêncio, com S e S, e a corrida, com B e B. Com p acima de p barra, propor é dominante. E, se ainda B for menor que S, as duas ficam pior do que no silêncio: aí, e só aí, o jogo é um dilema dos prisioneiros. Com teta igual a zero, B vale menos 16 e S vale menos 13, e o jogo vira dilema.
+
+Parte 6. O índice de confiança e a estática comparativa.
+
+Passo 8: o índice de confiança sigma estrela. Com p abaixo de p barra, há dois equilíbrios, e a pergunta é qual deles prevalece. Seja sigma a probabilidade de a outra propor. Propor vale a pena quando um menos sigma vezes F menos S, mais sigma vezes B menos T, é maior ou igual a zero. Igualando a zero, sai sigma estrela, igual a S menos F, dividido por S menos F mais metade de F menos T. Em termos das variáveis: no numerador, L menos p K mais teta RC; no denominador, o mesmo termo mais metade de, entre colchetes, um menos s vezes M mais um menos teta vezes RC.
+
+A conferência com teta igual a 1 e s igual a 40 por cento: S menos F é 7, e metade de F menos T é 6. Logo sigma estrela é 7 sobre 13, cerca de zero vírgula 54. Quem acha que a outra delata com 60 por cento de chance delata; quem acha 40 por cento cala. Quanto menor sigma estrela, menos desconfiança basta para a corrida começar.
+
+Repare na lógica, que é a das estratégias mistas: o índice sai da condição de indiferença. E repare no meio: na corrida, a empresa só é a primeira metade das vezes, por isso o ganho relevante é B menos T, e não F menos T.
+
+Passo 9: qual equilíbrio é mais provável? Pela dominância de risco, a corrida prevalece quando sigma estrela é menor que meio, isto é, quando metade de F menos T supera S menos F. Com os valores do artigo, 6 é menor que 7: o silêncio é levemente dominante em risco na regra atual. É uma conclusão de magnitude, não uma regra geral.
+
+Passo 10: estática comparativa. Escreva sigma estrela como N sobre N mais E, com N igual a S menos F, que é o quanto a empresa perde se delata e a outra cala, e E igual a metade de F menos T, que é o quanto ela ganha delatando se a outra também delata. Sigma estrela sobe com N e cai com E. Agora, variável por variável.
+
+Se p sobe, N cai, porque S perde K. Sigma estrela cai: mais corrida, porque o silêncio fica arriscado.
+
+Se M sobe, N cai em p, e E sobe em um menos s sobre dois. Sigma estrela cai: mais corrida, porque a condenação fica cara.
+
+Se A ou C sobem, N cai em p. Sigma estrela cai, pela mesma razão.
+
+Se L sobe, N sobe em 1. Sigma estrela sobe: menos corrida, porque o cartel vale mais.
+
+Se s sobe, E cai em M sobre dois. Sigma estrela sobe: menos corrida, porque o segundo lugar fica confortável.
+
+Se teta sobe, N sobe em RC e E cai em RC sobre dois. Sigma estrela sobe: menos corrida, porque o prêmio da primeira encolhe.
+
+E RC, com teta igual a 1: N muda em um menos dois p, e E não muda. Então sigma estrela sobe com RC se p for menor que meio, e cai se p for maior que meio. O efeito é ambíguo, e a razão é simples: a delatora paga RC com certeza, enquanto quem cala paga dois RC só com chance p.
+
+Passo 11: as previsões do modelo. P1: descontos maiores no TCC tornam a corrida para delatar menos provável, porque sigma estrela sobe. A versão anterior dizia que descontos maiores atrasam os pedidos de leniência. A versão 2.0 corrigiu: o modelo é estático, e atrasar é uma afirmação sobre o tempo, que fica como extensão dinâmica. P2: o dano em dobro da Lei 14.470 só acelera a delação onde a detecção supera meio; com imunidade civil, teta igual a zero, acelera sempre. P2 depende da hipótese de sorteio quando as duas propõem. O trabalho é teórico: P1 e P2 são previsões, não testes.
+
+Parte 7. A hipótese do lucro, a principal novidade da versão 2.0.
+
+S e O incluem L; F e T não incluem. A regra é coerente: quem confessa perde L, quem é condenado sem confessar fica com ele. Mas é uma hipótese forte e sem base legal direta, porque o artigo 37 já faz a multa, maior ou igual a L, devolver a vantagem obtida.
+
+O guia testa uma alternativa: L só existe se o cartel continuar. Nesse caso, S passa a ser um menos p vezes L, menos p K, e O passa a ser menos K. Três coisas acontecem. Primeiro, os sinais da estática comparativa não mudam; só a linha do L muda de intensidade. Segundo, a condição do TCC passa a valer sempre, porque T contra menos K só exige que s M mais RC mais A mais C seja positivo. Terceiro, os limiares viram L mais teta RC, sobre K mais L: 40 sobre 86, cerca de zero vírgula 47, na regra atual, e 20 sobre 86, cerca de zero vírgula 23, com imunidade. Com p igual a zero vírgula 5, a empresa já delataria na regra atual.
+
+Por isso o grupo manteve a hipótese de Sabino, para comparar com o artigo, e a escreveu no slide 4 e nos limites. A resposta curta, se perguntarem: é a hipótese de Sabino, que mantivemos para comparar; os sinais não dependem dela, só os valores dos limiares.
+
+Uma observação da revisão dos artigos, para você estar preparado. Há ainda uma terceira contabilidade possível: colocar L em todos os ramos, inclusive em F e T. Aí L se cancela em F menos T, mas não em S menos F, que vira teta RC menos p K. O limiar cai para teta RC sobre K, e, com os números do artigo, S menos F vale menos 13: propor passa a ser dominante já na regra atual, e o resultado de sigma estrela igual a zero vírgula 54 deixa de valer. Ou seja, os valores numéricos dos limiares dependem muito de como se conta o lucro. Os sinais são o que o modelo entrega com segurança.
+
+Parte 8. Como cada artigo do referencial entra no modelo.
+
+Sabino, Lara e Sarto, 2024, dão a planta: as variáveis tiradas da Lei 12.529, os payoffs e a árvore resolvida por indução reversa. Mas no jogo deles só uma empresa decide, p é fixo e não há estática comparativa. É o único modelo do referencial feito para a leniência do CADE.
+
+Motta e Polo, na versão de 1999 que está na pasta e publicada em 2003, mostram que a delação é um jogo entre os próprios cartelistas. Num jogo repetido, revelar é sempre equilíbrio do subjogo de investigação, e o silêncio também pode ser, sustentado pelas rendas futuras do cartel; entre os dois, eles escolhem o silêncio por ser Pareto superior. Também mostram que restringir o desconto à primeira empresa, que o obtém com chance um sobre n quando todas revelam, reduz o efeito pró-colusão. O sorteio de um meio do grupo é essa regra com n igual a 2. Duas diferenças: em Motta e Polo a segunda paga a multa cheia, enquanto o TCC lhe dá desconto; e, num jogo de um período, as rendas futuras desaparecem. Por isso o modelo do grupo fala da corrida depois do cartel formado, não da decisão de formá-lo.
+
+Blatter, Emons e Sticher, na versão de 2017 aceita na Review of Industrial Organization, já tinham duas delatoras, provas cumulativas e assimétricas e um sorteio no empate: se as duas delatam, a multa esperada de cada uma é p dois vezes F sobre dois. A multa não é dividida; é uma média sobre o sorteio. O B do grupo, F mais T sobre dois, é a mesma média, agora entre ser a primeira e ser a segunda com desconto. Mas, com condenação certa depois de uma delação, a assimetria de provas desaparece: o jogo do grupo é o caso de prova perfeita do qual o artigo se afasta. E Blatter et al., como Motta e Polo, escolhem o silêncio por dominância de Pareto, enquanto o grupo usa dominância de risco. Vale saber dizer por quê: é o canal de risco estratégico de Spagnolo.
+
+Leslie, 2006, explica por que delatar não é automático. Com os custos de confessar, sua Tabela 3 ordena as preferências assim: silêncio mútuo é o melhor, confessar sozinho é o segundo, confissão mútua é o terceiro, e calar enquanto o outro confessa é o pior. Essa é a ordem da caça ao cervo, um jogo de coordenação com dois equilíbrios, e Leslie escreve que a desconfiança não pode criar um verdadeiro dilema dos prisioneiros. O jogo do grupo, com dois equilíbrios abaixo de p barra, sigma estrela e dominância de risco, é a formalização dessa tabela. Por isso não se deve chamar o jogo de dilema dos prisioneiros quando há dois equilíbrios.
+
+Marvão e Spagnolo, 2016, fazem o balanço da literatura. Dizem que o medo de ser traído, o risco estratégico, é o que move a leniência, e esse medo é o que o grupo mede com sigma estrela. Eles defendem concentrar o prêmio na primeira, mas admitem reduções limitadas para as seguintes, que é a justificativa usual do TCC. Cuidado: o survey não diz que um segundo lugar generoso freia a corrida. Esse é um resultado do modelo do grupo.
+
+Nunes, 2016, compara a leniência no CADE com a da CGU e conclui que vale mais sair do cartel e fazer a leniência no CADE, porque só ela também protege na esfera penal. Isso justifica o foco do modelo no CADE e a decisão por valor esperado. Como teoria, porém, Nunes tira uma conclusão geral de um exemplo bayesiano com números arbitrários, e o grupo evita exatamente isso ao resolver o jogo com variáveis.
+
+A lacuna que o trabalho preenche: nenhum modelo trata a corrida entre duas empresas com os instrumentos brasileiros, isto é, leniência só para a primeira, TCC com desconto para a segunda e dano em dobro da Lei 14.470.
+
+Parte 9. Conclusões e perguntas prováveis.
+
+A tese: delatar é uma corrida movida pelo medo de chegar em segundo. Quanto mais o CADE concentra o prêmio na primeira empresa e menos confortável torna o segundo lugar, menor a desconfiança necessária para a corrida começar.
+
+A resposta à pergunta tem três partes. Com ordem visível, só o limiar p barra decide, como em Sabino; o TCC muda quanto a segunda paga, não se há delação. Às cegas, delatarem juntas é sempre equilíbrio, e abaixo do limiar o silêncio também; um TCC generoso eleva sigma estrela e freia a corrida. E o dano em dobro, sem imunidade, só acelera a delação se p for maior que meio; com imunidade e os parâmetros de Sabino, o jogo vira um dilema dos prisioneiros.
+
+O recado ao CADE: concentrar o prêmio na primeira e não tornar o segundo lugar confortável demais. O TCC ainda traz provas e economiza processo; a conclusão é calibrar o desconto, não acabar com ele.
+
+Os limites do modelo: é de um período só, sem conluio repetido nem efeito pró-colusivo antes do cartel; supõe condenação certa depois da delação, sem provas parciais; resolve o empate por sorteio; o CADE aceita por hipótese e não escolhe s; e mantém a hipótese de Sabino sobre o lucro do ano, que muda os limiares, não os sinais.
+
+Para terminar, as perguntas que a banca provavelmente fará, com respostas curtas.
+
+Por que partir de Sabino? Porque é o único modelo do referencial feito para a leniência do CADE, com variáveis da lei. O grupo usa a mesma estrutura e acrescenta só o que falta: a segunda empresa.
+
+Qual a diferença entre leniência e TCC? A leniência vai só para a primeira e extingue a punição administrativa. O TCC vale para quem chega depois e dá desconto na multa.
+
+Onde está a natureza? Embutida nos payoffs como valor esperado: a detecção p em X, Y e S, e o sorteio de um meio em B.
+
+Por que quem delata perde L e quem é condenado não? É a hipótese de Sabino, mantida para comparar. Os sinais não dependem dela; só os limiares.
+
+Por que resolver duas versões? A ordem visível é a ponte com Sabino e mostra que, nela, s não importa. A versão às cegas é a realista e é onde s passa a importar. O contraste é o resultado.
+
+Por que o CADE não é jogador? Porque em Sabino aceitar já era a melhor resposta: 80 contra 41 vírgula 5. Fazer o CADE escolher s é uma extensão.
+
+Por que delatarem juntas é sempre equilíbrio? Porque, se a outra delata, calar deixa a empresa em segundo, com T, e propor lhe dá meio de chance de ser a primeira: B menos T é metade de F menos T, que é positivo.
+
+Por que um TCC generoso freia a corrida? Porque melhora o segundo lugar, o que eleva sigma estrela: é preciso mais desconfiança para alguém correr.
+
+Então o CADE deveria acabar com o TCC? Não necessariamente. O TCC traz provas e economiza processo, e o modelo não mede esse ganho.
+
+Por que o dano em dobro pode não ajudar? Sem imunidade, a delatora paga RC com certeza e quem cala paga dois RC só com chance p. Se p for menor que meio, aumentar RC pesa mais sobre quem delata.
+
+Como P1 e P2 poderiam ser testadas? Está fora do escopo, porque o trabalho é teórico. Em princípio, P1 comparando o tempo até a leniência antes e depois das faixas de TCC de 2013, e P2 comparando setores de detecção alta e baixa depois da Lei 14.470.
+
+E o tempo? É um limite assumido. Numa versão dinâmica, a carona viraria a decisão de quando delatar.
+
+Fim do roteiro.
