@@ -30,8 +30,9 @@ When the slides arrive, run `/notes NN --reconcile`.
 | 6 | Nov 10 | [[L06/L06-00-map\|Repeated games II: collusion, relational contracts]] | estimated | [The Cartel Patience Dial](L06/companions/companion-collusion-threshold.html) · [The No-Shirking Wage](L06/companions/companion-efficiency-wage.html) |
 | 7 | Nov 17 | [[L07/L07-00-map\|Bayesian games, adverse selection, auctions]] | estimated | [The Bid Shading Desk](L07/companions/companion-auction-bidding.html) · [The Lemons Ladder](L07/companions/companion-lemons.html) |
 | 8 | Nov 24 | [[L08/L08-00-map\|Signaling and PBE]] | estimated | [The Education Signal](L08/companions/companion-spence-signaling.html) · [The MBA Game](L08/companions/companion-mba-game.html) |
+| 9 | Dec 1 | [[L09/L09-00-map\|Mechanism design and screening]] | taught (slides `Aula/Lecture09.pdf`; notes built 2026-12-02) | [The Screening Menu](L09/companions/companion-screening-menu.html) · [The Pivotal Tax](L09/companions/companion-pivot-mechanism.html) |
 
-**PDFs** ([L01](L01/L01-notes.pdf) [L02](L02/L02-notes.pdf) [L03](L03/L03-notes.pdf) [L04](L04/L04-notes.pdf) [L05](L05/L05-notes.pdf) [L06](L06/L06-notes.pdf) [L07](L07/L07-notes.pdf) [L08](L08/L08-notes.pdf)). Each unit compiles to `Notas/LNN/LNN-notes.pdf` (`python -I ~/.claude/commands/templates/notes_pdf.py Notas/LNN`; rerun after any note edit). **Narrations** (TTS): `Leituras/lecture-NN-notes-narrated.txt`.
+**PDFs** ([L01](L01/L01-notes.pdf) [L02](L02/L02-notes.pdf) [L03](L03/L03-notes.pdf) [L04](L04/L04-notes.pdf) [L05](L05/L05-notes.pdf) [L06](L06/L06-notes.pdf) [L07](L07/L07-notes.pdf) [L08](L08/L08-notes.pdf) [L09](L09/L09-notes.pdf)). Each unit compiles to `Notas/LNN/LNN-notes.pdf` (`python -I ~/.claude/commands/templates/notes_pdf.py Notas/LNN`; rerun after any note edit). **Narrations** (TTS): `Leituras/lecture-NN-notes-narrated.txt`.
 
 **Cross-lecture guide:** [How to write strategies](strategies-guide/how-to-write-strategies.pdf) (complete contingent plans in trees, repeated, Bayesian and signaling games; templates, mistakes, self-check). NotebookLM audio prompt: `NotebookLM/audio/strategies-guide-audio.md`.
 

@@ -60,7 +60,7 @@ def revelation():
     for a in (a1, a2):
         a.set_axis_off(); a.set_xlim(0, 10); a.set_ylim(0, 6)
     # left: Fig. 14.1
-    T, A, Y = (1.2, 1.4), (5, 1.4), (8.8, 4.6)
+    T, A, Y = (1.2, 1.4), (5.6, 1.4), (8.8, 4.6)
     box(a1, T, 1.9, 0.9, r"types $\theta\in\Theta$", C["ref"])
     box(a1, A, 2.2, 0.9, r"actions $(a_1,\ldots,a_n)$", C["main"])
     box(a1, Y, 1.9, 0.9, r"outcomes $Y$", C["good"])
@@ -69,7 +69,7 @@ def revelation():
     arrow(a1, (A[0] + 0.6, A[1] + 0.45), (Y[0] - 0.2, Y[1] - 0.45), C["good"], r"$g(a)$", (14, -6))
     a1.text(5, 5.6, r"$\Gamma$ implements $f$:  $g(s^*(\theta))=f(\theta)$ for all $\theta$",
             ha="center", fontsize=10.5, color=C["ink"])
-    a1.set_title("A mechanism implementing $f$ (Tadelis Fig. 14.1, p. 292)")
+    a1.set_title("Implementing $f$ (Tadelis Fig. 14.1, p. 292)")
     # right: the program argument
     y1, y2 = 4.3, 1.5
     a2.text(0.1, 5.5, r"Indirect $\Gamma$: each player runs her own program", fontsize=10, color=C["main"])
@@ -91,7 +91,7 @@ def revelation():
     arrow(a2, (7.25, y2 - 0.1), (8.0, y2 - 0.1), C["ink"])
     a2.text(5, 0.15, r"lying to the program cannot help: $s_i^*$ was already a best reply $\Rightarrow$ truth is a BNE",
             ha="center", fontsize=9.5, color=C["warn"])
-    a2.set_title("The revelation principle: import the programs (Tadelis p. 294)")
+    a2.set_title("Revelation principle: import the programs (p. 294)")
     save(fig, "L09-revelation-principle")
     # worked check used in note 05: first-price auction wrapped as a direct mechanism
     grid = np.linspace(0, 1, 2001)
@@ -135,12 +135,12 @@ def screening_menu():
     ax.plot([1, 2], [1, 4], "o", mfc="none", mec=C["ref"], ms=8, label="complete-information offers")
     ax.plot([m["qL"]], [m["pL"]], "o", color=C["warn"], ms=9)
     ax.plot([m["qH"]], [m["pH"]], "o", color=C["good"], ms=9)
-    ax.annotate(r"$(q_L^*,p_L^*)=(\frac23,\frac23)$", (m["qL"], m["pL"]), (8, -16), textcoords="offset points", color=C["warn"])
+    ax.annotate(r"$(q_L^*,p_L^*)=(\frac{2}{3},\frac{2}{3})$", (m["qL"], m["pL"]), (-70, 12), textcoords="offset points", color=C["warn"])
     ax.annotate(r"$(q_H^*,p_H^*)=(2,\frac{10}{3})$", (m["qH"], m["pH"]), (10, -14), textcoords="offset points", color=C["good"])
     ax.annotate("", (2, 4), (2, m["pH"]), arrowprops=dict(arrowstyle="<->", color=C["hi"], lw=1.4))
-    ax.text(2.06, 3.62, r"rent $(\theta_H-\theta_L)q_L^*=\frac23$", color=C["hi"], fontsize=9.5)
-    ax.annotate("", (m["qL"], 0.25), (1, 0.25), arrowprops=dict(arrowstyle="-|>", color=C["warn"], lw=1.4))
-    ax.text(0.62, 0.32, r"$q_L$ cut from 1 to $\frac23$", color=C["warn"], fontsize=9)
+    ax.text(2.06, 3.62, r"rent $(\theta_H-\theta_L)q_L^*=\frac{2}{3}$", color=C["hi"], fontsize=9.5)
+    ax.annotate("", (m["qL"], 0.3), (1, 0.3), arrowprops=dict(arrowstyle="-|>", color=C["warn"], lw=1.4))
+    ax.text(0.68, 0.06, r"$q_L$ cut from 1 to $\frac{2}{3}$", color=C["warn"], fontsize=9)
     ax.set(xlim=(0, 3), ylim=(0, 6), xlabel="quantity $q$", ylabel="total price $p$",
            title=r"Optimal menu with private information ($\alpha_H=1/4$, illustrative)")
     ax.legend(loc="upper left", fontsize=8.8)
@@ -164,8 +164,8 @@ def distortion():
     a1.plot(a, np.full_like(a, 2.0), color=C["good"], label=r"$q_H^*=2$ (no distortion at the top)")
     a1.plot(a, np.ones_like(a), color=C["ref"], ls=":", label=r"efficient $q_L=1$")
     a1.plot(a, qL, color=C["warn"], label=r"$q_L^*=\max\{0,\ 1-\alpha_H/\alpha_L\}$")
-    a1.plot([0.25], [2 / 3], "o", color=C["warn"]); a1.annotate(r"$\alpha_H=\frac14$: $q_L^*=\frac23$", (0.25, 2 / 3), (6, -16), textcoords="offset points", color=C["warn"])
-    a1.text(0.53, 1.25, "exclusion:\nL is not served", color=C["warn"], fontsize=9.5)
+    a1.plot([0.25], [2 / 3], "o", color=C["warn"]); a1.annotate(r"$\alpha_H=\frac{1}{4}$: $q_L^*=\frac{2}{3}$", (0.25, 2 / 3), (6, -16), textcoords="offset points", color=C["warn"])
+    a1.text(0.6, 0.45, "exclusion:\nL is not served", color=C["warn"], fontsize=9.5)
     a1.set(xlim=(0, 0.95), ylim=(-0.05, 2.3), xlabel=r"share of high types $\alpha_H$", ylabel="quantity",
            title="Downward distortion of the low type")
     a1.legend(loc="center left", fontsize=8.6)
@@ -173,10 +173,10 @@ def distortion():
     a2.plot(a, prof, color=C["good"], label="optimal menu, private information")
     a2.plot(a, rent, color=C["hi"], label=r"expected rent $\alpha_H(\theta_H-\theta_L)q_L^*$")
     a2.plot([0.25, 0.25], [2 / 3, 7 / 8], "o", color=C["good"])
-    a2.annotate(r"$\frac23$ vs $\frac78$", (0.25, 2 / 3), (6, -14), textcoords="offset points", color=C["good"])
-    a2.annotate(r"$\alpha_H=\frac12$: profit 1", (0.5, 1.0), (6, -14), textcoords="offset points", color=C["warn"])
+    a2.annotate(r"$\frac{2}{3}$ vs $\frac{7}{8}$", (0.25, 2 / 3), (6, -14), textcoords="offset points", color=C["good"])
+    a2.annotate(r"$\alpha_H=\frac{1}{2}$: profit 1", (0.5, 1.0), (6, -14), textcoords="offset points", color=C["warn"])
     a2.set(xlim=(0, 0.95), ylim=(0, 2.0), xlabel=r"share of high types $\alpha_H$", ylabel="per buyer",
-           title="Profit, rent and the cost of private information")
+           title="Profit, rent, cost of private information")
     a2.legend(loc="upper left", fontsize=8.6)
     save(fig, "L09-distortion-vs-alpha")
     m = menu(0.5)
@@ -206,7 +206,7 @@ def vcg():
     a1.axvline(v, color=C["main"], ls="--", lw=1.2); a1.text(v + 0.01, -0.2, r"truth $b=\theta_i=0.7$", color=C["main"], fontsize=9)
     a1.axvline(rival, color=C["ref"], ls=":", lw=1.2); a1.text(rival + 0.01, 0.42, "highest rival\nbid 0.4", color=C["ref"], fontsize=9)
     a1.set(xlim=(0, 1), ylim=(-0.35, 0.65), xlabel="bid $b$", ylabel="bidder's payoff",
-           title="One object: the pivot mechanism is Vickrey's auction")
+           title="One object: pivot = Vickrey auction")
     a1.legend(loc="upper left", fontsize=8.6)
     th = [6, -3, -2]
     r = np.linspace(-10, 10, 2001)
@@ -218,10 +218,10 @@ def vcg():
     a2.plot(r, pay, color=C["good"], label=r"player 1's payoff $u_1+m_1$ against her report")
     a2.axvline(6, color=C["main"], ls="--", lw=1.2); a2.text(6.2, 0.35, r"truth $\hat\theta_1=6$", color=C["main"], fontsize=9)
     a2.axvline(5, color=C["ref"], ls=":", lw=1.2); a2.text(5.1, -1.0, "pivotal from\n$\\hat\\theta_1\\geq5$", color=C["ref"], fontsize=9)
-    a2.text(-9.5, 1.55, "build iff $\\sum_j\\hat\\theta_j\\ge0$; at the truth player 1 is pivotal\n"
+    a2.text(-9.5, 1.55, "build iff $\\sum_j\\hat\\theta_j\\geq 0$; at the truth player 1 is pivotal\n"
             "and pays the externality $-(-3-2)=5$: net $6-5=1$", fontsize=9, color=C["ink"])
     a2.set(xlim=(-10, 10), ylim=(-1.5, 2.3), xlabel=r"player 1's report $\hat\theta_1$", ylabel="payoff",
-           title=r"Clarke pivot, public project $\theta=(6,-3,-2)$ (illustrative)")
+           title=r"Public project, $\theta=(6,-3,-2)$ (illustrative)")
     a2.legend(loc="lower right", fontsize=8.6)
     save(fig, "L09-vcg-pivot")
     assert clarke([6, -3, -2], 0) == (True, -5) and clarke([6, -3, -2], 1) == (True, 0)
@@ -239,8 +239,8 @@ def nonlinear():
     TS = lambda k, p: Fr(k) * (1 - p * p) / 2
     assert ts == [(TS(1, Fr(1, 2)) + TS(2, Fr(1, 2))) / 2, (TS(1, Fr(1, 4)) + TS(2, Fr(1, 4))) / 2,
                   (TS(1, Fr(1, 2)) + TS(2, Fr(0))) / 2]
-    labels = ["(a) linear price\n$p=\\frac12$", "(b) one two-part tariff\n$p=\\frac14,\\ f=\\frac{9}{32}$",
-              "(c) menu of two tariffs\n$(\\frac12,\\frac18)$ and $(0,\\frac78)$"]
+    labels = ["(a) linear price\n$p=\\frac{1}{2}$", "(b) one two-part tariff\n$p=\\frac{1}{4},\\ f=\\frac{9}{32}$",
+              "(c) menu of two tariffs\n$(\\frac{1}{2},\\frac{1}{8})$ and $(0,\\frac{7}{8})$"]
     x = np.arange(3)
     fig, ax = plt.subplots(figsize=(8.4, 4.4))
     ax.bar(x - 0.18, [float(v) for v in prof], 0.36, color=C["main"], label="profit per consumer")

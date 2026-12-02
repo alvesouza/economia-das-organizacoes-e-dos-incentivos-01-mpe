@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Screening Menu</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --paper:#eef1f4; --surface:#ffffff; --ink:#14202c; --muted:#6b7a88;
+  --line:#d3dae1; --accent:#1f5f8b; --warn:#b4521a; --good:#2f6b4f; --hi:#8a5fb4; --grid:#dfe5ea;
+  --shadow:0 1px 2px rgba(20,32,44,.06),0 8px 24px rgba(20,32,44,.05);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f161d; --surface:#17212b; --ink:#dde5ec; --muted:#8fa0af; --line:#2a3846;
+  --accent:#63a8d4; --warn:#e08a4d; --good:#6fb68f; --hi:#b592d8; --grid:#243240;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --paper:#0f161d; --surface:#17212b; --ink:#dde5ec; --muted:#8fa0af; --line:#2a3846;
+  --accent:#63a8d4; --warn:#e08a4d; --good:#6fb68f; --hi:#b592d8; --grid:#243240;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.55;padding:0 16px;padding-block:28px 48px;
+  max-width:1120px;margin:0 auto;-webkit-font-smoothing:antialiased}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,40px);
+  line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:19px;margin:0 0 4px;text-wrap:balance}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0 0 10px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+.lede{margin:12px 0 0;max-width:62ch}
+.prov{margin:10px 0 0;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+main{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+@media(max-width:840px){main{grid-template-columns:1fr}}
+.rail{display:flex;flex-direction:column;gap:14px}
+.grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:4px 0 -6px}
+.ctl{background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:12px 13px;box-shadow:var(--shadow)}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ctl .nm{font-weight:600;font-size:13.5px}
+.ctl .sym{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:15px}
+.ctl .val{font-family:var(--mono);font-size:14px;font-weight:600;
+  font-variant-numeric:tabular-nums;color:var(--accent)}
+.ctl .doc{font-size:12px;color:var(--muted);margin:3px 0 8px;line-height:1.4}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+button{font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;
+  background:var(--ink);color:var(--paper);border:0;border-radius:5px;padding:9px 14px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.right{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:16px 18px;box-shadow:var(--shadow)}
+.card p.sub{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:980px){.panels{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.answer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--good);
+  border-radius:6px;padding:16px 18px;box-shadow:var(--shadow)}
+.answer .k{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.answer .v{font-family:var(--mono);font-weight:600;font-size:clamp(22px,4.4vw,32px);
+  font-variant-numeric:tabular-nums;color:var(--good);line-height:1.2;margin-top:2px}
+.answer .note{font-size:13.5px;color:var(--ink);margin-top:8px;max-width:66ch}
+.answer .note b{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tile{background:var(--surface);padding:10px 12px}
+.tile .k{font-size:11px;color:var(--muted);letter-spacing:.06em;font-weight:600}
+.tile .v{font-family:var(--mono);font-size:17px;font-weight:600;
+  font-variant-numeric:tabular-nums;margin-top:1px}
+.tile .u{font-size:11px;color:var(--muted)}
+.verdict{font-size:13.5px;padding:10px 12px;border-radius:5px;background:var(--surface);
+  border:1px dashed var(--line);margin:10px 0 0}
+.verdict b{color:var(--warn)}
+ul.cons{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+ul.cons li{margin:2px 0}
+.bind{color:var(--warn);font-weight:600}
+.slackc{color:var(--muted)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%;min-width:660px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{font-size:12px;color:var(--muted);margin-top:14px;max-width:70ch}
+.hd{position:relative}
+.theme{position:absolute;top:0;right:0}
+.hd .eyebrow{padding-right:84px}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <button class="ghost theme" id="themeBtn" type="button">Theme</button>
+  <p class="eyebrow">Economics of Organizations &middot; Lecture 9 &middot; Screening</p>
+  <h1>The Screening Menu</h1>
+  <p class="lede">A monopolist sells bundles (q units for a total price p) to a buyer worth &theta;<sub>L</sub> or &theta;<sub>H</sub> per unit,
+  and cannot tell which. Move the two values, the share of high types and the cost curvature, and watch the optimal
+  menu: which constraints bind, how far the low type&rsquo;s quantity is cut to shrink the high type&rsquo;s information rent,
+  what private information costs the seller, and when she stops serving the low type altogether.</p>
+  <p class="prov">Slides Aula/Lecture09.pdf frames 25&ndash;32 (model, c = q&sup2;/2, &theta;<sub>L</sub> = 1, &theta;<sub>H</sub> = 2, the Proposition, FOCs, four properties);
+  Tadelis (2013) Ch. 14 pp. 288&ndash;294; MWG &sect;14.C pp. 500&ndash;501. &alpha;<sub>H</sub> = 0.25 is an illustration (the slides give no probability). Belongs to Notas/L09.</p>
+</header>
+
+<main>
+  <div class="rail">
+    <p class="grp">Buyer types</p>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">&theta;<sub>L</sub></span> &middot; low value per unit</span><span class="val" id="v_tL"></span></div>
+      <p class="doc">What each unit is worth to the low type. It caps the price of her bundle (IR<sub>L</sub> binds).</p>
+      <input type="range" id="tL" min="0.5" max="3" step="0.1" aria-label="Low type's value per unit">
+    </div>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">&theta;<sub>H</sub></span> &middot; high value per unit</span><span class="val" id="v_tH"></span></div>
+      <p class="doc">What each unit is worth to the high type. The gap &theta;<sub>H</sub> &minus; &theta;<sub>L</sub> is her rent per unit of the low bundle.</p>
+      <input type="range" id="tH" min="0.6" max="4" step="0.1" aria-label="High type's value per unit">
+    </div>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">&alpha;<sub>H</sub></span> &middot; share of high types</span><span class="val" id="v_aH"></span></div>
+      <p class="doc">Pr{&theta; = &theta;<sub>H</sub>}. The more likely the high type, the more the seller cuts the low bundle to protect her price.</p>
+      <input type="range" id="aH" min="0.01" max="0.99" step="0.01" aria-label="Probability of the high type">
+    </div>
+    <p class="grp">Cost</p>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">k</span> &middot; cost curvature, c(q) = kq&sup2;/2</span><span class="val" id="v_k"></span></div>
+      <p class="doc">Marginal cost is kq. Higher k shrinks every quantity (efficient q = &theta;/k); the slides use k = 1.</p>
+      <input type="range" id="k" min="0.5" max="3" step="0.1" aria-label="Cost curvature k">
+    </div>
+    <div class="btns">
+      <button id="reset" type="button">Reset to slides</button>
+      <button id="land" class="ghost" type="button">Landmark: &alpha;<sub>H</sub> = &theta;<sub>L</sub>/&theta;<sub>H</sub></button>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="answer">
+      <div class="k">Optimal menu {(q<sub>L</sub>, p<sub>L</sub>), (q<sub>H</sub>, p<sub>H</sub>)}</div>
+      <div class="v" id="a_v"></div>
+      <div class="note" id="a_note"></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Information rent</div><div class="v" id="t_rent"></div><div class="u">(&theta;<sub>H</sub>&minus;&theta;<sub>L</sub>)q<sub>L</sub>*, per high buyer</div></div>
+      <div class="tile"><div class="k">Profit, menu</div><div class="v" id="t_prof"></div><div class="u">expected, per buyer</div></div>
+      <div class="tile"><div class="k">Profit, full info</div><div class="v" id="t_full"></div><div class="u">&alpha;<sub>H</sub>&theta;<sub>H</sub>&sup2;/2k + &alpha;<sub>L</sub>&theta;<sub>L</sub>&sup2;/2k</div></div>
+      <div class="tile"><div class="k">Expected rent</div><div class="v" id="t_erent"></div><div class="u">&alpha;<sub>H</sub> &times; rent: a transfer</div></div>
+      <div class="tile"><div class="k">Deadweight loss</div><div class="v" id="t_dwl"></div><div class="u">from cutting q<sub>L</sub></div></div>
+      <div class="tile"><div class="k">Exclusion at</div><div class="v" id="t_astar"></div><div class="u">&alpha;<sub>H</sub>* = &theta;<sub>L</sub>/&theta;<sub>H</sub></div></div>
+    </div>
+
+    <div class="card">
+      <div class="panels">
+        <div>
+          <h2>The menu on the (q, p) plane</h2>
+          <p class="sub">Indifference lines are p = &theta;q &minus; u (lower = better). Filled dots: the optimal menu. Hollow: the complete-information offers.</p>
+          <svg id="svgA" viewBox="0 0 420 320" role="img" aria-label="Quantity-price plane with both types' zero-utility lines, the high type's indifference line through the low bundle, the menu and the complete-information offers"></svg>
+        </div>
+        <div>
+          <h2>Distortion against &alpha;<sub>H</sub></h2>
+          <p class="sub">q<sub>L</sub>* falls as high types become more likely and hits zero at &alpha;<sub>H</sub>*; q<sub>H</sub>* never moves.</p>
+          <svg id="svgB" viewBox="0 0 420 320" role="img" aria-label="Optimal low and high quantities against the share of high types, with the exclusion threshold"></svg>
+        </div>
+      </div>
+      <p class="verdict" id="cons"></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p class="eyebrow">The control contract</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Control</th><th>Symbol</th><th>What it is</th><th>Range</th><th>Step</th><th>Default</th><th>Unit</th><th>Source</th><th>What visibly moves</th></tr></thead>
+    <tbody>
+      <tr><td>Low value</td><td>&theta;<sub>L</sub></td><td>low type&rsquo;s value per unit</td><td class="n">0.5 &ndash; 3</td><td class="n">0.1</td><td class="n">1</td><td>money / unit</td><td>slides frame 27</td><td>L&rsquo;s line; q<sub>L</sub>*, p<sub>L</sub>*; rent; &alpha;<sub>H</sub>*</td></tr>
+      <tr><td>High value</td><td>&theta;<sub>H</sub></td><td>high type&rsquo;s value per unit</td><td class="n">0.6 &ndash; 4</td><td class="n">0.1</td><td class="n">2</td><td>money / unit</td><td>slides frame 27</td><td>H&rsquo;s lines; q<sub>H</sub>*; the rent; &alpha;<sub>H</sub>*</td></tr>
+      <tr><td>Share of high types</td><td>&alpha;<sub>H</sub></td><td>Pr{high type}</td><td class="n">0.01 &ndash; 0.99</td><td class="n">0.01</td><td class="n">0.25</td><td>&mdash;</td><td>illustration (not in the slides)</td><td>q<sub>L</sub>*, p<sub>H</sub>*, rent, profit; the marker in the right panel</td></tr>
+      <tr><td>Cost curvature</td><td>k</td><td>c(q) = kq&sup2;/2, marginal cost kq</td><td class="n">0.5 &ndash; 3</td><td class="n">0.1</td><td class="n">1</td><td>&mdash;</td><td>slides frame 27 (k = 1)</td><td>every quantity and profit; the plane&rsquo;s scale</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Model (slides frames 28&ndash;31): maximise &alpha;<sub>H</sub>(p<sub>H</sub> &minus; c(q<sub>H</sub>)) + &alpha;<sub>L</sub>(p<sub>L</sub> &minus; c(q<sub>L</sub>)) subject to IR<sub>L</sub>, IR<sub>H</sub>, IC<sub>L</sub>, IC<sub>H</sub>.
+  IR<sub>L</sub> and IC<sub>H</sub> bind: p<sub>L</sub> = &theta;<sub>L</sub>q<sub>L</sub>, p<sub>H</sub> = &theta;<sub>H</sub>q<sub>H</sub> &minus; (&theta;<sub>H</sub> &minus; &theta;<sub>L</sub>)q<sub>L</sub>. FOCs with c&prime;(q) = kq:
+  q<sub>H</sub>* = &theta;<sub>H</sub>/k (no distortion at the top), q<sub>L</sub>* = max{0, [&theta;<sub>L</sub> &minus; (&alpha;<sub>H</sub>/&alpha;<sub>L</sub>)(&theta;<sub>H</sub> &minus; &theta;<sub>L</sub>)]/k};
+  the corner q<sub>L</sub>* = 0 (exclusion) occurs iff &alpha;<sub>H</sub> &ge; &theta;<sub>L</sub>/&theta;<sub>H</sub> (derived in Notas/L09/L09-08 &sect;6, not on the slides).
+  Complete information: q = &theta;/k, p = &theta;&sup2;/k. Defaults reproduce the unit&rsquo;s worked case: menu (2/3, 2/3), (2, 10/3), rent 2/3, profit 2/3 vs 7/8, deadweight loss 1/24.
+  The landmark &alpha;<sub>H</sub>* is exactly reachable at the defaults (0.50: two units for 4, nothing for the low type) and whenever &theta;<sub>L</sub>/&theta;<sub>H</sub> is a multiple of 0.01.
+  The values must be ordered: moving one slider past the other pushes it 0.1 away (visibly). All values are closed form.</p>
+</footer>
+
+<script>
+var D = {tL:1, tH:2, aH:0.25, k:1};
+var KEYS = ['tL','tH','aH','k'];
+var S = Object.assign({}, D);
+var $ = function(id){ return document.getElementById(id); };
+var f3 = function(x){ return (Math.abs(x) < 5e-10 ? 0 : x).toFixed(3); };
+
+// MODEL:BEGIN
+// Two-type monopoly screening with c(q) = k q^2 / 2 (slides frames 25-32).
+function model(s){
+  var r = {ordered: s.tH > s.tL};
+  if (!r.ordered) { return r; }
+  var aL = 1 - s.aH, d = s.tH - s.tL;
+  var virt = s.tL - s.aH / aL * d;                 // low type's virtual value
+  var qH = s.tH / s.k, qL = Math.max(0, virt / s.k);
+  var pL = s.tL * qL;                              // IR_L binds
+  var pH = s.tH * qH - d * qL;                     // IC_H binds
+  var c = function(q){ return s.k * q * q / 2; };
+  r.qL = qL; r.pL = pL; r.qH = qH; r.pH = pH;
+  r.rent = d * qL;
+  r.profit = s.aH * (pH - c(qH)) + aL * (pL - c(qL));
+  r.full = s.aH * s.tH * s.tH / (2 * s.k) + aL * s.tL * s.tL / (2 * s.k);
+  r.surplus = s.aH * (s.tH * qH - c(qH)) + aL * (s.tL * qL - c(qL));
+  r.dwl = r.full - r.surplus;
+  r.expRent = s.aH * r.rent;
+  r.excluded = qL === 0;
+  r.aStar = s.tL / s.tH;
+  r.side = Math.abs(s.aH - r.aStar) < 1e-9 ? 'at' : (s.aH < r.aStar ? 'below' : 'above');
+  r.slackIRH = s.tH * qH - pH;                                   // = rent
+  r.slackICL = (s.tL * qL - pL) - (s.tL * qH - pH);              // = d (qH - qL)
+  r.qLfi = s.tL / s.k; r.pLfi = s.tL * s.tL / s.k; r.qHfi = qH; r.pHfi = s.tH * s.tH / s.k;
+  r.mimicFI = s.tH * r.qLfi - r.pLfi;                            // H's gain from L's full-info offer
+  return r;
+}
+// MODEL:END
+
+var NS='http://www.w3.org/2000/svg';
+function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a){ e.setAttribute(k,a[k]); } return e; }
+function txt(x,y,s,a){ var o=Object.assign({x:x,y:y},a); var t=el('text',o); t.textContent=s; return t; }
+var L=50,R=404,T=16,B=268;
+function ticks(lo,hi){
+  var raw=(hi-lo)/5, p=Math.pow(10,Math.floor(Math.log10(raw))), st=p;
+  [1,2,2.5,5,10].some(function(k){ st=k*p; return k*p>=raw; });
+  var out=[], v=Math.ceil(lo/st-1e-9)*st;
+  for(;v<=hi+1e-9;v+=st){ out.push(Math.round(v/st)*st); }
+  return out;
+}
+function frame(svg,xlo,xhi,ylo,yhi,xlab,ylab){
+  var X=function(v){ return L+(v-xlo)/(xhi-xlo)*(R-L); };
+  var Y=function(v){ return B-(v-ylo)/(yhi-ylo)*(B-T); };
+  var fmt=function(v){ return String(+v.toFixed(2)); };
+  ticks(ylo,yhi).forEach(function(v){
+    svg.appendChild(el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1}));
+    svg.appendChild(txt(L-7,Y(v)+4,fmt(v),{fill:'var(--muted)','font-size':11,'text-anchor':'end','font-family':'var(--mono)'}));
+  });
+  ticks(xlo,xhi).forEach(function(v){
+    svg.appendChild(txt(X(v),B+17,fmt(v),{fill:'var(--muted)','font-size':11,'text-anchor':'middle','font-family':'var(--mono)'}));
+  });
+  svg.appendChild(el('line',{x1:L,x2:R,y1:B,y2:B,stroke:'var(--line)','stroke-width':1.5}));
+  svg.appendChild(el('line',{x1:L,x2:L,y1:T,y2:B,stroke:'var(--line)','stroke-width':1.5}));
+  svg.appendChild(txt((L+R)/2,B+40,xlab,{fill:'var(--muted)','font-size':11.5,'text-anchor':'middle'}));
+  svg.appendChild(txt(14,(T+B)/2,ylab,{fill:'var(--muted)','font-size':11.5,'text-anchor':'middle',transform:'rotate(-90 14 '+((T+B)/2)+')'}));
+  return {X:X,Y:Y,xhi:xhi,yhi:yhi};
+}
+function seg(svg,f,x0,y0,x1,y1,col,w,dash){
+  svg.appendChild(el('line',{x1:f.X(x0),y1:f.Y(y0),x2:f.X(x1),y2:f.Y(y1),stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||''}));
+}
+// the line p = a q + b clipped to the frame [0,xhi] x [0,yhi]
+function pline(svg,f,a,b,col,w,dash){
+  var x0 = b < 0 ? -b / a : 0, x1 = Math.min(f.xhi, (f.yhi - b) / a);
+  if (x1 > x0) { seg(svg,f,x0,a*x0+b,x1,a*x1+b,col,w,dash); }
+}
+function dot(svg,f,x,y,col,lab,dx,dy,hollow){
+  svg.appendChild(el('circle',{cx:f.X(x),cy:f.Y(y),r:hollow?4.5:5.5,fill:hollow?'var(--surface)':col,stroke:col,'stroke-width':2}));
+  if(lab){ svg.appendChild(txt(f.X(x)+dx,f.Y(y)+dy,lab,{fill:col,'font-size':11.5,'font-weight':600,'text-anchor':dx<0?'end':'start'})); }
+}
+
+function drawA(m){
+  var svg=$('svgA'); svg.textContent='';
+  var xhi = Math.max(0.5, m.qHfi * 1.3), yhi = Math.max(0.5, m.pHfi * 1.15);
+  var f = frame(svg,0,xhi,0,yhi,'quantity q','total price p');
+  pline(svg,f,S.tL,0,'var(--warn)',2.2);
+  pline(svg,f,S.tH,0,'var(--muted)',1.4);
+  pline(svg,f,S.tH,-m.rent,'var(--accent)',2,'6 4');
+  dot(svg,f,m.qLfi,m.pLfi,'var(--muted)','',0,0,true);
+  dot(svg,f,m.qHfi,m.pHfi,'var(--muted)','full info',-8,-8,true);
+  if (m.rent > 1e-9) { seg(svg,f,m.qH,m.pHfi,m.qH,m.pH,'var(--hi)',2); }
+  dot(svg,f,m.qH,m.pH,'var(--good)','H item',8,14);
+  dot(svg,f,m.qL,m.pL,'var(--warn)', m.excluded ? 'L not served' : 'L item', 8, m.excluded ? -8 : 14);
+  svg.appendChild(txt(L+8,T+12,'L: p = θL·q (IR_L)',{fill:'var(--warn)','font-size':11.5,'font-weight':600}));
+  svg.appendChild(txt(L+8,T+28,'H through L item (IC_H)',{fill:'var(--accent)','font-size':11.5,'font-weight':600}));
+}
+
+function drawB(m){
+  var svg=$('svgB'); svg.textContent='';
+  var yhi = Math.max(0.5, m.qHfi * 1.15);
+  var f = frame(svg,0,1,0,yhi,'share of high types αH','quantity');
+  if (m.aStar < 1) {
+    svg.appendChild(el('rect',{x:f.X(m.aStar),y:T,width:f.X(1)-f.X(m.aStar),height:B-T,fill:'var(--warn)','fill-opacity':.08}));
+    seg(svg,f,m.aStar,0,m.aStar,yhi,'var(--warn)',1.2,'4 3');
+    svg.appendChild(txt(f.X(m.aStar)+4,T+12,'αH* = '+f3(m.aStar),{fill:'var(--warn)','font-size':11}));
+  }
+  seg(svg,f,0,m.qH,1,m.qH,'var(--good)',2.2);
+  seg(svg,f,0,m.qLfi,1,m.qLfi,'var(--muted)',1.2,'2 3');
+  var d='';
+  for (var i=0;i<=400;i++){
+    var a = 0.001 + i*(0.989/400);
+    var q = model({tL:S.tL,tH:S.tH,aH:a,k:S.k}).qL;
+    d += (i?'L':'M') + f.X(a).toFixed(2) + ' ' + f.Y(q).toFixed(2);
+  }
+  svg.appendChild(el('path',{d:d,fill:'none',stroke:'var(--warn)','stroke-width':2.2}));
+  dot(svg,f,S.aH,m.qL,'var(--warn)','',0,0);
+  svg.appendChild(txt(R-4,f.Y(m.qH)-6,'qH* = θH/k',{fill:'var(--good)','font-size':11,'text-anchor':'end'}));
+  svg.appendChild(txt(R-4,f.Y(m.qLfi)-6,'efficient qL',{fill:'var(--muted)','font-size':11,'text-anchor':'end'}));
+}
+
+function render(){
+  $('v_tL').textContent=S.tL.toFixed(1);
+  $('v_tH').textContent=S.tH.toFixed(1);
+  $('v_aH').textContent=S.aH.toFixed(2);
+  $('v_k').textContent=S.k.toFixed(1);
+  var m=model(S);
+  $('a_v').textContent='L: ('+f3(m.qL)+', '+f3(m.pL)+')   H: ('+f3(m.qH)+', '+f3(m.pH)+')';
+  var side = m.side==='below' ? 'Both types are served: &alpha;<sub>H</sub> is below the exclusion threshold '+f3(m.aStar)+'.'
+           : m.side==='at' ? '<b>Exactly at the exclusion threshold</b> &alpha;<sub>H</sub>* = '+f3(m.aStar)+': the low type&rsquo;s virtual value is zero, so q<sub>L</sub>* = 0.'
+           : '<b>The low type is not served</b>: &alpha;<sub>H</sub> exceeds &alpha;<sub>H</sub>* = '+f3(m.aStar)+', so every low unit costs more rent than it earns.';
+  $('a_note').innerHTML='The high type buys the efficient '+f3(m.qH)+' units; the low type gets '+f3(m.qL)+' instead of the efficient '+f3(m.qLfi)+
+    '. With complete information the high type would gain '+f3(m.mimicFI)+' by taking the low offer, which is why the menu must change. '+side;
+  $('t_rent').textContent=f3(m.rent);
+  $('t_prof').textContent=f3(m.profit);
+  $('t_full').textContent=f3(m.full);
+  $('t_erent').textContent=f3(m.expRent);
+  $('t_dwl').textContent=f3(m.dwl);
+  $('t_astar').textContent=f3(m.aStar);
+  $('cons').innerHTML='<b>Constraints at the optimum.</b> <span class="bind">IR<sub>L</sub> binds</span> (L&rsquo;s surplus 0) &middot; <span class="bind">IC<sub>H</sub> binds</span> (H indifferent to mimicking) &middot; '+
+    '<span class="slackc">IR<sub>H</sub> slack by '+f3(m.slackIRH)+' (= the rent)</span> &middot; <span class="slackc">IC<sub>L</sub> slack by '+f3(m.slackICL)+'</span>. '+
+    'Profit lost to private information: '+f3(m.full-m.profit)+' = expected rent '+f3(m.expRent)+' (a transfer) + deadweight loss '+f3(m.dwl)+'.';
+  drawA(m); drawB(m);
+}
+
+function load(P){ Object.assign(S,P); KEYS.forEach(function(k){ $(k).value=S[k]; }); render(); }
+KEYS.forEach(function(k){
+  var inp=$(k);
+  inp.value=D[k];
+  inp.addEventListener('input',function(e){
+    S[k]=parseFloat(e.target.value);
+    if (k==='tL' && S.tH <= S.tL) { S.tH = Math.min(4, Math.round((S.tL + 0.1)*10)/10); $('tH').value = S.tH; if (S.tH <= S.tL) { S.tL = Math.round((S.tH - 0.1)*10)/10; inp.value = S.tL; } }
+    if (k==='tH' && S.tH <= S.tL) { S.tL = Math.max(0.5, Math.round((S.tH - 0.1)*10)/10); $('tL').value = S.tL; if (S.tH <= S.tL) { S.tH = Math.round((S.tL + 0.1)*10)/10; inp.value = S.tH; } }
+    render();
+  });
+});
+$('reset').addEventListener('click',function(){ load(D); });
+$('land').addEventListener('click',function(){ load({aH: Math.min(0.99, Math.max(0.01, Math.round(S.tL / S.tH * 100) / 100))}); });
+$('themeBtn').addEventListener('click',function(){
+  var r=document.documentElement;
+  var dark=r.getAttribute('data-theme')==='dark'
+    || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  r.setAttribute('data-theme', dark ? 'light' : 'dark');
+});
+render();
+</script>
+</body>
+</html>

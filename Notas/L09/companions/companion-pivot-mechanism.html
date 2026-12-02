@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pivotal Tax</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --paper:#eef1f4; --surface:#ffffff; --ink:#14202c; --muted:#6b7a88;
+  --line:#d3dae1; --accent:#1f5f8b; --warn:#b4521a; --good:#2f6b4f; --hi:#8a5fb4; --grid:#dfe5ea;
+  --shadow:0 1px 2px rgba(20,32,44,.06),0 8px 24px rgba(20,32,44,.05);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f161d; --surface:#17212b; --ink:#dde5ec; --muted:#8fa0af; --line:#2a3846;
+  --accent:#63a8d4; --warn:#e08a4d; --good:#6fb68f; --hi:#b592d8; --grid:#243240;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --paper:#0f161d; --surface:#17212b; --ink:#dde5ec; --muted:#8fa0af; --line:#2a3846;
+  --accent:#63a8d4; --warn:#e08a4d; --good:#6fb68f; --hi:#b592d8; --grid:#243240;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.55;padding:0 16px;padding-block:28px 48px;
+  max-width:1120px;margin:0 auto;-webkit-font-smoothing:antialiased}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,40px);
+  line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:19px;margin:0 0 4px;text-wrap:balance}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0 0 10px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+.lede{margin:12px 0 0;max-width:62ch}
+.prov{margin:10px 0 0;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+main{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+@media(max-width:840px){main{grid-template-columns:1fr}}
+.rail{display:flex;flex-direction:column;gap:14px}
+.grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:4px 0 -6px}
+.ctl{background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:12px 13px;box-shadow:var(--shadow)}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ctl .nm{font-weight:600;font-size:13.5px}
+.ctl .sym{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:15px}
+.ctl .val{font-family:var(--mono);font-size:14px;font-weight:600;
+  font-variant-numeric:tabular-nums;color:var(--accent)}
+.ctl .doc{font-size:12px;color:var(--muted);margin:3px 0 8px;line-height:1.4}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+button{font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;
+  background:var(--ink);color:var(--paper);border:0;border-radius:5px;padding:9px 14px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.right{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:16px 18px;box-shadow:var(--shadow)}
+.card p.sub{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:980px){.panels{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.answer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--good);
+  border-radius:6px;padding:16px 18px;box-shadow:var(--shadow)}
+.answer .k{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.answer .v{font-family:var(--mono);font-weight:600;font-size:clamp(22px,4.4vw,32px);
+  font-variant-numeric:tabular-nums;color:var(--good);line-height:1.2;margin-top:2px}
+.answer .note{font-size:13.5px;color:var(--ink);margin-top:8px;max-width:66ch}
+.answer .note b{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tile{background:var(--surface);padding:10px 12px}
+.tile .k{font-size:11px;color:var(--muted);letter-spacing:.06em;font-weight:600}
+.tile .v{font-family:var(--mono);font-size:17px;font-weight:600;
+  font-variant-numeric:tabular-nums;margin-top:1px}
+.tile .u{font-size:11px;color:var(--muted)}
+.verdict{font-size:13.5px;padding:10px 12px;border-radius:5px;background:var(--surface);
+  border:1px dashed var(--line);margin:10px 0 0}
+.verdict b{color:var(--warn)}
+ul.cons{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+ul.cons li{margin:2px 0}
+.bind{color:var(--warn);font-weight:600}
+.slackc{color:var(--muted)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%;min-width:660px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{font-size:12px;color:var(--muted);margin-top:14px;max-width:70ch}
+.hd{position:relative}
+.theme{position:absolute;top:0;right:0}
+.hd .eyebrow{padding-right:84px}
+.ptable{min-width:520px}
+td.pv{color:var(--warn);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <button class="ghost theme" id="themeBtn" type="button">Theme</button>
+  <p class="eyebrow">Economics of Organizations &middot; Lecture 9 &middot; VCG (book material beyond the slides)</p>
+  <h1>The Pivotal Tax</h1>
+  <p class="lede">Three citizens decide whether to build a public project. Each reports her net value; the project is built
+  iff the reports sum to at least zero, and each citizen pays Clarke&rsquo;s pivotal tax: the harm her report does to the
+  others. Move the true values and player 1&rsquo;s report, and check that no lie ever pays: player 1&rsquo;s payoff curve is
+  flat beyond the pivotal point, and the truth always sits on its top.</p>
+  <p class="prov">Tadelis (2013) &sect;14.3: Def. 14.7 and Prop. 14.3 (p. 297), the pivotal mechanism (p. 298), Example 14.3 (pp. 298&ndash;299);
+  MWG &sect;23.C pp. 869&ndash;883. Default values (6, &minus;3, &minus;2) are an illustration (Notas/L09/L09-06 &sect;5.2). Belongs to Notas/L09.</p>
+</header>
+
+<main>
+  <div class="rail">
+    <p class="grp">True net values (after cost shares)</p>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">&theta;<sub>1</sub></span> &middot; player 1&rsquo;s value</span><span class="val" id="v_t1"></span></div>
+      <p class="doc">What the project is worth to player 1, net of her cost share; negative means she is harmed.</p>
+      <input type="range" id="t1" min="-10" max="10" step="0.5" aria-label="Player 1's true net value">
+    </div>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">&theta;<sub>2</sub></span> &middot; player 2&rsquo;s value</span><span class="val" id="v_t2"></span></div>
+      <p class="doc">Player 2 reports truthfully (truth is dominant for her too).</p>
+      <input type="range" id="t2" min="-10" max="10" step="0.5" aria-label="Player 2's true net value">
+    </div>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">&theta;<sub>3</sub></span> &middot; player 3&rsquo;s value</span><span class="val" id="v_t3"></span></div>
+      <p class="doc">Player 3 reports truthfully.</p>
+      <input type="range" id="t3" min="-10" max="10" step="0.5" aria-label="Player 3's true net value">
+    </div>
+    <p class="grp">Player 1&rsquo;s choice</p>
+    <div class="ctl">
+      <div class="top"><span class="nm"><span class="sym">&theta;&#770;<sub>1</sub></span> &middot; player 1&rsquo;s report</span><span class="val" id="v_r1"></span></div>
+      <p class="doc">Try lying: exaggerate or understate. The decision and her tax respond; her payoff never beats the truth.</p>
+      <input type="range" id="r1" min="-10" max="10" step="0.5" aria-label="Player 1's report">
+    </div>
+    <div class="btns">
+      <button id="reset" type="button">Reset</button>
+      <button id="truth" class="ghost" type="button">Report the truth</button>
+      <button id="land" class="ghost" type="button">Landmark: report at the pivot</button>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="answer">
+      <div class="k">Player 1&rsquo;s gain from her report, against telling the truth</div>
+      <div class="v" id="a_v"></div>
+      <div class="note" id="a_note"></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Decision</div><div class="v" id="t_dec"></div><div class="u">build iff &sum; reports &ge; 0</div></div>
+      <div class="tile"><div class="k">Efficient?</div><div class="v" id="t_eff"></div><div class="u">vs the true sum</div></div>
+      <div class="tile"><div class="k">Player 1 payoff</div><div class="v" id="t_pay"></div><div class="u">u<sub>1</sub> + m<sub>1</sub>, at her report</div></div>
+      <div class="tile"><div class="k">Pivot point</div><div class="v" id="t_piv"></div><div class="u">&minus;(&theta;<sub>2</sub> + &theta;<sub>3</sub>)</div></div>
+      <div class="tile"><div class="k">Budget surplus</div><div class="v" id="t_bud"></div><div class="u">&minus;&sum; m<sub>i</sub>, kept by the designer</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Player 1&rsquo;s payoff against her report</h2>
+      <p class="sub">Others truthful. The truth (dashed) always reaches the top of the curve; the dot is the current report.</p>
+      <svg id="svgA" viewBox="0 0 420 320" role="img" aria-label="Player 1's payoff as a function of her report, with the truthful report and the pivot point marked"></svg>
+      <div class="scroll"><table class="ptable" id="ptab"></table></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p class="eyebrow">The control contract</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Control</th><th>Symbol</th><th>What it is</th><th>Range</th><th>Step</th><th>Default</th><th>Unit</th><th>Source</th><th>What visibly moves</th></tr></thead>
+    <tbody>
+      <tr><td>Player 1&rsquo;s value</td><td>&theta;<sub>1</sub></td><td>net value of the project to player 1</td><td class="n">&minus;10 &ndash; 10</td><td class="n">0.5</td><td class="n">6</td><td>money</td><td>illustration</td><td>her payoff curve&rsquo;s level; the truth marker</td></tr>
+      <tr><td>Player 2&rsquo;s value</td><td>&theta;<sub>2</sub></td><td>net value to player 2 (truthful)</td><td class="n">&minus;10 &ndash; 10</td><td class="n">0.5</td><td class="n">&minus;3</td><td>money</td><td>illustration</td><td>pivot point; taxes; decision</td></tr>
+      <tr><td>Player 3&rsquo;s value</td><td>&theta;<sub>3</sub></td><td>net value to player 3 (truthful)</td><td class="n">&minus;10 &ndash; 10</td><td class="n">0.5</td><td class="n">&minus;2</td><td>money</td><td>illustration</td><td>pivot point; taxes; decision</td></tr>
+      <tr><td>Player 1&rsquo;s report</td><td>&theta;&#770;<sub>1</sub></td><td>what player 1 announces</td><td class="n">&minus;10 &ndash; 10</td><td class="n">0.5</td><td class="n">6</td><td>money</td><td>&mdash;</td><td>decision, taxes, budget, the dot on the curve, the gain read-out</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Model (Tadelis pp. 297&ndash;298): alternatives build (u<sub>i</sub> = &theta;<sub>i</sub>) or not (u<sub>i</sub> = 0); the first-best rule builds iff &sum;&theta;&#770;<sub>j</sub> &ge; 0 (ties: build).
+  Clarke&rsquo;s transfer m<sub>i</sub> = &sum;<sub>j&ne;i</sub> u<sub>j</sub>(x(&theta;&#770;), &theta;&#770;<sub>j</sub>) &minus; &sum;<sub>j&ne;i</sub> u<sub>j</sub>(x<sub>&minus;i</sub>*(&theta;&#770;<sub>&minus;i</sub>), &theta;&#770;<sub>j</sub>), where x<sub>&minus;i</sub>* is the
+  decision without i. A player pays only when pivotal, and then exactly the others&rsquo; loss. Defaults: build; player 1 pivotal, pays 5; payoffs (1, &minus;3, &minus;2); budget surplus 5 (feasible, not balanced).
+  Landmark: the pivot point &minus;(&theta;<sub>2</sub> + &theta;<sub>3</sub>) is a multiple of 0.5 for every setting, so it is exactly reachable. Truth-telling is weakly dominant: reports on the same side of the pivot as the truth tie with it.</p>
+</footer>
+
+<script>
+var D = {t1:6, t2:-3, t3:-2, r1:6};
+var KEYS = ['t1','t2','t3','r1'];
+var S = Object.assign({}, D);
+var $ = function(id){ return document.getElementById(id); };
+var f2 = function(x){ return (Math.abs(x) < 5e-10 ? 0 : x).toFixed(2); };
+
+// MODEL:BEGIN
+// Binary public project with Clarke pivotal transfers (Tadelis pp. 297-298); players 2, 3 truthful.
+function clarke(rep){
+  var n = rep.length, sum = rep.reduce(function(a,b){ return a + b; }, 0);
+  var build = sum >= 0, m = [], piv = [];
+  for (var i = 0; i < n; i++) {
+    var others = sum - rep[i];
+    var buildWo = others >= 0;
+    m.push((build ? others : 0) - (buildWo ? others : 0));
+    piv.push(build !== buildWo);
+  }
+  return {build: build, m: m, piv: piv};
+}
+function payoff1(s, r){
+  var c = clarke([r, s.t2, s.t3]);
+  return (c.build ? s.t1 : 0) + c.m[0];
+}
+function model(s){
+  var c = clarke([s.r1, s.t2, s.t3]);
+  var truthPay = payoff1(s, s.t1), pay = payoff1(s, s.r1);
+  var vals = [s.t1, s.t2, s.t3];
+  return {build: c.build, m: c.m, piv: c.piv,
+          payoffs: vals.map(function(v, i){ return (c.build ? v : 0) + c.m[i]; }),
+          pay: pay, truthPay: truthPay, gain: pay - truthPay,
+          pivot: -(s.t2 + s.t3), budget: -c.m.reduce(function(a,b){ return a + b; }, 0),
+          efficient: c.build === (s.t1 + s.t2 + s.t3 >= 0)};
+}
+// MODEL:END
+
+var NS='http://www.w3.org/2000/svg';
+function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a){ e.setAttribute(k,a[k]); } return e; }
+function txt(x,y,s,a){ var o=Object.assign({x:x,y:y},a); var t=el('text',o); t.textContent=s; return t; }
+var L=50,R=404,T=16,B=268;
+function ticks(lo,hi){
+  var raw=(hi-lo)/5, p=Math.pow(10,Math.floor(Math.log10(raw))), st=p;
+  [1,2,2.5,5,10].some(function(k){ st=k*p; return k*p>=raw; });
+  var out=[], v=Math.ceil(lo/st-1e-9)*st;
+  for(;v<=hi+1e-9;v+=st){ out.push(Math.round(v/st)*st); }
+  return out;
+}
+function draw(m){
+  var svg=$('svgA'); svg.textContent='';
+  var ys=[], xs=[];
+  for (var i=0;i<=400;i++){ var r=-10+i*0.05; xs.push(r); ys.push(payoff1(S,r)); }
+  var ylo=Math.min(0,Math.min.apply(null,ys))-1, yhi=Math.max(0,Math.max.apply(null,ys))+1;
+  var X=function(v){ return L+(v+10)/20*(R-L); }, Y=function(v){ return B-(v-ylo)/(yhi-ylo)*(B-T); };
+  ticks(ylo,yhi).forEach(function(v){
+    svg.appendChild(el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1}));
+    svg.appendChild(txt(L-7,Y(v)+4,String(+v.toFixed(2)),{fill:'var(--muted)','font-size':11,'text-anchor':'end','font-family':'var(--mono)'}));
+  });
+  ticks(-10,10).forEach(function(v){ svg.appendChild(txt(X(v),B+17,String(v),{fill:'var(--muted)','font-size':11,'text-anchor':'middle','font-family':'var(--mono)'})); });
+  svg.appendChild(el('line',{x1:L,x2:R,y1:B,y2:B,stroke:'var(--line)','stroke-width':1.5}));
+  svg.appendChild(el('line',{x1:L,x2:L,y1:T,y2:B,stroke:'var(--line)','stroke-width':1.5}));
+  svg.appendChild(txt((L+R)/2,B+40,'player 1’s report',{fill:'var(--muted)','font-size':11.5,'text-anchor':'middle'}));
+  if (m.pivot >= -10 && m.pivot <= 10) {
+    svg.appendChild(el('line',{x1:X(m.pivot),x2:X(m.pivot),y1:T,y2:B,stroke:'var(--muted)','stroke-width':1.2,'stroke-dasharray':'2 3'}));
+    svg.appendChild(txt(X(m.pivot)+4,B-6,'pivot '+f2(m.pivot),{fill:'var(--muted)','font-size':11}));
+  }
+  var d=''; xs.forEach(function(x,i){ d+=(i?'L':'M')+X(x).toFixed(2)+' '+Y(ys[i]).toFixed(2); });
+  svg.appendChild(el('path',{d:d,fill:'none',stroke:'var(--good)','stroke-width':2.4}));
+  svg.appendChild(el('line',{x1:X(S.t1),x2:X(S.t1),y1:T,y2:B,stroke:'var(--accent)','stroke-width':1.4,'stroke-dasharray':'6 4'}));
+  svg.appendChild(txt(X(S.t1)+4,T+12,'truth '+f2(S.t1),{fill:'var(--accent)','font-size':11.5,'font-weight':600}));
+  svg.appendChild(el('circle',{cx:X(S.r1),cy:Y(m.pay),r:5.5,fill:'var(--warn)',stroke:'var(--warn)'}));
+}
+function table(m){
+  var rows='<thead><tr><th>Player</th><th>True value</th><th>Report</th><th>Pivotal?</th><th>Clarke transfer m<sub>i</sub></th><th>Payoff</th></tr></thead><tbody>';
+  var vals=[S.t1,S.t2,S.t3], reps=[S.r1,S.t2,S.t3];
+  for (var i=0;i<3;i++){
+    rows+='<tr><td>'+(i+1)+'</td><td class="n">'+f2(vals[i])+'</td><td class="n">'+f2(reps[i])+'</td><td class="'+(m.piv[i]?'pv':'')+'">'+(m.piv[i]?'yes':'no')+
+      '</td><td class="n">'+f2(m.m[i])+'</td><td class="n">'+f2(m.payoffs[i])+'</td></tr>';
+  }
+  $('ptab').innerHTML=rows+'</tbody>';
+}
+function render(){
+  KEYS.forEach(function(k){ $('v_'+k).textContent=f2(S[k]); });
+  var m=model(S);
+  $('a_v').textContent=(m.gain>0?'+':'')+f2(m.gain);
+  var lie = S.r1 === S.t1 ? 'She is telling the truth.' : (m.gain < 0 ? 'This lie <b>costs her '+f2(-m.gain)+'</b>: it flips the decision against her own interest.' : 'This lie changes nothing for her (weak dominance: it is on the same side of the pivot as the truth).');
+  $('a_note').innerHTML='Truthful payoff '+f2(m.truthPay)+'; payoff at the current report '+f2(m.pay)+'. '+lie+
+    ' The gain from lying is never positive (Tadelis Prop. 14.3).';
+  $('t_dec').textContent=m.build?'build':'no';
+  $('t_eff').textContent=m.efficient?'yes':'no';
+  $('t_pay').textContent=f2(m.pay);
+  $('t_piv').textContent=f2(m.pivot);
+  $('t_bud').textContent=f2(m.budget);
+  draw(m); table(m);
+}
+function load(P){ Object.assign(S,P); KEYS.forEach(function(k){ $(k).value=S[k]; }); render(); }
+KEYS.forEach(function(k){
+  var inp=$(k); inp.value=D[k];
+  inp.addEventListener('input',function(e){ S[k]=parseFloat(e.target.value); render(); });
+});
+$('reset').addEventListener('click',function(){ load(D); });
+$('truth').addEventListener('click',function(){ load({r1:S.t1}); });
+$('land').addEventListener('click',function(){ var p=-(S.t2+S.t3); if(p>=-10&&p<=10){ load({r1:p}); } });
+$('themeBtn').addEventListener('click',function(){
+  var r=document.documentElement;
+  var dark=r.getAttribute('data-theme')==='dark'
+    || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  r.setAttribute('data-theme', dark ? 'light' : 'dark');
+});
+render();
+</script>
+</body>
+</html>

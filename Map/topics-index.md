@@ -474,10 +474,10 @@ common vs. mutual knowledge).
 
 **Difficulty progression:**
 1. 📖 Isolated concept: Tadelis Ch. 14 (pp. 288–302: §14.1 setup, §14.2 revelation principle, Prop. 14.1, §14.3 dominant strategies and VCG) · MWG §14.C (monopolistic screening), §23.B–23.D (formal mechanism design) · Cabral §6.3 non-linear pricing and versioning (pp. 136–139; exercises 6.10, 6.11, 6.14, 6.15) · Muñoz-Garcia Ch. 9 Ex. 8 (second-degree price discrimination)
-2. 🎓 Lecture: [[Aula/Lecture09.pdf|Lecture 9 slides]] (frames 4–23 framework; 24–35 screening) · no notes unit yet
-3. 📝 Formulas: binding IR$_L$ and IC$_H$; $p_L=\theta_L q_L$, $p_H=\theta_H q_H-(\theta_H-\theta_L)q_L$; $\theta_H=c'(q_H)$; $\theta_L-\frac{\alpha_H}{\alpha_L}(\theta_H-\theta_L)=c'(q_L)$; rent $(\theta_H-\theta_L)q_L$
+2. 🎓 Lecture: [[Aula/Lecture09.pdf|Lecture 9 slides]] (frames 4–23 framework; 24–35 screening) · notes [[Notas/L09/L09-00-map|L09 map]], [[Notas/L09/L09-05-revelation-principle|revelation principle]], [[Notas/L09/L09-06-dominant-strategies-vcg|VCG]], [[Notas/L09/L09-08-screening-private-info|screening]], [[Notas/L09/L09-09-applications|applications]] · companions [[Notas/L09/companions/companion-screening-menu.html|The Screening Menu]], [[Notas/L09/companions/companion-pivot-mechanism.html|The Pivotal Tax]]
+3. 📝 Formulas: [[Notas/L09/L09-11-formulas|L09 formula sheet]] · [[Notas/L09/L09-12-pitfalls|L09 pitfalls]] · binding IR$_L$ and IC$_H$; $p_L=\theta_L q_L$, $p_H=\theta_H q_H-(\theta_H-\theta_L)q_L$; $\theta_H=c'(q_H)$; $\theta_L-\frac{\alpha_H}{\alpha_L}(\theta_H-\theta_L)=c'(q_L)$; rent $(\theta_H-\theta_L)q_L$
 4. ✏️ Exercises: [[Listas/pratica-lecture-09|practice list 9]] ([[Listas/pratica-lecture-09-solutions.pdf|solutions]]) · [[Listas/lista-reais-lecture-09.pdf|real list L9]] ([[Listas/lista-reais-lecture-09-solutions.pdf|solutions]])
-5. 🧪 Quiz: none yet
+5. 🧪 Quiz: [[Simulados/quiz-lecture09-1-framework-revelation-2026-12-02|L9-1 framework and revelation (10)]] · [[Simulados/quiz-lecture09-2-screening-2026-12-02|L9-2 screening (10)]] · [[Simulados/quiz-lecture09-3-applications-2026-12-02|L9-3 applications (10)]] · [[Simulados/quiz-topic-T20-mechanism-design-hard-2026-12-02|hard conceptual quiz (10)]]
 6. 🎧 Audio: [[NotebookLM/audio/lecture-09-audio-part1|L9 audio part 1]] · [[NotebookLM/audio/lecture-09-audio-part2|part 2]] · [[NotebookLM/audio/lecture-09-exercises-part1|L9 exercise prompts 1–3]] · [[NotebookLM/audio/exam-review-part2|exam review 2]]
 
 **Cross-topic synthesis (Hard):**

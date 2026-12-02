@@ -1,0 +1,1077 @@
+Lecture 9. Mechanism design and screening. A listening version of the Lecture 9 notes.
+
+How to listen.
+
+This is the full text of the Lecture 9 notes for Economia das Organizações e dos Incentivos, rewritten to be heard rather than read. Nothing of substance has been cut. Every definition, every example, every number and every step of every derivation in the written notes is here, with the mathematics spoken in words.
+
+First, the status of this unit. It is taught. The lecture took place on Tuesday, December 1, 2026, and the notes were built from its slides, the Lecture 9 slides, thirty-seven frames, of which the mechanism design half is what this unit covers. The slides are the spine. Around them sit the books: Tadelis, Game Theory, An Introduction, 2013, chapter 14, "Mechanism Design", printed pages 288 to 299, sections 14.1 to 14.4, with exercise 14.1; Mas-Colell, Whinston and Green, which the script calls M W G, section 14.C, pages 488 to 501, on hidden information and monopolistic screening, and sections 23.B to 23.D, from page 858, with section 23.D starting on page 883; Cabral, Introduction to Industrial Organization, 2017, section 6.2, "Self selection", pages 130 to 133, and section 6.3, "Non-linear pricing", pages 135 to 140; and Milgrom and Roberts, Economics, Organization, and Management, 1992, chapter 5, pages 156 and 157. Muñoz-Garcia and Toro-Gonzalez, 2019, chapter 9, exercise 8, appears only as an exercise, by number and page.
+
+Page numbers are the books' printed page numbers. When the script says "frame", it means a frame of the Lecture 9 slides.
+
+The script has three layers, as the notes do. U is intuition: the slides' stories, the computer program and the designer's computer, Tadelis's prose, Cabral's damaged goods and Dupuit, and Milgrom and Roberts's age-wage profiles. C is the course, the examinable layer: the slides, frames 4 to 35, and Tadelis chapter 14, with definitions 14.1 to 14.5, proposition 14.1, incentive compatibility and individual rationality; the screening model, the proposition on which constraints bind, the first-order conditions and the four properties; and Tadelis section 14.3, on Vickrey-Clarke-Groves mechanisms, as book material beyond the slides. G is graduate: M W G section 14.C, with lemmas 14.C.1 to 14.C.4 and proposition 14.C.3, and sections 23.B to 23.D, on social choice functions, Groves mechanisms, Green and Laffont, budget balance and Bayesian implementation. The G layer is named, not examinable.
+
+The scope, which the script repeats where it comes up. Examinable: the slides, meaning the setup, the mechanism, implementation, the direct mechanism, incentive compatibility, the revelation principle with the program intuition, individual rationality, the screening model, the benchmark, the menu under private information, which constraints bind, the first-order conditions, the four properties, and screening against signaling; plus Tadelis chapter 14 as just listed. Book material beyond the slides, meaning in the assigned chapter or the real exercise list but not presented in class: Tadelis section 14.3 on dominant strategies, V C G, Clarke and example 14.3; exclusion, which the notes derive from the slides' first-order condition; and Cabral's applications. Named only, the graduate layer: M W G's lemmas in section 14.C, sections 23.C and 23.D with Gibbard and Satterthwaite, Green and Laffont, budget balance and the expected-externality mechanism, continuous types and virtual values, and optimal auctions, section 23.F. Out of this course's scope altogether: moral hazard, M W G section 14.B, and cheap talk; and full implementation beyond Tadelis's remark.
+
+How the mathematics is spoken. Subscripts are read as words: theta low and theta high are the buyer's two values per unit; q low and q high, p low and p high are the quantity and the total price of the item meant for each type; alpha low and alpha high are the probabilities of the two types. A star marks the optimum, so q low star is the optimal low quantity. The four screening constraints are said as letters plus the type: I R low and I R high are the participation constraints, I C low and I C high the incentive constraints. Delta means theta high minus theta low. The cost function is c of q, and its derivative, the marginal cost, is c prime of q. A hat marks a report: theta hat i is what player i announces, which need not be her true type theta i. "Theta minus i" means the types of everyone except player i. Money amounts are said in dollars.
+
+The script has twenty parts after this introduction, numbered zero to nineteen. Part zero is the map: the one claim, the one result to hold, and the figures. Parts one to five are the general framework, Tadelis sections 14.1 and 14.2 and slides frames 4 to 23: designing games, the setup, mechanisms and implementation, direct mechanisms with incentive compatibility and participation, and the revelation principle. Part six is book material beyond the slides, Tadelis section 14.3: dominant strategies and V C G mechanisms. Parts seven to ten are screening, slides frames 25 to 35, M W G section 14.C and Cabral sections 6.2 and 6.3: the complete-information benchmark, screening under private information, the applications, and screening against signaling. Then the support parts: part eleven is the exam specification and a spoken formula sheet; part twelve, every number; part thirteen, common mistakes; part fourteen, a self-test of twenty-seven True or False items, read as questions followed by their answers; part fifteen, how the numbers are checked; part sixteen, the reading route and exercises; part seventeen, where this lecture sits in the course; part eighteen, a glossary; and part nineteen, the whole lecture in five lines.
+
+Part zero. The map: one claim, one result.
+
+This part covers the map of the notes.
+
+The one claim, in three sentences. Hold them for the whole lecture.
+
+First. Mechanism design is game theory in reverse: a designer who wants an outcome that depends on the players' private types chooses the rules of a Bayesian game so that its equilibrium delivers it.
+
+Second. The revelation principle says that whatever any game can implement, a direct mechanism in which everyone tells the truth implements too. So the search over all games becomes an optimisation subject to incentive compatibility and participation.
+
+Third. In screening, a monopolist facing a buyer of unknown value offers a menu. Only the low type's participation constraint and the high type's incentive constraint bind. The high type buys the efficient quantity and keeps an information rent. The low type's quantity is cut to shrink that rent, or, when high types are common, she is not served at all.
+
+The one result to hold, said as four equations. One: p low star equals theta low times q low star. Two: p high star equals theta high times q high star, minus theta high minus theta low, times q low star. Three: c prime of q high star equals theta high. Four: c prime of q low star equals theta low minus alpha high over alpha low, times theta high minus theta low.
+
+Read the four together. I R low and I C high bind. There is no distortion at the top. There is downward distortion at the bottom. And the high type earns a rent of theta high minus theta low, times q low star. Every application in part nine is this line with a different "quantity". And behind it is the result that licenses looking only at menus: implementable if and only if truthfully implementable, which is proposition 14.1.
+
+The figures. Six figures are built by one script in the figures folder, which ends with assertions on the plotted numbers. Each is described in words where the notes use it. The revelation-principle figure belongs to parts three and five; the complete-information benchmark to part seven; the screening menu and the distortion against alpha high to part eight; the V C G pivot figure to part six; and the nonlinear-pricing figure to part nine.
+
+Two interactive companions go with the unit, The Screening Menu and The Pivotal Tax; each is mentioned in one sentence where it belongs, in parts eight and six. A separate check script compares each page with Python at the defaults, at all-low and all-high settings and at landmarks, sweeps every control, probes dominance over the report grid, and checks the syntax.
+
+Checklist for part zero. You should be able to state the one claim in three sentences. You should be able to write the four lines of the one result from memory. And you should be able to say which two constraints bind and what that means for each type.
+
+Part one. From playing games to designing them.
+
+This part covers the opening of Tadelis chapter 14, page 288, and slides frames 4 and 5, "From playing games to designing them" and "What is mechanism design?", with Milgrom and Roberts pages 156 to 157 on screening as design by the uninformed party.
+
+The claim. Until Lecture 8 the game was given and we asked how it is played. Mechanism design turns the question round. A designer who wants an outcome that depends on information she does not have chooses the rules, meaning action sets and an outcome function, so that equilibrium play both reveals the private information and acts on it. Auctions, price menus, insurance contracts and procurement rules are all answers to this one design problem.
+
+The notation. N is the set of players, 1 to n. Theta i is player i's type, which is private. Theta, the list of all the types, is the state. F of theta is the outcome the designer wants in state theta, the choice rule of part two. And capital gamma is a mechanism, the rules, in part three.
+
+One point one. The change of viewpoint. Slides frame 4, intuition layer.
+
+Every game of Lectures 1 to 8 came with its players, actions, information and payoffs fixed. The Cournot duopolists did not choose to compete in quantities; the bidders in the auctions of Lectures 7 and 8 did not choose the auction format. We solved for equilibria.
+
+In many situations, however, someone chooses the rules. The notes give four cases, each with who designs, what she designs, and what she does not know. A government designs the auction for a spectrum licence, and does not know each carrier's value of the licence. A firm designs a price menu, such as small and large packages, phone plans, or economy and business class, and does not know each buyer's willingness to pay. A manager designs a bonus scheme, and does not know each worker's ability. A regulator designs the price and transfer pairs offered to a utility, and does not know the utility's cost.
+
+The common structure, Tadelis page 288. A central authority wants a decision that depends on information held by the players. She cannot simply ask, because the players may lie, so she builds a game whose equilibrium does the asking for her.
+
+Game theory in reverse. Start from the outcome you want, and search for the rules that produce it in equilibrium, slides frame 5. The solution concept is unchanged, Bayesian Nash equilibrium from Lecture 7, but the unknown is now the game itself.
+
+One point two. The designer's two goals. Slides frame 5 and Tadelis page 288, course layer.
+
+In the equilibrium of the game she designs, the designer wants two things. First, to reveal the relevant private information. Second, to act upon it: to choose the outcome her objective prescribes for the revealed types.
+
+Both halves matter. A mechanism that reveals types but then does something that punishes revelation will not reveal them in equilibrium. A mechanism that does the right thing only if told the truth must make the truth worth telling. The whole lecture is the precise version of this sentence. Incentive compatibility, in part four, is the condition that telling the truth is a best reply, and the revelation principle, in part five, says that checking it is enough.
+
+One point three. The examples the slides list. Frame 5, intuition layer.
+
+Six examples, each with its players and types and the designed game. Auctions, from Lecture 8 and from the auction sections of Lecture 7: the players are bidders with private values, and the designed game turns bids into a winner and a payment. Price menus and quantity discounts: buyers with a willingness to pay, and a menu of quantity and price pairs from which each buyer picks one, parts seven to nine. Insurance contracts: insurees with their risk, and a choice between a deductible and full cover, Milgrom and Roberts page 156. Procurement: suppliers with their costs, and bids or a menu of price and quantity pairs. Public goods: citizens with their valuations, and reports that are turned into a project and contributions, part six. And online advertising: advertisers with their value per click, and position auctions, which is where, Tadelis notes on page 288, computer scientists' interest comes from.
+
+Tadelis, on page 288, dates the field from Hurwicz, 1972, and notes the 2007 Nobel Prize shared by Hurwicz, Maskin and Myerson.
+
+One point four. The lecture's two halves. Course layer.
+
+Four blocks, each with its question. The general framework, Tadelis sections 14.1 and 14.2, asks what a designer can implement, and how we search over all possible games; that is parts two to five. The book material beyond the slides, Tadelis section 14.3, asks when truth-telling can be a dominant strategy, and what it costs; part six. Screening, slides frames 25 to 32 and M W G section 14.C, has a monopolist design a menu for a buyer of unknown type; parts seven to nine. And the wrap-up compares screening with signaling; part ten.
+
+The running example of the whole lecture is screening: a monopolist sells q units for a total price p to a buyer whose value per unit, theta, is either theta low or theta high, and is private, frame 19. Each abstract object of parts two to five is shown on it.
+
+Screening is mechanism design with one player. The monopolist is a revenue-maximising designer; the buyer is the one player; her type is theta; and the "game" is a menu, slides frame 25.
+
+Checklist for part one. You should be able to say what "game theory in reverse" means and which solution concept it keeps. You should be able to state the designer's two goals, reveal and act, and why both halves matter. And you should be able to describe the running screening example as a one-player design problem.
+
+Part two. The setup: alternatives, types, quasilinear payoffs, and a choice rule.
+
+This part covers Tadelis section 14.1.1, "The Players", pages 288 to 289, with equation 14.1, and section 14.1.2, "The Mechanism Designer", pages 289 to 290, with examples 14.1, a public good, and 14.2, the allocation of a private good; slides frames 7 to 11; and M W G section 23.B, pages 858 to 863, as the graduate layer.
+
+The claim. A mechanism-design problem has five ingredients: players, N; public alternatives, X; private types, theta i, drawn from a common prior; quasilinear payoffs, u i of x and theta i, plus m i; and a designer with no outside money, so the sum of the m i is at most zero. What she wants is a choice rule, f of theta, which lists the alternative x of theta and the transfers m 1 of theta up to m n of theta: an outcome for every state. The difficulty in one line: f is a function of theta, and only the players see theta.
+
+The notation, symbol by symbol. N, the set 1 to n, is the players, with n at least 1. X is the set of public alternatives, which can be any set. Theta i, in the set capital theta i, is player i's private type, and the type set can be finite or infinite. Theta, the list theta 1 to theta n, is the state of the world, and it lies in capital theta, the product of the individual type sets. Phi is the common prior over capital theta, given by probabilities or a density. M i, a real number, is the money given to player i; a negative m i means money taken from her. U i of x and theta i is the money-equivalent value of alternative x for type theta i. Y, the list of x and m 1 to m n, is an outcome, lying in the set capital Y. And f of theta is the choice rule, a function from capital theta to capital Y, with x of theta the decision rule and m of theta the transfer rule.
+
+Two point one. Players and public alternatives. Slides frame 7 and Tadelis pages 288 to 289, course layer.
+
+X is deliberately general, Tadelis page 289. It can be the attributes of a public good or service: investment in education, in preserving the environment, the size of a water-treatment plant, which is example 14.1. Or it can be the allocation of a private good: who gets a patent, a licence to pollute, a spectrum licence, the object in an auction, which is example 14.2.
+
+Why "public" even for a private good? The chosen alternative affects all players: if one carrier gets the licence, every other carrier does not, Tadelis page 289 and slides frame 7. The flexibility of X is what lets one framework cover auctions, public projects and price menus.
+
+Two point two. Types, the state, and the common prior. Slides frame 8, course layer.
+
+Each player privately observes her type, theta i, which fixes her preferences over outcomes, exactly as in the Bayesian games of Lecture 7. The profile of all types is the state of the world, drawn from capital theta according to the prior phi. As before, theta i is private and phi is common knowledge.
+
+Two point three. Quasilinear payoffs. Slides frame 9 and Tadelis equation 14.1, page 289, course layer.
+
+Every alternative has a money-equivalent value and preferences are additive in money. Equation 1 of the note: v i of x, m i and theta i equals u i of x and theta i, plus m i. This is equation 14.1 in Tadelis.
+
+Two consequences are used all lecture. First, money is a common yardstick. A transfer of one unit from player i to player j lowers v i by 1 and raises v j by 1, whatever the types. So transfers move surplus around without creating or destroying it, which is the root of proposition 14.2 in part six. Second, private values. V i depends on theta i only, not directly on the others' types, slides frame 9 and Tadelis page 289. The common-values cases, the lemons market and the common-value auctions of Lecture 7, are outside this setup.
+
+Worked: the screening buyer in this language, slides frame 19. There is one player, the buyer, whose type theta is theta low or theta high. An alternative is a quantity, x equal to q. The money she receives is m equal to minus p, because she pays p. Then equation 1 reads, as equation 2: v of q, minus p, and theta equals theta times q plus minus p, which is theta q minus p. So u of q and theta equals theta times q, which is linear in q with slope theta: each unit is worth theta to her.
+
+Two point four. The designer and budget feasibility. Slides frame 10 and Tadelis pages 289 to 290, course layer.
+
+The designer has no source of funds to pay the players, so transfers must be self-financed. Equation 3: the sum over i from 1 to n of m i is at most zero.
+
+The inequality may be strict: the designer can keep money she raises. The seller's revenue in an auction is minus the sum of the m i, which is positive. The feasible outcomes, equation 4, form the set capital Y of all lists x, m 1 up to m n, such that x is in X, every m i is a real number, and the sum of the m i is at most zero.
+
+Budget balance is equation 3 with equality. Feasibility needs only "at most". Whether a mechanism can be efficient and exactly balanced is a separate and hard question, section six point six, in part six.
+
+Two point five. The choice rule. Slides frame 11 and Tadelis page 290, course layer.
+
+The designer's objective is a choice rule: the outcome she would pick in each state. Equation 5: f of theta equals the list x of theta, m 1 of theta, up to m n of theta, where x of theta is in X and the sum of the m i of theta is at most zero. Here x of theta is the decision rule, which alternative in each state, and the list of m i of theta is the transfer rule, who pays or receives what.
+
+The problem, frame 11. F depends on theta, which only the players know. Can the designer build a game whose equilibrium delivers f of theta in every state? Parts three to five answer it.
+
+Two point six. Worked: Tadelis's two examples, page 290.
+
+Example 14.1, a public good. X is the interval from zero to x bar, the size of a water-treatment plant. U i of x and theta i is citizen i's willingness to pay, positive or negative, for size x. A utilitarian designer picks, equation 6, the x of theta that maximises over x in X the sum over i of u i of x and theta i.
+
+Why asking fails, Tadelis page 290. Citizens who dislike the plant exaggerate their harm, and those who want it exaggerate their benefit. The report moves x, and nothing makes the exaggeration costly.
+
+Example 14.2, the allocation of a private good. There is one spectrum licence and n carriers. X i, which is zero or one, says whether carrier i gets it. Equation 7: X is the set of lists x 1 to x n with each x i equal to zero or one and the x i summing to one, and u i of x and theta i equals theta i times x i, where theta i is carrier i's value of the licence, its future profits. The utilitarian rule, equation 6, gives the licence to the carrier with the highest theta i. A profit-seeking designer instead wants to collect as much money as possible from the winner, which is an auction. Part six shows that these two goals meet in the second-price auction.
+
+The numbers, which are illustrative. Three carriers with values 7, 4 and 2. Equation 6 sums theta i times x i, which is 7, 4 or 2 depending on who gets the licence, so x is one, zero, zero: carrier 1 gets it. Total surplus is 7; transfers only divide it.
+
+Two point seven. M W G's formulation. Section 23.B, pages 858 to 863, graduate layer.
+
+M W G call f a social choice function, definition 23.B.1. They write alternatives as x equal to k, t 1 up to t I, with k a project choice and the t i transfers, and they run the same two examples: example 23.B.3, a public project, and example 23.B.4, a single indivisible good, pages 862 to 863. Ex post efficiency, definition 23.B.2, page 858, is the requirement that f of theta be Pareto optimal in every state, which is Tadelis's "first-best decision rule" of part six. This is not examinable beyond the vocabulary.
+
+Checklist for part two. You should be able to list the five ingredients and write the quasilinear payoff, equation 14.1. You should be able to say why transfers move surplus without creating it, and what private values exclude. You should be able to write budget feasibility and say why it is "at most zero" and not "equal to zero". You should be able to write the screening buyer's payoff, theta q minus p, from equation 14.1. And you should be able to solve the licence example, 7, 4 and 2, under the utilitarian rule.
+
+Part three. Mechanisms as Bayesian games, and what "implement" means.
+
+This part covers Tadelis section 14.1.3, "The Mechanism Game", pages 290 to 292, with definitions 14.1 to 14.3, figure 14.1 and the remark on partial implementation on page 292; slides frames 13 to 17; and M W G section 23.B, pages 866 to 868, definitions 23.B.3 to 23.B.6, as the graduate layer.
+
+The claim. A mechanism, capital gamma, made of the action sets A 1 to A n and an outcome function g, is a set of rules. Given the prior and the types, it is just a Bayesian game. It implements a choice rule f if some Bayesian Nash equilibrium, s star, of that game produces g of s star of theta equal to f of theta in every state. The definition asks for some equilibrium to deliver f, which is partial implementation, and ignores bad equilibria.
+
+The notation. A i is player i's action set: bids, reports or messages. A, the list a 1 to a n, is an action profile. G is the outcome function, from the product of the action sets to the outcomes Y. S i, a function from player i's types to her actions, is a pure strategy. S star is an equilibrium profile. And "the expectation over theta minus i given theta i" means the average over the others' types, given player i's own type.
+
+Three point one. Why the designer needs a game. Slides frames 13 and 14, Tadelis pages 290 to 291, intuition layer.
+
+The designer wants f, a function from types to outcomes, but does not see theta. She must get the players to reveal it. Asking may not work: a buyer who values a product highly may pretend to value it little in order to pay less, frame 13. Tadelis poses two questions, page 291 and frame 14. First: what information would the players share if the designer then implemented f? Second: could she implement f with some clever set of rules that ends up revealing the information?
+
+The second question is the reason for the general definition below. The revelation principle, in part five, will show that its answer is the same as the first's.
+
+Three point two. The mechanism. Definition 14.1, page 291, slides frames 15 and 16, course layer.
+
+Definition 14.1. A mechanism, capital gamma, equal to A 1, A 2 up to A n together with g, is a collection of n action sets A 1 to A n and an outcome function g from A 1 times A 2 times and so on up to A n into Y. A pure strategy for player i is a function from types to actions, s i from capital theta i to A i. Payoffs are v i of g of s, and theta i.
+
+Read it as the designer's two choices, what players may do, the action sets, and what happens as a result, the outcome function, followed by play. Each player sees only her own type. With the common prior phi and payoffs v i of g of s and theta i, this is a Bayesian game, frame 15.
+
+Worked: the second-price auction as a mechanism, frame 15. There are n bidders, and each action set is the set of bids from zero to infinity. For a bid profile b in which the highest bid is made by bidder i star, equation 1 of the note says: g of b gives the object to i star, x of i star equal to one, and to nobody else, x j equal to zero for every j different from i star; the winner's transfer is minus the highest of the other bids, m of i star equal to minus the maximum over j different from i star of b j; and everyone else's transfer is zero.
+
+Budget feasibility, equation 3 of part two, holds: the sum of the m i is minus the highest of the other bids, which is at most zero. The seller keeps the payment.
+
+Worked: a price menu as a mechanism. One buyer. Her action set has three elements: item L, item H, and nothing. The outcome function gives g of item k equal to q k and minus p k, and g of nothing equal to zero and zero. The buyer's strategy maps her type to an item.
+
+Three point three. Equilibrium of the mechanism. Definition 14.2, page 291, course layer.
+
+Definition 14.2. The profile s star, made of s 1 star to s n star, is a Bayesian Nash equilibrium of capital gamma if, for every player i and every type theta i, the following holds, equation 2: the expected value, over the others' types given theta i, of v i of g of s i star of theta i and s minus i star of theta minus i, evaluated at theta i, is at least the expected value, over the others' types given theta i, of v i of g of a i and s minus i star of theta minus i, evaluated at theta i, for every action a i in A i.
+
+This is Lecture 7's Bayesian Nash equilibrium, written with the outcome function in the middle: each type of each player best-responds to the others' strategies in expectation over their types.
+
+Three point four. Implementation. Definition 14.3, page 291, slides frame 17, course layer.
+
+Definition 14.3. A mechanism capital gamma implements the choice rule f if there is a Bayesian Nash equilibrium, s 1 star of theta 1 up to s n star of theta n, of capital gamma such that, equation 3, g of s 1 star of theta 1 up to s n star of theta n equals f of theta, for all theta in capital theta.
+
+The figure. The notes show here the left panel of the revelation-principle figure, which is Tadelis's figure 14.1 drawn as a triangle. At the bottom left is a box labelled "types theta". At the bottom middle is a box labelled "actions a 1 to a n". At the top right is a box labelled "outcomes Y". A purple arrow, f of theta, goes straight from types to outcomes: that is what the designer wants. A blue arrow, s star of theta, goes from types to actions, and a green arrow, g of a, goes from actions to outcomes. The caption: implementation is a commuting triangle; going from types to actions to outcomes, along s star and then g, lands where f goes directly. Source: Tadelis figure 14.1, page 292, and slides frame 17. The right panel of the same figure belongs to part five.
+
+The designer would like to travel along the top arrow, f, but cannot, because she does not see theta. The mechanism sends her the long way round. Players choose actions according to their equilibrium strategies, and the outcome function turns those actions into the outcome f prescribes. The "for all theta" in equation 3 is essential: the triangle must commute in every state, not on average.
+
+Worked: implementing the efficient allocation with the second-price auction. Let f of theta give the object to the bidder with the highest theta i and charge the winner the second-highest value. In the second-price auction, bidding one's value, s i star of theta i equal to theta i, is a weakly dominant strategy, hence a Bayesian Nash equilibrium strategy; this is from Lecture 7 and M W G exercise 23.B.3. Substituting b i equal to theta i into equation 1: g of theta 1 up to theta n gives the object to i star and charges her minus the maximum over j different from i star of theta j, which is f of theta, for every theta. So the auction implements f.
+
+With three bidders and values 7, 4 and 2: the bids are 7, 4 and 2; bidder 1 wins and pays 4; payoffs are 7 minus 4, zero, zero, which is 3, 0 and 0.
+
+Three point five. Partial against full implementation. The remark on page 292, course layer.
+
+Definition 14.3 requires one equilibrium that delivers f, and tolerates others that do not. It is partial implementation. Tadelis's example, page 292: three voters, two alternatives, a and b, and f of theta equal to whatever at least two voters strictly prefer. Majority voting has the truthful equilibrium, which implements f. But it also has the equilibrium "everyone votes b in every state". If the other two vote b, my vote is never pivotal, so voting b is a best reply, even in a state where all three prefer a.
+
+The notes check it in a state where all three prefer a, with the others voting b and b. If I vote a, the outcome is b, two votes against one, and my payoff does not change. If I vote b, the outcome is b, and my payoff does not change. So voting b is a best reply.
+
+Full implementation, in which every equilibrium delivers f, is a harder problem, M W G chapter 23. The course, like Tadelis, uses partial implementation throughout.
+
+Three point six. M W G's definitions. Section 23.B, pages 866 to 868, graduate layer.
+
+M W G's definition 23.B.3, a mechanism with strategy sets S 1 to S I and outcome function g, and definition 23.B.4, implementation, are Tadelis's 14.1 and 14.3. Definitions 23.B.5 and 23.B.6 distinguish implementation in dominant strategies from implementation in Bayesian Nash equilibrium. Example 23.B.6, page 866, shows the second-price auction implementing the efficient rule in dominant strategies; example 23.B.5 does the first-price auction in Bayesian Nash equilibrium. Not examinable.
+
+Checklist for part three. You should be able to state definitions 14.1, 14.2 and 14.3 and say why a mechanism is just a Bayesian game. You should be able to write the second-price auction's outcome function and check its budget feasibility. You should be able to describe the commuting triangle of figure 14.1 and say why "for all theta" matters. You should be able to show that the auction implements the efficient allocation, with the payoffs 3, 0 and 0 at values 7, 4 and 2. And you should be able to explain partial implementation with the majority-voting example.
+
+Part four. Direct mechanisms, incentive compatibility and participation.
+
+This part covers Tadelis section 14.2, pages 292 to 293, with definitions 14.4 and 14.5; slides frames 19 to 21, 23 and 29; and M W G section 14.C, pages 492 to 493, and section 23.B, page 867, as the graduate layer.
+
+The claim. The simplest mechanism asks each player her type and applies f to the answers: a direct revelation mechanism. F is truthfully implementable if telling the truth is a Bayesian Nash equilibrium of it, and the inequalities that say so are the incentive-compatibility constraints, I C for short. Add individual rationality, I R for short, meaning that no type is worse off than walking away, and you have the two families of constraints of every design problem. In screening, the direct mechanism is a menu, and adding its two I C constraints already forces the high type to buy more: q high is at least q low.
+
+The notation. Theta hat i is player i's announcement, not necessarily true. U bar i is her outside, walk-away, payoff. In screening, the pair q k, p k is the item meant for type k, low or high, and theta low, less than theta high, are the values per unit.
+
+Four point one. The direct revelation mechanism. Definition 14.4, page 293, slides frame 20, course layer.
+
+Definition 14.4. Capital gamma, made of the type sets capital theta 1 to capital theta n and the choice rule f, is a direct revelation mechanism for the choice rule f if each action set A i equals the type set capital theta i, for all i in N, and g of theta equals f of theta for all theta in capital theta.
+
+Each player announces a type, theta hat i; the designer applies her choice rule to the announcements, f of theta hat 1 up to theta hat n.
+
+Worked: screening, frame 20. The buyer announces theta hat, either theta low or theta high, and receives the pair q of theta hat and p of theta hat. Write q low, p low for q and p at theta low, and q high, p high for q and p at theta high. Then, equation 1: the direct mechanism is the same thing as the menu made of the two items, q low, p low and q high, p high, from which the buyer picks one item.
+
+"Announce theta high" and "take the large package" are the same action under two names.
+
+Four point two. Truthful implementation and I C. Definition 14.5, page 293, slides frame 21, course layer.
+
+Definition 14.5. F is truthfully implementable in Bayesian Nash equilibrium if truth-telling, s i star of theta i equal to theta i for all i, is a Bayesian Nash equilibrium of the direct revelation mechanism. That is, for all i and all theta i in capital theta i, equation 2: the expected value, over the others' types given theta i, of v i of f of theta i and theta minus i, evaluated at theta i, is at least the expected value, over the others' types given theta i, of v i of f of theta hat i and theta minus i, evaluated at theta i, for every report theta hat i in capital theta i.
+
+Read equation 2 as definition 14.2's Bayesian Nash condition, equation 2 of part three, with the action sets equal to the type sets, g equal to f, and the others' strategies equal to the truth: "if the others tell the truth, I also want to tell the truth". Each inequality, one for each combination of player, true type and false report, is an incentive-compatibility constraint.
+
+Worked: screening, frame 21. There is one player with two types, so equation 2 is two inequalities. Use the buyer's payoff, theta q minus p, from equation 2 of part two.
+
+When the true type is theta high and the report is theta low, the constraint is I C high: theta high times q high minus p high is at least theta high times q low minus p low.
+
+When the true type is theta low and the report is theta high, the constraint is I C low: theta low times q low minus p low is at least theta low times q high minus p high.
+
+In words: each type prefers her own item of the menu.
+
+The numbers: the complete-information offers fail I C high. The slides' benchmark, frame 27 and part seven, offers q low, p low equal to 1 and 1, and q high, p high equal to 2 and 4, with theta low equal to 1 and theta high equal to 2. Substitute into I C high. The left side is theta high times q high minus p high, which is 2 times 2 minus 4, which is 0. The right side is theta high times q low minus p low, which is 2 times 1 minus 1, which is 1. So "0 is at least 1" is false: the high type takes the small offer. I C low holds: 1 times 1 minus 1, which is 0, is at least 1 times 2 minus 4, which is minus 2.
+
+Four point three. Individual rationality. Slides frame 23, course layer.
+
+Players can usually walk away. I R, participation, requires each type to get at least her outside payoff, u bar i, from truthful participation. Equation 3: the expected value, over the others' types given theta i, of v i of f of theta i and theta minus i, evaluated at theta i, is at least u bar i of theta i, for all i and all theta i.
+
+In screening, walking away means buying nothing and paying nothing, a payoff of theta times zero minus zero, which is zero. So I R low says theta low times q low minus p low is at least zero, and I R high says theta high times q high minus p high is at least zero.
+
+Two families, two questions. I C asks: does each type pick the item meant for her? I R asks: does each type pick an item at all? The designer's problem, section five point five in part five, maximises her objective subject to both.
+
+Four point four. The key tension, and monotonicity. Slides frame 29, course layer.
+
+The high type can always pretend to be low, and the low item is worth more to her than to the low type. Start from I R low and use theta high greater than theta low and q low at least zero. Equation 4: theta high times q low minus p low is at least theta low times q low minus p low, which is at least zero.
+
+The first inequality is the statement that theta high minus theta low, times q low, is at least zero; the second is I R low. So whatever the low type gets, the high type can get at least as much by mimicking. That is the source of her information rent, in part eight.
+
+Monotonicity, step by step. First, rearrange I C high to put the prices on one side. Equation 5: theta high times q high minus q low is at least p high minus p low.
+
+Second, rearrange I C low the same way. Equation 6: p high minus p low is at least theta low times q high minus q low.
+
+Third, chain equations 5 and 6. Equation 7: theta high times q high minus q low is at least p high minus p low, which is at least theta low times q high minus q low.
+
+Fourth, subtract the right end from the left end: theta high minus theta low, times q high minus q low, is at least zero.
+
+Fifth, since theta high minus theta low is positive, equation 8: q high is at least q low. I C requires monotonicity.
+
+What equation 7 says in words. The price of the extra units, q high minus q low, must lie between what they are worth to the low type and what they are worth to the high type. The high type buys them; the low type refuses them. A menu that asked the high type to take fewer units cannot be incentive compatible.
+
+The numbers. In the optimal menu at the illustrative alpha high of one quarter, from part eight, q low and p low are two thirds and two thirds, and q high and p high are 2 and ten thirds. Check equation 7. Q high minus q low is four thirds, and p high minus p low is eight thirds. So 2 times four thirds, which is eight thirds, is at least eight thirds, which is at least 1 times four thirds, which is four thirds. The left inequality binds, which is I C high binding, and the right one is slack.
+
+Four point five. M W G's version. Graduate layer.
+
+M W G section 14.C, page 492, writes the owner-manager problem with I C as "truth-telling constraints" and I R as the reservation-utility constraint. Section 23.B, page 867, defines truthful implementation, definition 23.B.5, exactly as equation 2. M W G separate ex post, interim and ex ante participation; equation 3 is the interim version, the one the slides use. Not examinable.
+
+Checklist for part four. You should be able to state definitions 14.4 and 14.5 and say why the direct mechanism in screening is a menu. You should be able to write I C high, I C low, I R low and I R high. You should be able to show that the complete-information offers, 1 and 1 and 2 and 4, fail I C high, 0 against 1. You should be able to derive equation 4, the high type's ability to mimic. And you should be able to derive monotonicity, q high at least q low, in five steps, and check it on the menu at alpha high one quarter.
+
+Part five. The revelation principle: whatever any game can do, truth-telling can do.
+
+This part covers Tadelis section 14.2, pages 293 to 294, with proposition 14.1, equations 14.2 and 14.3, and the "computer program" argument on page 294; slides frames 22 and 23; and, as the graduate layer, M W G proposition 14.C.2, pages 492 to 493, proposition 23.C.1, pages 870 to 871, and proposition 23.D.1, pages 884 to 885.
+
+The claim. A choice rule is implementable in Bayesian Nash equilibrium by some mechanism if and only if truth-telling is a Bayesian Nash equilibrium of its direct mechanism, Tadelis proposition 14.1. The proof is one substitution: a lie in the direct mechanism is a particular deviation in the original game, and equilibrium already ruled every deviation out. Hence the designer can search only over direct, truthful mechanisms, and her problem becomes an optimisation: maximise her objective subject to I C and I R.
+
+The notation. Capital gamma, with action sets A 1 to A n and outcome function g, is an arbitrary mechanism with a Bayesian Nash equilibrium s star. Capital gamma star is the direct mechanism built from it. Theta i prime is a type player i pretends to be.
+
+Five point one. The statement. Proposition 14.1, page 293, slides frame 22, course layer.
+
+Proposition 14.1, the revelation principle for Bayesian Nash implementation. A choice rule f is implementable in Bayesian Nash equilibrium if and only if it is truthfully implementable in Bayesian Nash equilibrium.
+
+"Implementable" means that there exists some mechanism with a Bayesian Nash equilibrium delivering f, definition 14.3. "Truthfully implementable" means that truth is a Bayesian Nash equilibrium of the direct mechanism, definition 14.5.
+
+Five point two. The proof, every step. Tadelis pages 293 to 294, course layer.
+
+The easy direction: truthful implies implementable. If truth is a Bayesian Nash equilibrium of the direct mechanism, made of the type sets and f, then that direct mechanism is a mechanism, with action sets equal to type sets and g equal to f, whose Bayesian Nash equilibrium delivers f. Done, by definition.
+
+The other direction: implementable implies truthful. Suppose capital gamma, with action sets A 1 to A n and outcome function g, implements f with Bayesian Nash equilibrium s star. So, equation 1: g of s star of theta equals f of theta for all theta in capital theta.
+
+Step one, the Bayesian Nash condition. For every player i and type theta i, by definition 14.2, equation 2: the expected value, over the others' types given theta i, of v i of g of s i star of theta i and s minus i star of theta minus i, evaluated at theta i, is at least the expected value of v i of g of a i and s minus i star of theta minus i, evaluated at theta i, for every a i in A i. This is Tadelis's equation 14.2.
+
+Step two, a particular deviation. One way for type theta i to deviate is to play the action her strategy prescribes for another type, theta i prime: that is, a i equal to s i star of theta i prime. Since s i star of theta i prime is in A i, condition 2 holds for it. Equation 3: the expected value of v i of g of s i star of theta i and s minus i star of theta minus i, evaluated at theta i, is at least the expected value of v i of g of s i star of theta i prime and s minus i star of theta minus i, evaluated at theta i, for every theta i prime in capital theta i. This is Tadelis's equation 14.3.
+
+Step three, substitute equation 1 into equation 3. On the left, g of s i star of theta i and s minus i star of theta minus i equals g of s star of theta i and theta minus i, which equals f of theta i and theta minus i. On the right, g of s i star of theta i prime and s minus i star of theta minus i equals g of s star of theta i prime and theta minus i, which equals f of theta i prime and theta minus i, by equation 1 applied at the state theta i prime and theta minus i. So equation 3 becomes equation 4: the expected value of v i of f of theta i and theta minus i, evaluated at theta i, is at least the expected value of v i of f of theta i prime and theta minus i, evaluated at theta i, for every theta i prime. That is exactly definition 14.5's condition, equation 2 of part four: f is truthfully implementable. End of proof.
+
+Why it is so short. The direct mechanism offers player i fewer deviations, only "pretend to be theta i prime", than the original game, which allows any a i in A i. An equilibrium that survives every deviation survives the subset. Nothing about the original game's cleverness survives except its outcome.
+
+Five point three. The computer-program intuition. Slides frame 22 and Tadelis page 294, intuition layer.
+
+The figure. Here the notes show the right panel of the revelation-principle figure. Its top row, labelled "indirect gamma", has theta i going into the player's own box, labelled "program s i star", which outputs an action a i, which goes into g of a. Its bottom row, labelled "direct gamma star", has the player send a report, theta hat i, into a dashed box labelled "designer's computer", which contains s i star of theta hat i, then g, then f of theta hat. A caption line at the bottom says: lying to the program cannot help; s i star was already a best reply, so truth is a Bayesian Nash equilibrium. The caption of the figure: the designer "imports" each player's equilibrium program and runs it on the reports. Source: Tadelis page 294 and slides frame 22.
+
+The argument in four steps. One: some clever mechanism capital gamma implements f with strategies s i star. Two: each player could write a computer program that computes her equilibrium action, s i star of theta i, from her type; she types in theta i and sends the output. Three: the designer can run these programs herself. She asks for theta hat i, computes s i star of theta hat i, and then g of s star of theta hat, which is f of theta hat. Four: lying to the program cannot help. S i star was already a best response, so feeding it a false type is a deviation the player already declined. Truth-telling is an equilibrium of this direct mechanism, frame 22.
+
+Tadelis's one-line reason, page 294: in equilibrium players are neither wrong nor surprised. They know capital gamma implements f, so the designer might as well implement it directly.
+
+Five point four. Worked: a first-price auction turned into a direct mechanism.
+
+This example was constructed for the notes; the auction numbers are the standard ones of Lecture 7. Two bidders have values that are independent and uniformly distributed on zero to one. In the first-price auction the symmetric Bayesian Nash equilibrium is s star of theta equal to theta over 2. Build capital gamma star: each bidder reports theta hat; the designer bids theta hat over 2 for her; the higher bid wins and pays it.
+
+The bidder's expected payoff from report theta hat, with true value theta and a truthful rival. She wins if and only if theta hat over 2 exceeds theta j over 2, that is, if and only if theta j is less than theta hat, which has probability theta hat. She then pays theta hat over 2. So, equation 5: U of theta hat, given theta, equals theta hat times theta minus theta hat over 2, which equals theta times theta hat minus theta hat squared over 2.
+
+The first-order condition in theta hat, equation 6: the derivative of U with respect to theta hat is theta minus theta hat, and setting it to zero gives theta hat equal to theta. The second derivative is minus 1, which is negative, so this is a maximum.
+
+Truth is the best reply. At theta equal to 0.6: U of 0.6 given 0.6 is 0.6 times 0.3, which is 0.18; U of 0.5 given 0.6 is 0.5 times 0.35, which is 0.175; and U of 0.7 given 0.6 is 0.7 times 0.25, which is also 0.175. The outcome is the auction's: the higher value wins and pays half of it. The Python note reproduces this payoff function.
+
+Five point five. Why it is so useful. Slides frame 23, course layer.
+
+The set of possible mechanisms is huge: any action sets, any rules. The revelation principle says that, without loss of generality, we can look only at direct mechanisms in which players tell the truth. The designer's problem becomes, equation 7: maximise, over choice rules f, the designer's objective, subject to two families of constraints: I C, each type prefers to tell the truth; and I R, each type prefers to participate.
+
+Screening, frame 23. Instead of searching over all pricing schemes, linear prices, block tariffs, two-part tariffs, bundles, coupons, the monopolist only chooses a menu, made of q low, p low and q high, p high, satisfying I C low, I C high, I R low and I R high. Any outcome a fancier scheme could achieve is achieved by the menu of the two bundles the types end up buying under it.
+
+The principle is a search tool, not a prescription. It does not say real mechanisms should ask for types; real ones, auctions and tariffs, are often indirect for practical reasons. It says that, to find the best achievable outcome, one may optimise over truthful direct mechanisms.
+
+Five point six. The versions in M W G. Graduate layer.
+
+Proposition 14.C.2, pages 492 to 493: the revelation principle for the owner-manager hidden-information model, in which the owner can restrict himself to contracts that ask the manager to announce the state and make truth optimal. Proposition 23.C.1, pages 870 to 871: the revelation principle for dominant-strategy implementation. Proposition 23.D.1, pages 884 to 885: the version for Bayesian Nash implementation, which is Tadelis's proposition 14.1.
+
+The principle fails, or needs care, when the designer cannot commit to g after hearing the reports, or under full implementation, because of bad equilibria of capital gamma star. Not examinable.
+
+Checklist for part five. You should be able to state proposition 14.1 and prove both directions, with the three steps of the hard one: the Bayesian Nash condition, the particular deviation, and the substitution. You should be able to tell the computer-program story in four steps. You should be able to derive the direct first-price payoff, theta times theta hat minus theta hat squared over 2, find the truthful report from the first-order condition, and quote 0.18 against 0.175. And you should be able to write the designer's problem as maximisation subject to I C and I R, and say why the principle is a search tool, not a prescription.
+
+Part six. Dominant strategies and Vickrey-Clarke-Groves mechanisms.
+
+This part covers Tadelis section 14.3, pages 295 to 299: definition 14.6, proposition 14.2, definition 14.7, proposition 14.3, the pivotal mechanism on page 298, and example 14.3, pages 298 to 299. It is not in the slides. M W G section 23.C, pages 869 to 883, with proposition 23.C.4 on Groves mechanisms, the Clarke pivot, and proposition 23.C.6 on budget balance, is the graduate layer.
+
+A scope note first. This is book material beyond the slides. The lecture stopped at the revelation principle and moved to screening. Tadelis section 14.3 is in the assigned chapter, pages 288 to 302, but was not presented. Read it as the bridge between the auction lecture and this one: the second-price auction is a V C G mechanism. V C G stands for Vickrey, Clarke and Groves.
+
+The claim. With quasilinear payoffs, an alternative is Pareto optimal if and only if it maximises the sum of values, proposition 14.2. A V C G mechanism picks that alternative from the reports and pays each player the others' reported values of it, plus anything that does not depend on her own report, definition 14.7. Then each player's payoff is total surplus, so telling the truth is a dominant strategy, proposition 14.3. Clarke's pivotal choice charges each player the externality she imposes, and for one object it is exactly the second-price auction. The price: the transfers generally do not balance.
+
+The notation. X star of theta hat is the first-best decision at the reports theta hat. H i of theta hat minus i is an arbitrary function of the others' reports. X minus i star of theta hat minus i is the first-best decision for society without player i. M i is the transfer to player i, and a negative transfer is a tax.
+
+Six point one. Dominant-strategy implementation. Definition 14.6, page 295, course layer.
+
+Definition 14.6. The profile s star is a dominant strategy equilibrium of capital gamma if, for every player i and every type theta i, equation 1: v i of g of s i star of theta i and a minus i, evaluated at theta i, is at least v i of g of a i and a minus i, evaluated at theta i, for all actions a i in A i and all profiles a minus i of the others' actions.
+
+Compared with Bayesian Nash equilibrium, equation 2 of part three, there is no expectation, and the inequality must hold against every profile of the others' actions. A player need not forecast the others' play, nor know the prior, page 295. By the revelation principle, it is enough to check truth-telling in the direct mechanism. Equation 2: v i of f of theta i and theta minus i, evaluated at theta i, is at least v i of f of theta hat i and theta minus i, evaluated at theta i, for every report theta hat i and every profile theta minus i of the others' types.
+
+Six point two. Efficiency with quasilinear payoffs. Proposition 14.2, page 296, course layer.
+
+Why money makes efficiency a sum, page 295. Suppose player i prefers x prime to x by more than player j prefers x to x prime: u i of x prime minus u i of x is greater than u j of x minus u j of x prime. Pick an amount k strictly between the two sides, switch from x to x prime, and transfer k from player i to player j. Player i's change is u i of x prime minus u i of x, minus k, which is positive. Player j's change is k minus the difference u j of x minus u j of x prime, which is also positive. Both gain.
+
+Proposition 14.2. In the quasilinear environment, given theta in capital theta, an alternative x in X is Pareto optimal if and only if it maximises, over x in X, the sum over i from 1 to n of u i of x and theta i.
+
+Transfers are a "wash" for efficiency, because one player's gain is another's loss; only the choice of x matters. The first-best decision rule, equation 3, is x star of theta in the set of maximisers, over x in X, of the sum over i of u i of x and theta i.
+
+Why truth fails with no transfers, pages 296 to 297. If every m i is zero, player i reports to get the x that maximises her own u i, not the sum. She ignores the externality her report imposes on the others: the sum over j different from i of u j of x star of theta, minus u j of x prime, evaluated at theta j.
+
+Six point three. The V C G mechanism. Definition 14.7 and proposition 14.3, page 297, course layer.
+
+Definition 14.7. Given announcements theta hat, the choice rule f of theta hat, made of x of theta hat and m 1 of theta hat up to m n of theta hat, is a Vickrey-Clarke-Groves mechanism if x is the first-best decision rule and, for all players i, equation 4: m i of theta hat equals the sum over j different from i of u j of x of theta hat i and theta hat minus i, evaluated at theta hat j, plus h i of theta hat minus i, where h i of theta hat minus i is an arbitrary function of the others' reports.
+
+Proposition 14.3. Any V C G mechanism is truthfully implementable in dominant strategies.
+
+The proof, step by step, page 297. Player i, with true type theta i and facing any reports theta hat minus i, chooses theta hat i to maximise u i of x of theta hat, evaluated at theta i, plus m i of theta hat. Substitute equation 4. Equation 5: maximise, over theta hat i, u i of x of theta hat i and theta hat minus i, evaluated at theta i, plus the sum over j different from i of u j of x of theta hat i and theta hat minus i, evaluated at theta hat j, plus h i of theta hat minus i.
+
+Step one. H i of theta hat minus i does not depend on theta hat i, so drop it.
+
+Step two. Theta hat i enters only through the decision, x of theta hat i and theta hat minus i. So ask which decision player i wants. Equation 6: maximise, over x in X, u i of x and theta i plus the sum over j different from i of u j of x and theta hat j.
+
+Step three. Equation 6 is total surplus evaluated at her true type and the others' reported types. Its maximiser is x star of theta i and theta hat minus i, by equation 3.
+
+Step four. Announcing theta hat i equal to theta i makes the mechanism choose exactly x of theta i and theta hat minus i, which is x star of theta i and theta hat minus i. So truth attains the maximum of equation 5, whatever theta hat minus i is, whether or not the others are truthful. End of proof.
+
+The trick. The transfer makes player i the residual claimant of the others' reported welfare, so her private objective becomes the designer's. The others' reports need not be true; they are merely treated as true, page 297.
+
+Six point four. Clarke's pivotal mechanism. Page 298, course layer.
+
+Choose h i to be minus the others' best total without player i. Equation 7: h i of theta hat minus i equals minus the sum over j different from i of u j of x minus i star of theta hat minus i, evaluated at theta hat j, where x minus i star of theta hat minus i is in the set of maximisers, over x in X, of the sum over j different from i of u j of x and theta hat j.
+
+Substitute equation 7 into equation 4. Equation 8: m i of theta hat equals the sum over j different from i of u j of x of theta hat, evaluated at theta hat j, minus the sum over j different from i of u j of x minus i star of theta hat minus i, evaluated at theta hat j.
+
+Two cases, page 298. Case one: x of theta hat equals x minus i star of theta hat minus i. Player i's presence changes nothing, the two sums in equation 8 are equal, and m i is zero. Case two: x of theta hat differs from x minus i star of theta hat minus i. Player i is pivotal, equation 8 is negative, and she pays the loss her presence imposes on the others.
+
+Six point five. Worked examples.
+
+First, example 14.3: one indivisible object, pages 298 to 299. U i of x and theta i equals theta i times x i, and the x i sum to one. The first best gives the object to i star, a bidder with the highest theta i. Now apply equation 8. For every player other than i star, removing her does not change who wins, so her m i is zero. For i star: with her, the others get the sum over j different from i star of u j of x of theta hat, evaluated at theta hat j, which is zero; without her, the object goes to the second-highest, worth the maximum over j different from i star of theta hat j. So m of i star equals zero minus the maximum over j different from i star of theta hat j, which is minus that maximum.
+
+That is the second-price sealed-bid auction: Vickrey, 1961, "the Vickrey auction", page 299.
+
+The numbers, illustrative. Values 0.7, 0.4 and 0.2. Bidder 1 wins and pays 0.4; the transfers are minus 0.4, zero and zero.
+
+The figure. The notes show here the V C G pivot figure, with two panels. The left panel plots one bidder's payoff against her bid, b, when her value is 0.7 and the highest rival bid is 0.4. The second-price, or Clarke pivot, payoff is zero for bids below 0.4 and a flat 0.3 above it, so the truthful bid, 0.7, is among the maximisers. The first-price payoff is zero below 0.4 and then falls linearly, as 0.7 minus b, so bidding the value, 0.7, gives zero, and the best bid is just above 0.4. The right panel is the public project described next, with net values 6, minus 3 and minus 2: player 1's payoff against her report is zero for reports below 5 and a flat 1 from 5 on, so the truthful report, 6, attains the maximum. The caption: the pivot mechanism makes the payoff flat beyond the pivotal point, so truth is always a best reply; paying one's own bid does not. Source: Tadelis example 14.3, pages 298 to 299; the right panel's values are illustrative.
+
+In the left panel, the second-price payoff does not depend on the bid once the bidder wins. The bid decides only whether she wins, and the answer should be "yes" exactly when her value beats the rival's bid, which bidding her value achieves. Under first price the bid also sets the price, so she shades.
+
+Second, a public project with the Clarke tax, with illustrative values. The decision is to build, x equal to one, or not, x equal to zero. U i of 1 and theta i equals theta i, player i's net value after her cost share, and u i of 0 is zero. Build if and only if the sum of the reports is at least zero. The true values are 6, minus 3 and minus 2, and everyone is truthful.
+
+The notes work it player by player, with five columns: the sum with player i, the decision, the others' sum without her, the decision without her, and her transfer from equation 8.
+
+Player 1. The sum with her is 6 minus 3 minus 2, which is 1, at least zero, so build. The others' sum without her is minus 3 minus 2, which is minus 5, below zero, so without her the project is not built. Her transfer is the others' value at the actual decision, minus 5, minus their value at the decision without her, zero: minus 5 minus 0, which is minus 5.
+
+Player 2. The sum with him is 1, so build. The others' sum without him is 6 minus 2, which is 4, at least zero, so build. His transfer is 4 minus 4, which is zero.
+
+Player 3. The sum with her is 1, so build. The others' sum without her is 6 minus 3, which is 3, at least zero, so build. Her transfer is 3 minus 3, which is zero.
+
+Player 1 is pivotal and pays 5, exactly the harm, minus 3 plus minus 2, that her vote imposes. The payoffs are 6 minus 5, which is 1, then minus 3 and minus 2. Her payoff against her report, the right panel of the figure, is zero for reports below 5, when the project is not built, and 1 for reports of 5 or more. So the truth, 6, is a best reply; so is any report of at least 5. The dominance is weak.
+
+The budget. The sum of the transfers is minus 5, which is at most zero: feasible, by equation 3 of part two, but not balanced. The 5 is collected and cannot be handed back to the players without destroying their incentives.
+
+The companion. The Pivotal Tax lets you move the three true values and player 1's report and watch the decision, who is pivotal, each Clarke tax, the budget surplus, and player 1's payoff curve, whose flat top always contains the truth.
+
+Six point six. The budget problem. M W G section 23.C, graduate layer.
+
+M W G proposition 23.C.4, pages 876 to 877, is the Groves result. Proposition 23.C.5, Green and Laffont, pages 878 to 879, says that when values are rich enough, only Groves mechanisms implement the efficient decision in dominant strategies. And proposition 23.C.6, pages 880 to 881, says that then no such mechanism is budget balanced in general. Bayesian implementation, section 23.D from page 883, the expected-externality mechanism, restores balance by giving up dominance. Not examinable; named so that "V C G solves everything" is not the take-away.
+
+Checklist for part six. You should be able to state definition 14.6 and say how it differs from Bayesian Nash equilibrium. You should be able to show, with the transfer k, why Pareto optimality is maximisation of the sum, proposition 14.2. You should be able to write the V C G transfer, definition 14.7, and prove proposition 14.3 in four steps. You should be able to derive the Clarke transfer and its two cases. You should be able to show that the pivot for one object is the Vickrey auction, with 0.7, 0.4 and 0.2. And you should be able to work the public project, 6, minus 3 and minus 2: player 1 pays 5, the others pay nothing, truth is only weakly dominant, and the budget is not balanced.
+
+Part seven. Screening one: the model and the complete-information benchmark.
+
+This part covers slides frames 19 and 25 to 27, "Screening: the model", "Benchmark: complete information", "Benchmark: a two-part tariff", and the example with c of q equal to q squared over 2, theta low equal to 1 and theta high equal to 2; Cabral section 6.3, pages 136 to 138, on the two-part tariff and the N P N G gym example on page 138; and M W G section 14.C, pages 500 to 501, monopolistic screening, problem 14.C.10, as the graduate layer.
+
+The claim. A monopolist sells q units for a total price p to a buyer worth theta per unit. If she could see theta, she would make each type a take-it-or-leave-it offer: raise the price until the buyer is indifferent, p equal to theta q, then pick the quantity that maximises total surplus, theta equal to c prime of q. She keeps everything, and the quantity is efficient. The same outcome is a two-part tariff with a personalised fee. With c equal to q squared over 2, theta low equal to 1 and theta high equal to 2, the offers are 1 and 1, and 2 and 4. And the high type would rather take 1 and 1, which is why private information changes everything.
+
+The notation, symbol by symbol. Q is the number of units sold, at least zero. P is the total price paid for q units, any real number. C of q is the monopolist's cost, with c prime at least zero, c double prime at least zero, c prime of zero equal to zero, and c prime of q tending to infinity. Theta, either theta low or theta high, is the buyer's value per unit, with zero less than theta low, less than theta high. Alpha theta is the probability of type theta, between zero and one, with alpha low plus alpha high equal to one. F is the fixed fee of a two-part tariff. And k is the cost curvature in the example family, c of q equal to k q squared over 2, with k positive; k is 1 in the slides.
+
+Seven point one. The model. Slides frame 25, course layer.
+
+The monopolist's payoff is p minus c of q, with c prime at least zero, c double prime at least zero, c prime of zero equal to zero, and the limit of c prime of q, as q goes to infinity, equal to infinity. The buyer's payoff is theta q minus p, with theta equal to theta low or theta high, zero less than theta low less than theta high, and the probability of theta equal to alpha theta, between zero and one.
+
+In mechanism-design language, frame 25: the monopolist is a revenue-maximising designer facing one player with private type theta. The cost assumptions guarantee an interior efficient quantity. C prime of zero, equal to zero, is below theta, which makes the first unit worth producing; c prime of q tending to infinity stops production somewhere.
+
+Linear value, total price. The buyer's value is linear in q, each unit worth theta; the concavity that keeps quantities finite comes from the cost. The "price" is the whole bill, p, not a price per unit. The menu sells bundles, pairs of q and p.
+
+Seven point two. Complete information. Slides frame 26, course layer.
+
+If theta is public, the monopolist solves, for each type, equation 1: maximise, over q and p, p minus c of q, subject to theta q minus p at least zero, the I R constraint.
+
+Step one, the price. For any q, profit rises with p, so raise p until I R binds. Equation 2: p of theta equals theta times q of theta. The buyer gets theta q minus theta q, which is zero.
+
+Step two, the quantity. Substitute equation 2 into the objective of equation 1. Equation 3: maximise, over q, theta q minus c of q. The first-order condition, equation 4: theta equals c prime of q of theta. The second-order condition holds because minus c double prime is at most zero.
+
+The pie and its owner. Theta q minus c of q is the total surplus of the trade. The monopolist keeps all of it, so she wants the biggest pie: q of theta is efficient, frame 26. Price discrimination of this "first-degree" kind costs nothing in efficiency.
+
+Seven point three. The same outcome as a two-part tariff. Slides frame 27, course layer.
+
+The complete-information offer can be written in two parts. A variable part: the buyer pays c of q for q units, that is, the marginal cost c prime of q for the q-th unit. And a personalised fixed part, an entry fee, equation 5: F of theta equals theta times q of theta, minus c of q of theta.
+
+Facing the price schedule c of q plus F, a buyer of type theta chooses q to maximise theta q minus c of q minus F, whose first-order condition is equation 4. She pays c of q of theta plus F of theta, which equals theta times q of theta, which is equation 2.
+
+Seven point four. Worked: the slides' example, c of q equal to q squared over 2, theta low equal to 1, theta high equal to 2. Frame 27.
+
+C prime of q equals q, so equation 4 reads theta equals q. The notes walk the two types through six rows.
+
+The quantity, from equation 4: q low equals theta low, which is 1; q high equals theta high, which is 2.
+
+The price, from equation 2: p low equals 1 times 1, which is 1; p high equals 2 times 2, which is 4.
+
+The cost, q squared over 2: one half for the low type; 4 over 2, which is 2, for the high type.
+
+The profit, p minus c: 1 minus one half, which is one half, from the low type; 4 minus 2, which is 2, from the high type.
+
+The fixed fee, from equation 5: F low equals 1 minus one half, which is one half; F high equals 4 minus 2, which is 2.
+
+The buyer's payoff: zero for both types.
+
+The expected profit, which part eight needs; the probability is the unit's illustration, not the slides'. Equation 6: the complete-information profit equals alpha high times 2 plus alpha low times one half. At alpha high equal to one quarter it is one quarter times 2 plus three quarters times one half, which is one half plus three eighths, which is seven eighths.
+
+In general, with c equal to k q squared over 2: q of theta equals theta over k, p of theta equals theta squared over k, and the profit is theta squared over 2 k.
+
+But if theta is private, frame 27, the high type can take the low offer. Her payoff from 1 and 1 is theta high times q low minus p low, which is 2 times 1 minus 1, which is 1. That is greater than zero, which is theta high times q high minus p high, her payoff from her own offer. So this menu is not incentive compatible: I C high fails by 1, as in section four point two.
+
+The figure. The notes show here the complete-information benchmark figure, the plane with quantity q on the horizontal axis and total price p on the vertical, with c of q equal to q squared over 2. Two straight zero-utility lines go through the origin: p equal to q for the low type, and p equal to 2 q for the high type. Dotted iso-profit parabolas, p equal to q squared over 2 plus one half, and p equal to q squared over 2 plus 2, are tangent to them at 1 and 1 and at 2 and 4, the two complete-information offers. A dashed purple line, p equal to 2 q minus 1, through the point 1 and 1, is the high type's indifference line at utility 1. It lies below the point 2 and 4, and an arrow from 2 and 4 to 1 and 1 says the high type prefers the low offer: 2 times 1 minus 1 equals 1, which is greater than zero. The caption: each complete-information offer is a tangency between the type's zero-utility line and an iso-profit curve, theta equal to c prime of q; and the high type's indifference line through 1 and 1 shows why the pair is not incentive compatible. Source: slides frames 26 and 27.
+
+How to read the plane. A buyer's indifference curves are straight lines of slope theta: p equals theta q minus u. Lower lines mean higher utility, because the same quantity costs less. The high type's lines are steeper. The line through 1 and 1 at utility 1 for the high type passes below 2 and 4, so she prefers 1 and 1. To stop her, the seller must either cut p high, leaving her a rent, or make 1 and 1 less attractive by cutting q low. Those are the two levers of part eight.
+
+Seven point five. Two-part tariffs with homogeneous buyers. Cabral section 6.3, pages 136 to 138, intuition layer.
+
+Cabral's golf-club argument. With identical buyers and marginal cost c, a two-part tariff with fee f and unit price p earns capital pi of p equal to small pi of p plus f, where small pi of p is p minus c, times demand D of p. The best fee is f equal to the consumer surplus at p. So capital pi of p equals small pi of p plus consumer surplus at p, which is W of p, total surplus, maximised at p equal to c, page 138.
+
+Worked: the N P N G gym, page 138. Demand is q equal to 15 minus 2.5 p, and marginal cost is zero.
+
+With a linear price: inverse demand is p equal to 6 minus q over 2.5. Marginal revenue is 6 minus q over 1.25; setting it to zero gives q equal to 7.5. The price is 6 minus 7.5 over 2.5, which is 3. Profit is 3 times 7.5, which is 22.5 per customer.
+
+With a two-part tariff: p equals zero, demand is 15, and the fee is the consumer surplus at zero, one half times 15 times 6, which is 45 per customer.
+
+This is the slides' frame 27 in Cabral's language: marginal price equals marginal cost, and the fee equals the buyer's whole surplus. With one type the tariff extracts everything. Parts eight and nine show what is left of that when types differ and are hidden.
+
+Seven point six. M W G's monopolistic screening. Section 14.C, pages 500 to 501, graduate layer.
+
+M W G solve the owner-manager hidden-information problem, 14.C.8, and note in small type that the monopolistic, or monopsonistic, screening problem, 14.C.10, with menus of wage and task pairs, or quantity and transfer pairs, for two types, has exactly the same structure. The Maskin and Riley, 1984, non-linear pricing problem is the version with a buyer. The complete-information benchmark is their proposition 14.C.1, pages 492 to 493: efficient effort, full extraction. Not examinable.
+
+Checklist for part seven. You should be able to state the model and the role of each cost assumption. You should be able to solve the complete-information problem in two steps, p equal to theta q and theta equal to c prime of q, and say why the quantity is efficient. You should be able to write the two-part tariff, with fee theta q minus c of q. You should be able to compute the example: 1 and 1, 2 and 4, profits one half and 2, fees one half and 2, and seven eighths at alpha high one quarter. You should be able to show that the high type gains 1 by taking 1 and 1, and read it on the plane. And you should be able to solve Cabral's gym: 22.5 with a linear price, 45 with a two-part tariff.
+
+Part eight. Screening two: private information. Two constraints bind, the low type is cut, the high type earns a rent.
+
+This part covers slides frames 28 to 32, "Screening: private information", "the constraints", "which constraints bind?", with its proposition, "the solution", and "properties of the optimal menu"; and M W G section 14.C, pages 494 to 501, with lemmas 14.C.1 to 14.C.4, proposition 14.C.3 and problem 14.C.10, as the graduate layer. The numerical cases, alpha high equal to one quarter and alpha high equal to one half, are this unit's illustration on the slides' cost, c of q equal to q squared over 2, and the slides' types, theta low equal to 1 and theta high equal to 2.
+
+The claim. By the revelation principle the monopolist offers a menu, q low, p low and q high, p high, subject to I R low, I R high, I C low and I C high. Only I R low and I C high bind. They pin both prices, and the problem collapses to choosing two quantities. The high type buys the efficient quantity, "no distortion at the top", but keeps an information rent of theta high minus theta low, times q low. The low type pays her full value for a reduced quantity. Cutting q low is how the seller shrinks the rent; and if high types are common enough, alpha high at least theta low over theta high, she stops serving the low type altogether.
+
+The notation is as in part seven: theta low less than theta high are the values per unit, alpha low plus alpha high equals one, and c of q has c prime at least zero, c double prime at least zero and c prime of zero equal to zero. The pair q k, p k is the item for type k. Delta, defined as theta high minus theta low, is positive. Stars mark the optimum, and k is the curvature in c equal to k q squared over 2.
+
+Eight point one. The problem. Slides frame 28, course layer.
+
+The monopolist chooses a menu to maximise expected profit. Equation 1: maximise, over q low, p low, q high and p high, alpha high times p high minus c of q high, plus alpha low times p low minus c of q low.
+
+Subject to four constraints. I R low: theta low times q low minus p low is at least zero. I R high: theta high times q high minus p high is at least zero. I C low: theta low times q low minus p low is at least theta low times q high minus p high. I C high: theta high times q high minus p high is at least theta high times q low minus p low.
+
+I R for a type says that type prefers buying her quantity for her price to buying nothing and paying nothing. I C for a type says she prefers her own item to the other type's, frame 29. From section four point four: the high type can always get at least as much as the low type by mimicking, and I C forces q high at least q low.
+
+Eight point two. Which constraints bind. The proposition of slides frame 30, course layer.
+
+The proposition, in three parts. One: the constraint I R high is redundant. Two: I R low and I C high hold with equality at the optimum. Three: if a menu satisfies I R low and I C high with equality, then it satisfies I C low if and only if q high is at least q low.
+
+Proof of part one. Chain I C high, the inequality theta high minus theta low times q low at least zero, and I R low. Equation 2: theta high times q high minus p high is at least, by I C high, theta high times q low minus p low, which is at least theta low times q low minus p low, which is at least zero, by I R low. So I R high holds whenever I C high and I R low do. Drop it.
+
+Proof of part two, in two pieces.
+
+First, I R low binds. Suppose theta low times q low minus p low is strictly positive. Raise both prices by a small amount, epsilon, greater than zero. Each I C constraint compares two items whose prices both rise by epsilon, so both sides fall by epsilon, and I C low and I C high still hold. I R low still holds for epsilon small. I R high follows from equation 2. Profit rises by alpha high plus alpha low, times epsilon, which is epsilon. That contradicts optimality.
+
+Second, I C high binds. Suppose I C high is slack. Raise p high alone by a small epsilon. I C high still holds for epsilon small. The right side of I C low, theta low times q high minus p high, falls, so I C low becomes easier. I R low is untouched, and I R high follows from equation 2. Profit rises by alpha high times epsilon. Again a contradiction.
+
+Proof of part three. With I R low and I C high binding, equation 3: p low equals theta low times q low. And equation 4: p high equals theta high times q high, minus the bracket theta high times q low minus p low, which is theta high times q high minus the bracket theta high times q low minus theta low times q low, which is theta high times q high minus delta times q low.
+
+Substitute equations 3 and 4 into I C low, which says theta low times q low minus p low is at least theta low times q high minus p high. The left side becomes theta low times q low minus theta low times q low. The right side becomes theta low times q high minus the bracket theta high times q high minus delta times q low. So zero is at least minus theta high minus theta low, times q high, plus delta times q low. That is, zero is at least minus delta times q high minus q low, which holds if and only if q high is at least q low. End of proof.
+
+Read the binding pair. The low type is held to her participation constraint: she gets nothing. The high type is held to her incentive constraint: she is indifferent between her item and mimicking, and mimicking pays theta high minus theta low, times q low, by equation 2. Which constraints bind is "downward": the type with the better outside option, mimicry, is the one that must be bribed.
+
+Eight point three. The reduced problem and its solution. Slides frame 31, course layer.
+
+Substitute equations 3 and 4 into the objective, equation 1. It becomes alpha high times the bracket theta high times q high minus delta times q low minus c of q high, plus alpha low times the bracket theta low times q low minus c of q low.
+
+Collect the q low terms, writing alpha high times delta times q low as alpha low times alpha high over alpha low, times delta times q low. Equation 5: maximise, over q high at least q low at least zero, alpha high times the bracket theta high times q high minus c of q high, plus alpha low times the bracket: theta low minus alpha high over alpha low times delta, all times q low, minus c of q low.
+
+Ignoring the constraint q high at least q low, the problem separates. The first-order conditions are equation 6: theta high equals c prime of q high star. And equation 7: theta low minus alpha high over alpha low, times theta high minus theta low, equals c prime of q low star.
+
+The bracket in equation 7 is the low type's virtual value: her value minus the rent each extra unit of q low hands the high type, weighted by the odds alpha high over alpha low. Since c double prime is at least zero and the left side of equation 7 is below theta high, q high star is at least q low star: ignoring the constraint was fine, frame 31. Prices follow from equations 3 and 4. Equation 8: p low star equals theta low times q low star, and p high star equals theta high times q high star, minus theta high minus theta low, times q low star.
+
+The marginal trade-off behind equation 7. Raise q low by a small amount, d q. With probability alpha low the seller gains the low type's extra surplus, theta low minus c prime of q low, times d q, and she can charge for it through equation 3. With probability alpha high she must cut p high by delta times d q, because the low item just became worth delta times d q more to a mimicking high type. At the optimum, alpha low times theta low minus c prime of q low equals alpha high times delta, which is equation 7 multiplied by alpha low.
+
+Eight point four. The four properties. Slides frame 32, course layer.
+
+From equations 6 to 8, four properties.
+
+Property one: the low type is fully extracted. Theta low times q low star minus p low star equals zero, by equation 3.
+
+Property two: the low type buys less than the efficient quantity. Equation 7 gives c prime of q low star equal to theta low minus alpha high over alpha low times delta, which is less than theta low, while efficiency needs c prime of q equal to theta low. With c prime increasing, q low star is below the efficient q low.
+
+Property three: the high type earns an information rent. Substituting equation 8, equation 9: theta high times q high star minus p high star equals theta high times q high star minus the bracket theta high times q high star minus delta times q low star, which equals theta high minus theta low, times q low star, which is positive if q low star is positive.
+
+Property four: no distortion at the top. C prime of q high star equals theta high, by equation 6: the efficient quantity.
+
+The trade-off, frame 32. Distorting q low downward makes the low item less attractive to the high type, which reduces her information rent. The monopolist gives up efficiency to extract more surplus. Nobody distorts q high: no one wants to mimic the high type, so her quantity carries no rent cost.
+
+Eight point five. Worked: the slides' cost and types, with alpha high equal to one quarter, illustrative.
+
+C of q equals q squared over 2, so c prime of q equals q. Theta low is 1, theta high is 2, and delta is 1. Alpha high is one quarter and alpha low three quarters, so alpha high over alpha low is one quarter over three quarters, which is one third.
+
+The notes go step by step.
+
+Equation 6: 2 equals q high, so q high star is 2.
+
+Equation 7: 1 minus one third times 2 minus 1 equals q low, so q low star is two thirds.
+
+Equation 8 for the low type: p low star equals 1 times two thirds, which is two thirds.
+
+Equation 8 for the high type: p high star equals 2 times 2 minus 1 times two thirds, which is 4 minus two thirds, which is ten thirds.
+
+Equation 9, the rent: 2 minus 1, times two thirds, which is two thirds.
+
+Profit from the high type: p high star minus c of q high star, ten thirds minus 4 over 2, which is four thirds; with weight one quarter, it contributes one third.
+
+Profit from the low type: p low star minus c of q low star, two thirds minus two thirds squared over 2, which is two thirds minus two ninths, which is four ninths; with weight three quarters, it contributes one third.
+
+Expected profit: one third plus one third, which is two thirds, against seven eighths with complete information, equation 6 of part seven.
+
+Where the difference went. Seven eighths minus two thirds is five twenty-fourths. It splits in two. First, the expected rent to the buyer: alpha high times two thirds, which is one quarter times two thirds, which is one sixth, or four twenty-fourths. That is a transfer. Second, the deadweight loss on the low type. Her efficient surplus is 1 times 1 minus one half, which is one half; her actual surplus is two thirds minus two ninths, which is four ninths; the loss is one half minus four ninths, which is one eighteenth; weighted by three quarters, it is three quarters times one eighteenth, which is one twenty-fourth. That is a real loss. Check: four twenty-fourths plus one twenty-fourth is five twenty-fourths. Total surplus is two thirds plus one sixth, which is five sixths, which equals seven eighths minus one twenty-fourth.
+
+The constraint check. I R low: two thirds minus two thirds is zero, so it binds. I C high: 2 times 2 minus ten thirds is two thirds, which equals 2 times two thirds minus two thirds, so it binds. I R high: two thirds is greater than zero, so it is slack, and its slack equals the rent. I C low: zero is at least 1 times 2 minus ten thirds, which is minus four thirds, so it is slack by four thirds.
+
+The figure. The notes show here the screening-menu figure: the plane of quantity and total price for the optimal menu at alpha high equal to one quarter. The orange line, p equal to q, is the low type's zero-utility line, and her item, two thirds and two thirds, sits on it: I R low binds. The grey line, p equal to 2 q, is the high type's zero-utility line. The dashed blue line, p equal to 2 q minus two thirds, is the high type's indifference line through the low item, and the high item, 2 and ten thirds, lies on it: I C high binds. Hollow points mark the complete-information offers, 1 and 1 and 2 and 4. A purple double arrow at q equal to 2, between 4 and ten thirds, is the rent, two thirds. An orange arrow shows q low cut from 1 to two thirds. The caption: the optimal menu puts the low item on the low type's zero line, I R low, and the high item on the high type's indifference line through the low item, I C high, at the efficient q high equal to 2. Source: slides frames 30 to 32; alpha high equal to one quarter is illustrative.
+
+How to read it. Moving q low toward 1 would slide the low item up the orange line. The dashed blue line would then shift down, and the high item would have to move down with it: a bigger rent. Moving q low toward zero pulls the dashed line up to p equal to 2 q and the rent to zero, at the cost of the low type's trade. The optimum, q low star equal to two thirds, balances the two at the margin.
+
+Eight point six. Exclusion: the corner where q low star is zero. Course layer, derived from the slides' first-order condition.
+
+Equation 7 assumed an interior q low star. The objective in equation 5 is concave in q low. Its derivative at q low equal to zero is alpha low times the bracket theta low minus alpha high over alpha low times delta minus c prime of zero, which is alpha low times the bracket theta low minus alpha high over alpha low times delta, using c prime of zero equal to zero. If this is at most zero, the best q low is zero: the low type is not served. Q low star and p low star are both zero, which still satisfies I R low and I C.
+
+The condition, step by step. First: theta low is at most alpha high over alpha low, times theta high minus theta low. Second, multiplying by alpha low, which is 1 minus alpha high: 1 minus alpha high, times theta low, is at most alpha high times theta high minus theta low. Third, expanding and cancelling alpha high times theta low on both sides: theta low is at most alpha high times theta high. Equation 10: that holds if and only if alpha high is at least theta low over theta high.
+
+With q low star equal to zero, equation 9 gives a rent of zero, and equation 8 gives p high star equal to theta high times q high star. The seller sells only to the high type, and extracts everything from her.
+
+Worked, alpha high equal to one half, illustrative. Theta low over theta high is one half, so equation 10 holds with equality. Alpha high over alpha low is 1, and the left side of equation 7 is 1 minus 1 times 1, which is zero, equal to c prime of q low, so q low star is zero. The menu is just q high, p high equal to 2 and 4: two units for 4. Profit is one half times 4 minus 2, which is 1, against complete information, one half times 2 plus one half times one half, which is five quarters. The whole gap, one quarter, is the low type's lost trade; no rent is paid.
+
+The figure. The notes show here the distortion-against-alpha figure, with two panels against the share of high types, alpha high, from zero to 0.95. The region where alpha high is at least one half is shaded as the exclusion region. The left panel: q high star equal to 2 is flat, no distortion at the top; the efficient q low, equal to 1, is dotted; and q low star, the larger of zero and 1 minus alpha high over alpha low, falls from 1 to zero at alpha high equal to one half and stays at zero. A dot marks alpha high one quarter, where q low star is two thirds. The right panel: the complete-information profit rises linearly from one half; the optimal-menu profit lies below it, touching it only at alpha high equal to zero, with dots at two thirds against seven eighths for alpha high one quarter and at profit 1 for alpha high one half; and the expected rent, alpha high times theta high minus theta low, times q low star, is a hump that returns to zero at alpha high equal to one half. The caption: the more likely the high type, the more the seller sacrifices the low type to protect revenue from the high one; at alpha high equal to theta low over theta high, one half, the low type is dropped. Source: equations 7 and 10 with c equal to q squared over 2, theta low equal to 1 and theta high equal to 2.
+
+How to read it. In the left panel the distortion grows smoothly with alpha high, because the rent cost of each low unit is weighted by alpha high over alpha low. In the right panel the expected rent first rises, because there are more high types to pay, and then falls, because there is a smaller q low to pay on, and it vanishes at exclusion. Past that point the seller's profit falls short of complete information only by the lost low-type surplus, alpha low times theta low squared over 2.
+
+The companion. The Screening Menu lets you move theta low, theta high, alpha high and the cost curvature k, and it draws the menu on the plane of quantity and price, lists which constraints bind, the rent, profit against complete information and the deadweight loss, and marks the exclusion threshold, alpha high star equal to theta low over theta high, which is exactly reachable, 0.50 at the defaults.
+
+Eight point seven. M W G section 14.C. Graduate layer.
+
+M W G prove the same structure for the owner-manager model with a risk-averse manager. Lemma 14.C.1 drops one participation constraint, pages 494 to 495. Lemma 14.C.2: the low state's participation constraint binds. Lemmas 14.C.3 and 14.C.4: no distortion in the "good" state and downward distortion in the other, pages 496 to 497. And proposition 14.C.3, pages 498 to 499. The monopolistic screening problem, 14.C.10, pages 500 to 501, "follows exactly the same lines". With a continuum of types the virtual value becomes theta minus the ratio of 1 minus F of theta to f of theta, where F is the distribution and f its density, and "no distortion at the top" applies only to the highest type, M W G section 23.F. Not examinable.
+
+Checklist for part eight. You should be able to write the problem with its four constraints. You should be able to prove the proposition: I R high redundant by the chain of equation 2; I R low binding by raising both prices; I C high binding by raising p high; and I C low equivalent to q high at least q low. You should be able to derive the reduced problem, the two first-order conditions and the prices, and explain the virtual value and the marginal trade-off. You should be able to state the four properties. You should be able to compute the menu at alpha high one quarter: two thirds and two thirds, 2 and ten thirds, rent two thirds, profit two thirds against seven eighths, split into one sixth of rent and one twenty-fourth of deadweight loss, with each constraint's slack. And you should be able to derive exclusion, alpha high at least theta low over theta high, and solve the case alpha high one half: two units for 4, profit 1 against five quarters.
+
+Part nine. Screening three: applications. Versioning, two-part tariffs, quantity discounts, airline fares.
+
+This part covers Cabral section 6.2, "Self selection", pages 130 to 133, on versioning and damaged goods, Pex and Apex fares, Dupuit on page 131, the iMac example on pages 131 to 132, and incentive and participation constraints and the information rent on pages 132 to 133; Cabral section 6.3, "Non-linear pricing", pages 135 to 140, on two-part tariffs and menus of calling plans, pages 139 to 140; slides frame 19, the examples of screening mechanisms; and the answers of the real exercise list for Lecture 9, which are asserted by its check script.
+
+The claim. Every real screening device is the slides' menu with a different "quantity": the quality of a version, the number of units in a block, the marginal price of a calling plan, the restrictions on a fare. In each, the same pattern appears. The low type's participation constraint and the high type's incentive constraint bind. The low type's offer is degraded, sometimes deliberately damaged, to keep the high type from taking it. The high type keeps an information rent. And when the low segment is small, the seller drops it.
+
+The notation. The value of version j to type k, where k is high or low and j is full or low, is written v, with type k and version j. N high and N low are the numbers of buyers of each type. Small c is the unit cost, and the price of each version is written with the version's name. For tariffs, f is a fixed fee and p a marginal price, and each type has a demand and a consumer surplus at price p.
+
+Nine point one. The dictionary. Slides frame 19, Cabral pages 130 to 132 and 139, intuition layer.
+
+Five devices, each with what plays the role of q, the low type's offer, and the source. Versioning and damaged goods: quality or features play q, and the low type gets a stripped-down version; Cabral section 6.2, pages 130 to 133. Quantity discounts and package sizes: units play q, and the low type gets the small package; slides frame 19. Menus of two-part tariffs, calling plans: the marginal price plays q, with a lower marginal price meaning "more", and the low type gets a high marginal price and a low fee; Cabral section 6.3, pages 139 to 140. Airline fares: flexibility plays q, and the low type gets Pex or Apex fares, with advance purchase and a Saturday-night stay; Cabral page 131 and Muñoz-Garcia chapter 9 exercise 8. Economy against business class: comfort plays q, and the low type gets economy; slides frame 19.
+
+Cabral's examples of damaged goods, page 131 and box 6.3 on page 132. Mathematica's student version, with the maths co-processor disabled. Intel's 486 S X, which is the 486 D X with the co-processor disabled. IBM's LaserPrinter E, slowed by firmware from 10 to 5 pages per minute. And Dupuit, quoted on page 131, on third-class rail carriages without roofs: the company "hits the poor, not because it wants to hurt them, but to frighten the rich". That is property 2 of part eight: distort the low offer to protect the high price.
+
+Nine point two. Versioning, worked: Cabral's iMac example. Pages 131 to 133, course layer.
+
+The data, page 131. One million high-end buyers value the full iMac at 1,500 dollars and a stripped-down version at 800 dollars. Two million low-end buyers value them at 600 dollars and 500 dollars. The unit cost is 300 dollars for either.
+
+Three strategies. First, the full version only, at 1,500 dollars: the high types buy, and profit is 1,500 minus 300, times one million, which is 1.2 billion dollars. Second, the full version at 1,500 dollars and the stripped version at 500 dollars: this fails, because the high types get 1,500 minus 1,500, which is zero, from the full version, and 800 minus 500, which is 300, from the stripped one. Third, the full version at 1,200 dollars and the stripped version at 500 dollars: the high types buy the full version and the low types the stripped one, and profit is 500 minus 300 times two million, plus 1,200 minus 300 times one million, which is 0.4 plus 0.9, which is 1.3 billion dollars.
+
+The two binding constraints, pages 132 to 133. The participation constraint of the low type, which is I R low: the stripped price cannot exceed their value, so the stripped price is at most 500; set it at 500. The incentive constraint of the high type, which is I C high: 1,500 minus the full price must be at least 800 minus the stripped price, which is 800 minus 500, which is 300; so the full price is at most 1,200. Profit rises with the full price, so set it at 1,200. The information rent of the high type is 1,500 minus 1,200, which is 300 dollars per buyer; that is Cabral's term, page 133.
+
+Cabral's question, "what if production cost were 400 dollars?", page 132, answered in the notes. The same menu earns 500 minus 400, times 2, plus 1,200 minus 400, times 1, which is 0.2 plus 0.8, which is 1.0 billion dollars. The full version only earns 1,500 minus 400, times 1, which is 1.1 billion dollars. So drop the stripped version.
+
+The general test. Serving the low segment adds N low times the low type's value of the stripped version minus c, but costs the rent, N high times the difference between the high type's and the low type's values of the stripped version, on every high buyer. Equation 1: serve both if and only if N low times the bracket, the low type's value of the stripped version minus c, is at least N high times the bracket, the high type's value of the stripped version minus the low type's value of it.
+
+At a cost of 300: 2 times 200, which is 400, is at least 1 times 300, which is 300, so serve both. At a cost of 400: 2 times 100, which is 200, is less than 300, so do not. This is the discrete twin of the exclusion condition, equation 10 of part eight: drop the low type when high types are numerous relative to what the low type adds.
+
+Nine point three. The real-list versioning cases. Answers only; the statements are in the list. Course layer.
+
+Three items, each with what it shows and its answer, as asserted by the list's check script.
+
+Cabral exercise 6.10, SpokenWord, page 151, shows that a scaled-down version worthless to the high type costs no rent. The answer: full version at 400 dollars, scaled version at 50 dollars, profit 450 million dollars, against 400 million dollars with the full version only. With an intermediate version, the price that I C high allows falls to 275 dollars, and 275 plus 75 gives 350 million dollars, less than 400 million, so the intermediate version is useless.
+
+Cabral exercise 6.11, SoS, pages 151 to 152, shows I C high binding and exclusion when the low segment shrinks. With one version, 250 dollars to all, profit is 345 million dollars. With the wired version added, the prices are 375 dollars and 250 dollars, and profit is 445 million dollars. With only 300,000 low types, the best is the Bluetooth version only, at 450 dollars, for 280 million dollars; the menu would give 265 million dollars.
+
+Cabral exercise 6.14, BlackInk, page 153, shows that the low version's quality is distorted. With two versions: speed a equal to 1 at 400 dollars for professionals, and a equal to four sevenths at 400 over 7 dollars for students. Profit is 3,200 over 7 million dollars, about 457.14 million dollars.
+
+SoS in the language of part eight, with the numbers of the list's solution. The high types, N high equal to 0.8 million, value Bluetooth at 450 dollars and wired at 325 dollars. The low types, N low equal to 1.5 million, value either at 250 dollars. The cost is 100 dollars. I R low sets the wired price at 250. I C high says 450 minus the Bluetooth price equals 325 minus 250, which is 75, so the Bluetooth price is 375, and the rent is 75 dollars. Profit is 0.8 times 375 minus 100, plus 1.5 times 250 minus 100, which is 220 plus 225, which is 445 million dollars. With N low equal to 0.3 million: 0.8 times 275 plus 0.3 times 150, which is 220 plus 45, which is 265 million dollars, less than 0.8 times 450 minus 100, which is 280 million dollars. Test 1 agrees: 0.3 times 150, which is 45, is less than 0.8 times 75, which is 60, so drop the low segment.
+
+BlackInk. The students' speed, a, is the quality. Professionals value the student version at 800 times a minus one half. Lowering a from 1 to four sevenths cuts the student price from 100 dollars to 400 over 7 dollars, but makes the student version worth only 800 times four sevenths minus one half, which is 400 over 7, to a professional: exactly its price. So professionals pay 400 dollars for the full printer and earn no rent. Quality distortion for the low type, efficient quality at the top.
+
+Nine point four. Menus of two-part tariffs. Cabral section 6.3, pages 139 to 140, and Cabral exercise 6.15, course layer.
+
+With one type, the optimal two-part tariff sets p equal to c and f equal to the consumer surplus at c, section seven point five. With two types, offering both their complete-information tariffs fails: both pick the lower fee, page 139. Cabral states the optimal menu, page 139, as equation 2: f 1 equals type 1's consumer surplus at p 1, with p 1 greater than c; p 2 equals c, with f 2 greater than f 1; and type 2's consumer surplus at p 2 minus f 2 equals type 2's consumer surplus at p 1 minus f 1.
+
+Line by line against part eight. The low-demand type's fee extracts her surplus: I R low binds. Her marginal price is above cost: downward distortion. The high-demand type faces marginal cost: no distortion at the top. Her fee is cut until she is indifferent: I C high binds. And her surplus, type 2's consumer surplus at p 1 minus f 1, which is positive, is the information rent, page 140.
+
+Worked: Cabral exercise 6.15, page 153, with the answers from the list. Demands are D 1 equal to 1 minus p and D 2 equal to 2 times 1 minus p, in equal numbers, with marginal cost zero. So type 1's consumer surplus at p is 1 minus p squared, over 2, and type 2's is 1 minus p squared. The menu is p 1, f 1 equal to one half and one eighth, and p 2, f 2 equal to zero and seven eighths.
+
+I R for type 1: her consumer surplus at one half is one half squared over 2, which is one eighth, equal to f 1, so it binds.
+
+I C for type 2: her consumer surplus at zero minus f 2 is 1 minus seven eighths, which is one eighth; her consumer surplus at one half minus f 1 is one quarter minus one eighth, which is one eighth. So it binds, and the rent is one eighth.
+
+Profit per consumer: one half times the bracket, one eighth plus one half times one half, plus seven eighths, which is one half times three eighths plus seven eighths, which is five eighths.
+
+Three regimes compared, with profit and total surplus per consumer. Regime a, a linear price of one half: profit three eighths, total surplus nine sixteenths. Regime b, one two-part tariff with p equal to one quarter and f equal to nine thirty-seconds: profit nine sixteenths, total surplus forty-five sixty-fourths. Regime c, the menu, one half and one eighth, and zero and seven eighths: profit five eighths, total surplus eleven sixteenths.
+
+The figure. The notes show here the nonlinear-pricing figure, a bar chart of the three regimes of Cabral 6.15. Profit per consumer, in blue, is three eighths, nine sixteenths and five eighths, rising at every step. Total surplus per consumer, in green, is nine sixteenths, forty-five sixty-fourths and eleven sixteenths, highest at the single two-part tariff. The caption: finer screening always raises profit but not necessarily surplus. Moving from one tariff to the menu raises type 1's marginal price from one quarter to one half, more distortion at the bottom, which costs more surplus than type 2's move to a price of zero adds. Source: Cabral exercise 6.15, page 153, with numbers from the list's check script.
+
+An erratum. Part d of Cabral 6.15 claims that total surplus rises from regime b to regime c. It falls: forty-five sixty-fourths, which is 0.703, is greater than eleven sixteenths, which is 0.6875. This is recorded in the project's errata note. The exercise also cites "Section 6.2" for a model that is in section 6.3.
+
+Nine point five. Quantity discounts: when they appear and when they do not. Course layer.
+
+In Cabral 6.15, regime c, the big buyer pays less per unit. Type 2 buys D 2 at zero, which is 2 units, for seven eighths: an average of seven sixteenths, about 0.44. Type 1 buys D 1 at one half, which is one half unit, for one eighth plus one quarter, which is three eighths: an average of three quarters. A quantity discount emerges from screening.
+
+In the slides' model the opposite happens, at the illustrative alpha high of one quarter. The low item costs two thirds over two thirds, which is 1 per unit; the high item costs ten thirds over 2, which is five thirds per unit. With linear value, theta q, the screening variable is the bundle, and the extra units, q high minus q low, are sold at p high minus p low over q high minus q low, which is eight thirds over four thirds, which is 2, equal to theta high. Whether average prices fall with quantity depends on the shape of demand, not on screening itself. Mistake six, in part thirteen, comes back to this.
+
+Nine point six. Airline fares and advance purchase. Cabral page 131 and Muñoz-Garcia chapter 9 exercise 8, intuition layer.
+
+Pex and Apex fares are normal economy seats with restrictions, advance purchase and a Saturday-night stay, that "create no particular benefit to the airlines; they are simply a means of reducing the quality of the service", Cabral page 131. Business travellers, who value flexibility more, would rather pay the full fare than accept them. The waiting time plays q, reversed: more waiting means lower quality. And the restrictions are the low type's distortion. Muñoz-Garcia chapter 9 exercise 8, pages 442 to 443, which is the same problem as M W G exercise 14.C.8, Air Shangri-la, pages 509 to 510, solves the two-type version. Its printed summary, "serve everyone if c is less than v over theta T", ignores the profit comparison: at its own numbers, business-only wins for c greater than five ninths. This is in the errata note and asserted by the list's check script.
+
+Nine point seven. The fully non-linear tariff. M W G exercise 14.C.7, graduate layer.
+
+M W G exercise 14.C.7, page 509, compares linear pricing, third-degree discrimination, a two-part tariff and the fully non-linear, screening, tariff for two types with concave value, theta times v of x. The list's solution shows, at theta low equal to 1, theta high equal to three halves, lambda equal to three quarters and c equal to one quarter, profits of seventeen sixtieths for the non-linear tariff, greater than 1,081 over 3,840 for the two-part tariff, greater than 1,369 over 8,448 for the linear price; and the high type's quantity is efficient only under the non-linear tariff.
+
+Checklist for part nine. You should be able to map each device to the slides' menu: what plays q and what the low type gets. You should be able to solve the iMac example, 1.3 billion against 1.2 billion dollars, with the two binding constraints and the 300-dollar rent, and redo it at a cost of 400. You should be able to state and apply test 1, serve both or drop the low segment. You should be able to quote SpokenWord, SoS and BlackInk. You should be able to verify Cabral 6.15's menu and its three regimes, and name the erratum in part d. And you should be able to explain why the slides' model gives no quantity discount at alpha high one quarter while Cabral 6.15 does.
+
+Part ten. Wrap-up: screening against signaling, and auctions as mechanisms.
+
+This part covers slides frames 34 and 35, the "Screening vs signaling" table and the "Wrap-up"; Milgrom and Roberts chapter 5, pages 156 to 157, on screening and on Salop and Salop's age-wage profiles; and Tadelis example 14.3, pages 298 to 299, and section 14.4, "Summary", page 299.
+
+The claim. Signaling and screening fight the same enemy, private information, with opposite timing. In signaling the informed party moves first with a costly action that is cheaper for the good type; the solution is a perfect Bayesian equilibrium, beliefs matter, and there are many equilibria. In screening the uninformed party moves first with a menu; the solution is an optimisation under I C and I R, with a unique answer. Signaling wastes resources on the signal; screening distorts the low type and pays the high type a rent. Auctions are mechanisms too: the second-price auction is the simplest V C G mechanism.
+
+Ten point one. The comparison table. Slides frame 34, course layer.
+
+Compare the two in four dimensions. First, who moves first. In signaling, Lectures 7 and 8, the informed party: for example, the worker chooses education. In screening, Lecture 9, the uninformed party: for example, the monopolist offers a menu. Second, the tool. In signaling, a costly action that is cheaper for the "good" type. In screening, a menu of contracts, from which each type self-selects. Third, the solution concept. In signaling, perfect Bayesian equilibrium, where beliefs matter and there are many equilibria. In screening, optimisation subject to I C and I R, by the revelation principle. Fourth, the typical cost. In signaling, a wasteful signal. In screening, distortion of the low type and an information rent for the high type.
+
+The two models side by side, with the course's numbers, in six dimensions. Spence's signaling model is from Lecture 8; monopoly screening is part eight.
+
+The types. Spence: theta low equal to 20 and theta high equal to 50, Milgrom and Roberts page 155. Screening: theta low equal to 1 and theta high equal to 2, slides frame 27.
+
+What sorts. Spence: education, e, with cost c theta times e, where c high equals 10, less than c low equal to 20. Screening: quantity, q, with value theta q rising faster for the high type.
+
+The sorting condition. Spence: single crossing, c high less than c low. Screening: single crossing, theta high greater than theta low, in the marginal value of q.
+
+The binding constraint. Spence: the low type is indifferent to mimicking, at e star equal to delta over c low, which is 1.5. Screening: the high type is indifferent to mimicking, I C high.
+
+The efficiency cost. Spence: e star, 1.5 units, of pure waste for the high type. Screening: q low cut from 1 to two thirds, at alpha high equal to one quarter.
+
+Multiplicity. Spence: a continuum of perfect Bayesian equilibria, and the intuitive criterion selects e star. Screening: a unique optimal menu.
+
+The same inequality in two costumes. In both, the device works because one type values the sorting variable more at the margin, which is single crossing. In signaling the good type buys the costly variable to be believed; in screening the seller prices the variable so that each type picks its own bundle. In signaling the low type's mimicking constraint binds; in screening the high type's does, because in screening the high type is the one who gains by pretending.
+
+Ten point two. Screening in Milgrom and Roberts. Pages 156 to 157, intuition layer.
+
+Milgrom and Roberts define screening as "activities undertaken by the party without private information in order to separate different types of the informed party along some dimension", typically "by offering a variety of alternatives, each intended for one of the various types", and they stress that the self-selection constraints are crucial, page 156. Their application, page 157, after Salop and Salop: a firm that wants workers who will stay offers low starting wages and above-market wages later. The upward age-wage profile is worth more to workers who expect to stay than to those who expect to quit, so the contract screens the applicant pool. It is a menu with one item, accepted only by the right type.
+
+Ten point three. Auctions as mechanisms. Slides frame 5 and Tadelis example 14.3, course layer.
+
+The slides list auctions first among mechanism-design examples, frame 5, and use the second-price auction to illustrate a mechanism, frame 15. With the tools of this lecture, compare two auctions.
+
+The second-price auction. The action sets are bids from zero to infinity. The outcome function: the highest bid wins and pays the second-highest bid. The equilibrium: bidding one's value, which is weakly dominant. As a mechanism, it is the Clarke pivot mechanism for one object, section six point five, truthful in dominant strategies.
+
+The first-price auction. The action sets are bids from zero to infinity. The outcome function: the highest bid wins and pays its own bid. The equilibrium: s star of theta equal to theta over 2, with two bidders and values uniform on zero to one. As a mechanism, it is indirect; by the revelation principle, the same outcome comes from a truthful direct mechanism, section five point four.
+
+A seller choosing the auction format is a mechanism designer. Revenue equivalence, from Lecture 7, and optimal reserve prices are answers to "which mechanism maximises expected revenue?", which is the screening problem with many buyers. The revenue-maximising auction, M W G section 23.F, is out of scope; the vocabulary is in.
+
+Ten point four. Wrap-up. Slides frame 35, course layer.
+
+Three bullets from the slides. Mechanism design: the designer chooses the rules of a Bayesian game so that equilibrium play delivers her choice rule, f of theta; parts two and three. The revelation principle: it is enough to look at direct mechanisms in which players tell the truth, subject to I C and I R; parts four and five. Screening: a menu that separates types, with no distortion at the top, downward distortion for the low type, and information rents for the high type; parts seven to nine.
+
+Tadelis's own summary, section 14.4, page 299, adds the fourth bullet this unit covers as book material: the V C G mechanism implements a Pareto-optimal decision in dominant strategies with quasilinear preferences; part six.
+
+Checklist for part ten. You should be able to compare signaling and screening in the four dimensions of the slides' table. You should be able to set Spence and monopoly screening side by side and say why the low type's constraint binds in one and the high type's in the other. You should be able to quote Milgrom and Roberts's definition of screening and the age-wage example. And you should be able to describe the second-price and first-price auctions as mechanisms.
+
+Part eleven. The exam specification, and a spoken formula sheet.
+
+This part covers sections zero, one and three of the formulas note. Use the formula sheet for active recall: pause after each name, say the statement yourself, then hear it.
+
+Eleven point one. The exam specification, mapped.
+
+This is a taught unit, so the specification is the slides' content, frames 4 to 35, and Tadelis chapter 14, item by item. Thirteen items.
+
+Item 1. From playing games to designing them, game theory in reverse, frames 4 and 5: part one.
+
+Item 2. Players, public alternatives, types, the prior, quasilinear payoffs, no outside funds, and the choice rule, frames 7 to 11 and sections 14.1.1 and 14.1.2: part two.
+
+Item 3. The mechanism game, the mechanism, and implementation, frames 13 to 17 and definitions 14.1 to 14.3: part three.
+
+Item 4. The direct revelation mechanism, truthful implementation, and I C, frames 20 and 21 and definitions 14.4 and 14.5: part four.
+
+Item 5. The revelation principle with the computer-program intuition, frame 22 and proposition 14.1: part five.
+
+Item 6. Why it is useful, maximising the objective subject to I C and I R, and I R itself, frame 23: section five point five, and section four point three.
+
+Item 7. The screening model, the complete-information benchmark, the two-part tariff, and the example with 1 and 1 and 2 and 4, frames 25 to 27: part seven.
+
+Item 8. Private information: the constraints, monotonicity, which constraints bind, the solution and the first-order conditions, frames 28 to 31: sections eight point one to eight point three.
+
+Item 9. The four properties and the trade-off, frame 32: sections eight point four to eight point six.
+
+Item 10. Screening against signaling, and the wrap-up, frames 34 and 35: part ten.
+
+Item 11. Book material beyond the slides: dominant strategies, proposition 14.2, V C G, the Clarke pivot and example 14.3, section 14.3: part six.
+
+Item 12. Applications: versioning, two-part tariffs, quantity discounts and fares, from Cabral sections 6.2 and 6.3 and the real list: part nine.
+
+Item 13. The formal side, M W G sections 14.C and 23.B to 23.D: the graduate layer, named only, in the last section of parts two to eight.
+
+Eleven point two. Tadelis, numbered.
+
+Equation 14.1, page 289. The quasilinear payoff: v i of x, m i and theta i equals u i of x and theta i, plus m i. Part two.
+
+Feasibility, page 290. Y is the set of lists x, m 1 up to m n, with x in X, every m i a real number, and the sum of the m i at most zero. Part two.
+
+The choice rule, page 290. F of theta equals x of theta, m 1 of theta up to m n of theta; x is the decision rule and m the transfer rule. Part two.
+
+Definition 14.1, page 291. A mechanism, capital gamma, is the action sets A 1 to A n and an outcome function g from their product into Y; strategies s i map types to actions. Part three.
+
+Definition 14.2, page 291. A Bayesian Nash equilibrium of capital gamma: for each type, the expected value of v i of g of s i star of theta i and s minus i star, given theta i, is at least the expected value of v i of g of a i and s minus i star, given theta i, for every a i. Part three.
+
+Definition 14.3, page 291. Capital gamma implements f if some Bayesian Nash equilibrium has g of s star of theta equal to f of theta for every theta. Part three.
+
+The remark, page 292. Partial against full implementation, with majority voting. Part three.
+
+Definition 14.4, page 293. A direct revelation mechanism: the action sets are the type sets, and g equals f. Part four.
+
+Definition 14.5, page 293. Truthfully implementable: truth is a Bayesian Nash equilibrium of the direct mechanism, which is I C. Part four.
+
+Proposition 14.1, page 293. The revelation principle: implementable in Bayesian Nash equilibrium if and only if truthfully implementable in Bayesian Nash equilibrium. Part five.
+
+Equations 14.2 and 14.3, pages 293 to 294. The Bayesian Nash condition, and its special case with a i equal to s i star of theta i prime. Part five.
+
+Definition 14.6, page 295. A dominant strategy equilibrium of capital gamma. Part six.
+
+Proposition 14.2, page 296. With quasilinear payoffs, x is Pareto optimal if and only if x maximises the sum over i of u i of x and theta i. Part six.
+
+Definition 14.7, page 297. V C G: the first-best x, and m i equal to the sum over j different from i of u j of x of theta hat, evaluated at theta hat j, plus h i of theta hat minus i. Part six.
+
+Proposition 14.3, page 297. Any V C G mechanism is truthfully implementable in dominant strategies. Part six.
+
+The pivotal mechanism, page 298. M i equals the sum over j different from i of u j of x of theta hat, evaluated at theta hat j, minus the sum over j different from i of u j of x minus i star of theta hat minus i, evaluated at theta hat j. Part six.
+
+Example 14.3, pages 298 to 299. The pivot for one object is the second-price, or Vickrey, auction. Part six.
+
+Eleven point three. The slides' screening results, frames 25 to 32.
+
+The model. The monopolist earns p minus c of q, with c prime at least zero, c double prime at least zero, c prime of zero equal to zero and c prime at infinity equal to infinity; the buyer earns theta q minus p, with theta equal to theta low or theta high. Part seven.
+
+Complete information. P of theta equals theta times q of theta, because I R binds; and theta equals c prime of q of theta, which is efficient. Part seven.
+
+The two-part tariff. Pay c of q plus F, with F equal to theta times q of theta minus c of q of theta. Part seven.
+
+The constraints. I R for type theta: theta times q theta minus p theta is at least zero. I C for type theta: theta times q theta minus p theta is at least theta times the other type's quantity minus the other type's price. Parts four and eight.
+
+Monotonicity. Theta high times q high minus q low is at least p high minus p low, which is at least theta low times q high minus q low; therefore q high is at least q low. Part four.
+
+The proposition. I R high is redundant; I R low and I C high bind; then I C low holds if and only if q high is at least q low. Part eight.
+
+The prices. P low star equals theta low times q low star; p high star equals theta high times q high star, minus theta high minus theta low, times q low star. Part eight.
+
+The first-order conditions. Theta high equals c prime of q high star; theta low minus alpha high over alpha low, times theta high minus theta low, equals c prime of q low star. Part eight.
+
+The four properties. Theta low times q low star minus p low star equals zero; c prime of q low star is less than theta low; the rent, theta high minus theta low, times q low star, is positive; and c prime of q high star equals theta high. Part eight.
+
+Exclusion, derived. Q low star is zero if and only if alpha high is at least theta low over theta high. Part eight.
+
+Eleven point four. M W G, the graduate layer, named only.
+
+Propositions 14.C.1 and 14.C.2, the second being the revelation principle, lemmas 14.C.1 to 14.C.4, and proposition 14.C.3: section 14.C, pages 492 to 499. The monopolistic screening problem, 14.C.10: pages 500 to 501. Definitions 23.B.1 to 23.B.6 and examples 23.B.3 to 23.B.7: section 23.B, pages 858 to 869. Proposition 23.C.1, the revelation principle for dominant strategies: pages 870 to 871. Propositions 23.C.4, Groves, 23.C.5, only Groves, and 23.C.6, no budget balance: pages 876 to 881. Proposition 23.D.1, the revelation principle for Bayesian Nash equilibrium: pages 884 to 885.
+
+Eleven point five. The four lines to write from memory.
+
+Pause, say them, then hear them. P low star equals theta low times q low star. P high star equals theta high times q high star, minus theta high minus theta low, times q low star. C prime of q high star equals theta high. C prime of q low star equals theta low minus alpha high over alpha low, times theta high minus theta low.
+
+Part twelve. Every number.
+
+This part covers section two of the formulas note and the "numbers and cases to have memorized" table of the map. Every number here is asserted by the unit's check script.
+
+Twelve point one. The slides' example: c of q equal to q squared over 2, theta low equal to 1, theta high equal to 2.
+
+Complete information. Quantities: q low equal to 1 and q high equal to 2. Prices: p low equal to 1 and p high equal to 4. Rent: zero. Profit: one half from the low type and 2 from the high type, and seven eighths at alpha high one quarter. The fees of the tariff: F low equal to one half and F high equal to 2. The high type taking the low type's offer gets 2 times 1 minus 1, which is 1, more than zero: not incentive compatible. These are part seven, and the map adds that the complete-information pair is efficient and fully extracted, but not incentive compatible, slides frame 27.
+
+Private information at alpha high equal to one quarter, illustrative. Quantities: q low star equal to two thirds and q high star equal to 2. Prices: p low star equal to two thirds and p high star equal to ten thirds. Rent: two thirds. Profit: two thirds, against seven eighths. Total surplus: five sixths. Deadweight loss: one twenty-fourth. Expected rent: one sixth. These are the four properties in numbers, part eight.
+
+Private information at alpha high equal to one half, illustrative. Q low star is zero and q high star is 2; p high star is 4; the rent is zero; profit is 1, against five quarters. Two units for 4.
+
+The exclusion threshold: alpha high star equals theta low over theta high, which is one half.
+
+Average prices at alpha high one quarter: 1 for the low item and five thirds for the high item; the increment is priced at 2, equal to theta high. Part nine.
+
+Twelve point two. Mechanisms.
+
+The second-price auction with values 7, 4 and 2: bidder 1 wins and pays 4; payoffs 3, 0 and 0. Part three.
+
+The direct first-price mechanism: U of theta hat given theta equals theta hat times theta minus theta hat over 2, maximised at theta hat equal to theta. U of 0.6 given 0.6 is 0.18, more than 0.175, which is both U of 0.5 given 0.6 and U of 0.7 given 0.6. Part five.
+
+The Vickrey auction with values 0.7, 0.4 and 0.2: transfers minus 0.4, zero and zero. In general, Vickrey equals the pivot: the winner pays the maximum of the others' reports, example 14.3. Part six.
+
+The Clarke project with values 6, minus 3 and minus 2: build; transfers minus 5, zero and zero; payoffs 1, minus 3 and minus 2; budget surplus 5; truth weakly dominant, since any report of player 1 of at least 5 ties. V C G is truthful but not balanced. Part six.
+
+Twelve point three. Applications.
+
+The iMac, Cabral pages 131 to 132: full version only, 1.2 billion dollars; the menu at 1,200 and 500 dollars, 1.3 billion dollars; rent 300 dollars; at a cost of 400 dollars the menu earns 1.0 billion dollars, less than the 1.1 billion dollars of the full version only. Part nine.
+
+The N P N G gym, Cabral page 138: linear price 3, quantity 7.5, profit 22.5; two-part tariff with price zero and fee 45. Part seven.
+
+Cabral 6.10, SpokenWord: 400 and 50 dollars, 450 million dollars; with an intermediate version, 350 million dollars, less than 400 million. Part nine.
+
+Cabral 6.11, SoS: 345 million dollars with one version; 375 and 250 dollars, 445 million dollars, with a rent of 75 dollars; with 300,000 low types, 280 million dollars, against 265 million dollars for the menu. Part nine.
+
+Cabral 6.14, BlackInk: a equal to four sevenths at 400 over 7 dollars, and a equal to 1 at 400 dollars; 3,200 over 7 million dollars, about 457.14 million dollars. Part nine.
+
+Cabral 6.15: profits three eighths, nine sixteenths and five eighths; total surplus nine sixteenths, forty-five sixty-fourths and eleven sixteenths; the menu's rent, one eighth; average prices, seven sixteenths against three quarters. Part nine.
+
+Muñoz-Garcia 9.8: business-only beats serving both for c greater than five ninths at the book's numbers. Part nine.
+
+The M W G 14.C.7 example: profits seventeen sixtieths, greater than 1,081 over 3,840, greater than 1,369 over 8,448. Part nine.
+
+Spence, from Lecture 8: e star equal to 1.5. Part ten.
+
+Part thirteen. Common mistakes.
+
+This part covers Part I of the pitfalls note: eleven confusions this material produces, each with its correction.
+
+Mistake one. The error is to say that the revelation principle says real mechanisms should ask people their types. The correction: it is a statement about what is achievable, not about how to run things. It says any outcome some mechanism implements is also implemented truthfully by the direct one, so the search for the best outcome can be restricted to truthful direct mechanisms. Real mechanisms, first-price auctions and tariffs, stay indirect for practical reasons; the first-price auction and its direct twin, section five point four, produce the same outcome. See section five point five.
+
+Mistake two. The error is to say that implementation means every equilibrium gives f. The correction: Tadelis's definition 14.3 asks for one. That is partial implementation. Majority voting implements the majority rule through its truthful equilibrium, although "everyone votes b" is also an equilibrium, page 292. See section three point five.
+
+Mistake three. The error is to say that both I R constraints bind, or that I C low binds. The correction: only I R low and I C high bind. I R high is implied by I C high and I R low, because the high type can always mimic; I C low is slack whenever q high is greater than q low. At alpha high one quarter, I R high is slack by two thirds, the rent, and I C low is slack by four thirds. Imposing I R high as binding gives p high equal to 4, and the high type would buy the low item. See sections eight point two and eight point five.
+
+Mistake four. The error is to say that no distortion at the top means the high type gets nothing. The correction: it concerns quantity, not surplus. The high type buys the efficient q high star, with c prime of q high star equal to theta high, and keeps the rent, theta high minus theta low, times q low star. It is the low type who gets zero surplus, and a distorted quantity. See section eight point four.
+
+Mistake five. The error is to say that the seller distorts the low quantity because selling to the low type is unprofitable. The correction: each low unit is profitable on its own; it is the rent it creates that costs. At the efficient q low, the seller earns theta low minus c prime of q low, which is zero, on the marginal low unit, but pays delta more rent to the high type, with odds alpha high over alpha low. The first-order condition, equation 7, balances the two. Exclusion happens only when the rent cost exceeds the whole low-type value at q equal to zero. See sections eight point three and eight point six.
+
+Mistake six. The error is to say that screening always produces quantity discounts. The correction: not in the slides' linear-value model. At alpha high one quarter, the low item costs 1 per unit and the high item five thirds per unit; only the increment is priced at theta high, 2. Quantity discounts appear with downward-sloping demands: in Cabral 6.15 the big buyer pays an average of seven sixteenths against three quarters. See section nine point five.
+
+Mistake seven. The error is to say that finer screening raises total surplus because it raises output. The correction: it raises profit, not necessarily surplus. In Cabral 6.15, going from one two-part tariff to the menu raises profit from nine sixteenths to five eighths but lowers total surplus from forty-five sixty-fourths to eleven sixteenths: the low type's marginal price rises from one quarter to one half. Cabral's own part d gets this wrong. See section nine point four.
+
+Mistake eight. The error is to say that V C G is the answer to every design problem. The correction: it buys dominant-strategy truth-telling and efficiency, and pays with the budget. In the Clarke project the designer collects 5 she cannot return; M W G proposition 23.C.6 says no efficient dominant-strategy mechanism is balanced in general. It also maximises surplus, not the designer's revenue: a monopolist does not use V C G. See sections six point five and six point six.
+
+Mistake nine. The error is to say that truth-telling in V C G is strictly dominant. The correction: weakly. In the Clarke project any report of player 1 of at least 5 gives her the same payoff as the truth; in the second-price auction any winning bid gives the same payoff. Truth is a best reply to every profile, not the unique one. See section six point five.
+
+Mistake ten. The error is to say that screening and signaling are the same game read twice. The correction: timing and solution concept differ. Signaling: the informed move first, perfect Bayesian equilibrium, many equilibria because of the off-path beliefs, a wasteful signal, and the low type's mimicking constraint binds. Screening: the uninformed move first, an optimisation, one solution, and the high type's mimicking constraint binds. See section ten point one.
+
+Mistake eleven. The error is to say that budget feasibility means transfers sum to zero. The correction: it means the sum of the m i is at most zero. The designer may keep money, as the auction seller does. Exact balance is a stronger, separate property. See section two point four.
+
+Part fourteen. Self-test: twenty-seven True or False items.
+
+This part covers Part II of the pitfalls note, an original self-test written for these notes, not taken from a book. Scoring follows the course's style guide: the score is the larger of zero and the number correct minus half the number wrong, times the item value; blanks are not wrong. Each item is marked easy, medium or hard. After each statement, pause, decide true or false, then hear the answer.
+
+Block A. Mechanisms, implementation, and the revelation principle.
+
+Item 1, easy. A mechanism is a Bayesian game whose action sets and outcome function are chosen by the designer. Pause. True. Definition 14.1: a mechanism is the action sets A 1 to A n and the outcome function g; with the common prior and payoffs v i of g of s and theta i, it is a Bayesian game, Tadelis page 291.
+
+Item 2, easy. A mechanism implements f only if every Bayesian Nash equilibrium of the mechanism yields f of theta in every state. Pause. False. Definition 14.3 needs some Bayesian Nash equilibrium with g of s star of theta equal to f of theta for all theta, which is partial implementation; other equilibria may exist, as in majority voting.
+
+Item 3, medium. The revelation principle implies that if no direct mechanism makes truth-telling a Bayesian Nash equilibrium for f, then no mechanism implements f in Bayesian Nash equilibrium. Pause. True. That is the contrapositive of "implementable implies truthfully implementable", proposition 14.1.
+
+Item 4, medium. The proof of the revelation principle uses the fact that a lie in the direct mechanism corresponds to a deviation available in the original mechanism. Pause. True. Reporting theta i prime makes the designer play s i star of theta i prime, which is in A i: a deviation already ruled out by equation 14.2. Substituting g of s star equal to f gives truthful I C.
+
+Item 5, easy. In a direct revelation mechanism the action set of each player is her type set. Pause. True. Definition 14.4: the action sets equal the type sets, and g equals f.
+
+Item 6, medium. With quasilinear payoffs, transfers between players can change which alternative is Pareto optimal. Pause. False. Proposition 14.2: x is Pareto optimal if and only if it maximises the sum of the u i; transfers are a wash and only redistribute.
+
+Item 7, medium. In a V C G mechanism the function h i of theta hat minus i can be chosen to depend on player i's own report without affecting incentives. Pause. False. H i must depend only on the others' reports; if it moved with theta hat i, it would enter player i's maximisation, equation 5 of part six, and could break truth-telling.
+
+Item 8, easy. The Clarke pivotal mechanism for a single indivisible object is the second-price sealed-bid auction. Pause. True. Example 14.3: only the winner is pivotal, and she pays the externality, the maximum over the others' reports.
+
+Item 9, medium. In the public project with net values 6, minus 3 and minus 2 and the Clarke tax, every player pays a positive tax. Pause. False. Only player 1 is pivotal, because without her the sum is minus 5, below zero; she pays 5. Players 2 and 3 do not change the decision and pay zero.
+
+Item 10, hard. V C G mechanisms always satisfy budget balance. Pause. False. They are feasible here, since the sum of the transfers is minus 5, at most zero, but not balanced. M W G proposition 23.C.6 shows that efficiency, dominant strategies and balance are generally incompatible.
+
+Block B. Screening.
+
+Item 11, easy. Under complete information the monopolist sells each type the efficient quantity. Pause. True. With I R binding, p equal to theta q, profit equals total surplus, theta q minus c of q, which is maximised at theta equal to c prime of q, frame 26.
+
+Item 12, easy. With c of q equal to q squared over 2, theta low equal to 1 and theta high equal to 2, the complete-information menu, 1 and 1 and 2 and 4, is incentive compatible. Pause. False. The high type gets 2 times 1 minus 1, which is 1, from 1 and 1, and zero from 2 and 4: I C high fails, frame 27.
+
+Item 13, medium. Adding I C high and I C low shows that any incentive-compatible menu has q high at least q low. Pause. True. Theta high times q high minus q low is at least p high minus p low, which is at least theta low times q high minus q low; so theta high minus theta low, times q high minus q low, is at least zero, frame 29.
+
+Item 14, easy. At the optimal menu the high type's participation constraint binds. Pause. False. I R high is redundant, and slack by the rent, theta high minus theta low, times q low star, whenever q low star is positive.
+
+Item 15, medium. If I R low were slack at a candidate menu, raising both prices by the same small amount would raise profit without violating any constraint. Pause. True. Both I C constraints compare items whose prices rise equally; I R low survives for small epsilon; and I R high follows from I C high and I R low, frame 30.
+
+Item 16, medium. The high type's quantity is distorted upward to make the high item less attractive to the low type. Pause. False. There is no distortion at the top: c prime of q high star equals theta high. The distortion is downward, on the low type, to make the low item less attractive to the high type.
+
+Item 17, easy. The information rent of the high type is theta high minus theta low, times q low star, so it falls when the low type's quantity is cut. Pause. True. From binding I C high, theta high times q high star minus p high star equals theta high minus theta low, times q low star; cutting q low is exactly how the seller reduces it.
+
+Item 18, medium. With c of q equal to q squared over 2, theta low equal to 1, theta high equal to 2 and alpha high equal to one quarter, the optimal low quantity is two thirds and the expected profit is two thirds. Pause. True. Equation 7 gives 1 minus one third times 1, which is two thirds. Profit is one quarter times ten thirds minus 2, plus three quarters times two thirds minus two ninths, which is one third plus one third, which is two thirds.
+
+Item 19, hard. In the same example, the gap between complete-information and private-information profit is entirely deadweight loss. Pause. False. The gap, seven eighths minus two thirds, which is five twenty-fourths, splits into the expected rent, one sixth, a transfer to buyers, and the deadweight loss, one twenty-fourth.
+
+Item 20, medium. A larger share of high types makes the seller distort the low type's quantity more. Pause. True. The rent cost in equation 7 is weighted by alpha high over alpha low, which rises with alpha high; q low star falls, reaching zero at alpha high equal to theta low over theta high.
+
+Item 21, hard. With theta low equal to 1, theta high equal to 2 and alpha high equal to one half, the monopolist serves only the high type and leaves her a positive rent. Pause. False. She serves only the high type, with q high and p high equal to 2 and 4, but with q low star equal to zero the rent, theta high minus theta low times zero, is zero: full extraction.
+
+Block C. Applications and comparison.
+
+Item 22, easy. In Cabral's iMac example, the full version's price is set by the high type's incentive constraint and the stripped version's by the low type's participation constraint. Pause. True. 1,500 minus the full price at least 800 minus 500 gives a full price of 1,200; the stripped price at most 500 gives a stripped price of 500, pages 132 to 133.
+
+Item 23, medium. A scaled-down version that is worthless to high-value buyers lets the seller serve low-value buyers without leaving any information rent. Pause. True. I C high reads: the high type's value of the full version minus the full price is at least zero minus the scaled price, which is slack when the full price equals the high type's full value. SpokenWord sells at 400 and 50 dollars with no rent, Cabral 6.10.
+
+Item 24, easy. In the optimal menu of two-part tariffs, the high-demand type pays a marginal price equal to marginal cost. Pause. True. Cabral page 139: p 2 equals c, no distortion at the top; the low-demand type pays p 1 greater than c.
+
+Item 25, hard. Moving from a single two-part tariff to a menu of two-part tariffs always raises total surplus. Pause. False. In Cabral 6.15, surplus falls from forty-five sixty-fourths to eleven sixteenths while profit rises from nine sixteenths to five eighths.
+
+Item 26, easy. In signaling the uninformed party moves first; in screening the informed party moves first. Pause. False. It is the reverse, frame 34: the worker, who is informed, signals; the monopolist, who is uninformed, screens.
+
+Item 27, medium. Screening problems typically have a continuum of equilibria supported by off-path beliefs, like signaling games. Pause. False. Screening is solved as an optimisation subject to I C and I R, with a unique optimal menu; beliefs off the path play no role, frame 34.
+
+Part fifteen. How the numbers are checked.
+
+A Python note, not narrated here because it is code, reproduces every computation of the unit: the optimal menu in closed form, an independent linear-programming brute force that assumes nothing about which constraints bind and returns the same menu, the complete-information benchmark, exclusion, the four properties tested on five thousand random parameter draws, the first-price auction made direct, a V C G and Clarke solver with a dominant-strategy test, and the application numbers. A check script runs it together with the real list's own checker, so that every number printed in the unit is asserted somewhere; the figure script likewise ends with assertions on every plotted number.
+
+Part sixteen. Reading route and exercises.
+
+This part gives addresses only. Exercise statements are not read aloud; look them up by number and page. The practice list for Lecture 9 reproduces ten book exercises with their statements and sources, and has a solutions file.
+
+The bibliography actually used. The Lecture 9 slides are the spine, in every note. Tadelis chapter 14, pages 288 to 299, is used in parts one to six and ten. M W G section 14.C, pages 488 to 501, and sections 23.B to 23.D, from page 858, with 23.D from page 883, are used in the graduate layers of parts two to eight. Cabral sections 6.2 and 6.3, pages 130 to 140, are used in section seven point five and part nine. Milgrom and Roberts chapter 5, pages 156 to 157, is used in section ten point two. Muñoz-Garcia and Toro-Gonzalez chapter 9 exercise 8 is used as an exercise only.
+
+Exercises by part, as the notes list them.
+
+For part one, designing games: Tadelis exercise 14.1, page 299, the only exercise of chapter 14, worked as item 1 of the practice-list solutions.
+
+For part two, the setup: M W G exercises 23.B.2 and 23.B.4, page 918, which use this setup with two traders; solutions are in the real-list solutions.
+
+For part three, mechanisms and implementation: M W G exercise 23.B.3, page 918, truthful bidding in the second-price auction; and M W G exercise 23.B.4, page 918, the double auction as a mechanism.
+
+For part four, direct mechanisms, I C and I R: Tadelis exercise 14.1, page 299, truth-telling in a direct mechanism; M W G exercise 23.B.2, page 918, a rule that is not truthfully implementable; and Cabral exercise 6.10, page 151, I C and I R with two versions.
+
+For part five, the revelation principle: M W G exercise 23.B.4, page 918, part b, in which the double auction's direct mechanism is truthful, with a solution in the real-list solutions.
+
+For part six, V C G: M W G exercise 23.B.3, page 918, truthful bidding in the second-price auction with three bidders; and Tadelis exercise 14.1, page 299, dominance of truth-telling in a two-type direct mechanism.
+
+For part seven, the benchmark: Cabral exercise 6.15, page 153, parts a and b, a linear price and a single two-part tariff; and M W G exercise 14.C.7, page 509, parts a to c.
+
+For part eight, screening under private information: Cabral exercise 6.14, page 153, quality as the screening variable; M W G exercise 14.C.7, page 509, all pricing regimes for two types; and Muñoz-Garcia chapter 9 exercise 8, pages 442 to 443, screening by waiting time. These are worked as items 5, 9 and 7 of the practice-list solutions.
+
+For part nine, applications: Cabral exercises 6.10 and 6.11, pages 151 to 152, and 6.14 and 6.15, page 153; Muñoz-Garcia chapter 9 exercise 8, pages 442 to 443; and M W G exercise 14.C.7, page 509. The practice list's items 3 to 5 and 7 to 9 cover them.
+
+The real list for Lecture 9 has its own solutions file, with ten items: Tadelis 14.1, M W G 23.B.3, Cabral 6.10, 6.11 and 6.14, M W G 23.B.2, Muñoz-Garcia 9.8, Cabral 6.15, M W G 14.C.7 and M W G 23.B.4. Its numbers are asserted by its own check script.
+
+Related project material. The NotebookLM audio prompts for this lecture come in two parts, plus three exercise walk-throughs. The book errors met here, Cabral 6.15 part d and its "Section 6.2", and Muñoz-Garcia 9.8's printed answer, are recorded in the project's errata note. The whole unit also exists as one PDF, built on December 2, 2026. The rules packs that go with it are rules file 07, on adverse selection, signaling and screening, and the game-theory rules pack.
+
+Part seventeen. Where this lecture sits in the course.
+
+Lecture 1, dominance: dominant-strategy implementation, part six, is dominance applied to a designed game.
+
+Lecture 2, Nash equilibrium: implementation asks for an equilibrium that delivers f.
+
+Lecture 3, backward induction: the designer moves first and commits to g, and the players respond.
+
+Lecture 7, Bayesian games, adverse selection and auctions: Bayesian Nash equilibrium is the solution concept of every mechanism; auctions are mechanisms; and the second-price auction is V C G.
+
+Lecture 8, signaling and perfect Bayesian equilibrium: the informed-moves-first mirror image of screening, part ten. The Lecture 8 pitfalls note already flagged the distinction between signaling and screening.
+
+Lecture 9 adds mechanism design, the revelation principle, V C G, and screening.
+
+Part eighteen. Glossary.
+
+Mechanism design: choosing the rules of a game so that its equilibrium delivers an outcome that depends on the players' private information; game theory in reverse.
+
+Choice rule: the outcome the designer wants in each state, a decision rule plus a transfer rule.
+
+Quasilinear payoff: a value for the alternative plus money, so that money is a common yardstick and transfers only redistribute.
+
+Budget feasibility: the transfers sum to at most zero; the designer may keep money.
+
+Budget balance: the transfers sum to exactly zero.
+
+Mechanism: action sets plus an outcome function; with the prior and types, a Bayesian game.
+
+Implementation: some Bayesian Nash equilibrium of the mechanism delivers the choice rule in every state.
+
+Partial implementation: one equilibrium delivers the choice rule, and others may not; full implementation requires every equilibrium to deliver it.
+
+Direct revelation mechanism: each player's action set is her type set, and the outcome function is the choice rule applied to the reports.
+
+Truthful implementation: truth-telling is a Bayesian Nash equilibrium of the direct mechanism.
+
+Incentive compatibility: each type prefers to report truthfully, or, in a menu, prefers her own item.
+
+Individual rationality, or participation: each type gets at least her walk-away payoff.
+
+Revelation principle: a choice rule is implementable if and only if it is truthfully implementable, so the search can be restricted to truthful direct mechanisms.
+
+Dominant strategy equilibrium: each player's strategy is a best reply to every profile of the others' actions, with no expectation and no prior needed.
+
+First-best decision rule: the alternative that maximises the sum of the players' values.
+
+Vickrey-Clarke-Groves mechanism: the first-best decision plus a transfer equal to the others' reported values, plus a term independent of one's own report; truthful in dominant strategies.
+
+Pivotal player and Clarke tax: a player whose presence changes the decision, who pays the loss her presence imposes on the others.
+
+Screening: the uninformed party offers a menu and each type of the informed party self-selects.
+
+Information rent: the surplus the high type keeps because she could mimic the low type; theta high minus theta low, times q low star.
+
+No distortion at the top: the high type's quantity is efficient.
+
+Downward distortion at the bottom: the low type's quantity is cut below the efficient level to shrink the high type's rent.
+
+Virtual value: the low type's value minus the rent each extra unit hands the high type, weighted by the odds alpha high over alpha low.
+
+Exclusion: the low type is not served, which happens when alpha high is at least theta low over theta high.
+
+Versioning, or damaged goods: degrading a product's quality to screen buyers, as in Dupuit's roofless carriages.
+
+Two-part tariff: a fixed fee plus a marginal price.
+
+Single crossing: one type values the sorting variable more at the margin.
+
+Signaling: the informed party moves first with a costly action; solved by perfect Bayesian equilibrium.
+
+Moral hazard and cheap talk: out of this course's scope.
+
+Part nineteen. The whole lecture in five lines.
+
+One. Mechanism design is game theory in reverse: the designer picks the action sets and the outcome function so that some Bayesian Nash equilibrium delivers her choice rule in every state.
+
+Two. The revelation principle: anything implementable is truthfully implementable, so the designer maximises her objective subject to I C and I R over direct, truthful mechanisms.
+
+Three. V C G makes each player the residual claimant of total surplus, so truth is weakly dominant; for one object it is the second-price auction, and in the Clarke project player 1 pays 5 that the designer cannot return.
+
+Four. In screening only I R low and I C high bind: p low star equals theta low times q low star, p high star equals theta high times q high star minus delta times q low star, the high type's quantity is efficient, and the low type's is cut, two thirds instead of 1 at alpha high one quarter, for a rent of two thirds and a profit of two thirds against seven eighths.
+
+Five. When alpha high reaches theta low over theta high, the low type is dropped; and every real device, versions, tariffs, fares, is this menu with a different quantity, the uninformed-moves-first mirror image of signaling.
