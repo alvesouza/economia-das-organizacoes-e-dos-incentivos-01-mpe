@@ -1,0 +1,53 @@
+Como usar. Este é o roteiro falado de uma apresentação de 10 minutos dos três primeiros slides da versão final, "Dois delatores: quanto vale chegar em segundo?", arquivo Apresentacao_10min_Dois_Delatores_1592: motivação, literatura e pergunta de pesquisa. Foi escrito para ser lido em voz alta por um aplicativo de leitura, ou ensaiado pela Pessoa 1. Cada bloco começa com uma linha curta que diz o slide e o tempo previsto. Os tempos somam 10 minutos, a cerca de 140 palavras por minuto.
+
+Slide 1, Motivação. Cerca de 3 minutos e meio.
+
+Boa noite a todos. O nosso trabalho se chama "Dois delatores: quanto vale chegar em segundo?". Antes de qualquer modelo, quero mostrar por que essa pergunta importa, com um caso que todos conhecem.
+
+O cartel de licitações de obras da Petrobras, investigado na Lava Jato. Grandes empreiteiras combinavam entre si quem venceria cada licitação de obras da estatal. Um cartel assim é, por definição, secreto. Quem tem as provas são os próprios participantes. Por isso, o caminho mais eficiente para a autoridade é convencer alguém de dentro a falar.
+
+E foi o que aconteceu. Em 19 de março de 2015, a Setal Engenharia e a SOG Óleo e Gás assinaram um acordo de leniência com o CADE, junto com o Ministério Público Federal no Paraná. Foram as primeiras a delatar. Confessaram, entregaram provas e, em troca, ganharam a extinção da punição administrativa e benefícios na esfera penal. É o que a Lei 12.529 de 2011 prevê, no artigo 86: a leniência vai para a primeira empresa que se apresenta e coopera.
+
+Depois vieram outras empresas do mesmo cartel. Mas a leniência já tinha dono. A Camargo Corrêa foi a segunda a confirmar o cartel, e só pôde assinar um Termo de Compromisso de Cessação, o TCC. Comprometeu-se a pagar 104 milhões de reais e a colaborar com a investigação, sem benefícios penais e sem a extinção completa da punição. Depois, a UTC Engenharia assinou mais um TCC, com contribuição de cerca de 129 milhões de reais, a maior já negociada entre o CADE e uma empresa até então.
+
+Olhe para os três quadros como uma escada. Na primeira posição, a empresa sai praticamente ilesa na esfera administrativa e ganha proteção penal. Na segunda, paga, mas paga menos do que pagaria se fosse condenada sem colaborar. Na terceira, paga ainda mais. O benefício cai com a ordem de chegada.
+
+E há um terceiro elemento no desenho brasileiro, que vamos usar adiante. Desde a Lei 14.470 de 2022, as vítimas de um cartel recebem o dano em dobro de quem não colaborou. Quem assina leniência ou TCC paga só o dano simples.
+
+Por que tudo isso importa? Porque a ordem de chegada é exatamente o que move uma corrida. Cada empresa do cartel sabe que, se outra delatar antes, ela perde o melhor prêmio. Esse medo de chegar atrasada é o que faz o cartel desmoronar. Mas o medo depende de quanto se perde chegando em segundo. Se chegar em segundo for confortável demais, ninguém tem pressa de ser o primeiro a delatar, e o cartel dura mais.
+
+Essa é a tensão do nosso trabalho. O TCC é útil, porque traz mais provas e encerra processos. Mas ele também é o prêmio do segundo lugar. E um prêmio grande demais para o segundo lugar pode tirar a pressa de todo mundo.
+
+Slide 2, Literatura. Cerca de 5 minutos.
+
+O título do slide resume o que a literatura já sabe: a leniência funciona quando gera desconfiança. Lemos seis trabalhos, e vou apresentá-los em três grupos: a teoria, a evidência e o Brasil.
+
+Começo pela teoria. Motta e Polo, em 2003, escreveram o modelo fundador da área. A pergunta deles é quando uma autoridade com orçamento limitado deve usar a leniência. A leniência tem dois efeitos opostos. De um lado, ajuda a desmontar cartéis já investigados, porque basta uma empresa falar para todas serem condenadas. De outro, ao reduzir a punição esperada, barateia a formação de cartéis. A conclusão deles é que, quando o orçamento é escasso, a leniência compensa, e deve valer mesmo depois de aberta a investigação. Eles também mostram que restringir o desconto à primeira empresa reduz o efeito de baratear o cartel, sem tirar a força da delação. No modelo deles, a segunda empresa paga a multa cheia.
+
+Leslie, em 2006, é um jurista e traz a intuição que move o nosso trabalho. Ele começa pelo dilema dos prisioneiros, em que confessar é sempre melhor. Mas lembra que, para uma empresa, confessar custa caro: ela perde os lucros do cartel, fica exposta a indenizações, a processos em outros países e ao dano de reputação. Com esses custos, o jogo muda. O melhor para as duas empresas é o silêncio mútuo, e o pior é calar enquanto a outra confessa. Isso é um jogo de coordenação: confessar só compensa se você acha que a outra vai confessar. Por isso, diz Leslie, a anistia funciona criando desconfiança. A corrida para confessar só começa quando há desconfiança suficiente.
+
+Blatter, Emons e Sticher, em 2017, trazem um modelo formal com duas firmas. A novidade é que as provas são parciais: uma delação não garante a condenação, e as provas das duas se somam. Além disso, uma firma pode ter mais provas que a outra. Eles estudam o sistema de senha, que garante o lugar na fila de quem chega primeiro, e mostram que a senha só ajuda quando as firmas são assimétricas nas provas que têm. E uma ideia deles que vamos usar: se as duas delatam ao mesmo tempo, a ordem é sorteada, com chance de meio para cada uma.
+
+Agora a evidência. Marvão e Spagnolo, em 2016, fazem o balanço do que se aprendeu. A evidência empírica de que a leniência dissuade cartéis é mista; eles mesmos a chamam de, em geral, fraca. Mas o uso da leniência é enorme: na União Europeia, 52 por cento das multas de cartel entre 1998 e 2014 tiveram redução por leniência, com média de quatro beneficiários por cartel. E eles dão nome ao mecanismo que importa: o risco estratégico, o medo de ser traído quando a primeira ganha imunidade e as demais sofrem sanções duras. A recomendação deles é concentrar o prêmio na primeira empresa, com reduções limitadas para as seguintes.
+
+Por fim, o Brasil. Nunes, em 2016, motivado pelos acordos da Lava Jato, compara a leniência do CADE com a da Controladoria-Geral da União, num cartel em licitações. Usa um jogo bayesiano e uma análise jurídica, e conclui que a leniência do CADE domina a da CGU, porque só a do CADE protege também na esfera penal. Isso justifica olharmos só para o CADE.
+
+E Sabino, Lara e Sarto, em 2024, são a base do nosso modelo. Eles modelam a leniência do CADE como um jogo sequencial entre uma empresa e o CADE, com valores tirados da própria lei: lucro do cartel, multa, sanção, reparação civil e chance de detecção. A conclusão: sem imunidade à reparação civil, a empresa não delata. Com imunidade, delata.
+
+E o que falta? Está na caixa da lacuna. Nenhum desses modelos trata o segundo lugar brasileiro, o TCC com desconto, como parte da corrida para ser o primeiro a delatar. Nos modelos estrangeiros, a segunda empresa paga a multa cheia, ou não recebe nada. Nos modelos brasileiros, só uma empresa decide, e não há corrida. O TCC, que na Lava Jato rendeu centenas de milhões de reais, não aparece em nenhum deles como prêmio de quem chega em segundo.
+
+Slide 3, Pergunta de pesquisa. Cerca de 1 minuto e meio.
+
+Daí a nossa pergunta, em uma frase: como o prêmio do segundo delator, o TCC, altera o incentivo de cada empresa a ser a primeira a delatar um cartel ao CADE?
+
+Os três quadros mostram como vamos responder.
+
+O objeto é o programa de leniência e o TCC do CADE. As regras vêm da Lei 12.529 de 2011, que dá a leniência só à primeira e permite o TCC para quem vem depois, e da Lei 14.470 de 2022, que cobra o dano em dobro de quem não colabora.
+
+O método é teoria dos jogos. Partimos do jogo sequencial de Sabino e coautores, com os mesmos valores tirados da lei, e o estendemos para duas empresas. Vamos resolver o jogo de duas formas: primeiro, com cada empresa vendo o que a outra fez; depois, às cegas, que é o caso realista, em que nenhuma sabe se a outra já procurou o CADE.
+
+E a contribuição é tratar o TCC como o prêmio do segundo lugar e ver como ele muda a corrida pela leniência. Em vez de perguntar apenas se uma empresa delata, perguntamos quanto medo de chegar em segundo é preciso para alguém sair correndo, e como o desconto do TCC mexe nesse medo.
+
+Com isso, passo a palavra para a Pessoa 2, que apresenta o modelo.
+
+Fim do roteiro.

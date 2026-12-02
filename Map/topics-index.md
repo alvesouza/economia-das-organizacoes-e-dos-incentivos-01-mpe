@@ -1,11 +1,11 @@
 ---
 tags: [map, cross-reference]
-date: 2026-11-20
+date: 2026-12-02
 ---
 
 # Topics index
 
-Nineteen topics (T1–T19) cover the 8 content lectures of the real schedule
+Twenty topics (T1–T20) cover the 9 content lectures of the real schedule
 ([[Map/study-guide|study guide]]). Names and tags are shared with
 [[Map/books-index|books-index]] and [[Map/exercises-index|exercises-index]]. Pages are printed
 pages; book links go to the section entries in books-index, which carry the page ranges.
@@ -18,10 +18,10 @@ list, item 6); step 6 the quiz sections (tag and number of questions); step 7 th
 prompts and narrations; step 8 cases. Slides exist for Lectures 1–5
 ([[Aula/Lecture01.pdf|L1]], [[Aula/Lecture02.pdf|L2]], [[Aula/Lecture03.pdf|L3]],
 [[Aula/Lecture04.pdf|L4]], [[Aula/Lecture05.pdf|L5]], [[Aula/Lecture06.pdf|L6]],
-[[Aula/Lecture07.pdf|L7]]); the notes units L03–L08 were written
+[[Aula/Lecture07.pdf|L7]], [[Aula/Lecture08.pdf|L8]], [[Aula/Lecture09.pdf|L9]]); the notes units L03–L08 were written
 from the books before the slides ([[Notas/00-index|notes index]]).
 
-**Where each topic is actually taught (2026-11-12; Lectures 6–9 updated 2026-11-20 from the Lecture 6–7 slides).** Since 2026-11-12 the practice lists follow
+**Where each topic is actually taught (2026-11-12; Lectures 6–7 updated 2026-11-20, Lectures 8–9 on 2026-12-02 from their slides).** Since 2026-11-12 the practice lists follow
 the real lectures (`.agent/plans/relist-real-lectures.md`), so "L3 #6"-style references point to
 the real Lecture 3 list; every list has a solutions PDF (`Listas/pratica-lecture-NN-solutions.pdf`).
 The notes units `Notas/LNN/` still keep the estimated numbering, which runs about half a lecture
@@ -36,8 +36,8 @@ ahead of the real lectures:
 | T12 Repeated games (finite and infinite, grim trigger, tit-for-tat), T10 one-stage deviation | 5 | [[Aula/Lecture05.pdf\|L5]] | 25 items |
 | T12 tit-for-tat and folk theorem (closing), T11 Bargaining, T15 Bayesian games | 6 | [[Aula/Lecture06.pdf\|L6]] | real list L6 (10 items); estimated lists 6 and 7 |
 | T15 Bayesian games (again), T16 Adverse selection, T18 PBE, T19 Signaling | 7 | [[Aula/Lecture07.pdf\|L7]] | real list L7 (10 items); estimated lists 7 and 8 |
-| T17 Auctions | 8, no slides yet | — | estimated list 7, auction items |
-| Mechanism design (Tadelis Ch. 14, no topic note yet) | 9, half class | — | — |
+| T16 Adverse selection, T18 PBE, T19 Signaling (repeated), T17 Auctions | 8 | [[Aula/Lecture08.pdf\|L8]] | real list L8 (10 auction items); estimated list 7, auction items |
+| T20 Mechanism design and screening | 9, half class | [[Aula/Lecture09.pdf\|L9]] | practice list 9; real list L9 (10 items) |
 
 Shared rules for every topic: [[rules/game-theory|Game theory rules]] (specify the game
 completely, name the solution concept, check existence and multiplicity, repeated ≠ one-shot,
@@ -414,7 +414,8 @@ common vs. mutual knowledge).
 4. ✏️ Direct exercises (Medium): [[Listas/pratica-lecture-07#5. Tadelis 13.1|L7 #5 Tadelis 13.1]] · [[Listas/pratica-lecture-07#6. Muñoz-Garcia Ch. 8 Ex. 4|L7 #6 Muñoz-Garcia Ch. 8 Ex. 4]] · [[Listas/pratica-lecture-07#7. Muñoz-Garcia Ch. 8 Ex. 1|L7 #7 Muñoz-Garcia Ch. 8 Ex. 1]] · [[Listas/pratica-lecture-07#8. Tadelis 13.2|L7 #8 Tadelis 13.2]] · [[Listas/pratica-lecture-07#15. Gibbons 3.6|L7 #15 Gibbons 3.6]] · [[Listas/pratica-lecture-07#16. Tadelis 13.9|L7 #16 Tadelis 13.9]] · [[Listas/pratica-lecture-07#17. Tadelis 13.3|L7 #17 Tadelis 13.3]]
 5. ✏️ Integrating exercises (Hard): [[Listas/pratica-lecture-07#18. Tadelis 12.8|L7 #18 Tadelis 12.8]] · [[Listas/pratica-lecture-07#23. Tadelis 13.5|L7 #23 Tadelis 13.5]] · [[Listas/pratica-lecture-07#24. Tadelis 13.10|L7 #24 Tadelis 13.10]] · [[Listas/pratica-lecture-02#19. MWG 8.D.3|L2 #19 MWG 8.D.3]]
 6. 🧪 Quiz: [[Simulados/quiz-lecture07-3-auctions-2026-10-25#spa|L7-3 spa (2)]] · [[Simulados/quiz-lecture07-3-auctions-2026-10-25#fpa|fpa (3)]] · [[Simulados/quiz-lecture07-3-auctions-2026-10-25#rev|rev (3)]] · [[Simulados/quiz-lecture07-3-auctions-2026-10-25#wc|wc (2)]] · [[Simulados/quiz-lecture01-2-dominance-pareto-2026-10-13#auction|L1-2 auction (2)]] · [[Simulados/quiz-topic-T17-auctions-hard-2026-11-13|hard conceptual quiz (10)]]
-7. 🎧 Audio and narration: [[NotebookLM/audio/lecture-07-audio-part2|L7 audio part 2]] · [[Leituras/lecture-07-notes-narrated.txt|L7 narration]]
+7. 🎧 Audio and narration: [[NotebookLM/audio/lecture-08-audio-part2|L8 audio part 2 (from the slides)]] · [[NotebookLM/audio/lecture-07-audio-part2|L7 audio part 2]] · [[NotebookLM/audio/lecture-08-exercises-part1|L8 exercise prompts 1–3]] · [[Leituras/lecture-07-notes-narrated.txt|L7 narration]]
+8. 🗂️ Real list and case: [[Listas/lista-reais-lecture-08.pdf|real list L8]] ([[Listas/lista-reais-lecture-08-solutions.pdf|solutions]]) · [[Cases/leilao/_902070-PDF-ENG.pdf|Auction Vignettes (HBS)]] with [[Cases/leilao/_902167-PDF-ENG.pdf|official answers]], audio [[NotebookLM/audio/case-lecture-08-auction-vignettes-audio|case prompt]]
 
 **Cross-topic synthesis (Hard):**
 - With [[#Topic: Dominance and IESDS|T2]]: auctions solved by dominance in Lecture 1, [[Listas/pratica-lecture-01#17. Tadelis 4.3|L1 #17]], [[Listas/pratica-lecture-01#23. MWG 8.B.3|L1 #23]], [[Listas/pratica-lecture-01#24. Tadelis 4.4|L1 #24]].
@@ -463,6 +464,26 @@ common vs. mutual knowledge).
 - With [[#Topic: Commitment and credibility (Stackelberg, entry, time inconsistency)|T9]]: limit pricing revisits entry deterrence, L8 #13, #14, #19.
 - With [[#Topic: Mixed strategies and existence|T6]]: semi-separating equilibria, L8 #9, #11, #20.
 
+## Topic: Mechanism design and screening
+#topic/mechanism-design
+
+**T20** · **Lectures:** 9 (auctions in Lecture 8 as the first example of a mechanism)
+**Complexity:** advanced
+**Prerequisites:** [[#Topic: Bayesian games and Bayesian Nash equilibrium|T15]], [[#Topic: Auctions|T17]]
+**Cross-topic links:** [[#Topic: Signaling and refinements|T19]] (screening vs. signaling), [[#Topic: Adverse selection|T16]]
+
+**Difficulty progression:**
+1. 📖 Isolated concept: Tadelis Ch. 14 (pp. 288–302: §14.1 setup, §14.2 revelation principle, Prop. 14.1, §14.3 dominant strategies and VCG) · MWG §14.C (monopolistic screening), §23.B–23.D (formal mechanism design) · Cabral §6.3 non-linear pricing and versioning (pp. 136–139; exercises 6.10, 6.11, 6.14, 6.15) · Muñoz-Garcia Ch. 9 Ex. 8 (second-degree price discrimination)
+2. 🎓 Lecture: [[Aula/Lecture09.pdf|Lecture 9 slides]] (frames 4–23 framework; 24–35 screening) · no notes unit yet
+3. 📝 Formulas: binding IR$_L$ and IC$_H$; $p_L=\theta_L q_L$, $p_H=\theta_H q_H-(\theta_H-\theta_L)q_L$; $\theta_H=c'(q_H)$; $\theta_L-\frac{\alpha_H}{\alpha_L}(\theta_H-\theta_L)=c'(q_L)$; rent $(\theta_H-\theta_L)q_L$
+4. ✏️ Exercises: [[Listas/pratica-lecture-09|practice list 9]] ([[Listas/pratica-lecture-09-solutions.pdf|solutions]]) · [[Listas/lista-reais-lecture-09.pdf|real list L9]] ([[Listas/lista-reais-lecture-09-solutions.pdf|solutions]])
+5. 🧪 Quiz: none yet
+6. 🎧 Audio: [[NotebookLM/audio/lecture-09-audio-part1|L9 audio part 1]] · [[NotebookLM/audio/lecture-09-audio-part2|part 2]] · [[NotebookLM/audio/lecture-09-exercises-part1|L9 exercise prompts 1–3]] · [[NotebookLM/audio/exam-review-part2|exam review 2]]
+
+**Cross-topic synthesis (Hard):**
+- With T17: the second-price auction is a direct mechanism with truth-telling dominant (VCG with one object).
+- With T19: screening (uninformed party offers a menu; IC/IR optimization) vs. signaling (informed party moves; PBE with many equilibria).
+
 ---
 
 ## Integrating materials across topics
@@ -473,6 +494,9 @@ common vs. mutual knowledge).
 - [[Listas/lista-reais-lectures-01-04.pdf|Real-exercise list, Lectures 1–4]] (24 items, 6 per lecture; [[Listas/roteiro-lectures-01-04|roteiro]], [[Listas/lista-reais-lectures-01-04-solutions.pdf|solutions]], [[Listas/study-pack-roteiro-lectures-01-04.pdf|study pack]]): items 1–6 T2, 7–12 T4–T6, 13–18 T8–T9, 19–24 T10–T11.
 - [[Listas/lista-lecture-01.pdf|Exam-style list, Lecture 1]] ([[Listas/lista-lecture-01-gabarito.pdf|answers]]): T1, T2, T5; Question 6 is the integrative one.
 - [[Listas/pratica-lecture-01-solutions.pdf|Worked solutions, Lecture 1 practice list]].
+- [[Listas/lista-reais-lectures-01-09.pdf|Real-exercise list, Lectures 1–9]] (90 items, 10 per lecture; [[Listas/lista-reais-lectures-01-09-solutions.pdf|solutions]]): blocks 1–9 follow the real schedule; block 8 is T17, block 9 is T20.
+- Official case solutions (Blackboard): `Cases/Aula01_Farmacias_Solucao_Alunos (1).pdf`, `Cases/Aula02_Monitoramento_Solucao_BB.pdf`, `Cases/Aula04_Brexit_Solucao_BB.pdf`, `Cases/Aula05_Conluio_Tacito_Solucao_BB.pdf`; all agree with the project's own solutions.
+- Exam review: [[NotebookLM/audio/exam-review-part1|review 1 (Lectures 1–6)]] · [[NotebookLM/audio/exam-review-part2|review 2 (Lectures 6–9)]].
 
 ---
 

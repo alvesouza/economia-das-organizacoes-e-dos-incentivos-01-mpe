@@ -1,0 +1,61 @@
+% Solution: Tadelis (2013) Exercise 13.2 "Complete Information". Input by \solitem.
+% Rewritten and deepened from ../pratica-lecture-07-solutions/sol-tadelis-13-2.tex. Check: check_H_L08.py.
+\begin{exsol}{Tadelis Exercise 13.2}{285}{Foundations}{2}
+\asked $N$ bidders in a sealed-bid second-price auction with complete information (everyone knows
+every value): (a) is bidding one's valuation still weakly dominant? (b) are there other Nash
+equilibria?
+
+\method (a) Check whether the dominance argument of items~1--2 used the bidders' information at all.
+(b) A Nash equilibrium only needs each bid to be a best reply to the others' actual bids, so look for
+profiles in which a low-value bidder wins at a low price and the others cannot profitably outbid him
+(Tadelis \S13.1.1, pp.~271--273). Slides: Lecture~8, slide~42 (dominance does not need beliefs).
+
+\solution
+Order the values $v_1 > v_2 \ge \dots \ge v_N$.
+
+\textbf{(a) Yes.} The case-by-case comparison of items~1--2 fixes the highest rival bid and never uses
+what bidder~$i$ knows about the others. It holds for every rival bid, so it holds when the rivals'
+values are known. Bidding $v_i$ remains weakly dominant, and the truthful profile
+$(v_1, \dots, v_N)$ is a Nash equilibrium: bidder~1 wins and pays $v_2$.
+
+\textbf{(b) Yes, many.} Pick any bidder $k$ and consider
+\[
+  b_k = \max_{j \ne k} v_j, \qquad b_j = 0 \text{ for all } j \ne k .
+\]
+Bidder $k$ wins and pays the second-highest bid, $0$: payoff $v_k \ge 0$. He cannot do better, since $v_k$
+is the most he can earn. Any other bidder $j$ earns $0$ now; to win he must bid above $b_k$ and then pays
+$b_k = \max_{l \ne k} v_l \ge v_j$, earning $v_j - b_k \le 0$; tying at $b_k$ gives a share of the same
+non-positive amount. No one gains by deviating: this is a Nash equilibrium in which bidder~$k$ wins,
+\emph{whoever $k$ is}, even the lowest-value bidder.
+
+Example, $v = (3, 2, 1)$: $(0, 3, 0)$ is a Nash equilibrium in which the value-2 bidder wins at price~$0$;
+$(0, 0, 3)$ one in which the value-1 bidder wins. On the integer bid grid $\{0, \dots, 4\}^3$ there are 55
+pure Nash equilibria, and each bidder wins in some of them.
+
+\interp These equilibria are inefficient (the object can go to the lowest value) and give the seller
+nothing, but they rely on weakly dominated strategies: the winner bids above his value, and the others
+bid below theirs. Removing weakly dominated strategies leaves only the truthful profile. This is why
+the lecture states Vickrey's result as ``truthful bidding is weakly dominant'' rather than ``the unique
+equilibrium is truthful''.
+
+\verify \texttt{check\_H\_L08.py} enumerates all $5^3$ profiles on $\{0, \dots, 4\}^3$ for $v = (3,2,1)$
+(ties split equally): 55 are Nash equilibria, among them $(3,2,1)$, $(0,3,0)$ and $(0,0,3)$, and every
+bidder is the sole winner in some equilibrium; truthful bidding is a best reply to every pair of rival
+bids. Tadelis prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Answering (a) ``no, with complete information the bidder can bid just above the second-highest
+  value''. He can, but that does not beat truthful bidding: the price is the same, and dominance is a
+  property of the payoff function, not of information.
+  \item Concluding from (a) that the truthful profile is the only equilibrium. Dominance gives existence,
+  not uniqueness.
+  \item In the low-bidder equilibrium, checking only the winner's incentives and not that each loser
+  would pay at least his value if he outbid the winner.
+\end{itemize}
+
+\answer{(a) Yes: the dominance argument never uses information, so bidding the value is still weakly
+dominant. (b) Yes: for any bidder $k$, the profile $b_k = \max_{j \ne k} v_j$, $b_j = 0$ for $j \ne k$ is a
+Nash equilibrium in which $k$ wins at price $0$ (e.g.\ $(0,3,0)$ and $(0,0,3)$ for $v = (3,2,1)$); these use
+weakly dominated bids.}
+\end{exsol}

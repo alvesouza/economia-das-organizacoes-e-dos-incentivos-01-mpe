@@ -1,0 +1,39 @@
+% Detailed solutions to the 10 items of Listas/pratica-lecture-09.md (Lecture 9, mechanism design and screening).
+% The solution files are shared with the real-exercise list: ../lista-reais-lectures-01-05-solutions/sol-*.tex
+% (order: \itemsix in its sol-items.tex, the same order as the practice list). Statements: stmt/ (make_statements.py 9).
+% Compile here: pdflatex main.tex (twice). Check: pdffonts main.pdf (all Type 1, uni = yes).
+% Numbers are asserted by ../lista-reais-lectures-01-05-solutions/check_I_L09.py.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\soltema}{Lecture 9: mechanism design and screening, solutions}
+\input{../lista-reais-lectures-01-05-solutions/sol-preamble}
+\input{../lista-reais-lectures-01-05-solutions/sol-items}
+% Input the shared solution files from their folder.
+\renewcommand{\solitem}[2]{\stepcounter{ItemNo}\renewcommand{\CombNo}{#1}%
+  \input{../lista-reais-lectures-01-05-solutions/sol-#2}}
+
+\title{\textbf{Lecture 9 Practice List: Detailed Solutions}\\[4pt]
+  \large Economics of Organizations and Incentives (MPE Insper)}
+\author{Solutions to the 10 exercises of \texttt{Listas/pratica-lecture-09.md}\\
+  (Tadelis Ch.~14, MWG \S14.C and \S23.B, Cabral Ch.~6, Mu\~noz-Garcia Ch.~9)}
+\date{December 2026}
+
+\input{../statement-hook}  % statement of each item before its solution
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent\textbf{How to read.} Each item prints the statement verbatim from the practice list, then what is
+asked, the method (with the book pages and the Lecture~9 slide frames), the solution, the interpretation, a
+verification note, common mistakes and a boxed answer. These are the same solutions as in
+\texttt{lista-reais-lecture-09-solutions.pdf} (block~9 of the real-exercise list, items 81--90), in the same
+order. Two printed answers are corrected: Cabral 6.15(d) (total surplus falls from a single two-part tariff to a
+menu, item~8) and the final summary of \MG{} Ch.~9 Ex.~8 (the cost threshold for serving both types, item~7).
+All numbers are asserted by \texttt{check\_I\_L09.py}.
+
+\tableofcontents
+
+\sollecture{\lectureixtitle}
+\itemsix
+
+\end{document}

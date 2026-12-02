@@ -1,0 +1,101 @@
+% Solution: Munoz-Garcia & Toro-Gonzalez (2019) Ch. 9 Exercise 8. Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{\MG{} Ch.~9, Exercise 8}{442--443}{Exam level}{4}
+\asked (a) The profit-maximizing menu of (price, advance-purchase time) for business and tourist travelers
+when both are served, and how it depends on $\lambda$, $\theta_B$, $\theta_T$, $c$; (b) when the airline serves
+only business travelers.
+
+\method Screening (slides~28--31) with two instruments: the fare $p$, which the firm collects, and the
+advance-purchase time $w$, a pure ``damage'' that costs the traveler but earns the firm nothing. The menu is
+$\{(p_B, w_B), (p_T, w_T)\}$; maximize $\lambda(p_T - c) + (1 - \lambda)(p_B - c)$ subject to IC$_B$, IC$_T$,
+IR$_B$, IR$_T$ and $p, w \ge 0$. Write $U_i = v - \theta_i p_i - w_i$. Tourists are the price-sensitive type
+($\theta_T > \theta_B$): they are the ``low'' type of the slides.
+
+\solution \textbf{Constraints in utilities.} The utility of type $j$ from type $i$'s bundle is
+$v - \theta_j p_i - w_i = U_i + (\theta_i - \theta_j) p_i$. So
+\[
+  \text{IC}_B\colon\ U_B \ge U_T + (\theta_T - \theta_B) p_T, \qquad
+  \text{IC}_T\colon\ U_T \ge U_B - (\theta_T - \theta_B) p_B .
+\]
+Adding them: $(\theta_T - \theta_B)(p_B - p_T) \ge 0$, so $p_B \ge p_T$ (monotonicity, slide~29).
+IR$_B$ is implied by IC$_B$ and IR$_T$ ($U_B \ge U_T + (\theta_T - \theta_B)p_T \ge 0$).
+
+\textbf{Reduction.} Waiting times earn nothing, so for given fares the firm picks $w_T, w_B \ge 0$ to make
+the constraints as slack as possible. $w_B \ge 0$ means $U_B \le v - \theta_B p_B$; IC$_B$ with the smallest
+tourist utility allowed by IR$_T$ ($U_T = 0$) needs $v - \theta_B p_B \ge (\theta_T - \theta_B) p_T$. Hence the
+fares are feasible iff
+\[
+  0 \le p_T \le \frac{v}{\theta_T}, \qquad p_T \le p_B \le \frac{v - (\theta_T - \theta_B) p_T}{\theta_B},
+\]
+with IR$_T$ binding ($w_T = v - \theta_T p_T$), $w_B = 0$ and IC$_B$ binding at the top fare. The firm sets
+$p_B$ at its upper bound, and profit becomes
+\[
+  \Pi = \lambda p_T + (1 - \lambda)\frac{v - (\theta_T - \theta_B) p_T}{\theta_B} - c
+  = K p_T + (1 - \lambda)\frac{v}{\theta_B} - c, \qquad
+  K \equiv \lambda - (1 - \lambda)\frac{\theta_T - \theta_B}{\theta_B}.
+\]
+(IC$_T$ then holds: $0 \ge U_B - (\theta_T - \theta_B)p_B$ reduces to $p_B \ge p_T$.)
+
+\textbf{(a) Both types served.} $\Pi$ is linear in $p_T$, so the solution is a corner.
+\begin{itemize}
+  \item $K > 0$, i.e.\ $\frac{\lambda}{1-\lambda} > \frac{\theta_T - \theta_B}{\theta_B}$: $p_T = \frac{v}{\theta_T}$,
+  hence $w_T = 0$ and $p_B = \frac{v}{\theta_T}$, $w_B = 0$. One fare $\frac{v}{\theta_T}$ with no advance
+  purchase: \emph{pooling}. Profit $\frac{v}{\theta_T} - c$.
+  \item $K < 0$: $p_T = 0$, $w_T = v$; $p_B = \frac{v}{\theta_B}$, $w_B = 0$. Tourists get a zero fare but must
+  buy $v$ days ahead (utility $0$); business travelers pay their full value and buy at the last minute.
+  Profit $(1 - \lambda)\frac{v}{\theta_B} - c$.
+  \item $K = 0$: any $p_T \in [0, \frac{v}{\theta_T}]$ with $p_B = \frac{v - (\theta_T - \theta_B)p_T}{\theta_B}$,
+  $w_T = v - \theta_T p_T$, $w_B = 0$.
+\end{itemize}
+Pooling is more likely the larger the share of tourists $\lambda$ and the closer $\theta_T$ is to $\theta_B$.
+Given that both types are served, $c$ does not affect the menu (it is a per-passenger cost paid either way),
+only the profit. In every case business travelers never buy in advance and tourists are left with zero
+surplus (no distortion at the top, full extraction at the bottom).
+
+\textbf{(b) Business only.} Offer $(p_B, w_B) = (\frac{v}{\theta_B}, 0)$: profit $(1 - \lambda)(\frac{v}{\theta_B} - c)$
+(positive iff $c < \frac{v}{\theta_B}$; otherwise the airline does not fly).
+\begin{itemize}
+  \item If $K < 0$, serving both gives $(1-\lambda)\frac{v}{\theta_B} - c$, which is $\lambda c$ less than serving
+  business only (the tourists fly for free and cost $c$ each). Serve only business.
+  \item If $K > 0$, serve only business iff $(1 - \lambda)(\frac{v}{\theta_B} - c) > \frac{v}{\theta_T} - c$, i.e.
+  \[
+    c \ >\ c^* \equiv \frac{v\,[\theta_B - (1 - \lambda)\theta_T]}{\lambda\,\theta_B\,\theta_T}
+    \qquad (c^* > 0 \text{ because } K > 0 \iff \theta_B > (1 - \lambda)\theta_T).
+  \]
+\end{itemize}
+So the airline serves only business travelers when tourists are few or very price-sensitive ($K \le 0$), or
+when the cost per passenger is high enough ($c > c^*$), provided $c < \frac{v}{\theta_B}$.
+
+\textbf{Comparison with the book's answer.} The book's reduction (IR$_T$ and IC$_B$ bind, $w_B = 0$, profit
+linear in $p_T$, three cases) agrees with (a). Two points differ. Its objective prints ``$-2c$''; the expected
+cost per traveler is $c$ (it does not affect the menu). Its final summary says the airline serves everyone when
+$c < \frac{v}{\theta_T}$; the profit comparison above gives the threshold $c^*$, which is lower. Example:
+$v = 1$, $\theta_B = 0.9$, $\theta_T = 1$, $\lambda = 0.2$ ($K = \frac19 > 0$, $c^* = \frac59$). At $c = 0.6 <
+\frac{v}{\theta_T} = 1$, pooling earns $0.4$ while business only earns $0.8\,(\frac{10}{9} - 0.6) \approx 0.409$.
+
+\interp Advance purchase is a damaged-goods device like Cabral's stripped-down products: it hurts tourists
+and business travelers alike in utility terms, but business travelers' high value of time-flexibility relative
+to money ($\theta_B$ small) makes the restriction relatively more costly for them, which is what sorts the two
+types. Because the firm's objective and all constraints are linear, the optimum is bang-bang: either the
+restriction is not worth using at all (pooling) or the tourist offer is pushed to the extreme. With linear
+utility there is no interior ``partial distortion'' as in the slides' $c(q)$ model.
+
+\verify \texttt{check\_I\_L09.py} solves a grid version of the program (fares and tourist waits on a grid of
+step $\frac1{40}$, $w_B = 0$ imposed as proved) for $v = 1$, $\theta_B = 0.9$, $\theta_T = 1$, $\lambda = 0.2$,
+$c = 0.1$ and finds the pooling fare $1$ with no waiting; it also checks $c^* = \frac59$ and the counterexample
+at $c = 0.6$.
+
+\mistakes
+\begin{itemize}
+  \item Treating the waiting time as costly to the firm: it is pure waste, which is why the firm uses it only
+  to separate.
+  \item Concluding that tourists always face advance purchase: when $K > 0$ the firm pools at
+  $\frac{v}{\theta_T}$ with no restriction.
+  \item Deciding ``serve both vs business only'' by comparing $c$ with a single fare: compare the two profits.
+\end{itemize}
+
+\answer{(a) IR$_T$ and IC$_B$ bind, $w_B = 0$, $p_B = [v - (\theta_T - \theta_B)p_T]/\theta_B$, and profit is
+$K p_T + (1-\lambda)v/\theta_B - c$ with $K = \lambda - (1-\lambda)(\theta_T - \theta_B)/\theta_B$. If $K > 0$: one
+fare $v/\theta_T$ for both, no advance purchase. If $K < 0$: tourists $(p_T, w_T) = (0, v)$, business
+$(v/\theta_B, 0)$. $c$ does not affect the menu. (b) Only business, at $(v/\theta_B, 0)$, when $K \le 0$ or when
+$c > c^* = v[\theta_B - (1-\lambda)\theta_T]/(\lambda\theta_B\theta_T)$, provided $c < v/\theta_B$.}
+\end{exsol}

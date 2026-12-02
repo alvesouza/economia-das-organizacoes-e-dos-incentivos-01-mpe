@@ -1,0 +1,63 @@
+% Solution: Tadelis (2013) Exercise 13.1 "Second-Price Auctions". Input by \solitem.
+% Rewritten and deepened from ../pratica-lecture-07-solutions/sol-tadelis-13-1.tex. Check: check_H_L08.py.
+\begin{exsol}{Tadelis Exercise 13.1}{285}{Foundations}{1}
+\asked Show that in a second-price sealed-bid auction, bidding one's valuation weakly dominates
+every bid above it.
+
+\method Weak dominance is a statement about \emph{every} profile of the other bidders' bids, so no
+beliefs are needed. Everything the rivals do enters bidder~$i$'s payoff only through the highest
+rival bid $B_{-i} = \max_{j \ne i} b_j$: fix it and compare payoffs case by case (Tadelis \S13.1.1,
+pp.~271--273). Slides: Lecture~8, slides~40--42 (the game, the payoff function, the case argument).
+
+\solution
+Bidder $i$ has value $\theta_i$. With bid $b_i$ his payoff is
+\[
+  u_i(b_i, B_{-i}) =
+  \begin{cases}
+    \theta_i - B_{-i} & \text{if } b_i > B_{-i},\\
+    \frac{1}{m+1}(\theta_i - B_{-i}) & \text{if } b_i = B_{-i}\ (m \text{ rivals tied}),\\
+    0 & \text{if } b_i < B_{-i}.
+  \end{cases}
+\]
+The bid decides \emph{whether} $i$ wins, never \emph{what} he pays. Compare $b_i = \theta_i$ with any
+$b_i' > \theta_i$:
+\begin{center}
+\begin{tabular}{lccl}
+\toprule
+highest rival bid & bid $\theta_i$ & bid $b_i' > \theta_i$ & comparison\\
+\midrule
+$B_{-i} < \theta_i$ & $\theta_i - B_{-i} > 0$ & $\theta_i - B_{-i}$ & equal\\
+$B_{-i} = \theta_i$ & $0$ & $\theta_i - B_{-i} = 0$ & equal\\
+$\theta_i < B_{-i} < b_i'$ & $0$ & $\theta_i - B_{-i} < 0$ & $\theta_i$ strictly better\\
+$B_{-i} = b_i'$ & $0$ & $\frac{1}{m+1}(\theta_i - B_{-i}) < 0$ & $\theta_i$ strictly better\\
+$B_{-i} > b_i'$ & $0$ & $0$ & equal\\
+\bottomrule
+\end{tabular}
+\end{center}
+In no row does $b_i'$ do better, and in the rows $\theta_i < B_{-i} \le b_i'$ it does strictly worse.
+Since such rival bids exist, bidding $\theta_i$ weakly dominates bidding $b_i'$, for every
+$b_i' > \theta_i$.
+
+\interp Overbidding changes the outcome only in the events where the rivals bid between your value
+and your bid, and in exactly those events you win at a price above your value. Raising the bid can
+never lower the price, because the price is set by the rivals (slide~41's note). This is half of
+Vickrey's result; item~2 adds the other half (underbidding is also weakly dominated).
+
+\verify \texttt{check\_H\_L08.py} compares, for all values $v$ and bids $b > v$ on the grid
+$\{0, \frac14, \dots, 6\}$ and every rival bid on the same grid (fair coin at ties), the two payoffs: bidding
+$v$ is never worse, and strictly better whenever $v < r < b$. Tadelis prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Arguing with expected payoffs under some distribution of rival bids. Weak dominance must hold
+  against every rival bid, and the case table shows it does without any distribution.
+  \item Saying ``bidding more raises the price paid''. In a second-price auction it does not; it only
+  adds the events in which you win at a loss.
+  \item Forgetting to show the \emph{strict} part: weak dominance needs at least one rival bid where
+  $\theta_i$ is strictly better (here any $B_{-i} \in (\theta_i, b_i')$).
+\end{itemize}
+
+\answer{Against every highest rival bid $B_{-i}$, bidding $\theta_i$ earns at least as much as any
+$b_i' > \theta_i$, and strictly more when $\theta_i < B_{-i} \le b_i'$ (where $b_i'$ wins at a loss). So
+bidding one's valuation weakly dominates bidding above it.}
+\end{exsol}

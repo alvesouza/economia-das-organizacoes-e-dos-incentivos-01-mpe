@@ -1,0 +1,48 @@
+% Solution: Cabral (2017) Exercise 6.11 "SoS". Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{Cabral Exercise 6.11}{151--152}{Exam level}{3}
+\asked Optimal pricing of noise-cancelling headphones with one version, with two versions, and after the
+low-valuation group shrinks from 1.5 million to 300{,}000.
+
+\method Screening with two types (slides~28--31): the high type's IC and the low type's IR bind; the high
+type's information rent is the value difference on the low item. Compare with single-price policies, which
+either serve both groups at the low value or only the high group at its value. Unit cost \$100 for both
+versions. High type ($H$, 800{,}000): \$450 bluetooth, \$325 wired. Low type ($L$): \$250 for either.
+
+\solution \textbf{(a) Bluetooth only, 1.5M low types.} Price \$450: $0.8\text{M} \times 350 = \$280$M. Price
+\$250: $2.3\text{M} \times 150 = \$345$M. Optimal: \$250, profit \$345M.
+
+\textbf{(b) Two versions.} $L$ buys the wired version at its value: $p_w = \$250$ (IR$_L$ binds). IC$_H$:
+$450 - p_b \ge 325 - 250 = 75$, so $p_b = \$375$. Remaining checks: IR$_H$: $450 - 375 = 75 \ge 0$; IC$_L$:
+$250 - 250 = 0 \ge 250 - 375$. Profit $= 0.8\text{M} \times (375 - 100) + 1.5\text{M} \times (250 - 100)
+= 220 + 225 = \$445$M $> \$345$M. Optimal: bluetooth \$375, wired \$250.
+
+\textbf{(c) Only 0.3M low types.} (a) Bluetooth only: \$450 gives \$280M; \$250 gives $1.1\text{M} \times 150 =
+\$165$M. Now the optimal single price is \$450 (only high types buy). (b) Two versions: the same menu gives
+$0.8\text{M} \times 275 + 0.3\text{M} \times 150 = 220 + 45 = \$265$M $< \$280$M. So SoS should not launch the
+wired version: sell only bluetooth at \$450 (profit \$280M). Equivalently, the optimal menu ``excludes'' the low
+type.
+
+\interp Introducing the wired version costs the high types' rent: each of the 800{,}000 high types can now buy
+the wired version and keep $325 - 250 = \$75$, so the bluetooth price must fall from \$450 to \$375 (a loss of
+$0.8 \times 75 = \$60$M). The gain is the margin on low types ($\$150$ each). With 1.5M low types the gain
+($\$225$M) beats the rent; with 0.3M ($\$45$M) it does not. This is the slides' trade-off in discrete form: when
+the low type is rare, the seller prefers to shut it out rather than pay rents to the high type (the general
+condition: serve $L$ iff $\alpha_L(\text{margin on } L) > \alpha_H(\text{rent})$). The wired version is also a
+damaged good: its only role is to separate.
+
+\verify \texttt{check\_I\_L09.py} enumerates prices on a grid containing every candidate, with each consumer
+choosing his best option: \$250/\$345M in (a), \$375 and \$250/\$445M in (b), \$450 bluetooth only/\$280M in
+(c), and \$265M for the two-version menu in (c). Cabral prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Pricing bluetooth at \$450 in (b): high types would buy the wired version (surplus $75 > 0$).
+  \item Using the low type's \$250 for the bluetooth version in the IC: the deviation that matters is the high
+  type buying the wired version, valued at \$325 by him.
+  \item In (c), keeping the menu of (b) because ``two versions always help''.
+\end{itemize}
+
+\answer{(a) \$250 for bluetooth, all 2.3M buy, profit \$345M. (b) Wired \$250, bluetooth \$375 (IC: $450 - 375
+= 325 - 250$), profit \$445M. (c) With 300{,}000 low types: (a) becomes \$450 (profit \$280M); in (b) the
+two-version menu yields only \$265M, so SoS should drop the wired version and sell bluetooth at \$450.}
+\end{exsol}

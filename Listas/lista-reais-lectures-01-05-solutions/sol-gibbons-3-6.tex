@@ -1,0 +1,53 @@
+% Solution: Gibbons (1992) Problem 3.6. Input by \solitem.
+% Rewritten and deepened from ../pratica-lecture-07-solutions/sol-gibbons-3-6.tex. Check: check_H_L08.py.
+\begin{exsol}{Gibbons Problem 3.6}{170}{Exam level}{3}
+\asked First-price sealed-bid auction with $n$ bidders whose values are i.i.d.\ $U[0,1]$: show that
+bidding $\frac{n-1}{n}$ times one's valuation is a symmetric BNE.
+
+\method Verification, not derivation: suppose the other $n-1$ bidders bid $b_j = k v_j$ with
+$k = \frac{n-1}{n}$, write bidder $i$'s expected payoff from a bid $x$, and show that $x = k v_i$ maximizes it for
+every $v_i$, including against bids above the rivals' range (Gibbons \S3.2.B, pp.~155--158; Tadelis
+\S13.1.3). Slides: Lecture~8, slide~46 (``with 13 bidders, $\frac{12}{13}$ of her value'').
+
+\solution
+\textbf{Expected payoff.} A bid $x \in [0, k]$ beats rival $j$ iff $k v_j < x$, i.e.\ $v_j < x/k$, with probability
+$x/k$. The rivals are independent, so $x$ beats all $n-1$ of them with probability $(x/k)^{n-1}$:
+\[
+  EU_i(x \mid v_i) = \Bigl(\frac{x}{k}\Bigr)^{n-1}(v_i - x), \qquad 0 \le x \le k .
+\]
+\textbf{First-order condition.}
+\[
+  \frac{\partial EU_i}{\partial x} = \frac{x^{n-2}}{k^{n-1}}\bigl[(n-1)(v_i - x) - x\bigr] = 0
+  \ \Longrightarrow\ x = \frac{n-1}{n}\,v_i = k v_i .
+\]
+\textbf{Global maximum.} On $[0, k]$ the bracket $(n-1)v_i - nx$ is positive for $x < kv_i$ and negative for
+$x > kv_i$, so $EU_i$ rises up to $kv_i$ and falls afterwards. A bid $x > k$ wins for sure and earns
+$v_i - x < v_i - k = EU_i(k \mid v_i) \le EU_i(kv_i \mid v_i)$. So $x = kv_i$ is a best reply for every $v_i \in [0,1]$:
+the profile $b_j(v_j) = \frac{n-1}{n}v_j$ for all $j$ is a symmetric BNE. ($n = 2$ gives item~4's $v_i/2$.)
+
+\textbf{Revenue and payoffs.} The winner has the highest value, $E[\max] = \frac{n}{n+1}$, so expected revenue is
+$\frac{n-1}{n}\cdot\frac{n}{n+1} = \frac{n-1}{n+1}$, which is the expected second-highest value: the second-price
+revenue. Type $v_i$ earns $v_i^{n-1}\cdot\frac{v_i}{n} = \frac{v_i^n}{n}$ in both formats.
+
+\interp Each bidder shades by $v_i/n$: with more rivals the risk of losing grows, so bids move toward
+values, and as $n \to \infty$ the auction approaches full extraction (slide~46). Revenue rises with $n$ from
+$\frac13$ ($n = 2$) toward $1$; the format does not matter for revenue (slide~47), but the number of bidders
+does, which is why the slides list ``number of bidders'' as a design variable (slide~53).
+
+\verify \texttt{check\_H\_L08.py}: for $n = 2, \dots, 7$ sympy returns the unique non-zero critical point
+$(n-1)v/n$ and integrates both revenues to $(n-1)/(n+1)$; on a grid of 1201 bids that includes bids above
+$k$, the payoff at $v = \frac{7}{10}$ is maximized exactly at $\frac{n-1}{n}\cdot\frac{7}{10}$. Gibbons prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Writing the winning probability as $x/k$ instead of $(x/k)^{n-1}$: the bid must beat every rival.
+  \item Stopping at the FOC without ruling out bids outside $[0,k]$; a verification must show the
+  candidate is a global best reply.
+  \item Deriving the equilibrium for general $n$ from scratch and then not checking it against the
+  claimed form; here the question gives the strategy, so the efficient route is to verify it.
+\end{itemize}
+
+\answer{With the rivals bidding $\frac{n-1}{n}v_j$, $EU_i = \bigl(\frac{nx}{n-1}\bigr)^{n-1}(v_i - x)$ is maximized at
+$x = \frac{n-1}{n}v_i$ (and bids above $\frac{n-1}{n}$ do worse), so the profile is a symmetric BNE. Expected
+revenue $\frac{n-1}{n+1}$, as in the second-price auction.}
+\end{exsol}

@@ -135,12 +135,12 @@ Q: Na seção 1.9, o guia 2.0 diz que Leslie (2006) lista como custos de confess
 > A lista tem vários custos além do dano civil. Com eles, a Tabela 3 de Leslie vira coordenação (caça ao cervo), não dilema: confessar deixa de ser dominante, e ele diz que a desconfiança "não pode criar um verdadeiro dilema dos prisioneiros" (p. 471).
 > Ref: Leslie (2006), pp. 458–461, 471; revisão, §1 crítica (c), §4 crítica (e); Guia 2.0, §1.9 (p. 4)
 
-Q: Marvão e Spagnolo (2016) relatam o experimento de Hinloopen e Soetevent (2008b): numa versão "explorável" do programa, em que ambas recebem 90% de desconto se delatam juntas, 70% dos pares delataram juntos e o bem-estar caiu. A previsão P1 do guia diz que descontos maiores no TCC tornam a corrida menos provável. Como esse resultado se relaciona com P1?
+Q: Marvão e Spagnolo (2016) relatam o experimento de Hinloopen e Soetevent (2008a): numa versão "explorável" do programa, em que ambas recebem 90% de desconto se delatam juntas, 70% dos pares delataram juntos e o bem-estar caiu. A previsão P1 do guia diz que descontos maiores no TCC tornam a corrida menos provável. Como esse resultado se relaciona com P1?
 - Confirma P1: com desconto generoso para a segunda, os pares adiaram as delações até a autoridade abrir a investigação
 - Vai no sentido oposto: generosidade gerou delação conjunta, um canal de exploração ex ante que o jogo de um período não tem
 - É irrelevante para P1, pois o experimento só dava imunidade à primeira e nada à segunda, como a regra americana
 - Confirma P2: com detecção acima de meio, o dano em dobro acelerou as delações dos pares nos tratamentos explorados
 <!-- YW5zOjE= -->
 > No experimento, a generosidade com quem chega junto produziu delações simultâneas e menos bem-estar: as empresas coludem e delatam juntas para colher o desconto, o risco de exploração que o survey usa contra programas generosos. Esse canal é ex ante (formação do cartel), ausente num jogo de um período; por isso P1 deve ser apresentada como resultado do modelo do grupo, não do survey.
-> O experimento não mede atraso nem envolve a abertura de investigação nesse sentido. A versão explorável dava 90% a ambas, e o tratamento base dava 50% à segunda, então não é "nada à segunda". O experimento não tem reparação civil nem dano em dobro, logo nada diz sobre P2.
+> O experimento não mede atraso nem envolve a abertura de investigação nesse sentido. A versão explorável dava 90% a ambas, e o outro experimento dos mesmos autores (2008b) dava 50% à segunda, então não é "nada à segunda". O experimento não tem reparação civil nem dano em dobro, logo nada diz sobre P2.
 > Ref: Marvão e Spagnolo (2016), pp. 20–21, 27 (páginas do PDF); revisão, §6 (Experimentos, Uso no trabalho); Guia 2.0, §4 passo 11 (p. 11)

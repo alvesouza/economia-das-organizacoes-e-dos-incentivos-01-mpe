@@ -1,0 +1,50 @@
+% Solution: Cabral (2017) Exercise 6.10 "SpokenWord". Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{Cabral Exercise 6.10}{151}{Foundations}{2}
+\asked The optimal prices of a full and a scaled-down version when the seller cannot tell professionals
+from students; then the same with an intermediate version, and which second version is better.
+
+\method Screening with a menu (slides~28--30): offer one item per type; the high type's incentive
+constraint (IC) and the low type's participation constraint (IR) bind, and the other two constraints are
+checked afterwards. Compare the menu with selling a single version. Cabral \S6.2, pp.~130--134 (versioning).
+Masses: one million of each type; costs are zero, so profit is revenue. Values: full version $400$
+(professionals), $100$ (students); scaled-down $0$ and $50$; intermediate $200$ and $75$. Ties: a buyer
+who is indifferent buys the item intended for him.
+
+\solution \textbf{One version only (benchmark).} Price \$400: only professionals buy, profit \$400M. Price
+\$100: everyone buys, \$200M. Best single version: \$400, profit \$400M.
+
+\textbf{(a) Full + scaled-down.} Students get the scaled-down version; their IR binds: $p_S = \$50$.
+Professionals' IC: $400 - p_F \ge 0 - 50$ (the scaled-down version is worthless to them), so IC does not
+bind; their IR binds instead: $p_F = \$400$. Students' IC: $50 - 50 = 0 \ge 100 - 400 = -300$. All four
+constraints hold. Profit $= 400 + 50 = \$450$M $> \$400$M.
+
+\textbf{(b) Full + intermediate.} Students' IR: $p_I = \$75$. Professionals' IC now binds: $400 - p_F \ge
+200 - 75 = 125$, so $p_F = \$275$. Profit of the menu $= 275 + 75 = \$350$M, below the \$400M of selling only
+the full version at \$400. So the best policy with the intermediate version is not to sell it (or to price it
+out, at $\ge \$200$): full version at \$400, profit \$400M. The firm is better off with the scaled-down
+version: \$450M against \$400M.
+
+\interp The second version is a screening device. It is useful only if it lets the firm reach the students
+without tempting the professionals. The scaled-down version does this perfectly: it is worthless to
+professionals, so their information rent is zero and the firm captures everything. The intermediate version
+is too good: professionals value it at \$200, so to keep them on the full version the firm must leave them a
+rent of $200 - 75 = \$125$ each, which costs more ($\$125$M) than the students bring in ($\$75$M). This is the
+lecture's rent-extraction trade-off: the low item must be degraded to protect the high price; ``damaged
+goods'' are profitable because they are damaged.
+
+\verify \texttt{check\_I\_L09.py} enumerates prices on a grid that contains every candidate and lets each type
+pick its best item: (a) gives \$400/\$50 and \$450M; (b) gives the full version alone at \$400 and \$400M; the
+separating menu in (b) yields \$350M. Cabral prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Charging professionals \$400 in (b): they would switch to the intermediate version (surplus $125 > 0$).
+  \item Offering a menu just because it exists: always compare it with a single version.
+  \item Thinking a better low version always helps: here it hurts, because it raises the high type's rent.
+\end{itemize}
+
+\answer{(a) Full version \$400, scaled-down \$50: profit \$450M (professionals pay their full value; the
+scaled-down version is worthless to them). (b) With the intermediate version the best separating menu is \$275
+and \$75 (\$350M), worse than selling only the full version at \$400 (\$400M). The firm is better off with the
+scaled-down version (\$450M vs \$400M).}
+\end{exsol}

@@ -466,7 +466,7 @@ $(b-4)/(8-b)$ on $[4,6]$, whose revenue equals the English auction's $5$. See th
 > b. What is the expected payoff of a player if his type is $\theta_i$?
 
 
-**Optional extras.**
+### Optional extras
 - Tadelis 12.4 "Grade Gambles" (p. 267): a finite Bayesian game where more information hurts; pair it with Muñoz-Garcia Ch. 7 Ex. 4 "More Information Might Hurt" (p. 331).
 - Tadelis 12.10 "Purification" (p. 269): uniqueness of the perturbed Matching Pennies BNE, after item 12; Gibbons 3.5 (p. 170) asks for the same construction.
 - Gibbons 3.2 (p. 169) and Muñoz-Garcia Ch. 7 Ex. 5 (p. 336): Cournot and differentiated duopoly with private demand information, after item 9.
@@ -564,3 +564,80 @@ $(b-4)/(8-b)$ on $[4,6]$, whose revenue equals the English auction's $5$. See th
 | 4 | Private-value auctions | Tadelis §13.1 p. 270–282; Gibbons §3.2.B p. 155–158 | Tadelis 13.1, 13.2, 13.3, 13.5, 13.9; Muñoz-Garcia Ch. 8 Ex. 1, 4; Gibbons 3.6 | 2.5–3 h |
 | 5 | Common values | Tadelis §12.4 p. 261–264, §13.2 p. 282–284 | Tadelis 12.8, 13.10 | 1–1.5 h |
 | 6 | Advanced | MWG §13.B p. 437–449 | MWG 13.B.1, 13.B.2 | 1.5 h |
+
+---
+
+## Additions (2026-12-02): auction items for block 8 of the real-exercise list
+
+Two Tadelis Ch. 13 exercises added for block 8 (Lecture 8, auctions) of
+`Listas/lista-reais-lecture-08.pdf`: the oil-field auction with common values (the slides' own
+example) and the third-price auction (revenue equivalence). Transcribed from the PDF text layer and
+checked against the rendered pages (Tadelis pp. 283–284 and 286–287, PDF pp. 302–303 and 305–306) on
+2026-12-02. Items 1–24 above are unchanged.
+
+### Statements
+
+#### 25. Tadelis 13.8
+
+<!-- id: Tadelis 13.8 -->
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 13.8 "Common Values", p. 287 [PDF p. 306]. Reproduced verbatim. The example it refers to is copied below from §13.2, pp. 283–284 [PDF pp. 302–303]. **Answer in the source:** no (none in the book; Princeton UP's website has about half, not checked).
+
+> **Common Values:** Consider the common-values oil field example of Section 13.2. Find a Bayesian Nash equilibrium for the second-price sealed-bid auction of the oil field.
+
+**Referred to in the statement.** The common-values oil field example of Section 13.2 "Common Values and the Winner's Curse" (Tadelis pp. 283–284 [PDF pp. 302–303]) (reproduced from the book; the signal matrix is rebuilt as a table):
+
+> To illustrate an extreme example of *pure common values* in which each player has the same value from winning the auction, imagine that two identical oil firms are considering the purchase of a new oil field. It is common knowledge that the amount of oil is either small, worth \$10 million of net profits; medium, worth \$20 million of net profits; or large, worth \$30 million of net profits. Thus the oil field has one of three values, $v \in \{10, 20, 30\}$. Imagine that it is also common knowledge that these values are distributed so that it is equally likely that the amount is small or large, and twice as likely that it is medium, so that
+>
+> $$\Pr\{v = 10\} = \Pr\{v = 30\} = \tfrac{1}{4}, \qquad \text{and} \qquad \Pr\{v = 20\} = \tfrac{1}{2}.$$
+>
+> Now assume that the government, which currently owns the field, will auction it off in a second-price sealed-bid auction, and that before the auction each of the two firms will perform a (free) exploration that will provide some signal about the quantity of oil in the field. Specifically each firm $i \in \{1, 2\}$ receives a low or high signal, $\theta_i = \{L, H\}$, which is correlated with the amount of oil as follows:
+>
+> 1. If $v = 10$ then $\theta_1 = \theta_2 = L$.
+> 2. If $v = 30$ then $\theta_1 = \theta_2 = H$.
+> 3. If $v = 20$ then either $\theta_1 = L$ and $\theta_2 = H$, or $\theta_1 = H$ and $\theta_2 = L$, where each of these two events (conditional on $v = 20$) occurs with equal probability.
+>
+> Thus the probabilities of each pair of signals materializing are given by the following probability distribution matrix:
+>
+> | $\theta_1 \backslash \theta_2$ | $L$ | $H$ |
+> |:---:|:---:|:---:|
+> | $L$ | $\frac{1}{4}$ | $\frac{1}{4}$ |
+> | $H$ | $\frac{1}{4}$ | $\frac{1}{4}$ |
+>
+> where the signal outcomes are *not independent*—they are correlated with the actual amount of oil.
+>
+> We can associate each player's signal with his *type,* to the extent that given a signal, a player can form expectations about the signal of his opponent, and in turn about the quantity of oil. If player $i$ observes a low signal $L$ then he knows that the probability that player $j$'s signal is low, $\Pr\{\theta_j = L \mid \theta_i = L\}$, is equal to the probability that player $j$'s signal is high, $\Pr\{\theta_j = H \mid \theta_i = L\}$, and is equal to $\frac{1}{2}$. Similarly $\Pr\{\theta_j = H \mid \theta_i = H\} = \Pr\{\theta_j = L \mid \theta_i = H\} = \frac{1}{2}$.
+>
+> Given the posterior updated beliefs that each type has, we can calculate the expected amount of oil in the field conditional on the signal that a player has. If player $i$ observes a low signal, he knows that with probability $\frac{1}{2}$ the other signal is low and $v = 10$, and with probability $\frac{1}{2}$ the other signal is high and $v = 20$. Therefore
+>
+> $$E[v_i \mid \theta_i = L] = \tfrac{1}{2} \times 10 + \tfrac{1}{2} \times 20 = 15,$$
+>
+> and similarly
+>
+> $$E[v_i \mid \theta_i = H] = \tfrac{1}{2} \times 20 + \tfrac{1}{2} \times 30 = 25.$$
+>
+> At this stage we have identified the way in which types, which are defined by the information a player has, map into expectations over the amount of oil and therefore into expected payoffs from owning the field. However, it is not true that one player's type alone determines the value of obtaining the oil field—there is valuable information in the type of the other player, which, as we will now see, makes the simple second-price sealed-bid auction somewhat less straightforward than in the IPV case.
+>
+> To see this let's first consider the following question: in a second-price sealed-bid auction, is it a Bayesian Nash equilibrium for both players to submit truthful bids equal to their expected valuations? Formally, is $s_i(\theta_i) = E[v_i \mid \theta_i]$ for $i \in \{1, 2\}$ a Bayesian Nash equilibrium? To answer this question let's assume that player 2 is playing according to this prescription and then check whether following this strategy is a best response of player 1.
+>
+> Consider the case in which $\theta_1 = L$ and player 1 bids 15 (his expected value), then with probability $\frac{1}{2}$ player 2 also bids 15, in which case they win with equal probability and pay the second-highest bid of 15. This happens only when both players have a low signal, in which case the value of the oil field is $v = 10$. With probability $\frac{1}{2}$ player 2 has a high signal and player 1 loses, giving him a payoff of zero. Therefore, player 1's expected payoff is
+>
+> $$Ev_1 = \tfrac{1}{2} \times \left[\tfrac{1}{2} \times (10 - 15)\right] + \tfrac{1}{2} \times [0] = -1.25,$$
+>
+> and player 1 would rather bid less than 15 and never win.
+
+#### 26. Tadelis 13.6
+
+<!-- id: Tadelis 13.6 -->
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 13.6 "Third-Price Sealed-Bid Auction", pp. 286–287 [PDF pp. 305–306]. Reproduced verbatim. **Answer in the source:** no (none in the book; Princeton UP's website has about half, not checked).
+
+> **Third-Price Sealed-Bid Auction:** Consider a third-price sealed-bid auction in which the highest bidder wins the auction and the winner pays the third-highest bid. Assume that $n$ players' valuations are private and are drawn independently from the uniform distribution over the interval $[0, 1]$.
+>
+> a. Write down a bidder's expected payoff function for this auction.
+>
+> b. Show that if each player chooses the following bid strategy then the players will be playing a Bayesian Nash equilibrium:
+>
+> $$s_i(\theta_i) = \frac{n - 1}{n - 2}\,\theta_i.$$
+>
+> c. Why do you think that bidders bid above their valuations?
+>
+> d. Compute the seller's expected revenue from this auction and compare it to the expected revenue from the first- and second-price sealed bid auctions.

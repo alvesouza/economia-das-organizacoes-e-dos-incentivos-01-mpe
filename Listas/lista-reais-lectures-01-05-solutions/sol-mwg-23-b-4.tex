@@ -1,0 +1,86 @@
+% Solution: Mas-Colell, Whinston & Green (1995) Exercise 23.B.4. Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{MWG Exercise 23.B.4}{918}{Advanced}{5}
+\asked (a) A linear Bayesian Nash equilibrium of the double auction with types i.i.d.\ $U[0,1]$, the social
+choice function it implements, and whether it is ex post efficient; (b) that this social choice function is
+incentive compatible (truthfully implementable in BNE).
+
+\method (a) Best replies in a Bayesian game (Lecture~6; Gibbons \S3.2.C solves the same game): take the other
+agent's linear strategy as given, so his bid is uniform on an interval, and maximize expected payoff; match
+coefficients. (b) The revelation principle (slides~22--23; MWG Proposition~23.B.2): an implementable social
+choice function is truthfully implementable. We also verify it directly in the direct mechanism.
+Payoffs, with no-trade utilities normalized to $0$: seller $\frac12(b_1 + b_2) - \theta_1$ if trade, buyer
+$\theta_2 - \frac12(b_1 + b_2)$ if trade.
+
+\solution \textbf{(a) Best replies.} Suppose the buyer bids $b_2 = \alpha_2 + \beta_2\theta_2$, $\beta_2 > 0$, so $b_2$ is
+uniform on $[\alpha_2, \alpha_2 + \beta_2]$. The seller with type $\theta_1$ bidding $b_1$ in that interval earns
+\[
+  \int_{b_1}^{\alpha_2 + \beta_2} \Big[\tfrac12(b_1 + s) - \theta_1\Big]\frac{ds}{\beta_2},
+  \qquad \text{FOC: } -\,(b_1 - \theta_1) + \tfrac12(\alpha_2 + \beta_2 - b_1) = 0 ,
+\]
+so $b_1 = \frac23\theta_1 + \frac13(\alpha_2 + \beta_2)$ (the objective is strictly concave in $b_1$). Symmetrically, against
+$b_1 = \alpha_1 + \beta_1\theta_1$ the buyer earns $\int_{\alpha_1}^{b_2}[\theta_2 - \frac12(s + b_2)]\frac{ds}{\beta_1}$, with
+FOC $(\theta_2 - b_2) - \frac12(b_2 - \alpha_1) = 0$, so $b_2 = \frac23\theta_2 + \frac13\alpha_1$. Matching
+coefficients: $\beta_1 = \beta_2 = \frac23$, $\alpha_1 = \frac13(\alpha_2 + \frac23)$, $\alpha_2 = \frac13\alpha_1$, hence
+\[
+  b_1(\theta_1) = \tfrac14 + \tfrac23\theta_1, \qquad b_2(\theta_2) = \tfrac1{12} + \tfrac23\theta_2 .
+\]
+Bids outside the rival's range: a seller with $\theta_1 > \frac34$ bids above $\frac34$, the highest buyer bid, so he
+never trades, which is optimal since every price he could get is below $\frac34 < \theta_1$; a buyer with
+$\theta_2 < \frac14$ bids below $\frac14$, the lowest seller bid, and never trades, which is optimal since every price
+is above $\frac14 > \theta_2$. So the linear profile is a BNE.
+
+\textbf{Social choice function.} Trade iff $b_2 > b_1 \iff \frac23(\theta_2 - \theta_1) > \frac16 \iff \theta_2 > \theta_1 +
+\frac14$, at price $\frac12(b_1 + b_2) = \frac13(\theta_1 + \theta_2) + \frac16$:
+\[
+  y_2(\theta) = 1 \text{ if } \theta_2 > \theta_1 + \tfrac14,\ = 0 \text{ otherwise}; \quad y_1 = 1 - y_2; \quad
+  t_1(\theta) = \Big[\tfrac{\theta_1 + \theta_2}{3} + \tfrac16\Big] y_2(\theta) = -t_2(\theta).
+\]
+\textbf{Not ex post efficient}: when $\theta_1 < \theta_2 \le \theta_1 + \frac14$ the buyer values the good more but
+there is no trade. This happens with probability $\Pr(\theta_2 > \theta_1) - \Pr(\theta_2 > \theta_1 + \frac14) = \frac12 -
+\frac12(\frac34)^2 = \frac7{32}$. (Transfers do balance, $t_1 + t_2 = 0$.)
+
+\textbf{(b) Incentive compatibility.} By the revelation principle, the direct mechanism ``announce $\hat\theta_i$, apply
+$f(\hat\theta)$'' has truth-telling as a BNE, because announcing $\hat\theta_i$ is the same as bidding $b_i(\hat\theta_i)$ in
+the double auction, and $b_i(\theta_i)$ was a best reply. Directly: with a truthful buyer, a seller of type
+$\theta_1$ announcing $r$ gets
+\[
+  V_1(r) = \int_{r + 1/4}^{1}\Big[\tfrac{r + \theta_2}{3} + \tfrac16 - \theta_1\Big] d\theta_2, \quad
+  V_1'(r) = -\Big[\tfrac{2r}{3} + \tfrac14 - \theta_1\Big] + \tfrac13\Big(\tfrac34 - r\Big) = \theta_1 - r ,
+\]
+so $V_1'' = -1 < 0$ and $r = \theta_1$ is optimal (for $\theta_1 > \frac34$ truth yields no trade, and any lie leads to
+trades at prices below $\frac34 < \theta_1$). With a truthful seller, a buyer of type $\theta_2$ announcing $r$ gets
+\[
+  V_2(r) = \int_0^{r - 1/4}\Big[\theta_2 - \tfrac{\theta_1 + r}{3} - \tfrac16\Big] d\theta_1, \quad
+  V_2'(r) = \Big[\theta_2 - \tfrac{2r}{3} + \tfrac1{12} - \tfrac16\Big] - \tfrac13\Big(r - \tfrac14\Big) = \theta_2 - r ,
+\]
+so $r = \theta_2$ (for $\theta_2 < \frac14$ truth gives no trade and any trade would cost more than $\theta_2$). Truth is a
+BNE: $f$ is incentive compatible.
+
+\interp Each trader shades: the seller asks more than his value ($b_1 > \theta_1$ for $\theta_1 < \frac34$) and the buyer
+offers less ($b_2 < \theta_2$ for $\theta_2 > \frac14$), because each bid moves the price. The cost is lost trades
+whenever the gains are below $\frac14$. Compare item~6: the efficient ``split-the-difference'' rule could not be
+implemented because the buyer understates; the double auction implements the next best thing, an
+incentive-compatible rule that sacrifices some trades. The Myerson--Satterthwaite theorem (MWG \S23.E) shows
+this is unavoidable: no Bayesian incentive-compatible, individually rational, budget-balanced mechanism is ex post
+efficient here, and the Chatterjee--Samuelson rule of this exercise maximizes expected gains from trade among
+them (Myerson and Satterthwaite 1983, cited in Gibbons \S3.2.C).
+
+\verify \texttt{check\_I\_L09.py} computes both best replies with sympy, solves for $(\alpha_1, \alpha_2) = (\frac14,
+\frac1{12})$ with slopes $\frac23$, checks concavity, the trade condition $\theta_2 > \theta_1 + \frac14$, the price
+$\frac13(\theta_1 + \theta_2) + \frac16$, the direct-mechanism first-order conditions $r = \theta_i$ with
+$V_i'' = -1$, and the lost-trade probability $\frac7{32}$. The MWG solutions manual has an entry for this exercise; its scanned text is too garbled to compare the formulas.
+
+\mistakes
+\begin{itemize}
+  \item Treating the rival's bid as uniform on $[0,1]$: it is uniform on $[\alpha_j, \alpha_j + \beta_j]$.
+  \item Forgetting that one's own bid enters the price ($\frac12$ of it): this is what produces the shading.
+  \item Concluding that a mechanism which is not ex post efficient cannot be incentive compatible: (b) shows it is;
+  efficiency and incentive compatibility are different properties.
+\end{itemize}
+
+\answer{(a) $b_1 = \frac14 + \frac23\theta_1$, $b_2 = \frac1{12} + \frac23\theta_2$. It implements: trade iff $\theta_2 > \theta_1
++ \frac14$, at price $\frac13(\theta_1 + \theta_2) + \frac16$ paid by the buyer to the seller. Not ex post efficient: no
+trade when $0 < \theta_2 - \theta_1 \le \frac14$ (probability $\frac7{32}$). (b) In the direct mechanism a truthful
+opponent makes each agent's expected payoff strictly concave in his report with maximum at his true type
+($V_i'(r) = \theta_i - r$), so truth is a BNE, as the revelation principle predicts.}
+\end{exsol}

@@ -1,0 +1,124 @@
+% Solution: Mas-Colell, Whinston & Green (1995) Exercise 14.C.7 (J. Tirole). Input by \solitem.
+% Check: check_I_L09.py.
+\begin{exsol}{MWG Exercise 14.C.7}{509}{Advanced}{4}
+\asked Optimal pricing for two consumer types with $u = \theta v(x) - T$, $v(x) = \frac12[1 - (1-x)^2]$, unit
+cost $c$, share $\lambda$ of type $\theta_L$: (a) one linear price; (b) a linear price per observable type; (c)
+one two-part tariff; (d) the optimal nonlinear tariff, and how quantities compare.
+
+\method (a)--(b) monopoly pricing on the demand $\theta v'(x) = p$. (c) Two-part tariff: the fee extracts the
+low type's surplus. (d) The slides' screening problem (slides~28--32) with $\theta v(x)$ in place of $\theta q$:
+IR$_L$ and IC$_H$ bind, the high type's quantity is efficient, the low type's is distorted down. MWG \S14.C
+(monopolistic screening, end of the section); Tirole (1988, \S3.3, \S3.5.1), to which the MWG manual refers.
+Notation: $A \equiv \frac{\lambda}{\theta_L} + \frac{1-\lambda}{\theta_H}$, $\Delta \equiv \frac1{\theta_L} - \frac1{\theta_H} > 0$.
+
+\solution \textbf{Demand.} $v'(x) = 1 - x$, so a type $\theta$ facing a marginal price $p \le \theta$ buys
+$x_\theta(p) = 1 - p/\theta$; its surplus is $CS_\theta(p) = \theta v(x_\theta) - p\,x_\theta = \frac{(\theta - p)^2}{2\theta}$.
+Average demand when both buy: $\lambda x_L + (1-\lambda)x_H = 1 - pA$.
+
+\textbf{(a) One linear price.} Serving both ($p \le \theta_L$): $\max_p (p - c)(1 - pA)$ gives
+\[
+  p_a = \frac{1 + cA}{2A} = \frac{1}{2A} + \frac{c}{2}, \qquad \Pi_a = \frac{(1 - cA)^2}{4A}.
+\]
+Serving only $H$ ($p \ge \theta_L$): $p = \frac{\theta_H + c}{2}$, profit $(1-\lambda)\frac{(\theta_H - c)^2}{4\theta_H}$.
+The monopolist picks the better of the two (profit is continuous in $p$, so this is the global optimum). Both
+are served when $\theta_L$ or $\lambda$ is large enough: as $\lambda \to 1$, $A \to 1/\theta_L$, $p_a \to
+\frac{\theta_L + c}{2} < \theta_L$ and $\Pi_a \to \frac{(\theta_L - c)^2}{4\theta_L} > 0$, while the $H$-only profit
+$\to 0$; as $\theta_L \to \theta_H$, $A \to 1/\theta_H$ and $\Pi_a \to \frac{(\theta_H - c)^2}{4\theta_H}$, strictly above
+the $H$-only profit $(1-\lambda)\frac{(\theta_H - c)^2}{4\theta_H}$. By continuity, both are served for $\lambda$ or
+$\theta_L$ close enough to these limits (with $c < \theta_L$).
+
+\textbf{(b) Third-degree discrimination.} Each market separately: $\max_p (p - c)(1 - p/\theta_i)$ gives
+$p_i = \frac{\theta_i + c}{2}$, $x_i = \frac{\theta_i - c}{2\theta_i}$; type $i$ is served iff $\theta_i > c$. The
+high type pays more ($p_H > p_L$).
+
+\textbf{(c) One two-part tariff, both served.} The fee is capped by the low type's surplus, $F = CS_L(p)$:
+\[
+  \Pi(p) = \frac{(\theta_L - p)^2}{2\theta_L} + (p - c)(1 - pA), \quad
+  \Pi'(p) = (1-\lambda)\big(x_H - x_L\big) - (p - c)A = p(1-\lambda)\Delta - (p - c)A .
+\]
+So
+\[
+  p_c = \frac{cA}{A - (1-\lambda)\Delta}, \qquad F_c = \frac{(\theta_L - p_c)^2}{2\theta_L},
+\]
+valid when $A - (1-\lambda)\Delta = \frac{2\lambda - 1}{\theta_L} + \frac{2(1-\lambda)}{\theta_H} > 0$ (this is also the
+second-order condition, $\Pi'' = -[A - (1-\lambda)\Delta]$) and $p_c < \theta_L$. Then $p_c > c$.
+\emph{Interpretation:} at $p = c$ a small markup costs only second-order surplus, but it collects more from
+$H$, who buys more ($x_H > x_L$), while the fee can only take what $L$ is willing to pay. The marginal price is
+set above cost to tax the high type's larger consumption, a crude screening device. \emph{When are both
+served?} When $\Pi(p_c)$ exceeds the best tariff for $H$ alone ($p = c$, $F = CS_H(c)$, profit
+$(1-\lambda)\frac{(\theta_H - c)^2}{2\theta_H}$); as in (a) this holds for $\lambda$ near $1$ (the $H$-only profit vanishes)
+or $\theta_L$ near $\theta_H$, and fails when $L$ is rare or $\theta_L$ is low (and always fails if the concavity
+condition fails: then profit rises in $p$ until $L$ stops buying).
+
+\textbf{(d) Optimal nonlinear tariff.} By the revelation principle the firm offers $\{(x_L, T_L), (x_H, T_H)\}$.
+As on slides~30--31, IR$_H$ is redundant, IR$_L$ and IC$_H$ bind:
+\[
+  T_L = \theta_L v(x_L), \qquad T_H = \theta_H v(x_H) - (\theta_H - \theta_L) v(x_L),
+\]
+the high type's information rent being $(\theta_H - \theta_L)v(x_L)$. Profit
+$\lambda[\theta_L v(x_L) - c x_L] + (1-\lambda)[\theta_H v(x_H) - (\theta_H - \theta_L)v(x_L) - c x_H]$ gives
+\[
+  \theta_H v'(x_H) = c \Rightarrow x_H = 1 - \frac{c}{\theta_H}, \qquad
+  \tilde\theta_L v'(x_L) = c \Rightarrow x_L = 1 - \frac{c}{\tilde\theta_L}, \quad
+  \tilde\theta_L \equiv \theta_L - \frac{1-\lambda}{\lambda}(\theta_H - \theta_L),
+\]
+if $\tilde\theta_L > c$; otherwise $x_L = 0$ and $L$ is excluded ($T_L = 0$, $T_H = \theta_H v(x_H)$). Since
+$\tilde\theta_L < \theta_H$, $x_L < x_H$, so IC$_L$ holds (slide~30, part~3).
+
+\textbf{Comparing quantities.} \emph{High type:} $x_H$ in (d) is efficient ($\theta_H v' = c$) and larger than in
+(a)--(c), where his marginal price exceeds $c$. \emph{Low type:} $x_L$ in (d) is below the efficient
+$1 - c/\theta_L$ (distortion at the bottom) and below the two-part-tariff quantity of (c): $x_L^{(d)} \le
+x_L^{(c)}$ iff $c\,\theta_L [A - (1-\lambda)\Delta] \ge cA\tilde\theta_L$, and
+\[
+  \theta_L [A - (1-\lambda)\Delta] - A\tilde\theta_L
+  = \frac{(1-\lambda)(\theta_H - \theta_L)\,[\lambda\theta_H + (1 - 2\lambda)\theta_L]}{\lambda\,\theta_H\,\theta_L} > 0,
+\]
+because $\lambda\theta_H + (1-2\lambda)\theta_L > (1-\lambda)\theta_L > 0$. Against (a) and (b) the comparison for $L$
+is ambiguous: $x_L^{(d)}$ can be larger (example below) or smaller (it tends to $0$ as $\tilde\theta_L \downarrow c$).
+\emph{Example} ($\theta_L = 1$, $\theta_H = \frac32$, $\lambda = \frac34$, $c = \frac14$; $A = \frac{11}{12}$,
+$\tilde\theta_L = \frac56$):
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & (a) $p = \frac{59}{88}$ & (b) $p_L = \frac58$, $p_H = \frac78$ & (c) $p = \frac{11}{40}$ & (d) menu \\
+\midrule
+$x_L$ & $\frac{29}{88} \approx 0.33$ & $\frac38 = 0.375$ & $\frac{29}{40} = 0.725$ & $\frac7{10} = 0.70$ \\
+$x_H$ & $\frac{73}{132} \approx 0.55$ & $\frac5{12} \approx 0.42$ & $\frac{49}{60} \approx 0.82$ & $\frac56 \approx 0.83$ \\
+profit & $\frac{1369}{8448} \approx 0.162$ & & $\frac{1081}{3840} \approx 0.282$ & $\frac{17}{60} \approx 0.283$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+(Efficient quantities: $x_L = 0.75$, $x_H = 0.8\overline{3}$. In (d), $T_L = \frac{91}{200}$, $T_H = \frac{301}{600}$.
+Both types are served in (a) and (c): the $H$-only alternatives earn $\frac{25}{384}$ and $\frac{25}{192}$.)
+
+\interp The four regimes add instruments: (b) uses observed types, (c) a fee plus a markup, (d) a full menu.
+Under (d) the firm separates by quantity: the high type gets the efficient quantity and a rent
+$(\theta_H - \theta_L)v(x_L)$; the low type's quantity is cut to shrink that rent, more so the fewer low types there
+are ($\tilde\theta_L$ falls as $\lambda$ falls) and the larger the gap $\theta_H - \theta_L$. The two-part tariff is a
+restricted menu (both types face the same marginal price), so it distorts the high type too and, compared
+with (d), distorts the low type less.
+
+\verify \texttt{check\_I\_L09.py} derives with sympy the demand, $p_a$ and $\Pi_a$, $p_i$, $CS_\theta$, $p_c$ and the
+concavity condition, the factorization of $\theta_L[A - (1-\lambda)\Delta] - A\tilde\theta_L$, the limits used in (a),
+and every entry of the table; a random scan of 20{,}000 parameter draws (fixed seed) confirms
+$x_L^{(d)} \le x_L^{(c)}$ and $p_H^{(b)} > p_a > p_c > c$ whenever the formulas apply. The MWG manual gives no
+worked solution (only the Tirole reference).
+
+\mistakes
+\begin{itemize}
+  \item Using $\theta q$ formulas from the slides: here the gross value is $\theta v(x)$, so the rent is
+  $(\theta_H - \theta_L)v(x_L)$, not $(\theta_H - \theta_L)x_L$.
+  \item Mixing up $\lambda$: it is the share of the \emph{low} type here (the slides' $\alpha_L$).
+  \item Setting the two-part marginal price at $c$ when types differ: with heterogeneity the optimal markup is
+  positive.
+  \item Forgetting the exclusion case $\tilde\theta_L \le c$ in (d).
+\end{itemize}
+
+\answer{(a) $p_a = \frac1{2A} + \frac c2$ if both served (else $p = \frac{\theta_H + c}2$ to $H$ only), $A =
+\frac\lambda{\theta_L} + \frac{1-\lambda}{\theta_H}$; both served for $\lambda$ or $\theta_L$ large. (b) $p_i = \frac{\theta_i + c}2$.
+(c) $p = \frac{cA}{A - (1-\lambda)(1/\theta_L - 1/\theta_H)} > c$, $F = \frac{(\theta_L - p)^2}{2\theta_L}$. (d) $x_H = 1 -
+\frac c{\theta_H}$ (efficient), $x_L = 1 - \frac c{\tilde\theta_L}$ with $\tilde\theta_L = \theta_L - \frac{1-\lambda}\lambda(\theta_H -
+\theta_L)$ (or $0$), $T_L = \theta_L v(x_L)$, $T_H = \theta_H v(x_H) - (\theta_H - \theta_L)v(x_L)$. $H$ buys more than in
+(a)--(c); $L$ buys less than efficient and less than in (c), ambiguous against (a)--(b).}
+\end{exsol}

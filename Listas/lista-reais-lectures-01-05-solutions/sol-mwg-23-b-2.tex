@@ -1,0 +1,52 @@
+% Solution: Mas-Colell, Whinston & Green (1995) Exercise 23.B.2. Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{MWG Exercise 23.B.2}{918}{Exam level}{3}
+\asked Whether the buyer reports truthfully in the direct mechanism ``trade iff $\theta_2 > \theta_1$ at price
+$\frac12(\theta_1 + \theta_2)$'' when the seller is truthful, with types i.i.d.\ uniform on $[0,1]$.
+
+\method Truthful implementation in Bayesian Nash equilibrium (slide~21; MWG \S23.B, Definition~23.B.6):
+given that the seller tells the truth, compute the buyer's expected utility from announcing $\hat\theta_2$
+when his type is $\theta_2$, and maximize over $\hat\theta_2$. The buyer's payoff is $\theta_2 y_2 + t_2$
+(Example~23.B.4, quasilinear, endowment dropped).
+
+\solution With a truthful seller, the announcement $\hat\theta_2$ leads to trade iff $\theta_1 < \hat\theta_2$,
+at price $\frac12(\theta_1 + \hat\theta_2)$. With $\theta_1 \sim U[0,1]$, for $\hat\theta_2 \in [0,1]$,
+\[
+  U(\hat\theta_2 \mid \theta_2) = \int_0^{\hat\theta_2} \Big[\theta_2 - \tfrac12(\theta_1 + \hat\theta_2)\Big]
+  d\theta_1 = \theta_2 \hat\theta_2 - \tfrac14 \hat\theta_2^2 - \tfrac12 \hat\theta_2^2
+  = \theta_2 \hat\theta_2 - \tfrac34 \hat\theta_2^2 .
+\]
+This is strictly concave; the first-order condition $\theta_2 - \frac32 \hat\theta_2 = 0$ gives
+\[
+  \hat\theta_2^* = \tfrac23 \theta_2 \ <\ \theta_2 \quad (\theta_2 > 0),
+\]
+which lies in $[0, 1]$. Truth gives $U(\theta_2 \mid \theta_2) = \frac14 \theta_2^2$; the optimal lie gives
+$\frac13 \theta_2^2$. So no: the buyer understates his valuation, and $f$ is not truthfully implementable
+(truth-telling is not a Bayesian Nash equilibrium of the direct mechanism).
+
+\interp Lowering the report by $d\hat\theta_2$ has two effects. It loses the marginal trades, where
+$\theta_1 \approx \hat\theta_2$, whose net value to the buyer is $\theta_2 - \hat\theta_2$ (small when the report
+is near the truth). It lowers the price by $\frac12 d\hat\theta_2$ on every inframarginal trade, which happens
+with probability $\hat\theta_2$. At the truth the first effect is zero and the second is positive, so shading
+pays: the same logic as bid shading in a first-price auction (MWG Example~23.B.5, where the bid sets the
+price). The rule fails because the buyer's own report enters his price. A designer who wants truth must break
+that link (price set by the other side, as in the second-price auction of item~2) or accept an inefficient
+trading rule (item~10).
+
+\verify \texttt{check\_I\_L09.py} integrates the expected utility with sympy, solves the first-order condition
+($\hat\theta_2 = \frac23\theta_2$) and checks the two payoffs $\frac14\theta_2^2$ and $\frac13\theta_2^2$. The MWG
+solutions manual (scanned text partly garbled) also finds understatement and compares it with the first-price auction.
+
+\mistakes
+\begin{itemize}
+  \item Forgetting that the price depends on the buyer's report, $\frac12(\theta_1 + \hat\theta_2)$, not on his
+  true type.
+  \item Integrating over $\theta_1$ up to $\theta_2$ instead of $\hat\theta_2$: trade depends on the report.
+  \item Concluding the buyer overstates ``to make trade more likely'': at the truth the marginal trade is worth
+  nothing to him, while the price effect is first order.
+\end{itemize}
+
+\answer{No. With a truthful seller, $U(\hat\theta_2 \mid \theta_2) = \theta_2 \hat\theta_2 - \frac34\hat\theta_2^2$,
+maximized at $\hat\theta_2 = \frac23\theta_2$ (payoff $\frac13\theta_2^2 > \frac14\theta_2^2$ from the truth). The
+buyer shades his report to lower the price on inframarginal trades, as in a first-price auction; the social
+choice function is not truthfully implementable.}
+\end{exsol}

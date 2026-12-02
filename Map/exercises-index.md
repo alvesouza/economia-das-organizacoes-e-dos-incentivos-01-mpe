@@ -1,6 +1,6 @@
 ---
 tags: [map, cross-reference]
-date: 2026-11-20
+date: 2026-12-02
 ---
 
 # Source exercises index
@@ -15,7 +15,7 @@ scan, so pages not checked by a list come from two-page spreads (e.g. "474–475
 one of the two pages. Difficulty letters (A/B/C) are MWG's own where the OCR kept them.
 
 **Topics.** The game-theory tables (and the Ch. 7, 9 and 8 rows added to Cabral and Milgrom &
-Roberts) use the T1–T19 names of [[Map/topics-index|topics-index]]. The other rows keep the topic
+Roberts) use the T1–T20 names of [[Map/topics-index|topics-index]]. The other rows keep the topic
 names of the superseded M&R plan (Moral hazard, Coordination through the market, ...), which
 `topics-index` keeps under "Background and applications".
 
@@ -26,10 +26,10 @@ item 14 of `Listas/pratica-lecture-03.md`, `lista-reais #13` is item 13 of
 `Listas/lista-reais-lectures-01-04.tex`, and `(sol.)` means a worked solution exists. "—" means no
 list uses the exercise yet.
 
-**The 70-exercise real list, Lectures 1–7 (2026-11-06; Lectures 6–7 added 2026-11-20)** is not repeated row by row here: its
+**The 90-exercise real list, Lectures 1–9 (2026-11-06; Lectures 6–7 added 2026-11-20, 8–9 on 2026-12-02)** is not repeated row by row here (rows below carry `lista-reais L8 #k` / `L9 #k` for blocks 8–9): its
 items (exercise ID, combined and per-lecture number, difficulty 1–5, and for items 51–70 the practice-list item
-whose statement it prints) are in `Listas/lista-reais-lectures-01-05/order.md`, and every one of the 70 has a detailed
-solution in `Listas/lista-reais-lectures-01-07-solutions.pdf` (per lecture: `lista-reais-lecture-0N-solutions.pdf`).
+whose statement it prints) are in `Listas/lista-reais-lectures-01-05/order.md` (blocks 8–9: `order-08.md`, `order-09.md`), and every one of the 90 has a detailed
+solution in `Listas/lista-reais-lectures-01-09-solutions.pdf` (per lecture: `lista-reais-lecture-0N-solutions.pdf`).
 
 ## Game-theory books (Tadelis, Gibbons, Muñoz-Garcia & Toro-Gonzalez, MWG Ch. 7–9, 12–13)
 
@@ -152,16 +152,17 @@ L01–L04). The other lists have none yet. Cabral Ch. 7 and 9 rows are in the
 | 12.8 | Ch. 12 | 268–269 | Bayesian games and Bayesian Nash equilibrium; Auctions | exam | yes | pratica-lecture-07 #18 |
 | 12.9 | Ch. 12 | 269 | Bayesian games and Bayesian Nash equilibrium; Mixed strategies and existence | exam | yes | pratica-lecture-07 #12 |
 | 12.10 | Ch. 12 | 269 | Bayesian games and Bayesian Nash equilibrium; Mixed strategies and existence | extra | yes | pratica-lecture-07 (extra) |
-| 13.1 | Ch. 13 | 285 | Auctions | foundational | yes | pratica-lecture-07 #5 |
-| 13.2 | Ch. 13 | 285 | Auctions | foundational | yes | pratica-lecture-07 #8 |
-| 13.3 | Ch. 13 | 285–286 | Auctions | exam | yes | pratica-lecture-07 #17 |
+| 13.1 | Ch. 13 | 285 | Auctions | foundational | yes | pratica-lecture-07 #5; lista-reais L8 #1 (sol.) |
+| 13.2 | Ch. 13 | 285 | Auctions | foundational | yes | pratica-lecture-07 #8; lista-reais L8 #3 (sol.) |
+| 13.3 | Ch. 13 | 285–286 | Auctions | exam | yes | pratica-lecture-07 #17; lista-reais L8 #7 (sol.) |
 | 13.4 | Ch. 13 | 286 | Auctions | extra | yes | pratica-lecture-07 (extra) |
 | 13.5 | Ch. 13 | 286 | Auctions | advanced | yes | pratica-lecture-07 #23 |
-| 13.6 | Ch. 13 | 286–287 | Auctions | extra | yes | pratica-lecture-07 (extra) |
+| 13.6 | Ch. 13 | 286–287 | Auctions | advanced | yes | pratica-lecture-07 #26; lista-reais L8 #9 (sol.) |
 | 13.7 | Ch. 13 | 287 | Auctions | extra | yes | pratica-lecture-07 (extra) |
-| 13.8 | Ch. 13 | 287 | Auctions | extra | yes | pratica-lecture-07 (extra) |
-| 13.9 | Ch. 13 | 287 | Auctions | exam | yes | pratica-lecture-07 #16 |
-| 13.10 | Ch. 13 | 287 | Auctions; Bayesian games and Bayesian Nash equilibrium | advanced | yes | pratica-lecture-07 #24 |
+| 13.8 | Ch. 13 | 287 | Auctions | exam | yes | pratica-lecture-07 #25; lista-reais L8 #8 (sol.) |
+| 13.9 | Ch. 13 | 287 | Auctions | exam | yes | pratica-lecture-07 #16; lista-reais L8 #6 (sol.) |
+| 13.10 | Ch. 13 | 287 | Auctions; Bayesian games and Bayesian Nash equilibrium | advanced | yes | pratica-lecture-07 #24; lista-reais L8 #10 (sol.) |
+| 14.1 | Ch. 14 | 299 | Mechanism design and screening | foundational | yes | pratica-lecture-09 #1; lista-reais L9 #1 (sol.) |
 | 15.1 | Ch. 15 | 314 | Perfect Bayesian equilibrium | foundational | yes | pratica-lecture-08 #1 |
 | 15.3 | Ch. 15 | 315–316 | Perfect Bayesian equilibrium | foundational | yes | pratica-lecture-08 #3 |
 | 15.4 | Ch. 15 | 316 | Signaling and refinements | extra | yes | pratica-lecture-08 (extra) |
@@ -214,7 +215,7 @@ L01–L04). The other lists have none yet. Cabral Ch. 7 and 9 rows are in the
 | 3.3 | §3.5 | 169 | Bayesian games and Bayesian Nash equilibrium; Oligopoly and continuous games (Cournot, Bertrand, commons, Hotelling) | exam | yes | pratica-lecture-07 #10 |
 | 3.4 | §3.5 | 169–170 | Bayesian games and Bayesian Nash equilibrium | foundational | yes | pratica-lecture-07 #3 |
 | 3.5 | §3.5 | 170 | Bayesian games and Bayesian Nash equilibrium; Mixed strategies and existence | extra | yes | pratica-lecture-07 (extra) |
-| 3.6 | §3.5 | 170 | Auctions | exam | yes | pratica-lecture-07 #15 |
+| 3.6 | §3.5 | 170 | Auctions | exam | yes | pratica-lecture-07 #15; lista-reais L8 #5 (sol.) |
 | 3.7 | §3.5 | 170–171 | Auctions | extra | yes | pratica-lecture-07 (extra) |
 | 3.8 | §3.5 | 171–172 | Adverse selection; Auctions | advanced | yes | pratica-lecture-07 #22 |
 | 4.1 | §4.1 | 245 | Perfect Bayesian equilibrium | foundational | yes | pratica-lecture-08 #2 |
@@ -284,10 +285,10 @@ not read off the page, so they are not verified.
 | Ex. 5 | Ch. 7 | 336 | Bayesian games and Bayesian Nash equilibrium; Oligopoly and continuous games (Cournot, Bertrand, commons, Hotelling) | extra | yes | pratica-lecture-07 (extra) |
 | Ex. 6 | Ch. 7 | 339 | Bayesian games and Bayesian Nash equilibrium | extra | yes | pratica-lecture-07 (extra) |
 | Ex. 7 | Ch. 7 | 343 | Bayesian games and Bayesian Nash equilibrium | extra | yes | pratica-lecture-07 (extra) |
-| Ex. 1 | Ch. 8 | 350 | Auctions | foundational | yes | pratica-lecture-07 #7 |
+| Ex. 1 | Ch. 8 | 350 | Auctions | foundational | yes | pratica-lecture-07 #7; lista-reais L8 #4 (sol.) |
 | Ex. 2 | Ch. 8 | 352 | Auctions | extra | yes | pratica-lecture-07 (extra) |
 | Ex. 3 | Ch. 8 | 355 | Auctions | extra | yes | pratica-lecture-07 (extra) |
-| Ex. 4 | Ch. 8 | 362 | Auctions | foundational | yes | pratica-lecture-07 #6 |
+| Ex. 4 | Ch. 8 | 362 | Auctions | foundational | yes | pratica-lecture-07 #6; lista-reais L8 #2 (sol.) |
 | Ex. 5 | Ch. 8 | 364–365 | Auctions | extra | yes | pratica-lecture-07 (extra) |
 | Ex. 6 | Ch. 8 | 364–365 | Auctions | extra | yes | pratica-lecture-07 (extra) |
 | Ex. 7 | Ch. 8 | 371 | Auctions | extra | yes | pratica-lecture-07 (extra) |
@@ -299,6 +300,7 @@ not read off the page, so they are not verified.
 | Ex. 5 | Ch. 9 | 422–423 | Signaling and refinements | exam | yes | pratica-lecture-08 #11 |
 | Ex. 6 | Ch. 9 | 432 | Signaling and refinements | extra | no (PDF bookmark; not opened) | pratica-lecture-08 (extra) |
 | Ex. 7 | Ch. 9 | 437 | Signaling and refinements | extra | no (PDF bookmark; not opened) | pratica-lecture-08 (extra) |
+| Ex. 8 | Ch. 9 | 442–443 | Mechanism design and screening (second-degree price discrimination) | exam | yes | pratica-lecture-09 #7; lista-reais L9 #7 (sol.); book answer has two errors (errata) |
 | Ex. 1 | Ch. 11 | 482 | Signaling and refinements | extra | no (PDF bookmark; not opened) | pratica-lecture-08 (extra) |
 | Ex. 2 | Ch. 11 | 487 | Signaling and refinements | extra | no (PDF bookmark; not opened) | pratica-lecture-08 (extra) |
 | Ex. 3 | Ch. 11 | 497 | Signaling and refinements | extra | no (PDF bookmark; not opened) | pratica-lecture-08 (extra) |
@@ -358,26 +360,29 @@ PDF page = (printed + 20) // 2 (see `Livros/book-registry.json`). Contract theor
 rows of the superseded M&R plan; the Ch. 9 and 13 rows are in the game-theory MWG table above.
 Moral hazard (Ch. 14.B) is out of the course's scope (`CLAUDE.md`).
 
-| Exercise | Ch./Section | Page | Topic(s) | Level | Verified |
-|---|---|---|---|---|---|
-| 16.C.2 | 16.C First Welfare Theorem | 574–575 | Efficiency and economic organization; Coordination through the market | exam | yes |
-| 16.C.3 | 16.C (FWT compatible with satiation) | 574–575 | Coordination through the market | advanced | yes |
-| 16.C.4 | 16.C (preferences over others' consumption) | 574–575 | Efficiency and economic organization | exam | yes |
-| 14.B.1 | 14.B Hidden actions (two effort levels) | 507 | Moral hazard | exam | yes |
-| 14.B.2 | 14.B (FOC of the optimal compensation scheme) | 507 | Moral hazard; Managing moral hazard | exam | yes |
-| 14.B.3–14.B.4 | 14.B | 507 | Moral hazard | — | no (OCR unreadable) |
-| 14.B.5 | 14.B (hidden profit reduction → nondecreasing scheme) | 508–509 | Managing moral hazard | advanced | yes |
-| 14.B.6 | 14.B (separate signals R and C) | 508–509 | Managing moral hazard | advanced | yes |
-| 14.B.7 (C) | 14.B (two-period repetition) | 508–509 | Managing moral hazard | advanced | yes |
-| 14.B.8 (C) | 14.B (profit + extra signal $y$) | 508–509 | Managing moral hazard | advanced | yes |
-| 14.C.1 (C) | 14.C Hidden information (extension) | 508–509 | Bounded rationality, information and contracts | advanced | yes |
-| 14.C.2 | 14.C (risk-neutral manager: no loss from hidden info) | 508–509 | Bounded rationality, information and contracts; Managing moral hazard | exam | yes |
-| 14.C.3 (B) | 14.C (two states; full observability vs. not) | 508–509 | Bounded rationality, information and contracts | exam | yes |
-| 14.C.4 (C) | 14.C (two states, risk-averse manager) | 508–509 | Managing moral hazard | advanced | yes |
-| 14.C.5 | 14.C (unobservable state-dependent profits) | 508–509 | Bounded rationality, information and contracts | exam | yes |
-| 14.C.6 (C) | 14.C (labour-market screening, from 13.D.1) | 508–509 | Adverse selection (screening) | advanced | yes |
-| 14.C.7 | 14.C (Tirole: two consumer types) | 508–509 | Adverse selection (screening) | exam | yes |
-| 14.C.8 | 14.C (Air Shangri-la, business vs. tourist) | 508–510 | Adverse selection (screening) | exam | yes |
+| Exercise | Ch./Section | Page | Topic(s) | Level | Verified | Used in |
+|---|---|---|---|---|---|---|
+| 16.C.2 | 16.C First Welfare Theorem | 574–575 | Efficiency and economic organization; Coordination through the market | exam | yes | — |
+| 16.C.3 | 16.C (FWT compatible with satiation) | 574–575 | Coordination through the market | advanced | yes | — |
+| 16.C.4 | 16.C (preferences over others' consumption) | 574–575 | Efficiency and economic organization | exam | yes | — |
+| 14.B.1 | 14.B Hidden actions (two effort levels) | 507 | Moral hazard | exam | yes | — |
+| 14.B.2 | 14.B (FOC of the optimal compensation scheme) | 507 | Moral hazard; Managing moral hazard | exam | yes | — |
+| 14.B.3–14.B.4 | 14.B | 507 | Moral hazard | — | no (OCR unreadable) | — |
+| 14.B.5 | 14.B (hidden profit reduction → nondecreasing scheme) | 508–509 | Managing moral hazard | advanced | yes | — |
+| 14.B.6 | 14.B (separate signals R and C) | 508–509 | Managing moral hazard | advanced | yes | — |
+| 14.B.7 (C) | 14.B (two-period repetition) | 508–509 | Managing moral hazard | advanced | yes | — |
+| 14.B.8 (C) | 14.B (profit + extra signal $y$) | 508–509 | Managing moral hazard | advanced | yes | — |
+| 14.C.1 (C) | 14.C Hidden information (extension) | 508–509 | Bounded rationality, information and contracts | advanced | yes | — |
+| 14.C.2 | 14.C (risk-neutral manager: no loss from hidden info) | 508–509 | Bounded rationality, information and contracts; Managing moral hazard | exam | yes | — |
+| 14.C.3 (B) | 14.C (two states; full observability vs. not) | 508–509 | Bounded rationality, information and contracts | exam | yes | — |
+| 14.C.4 (C) | 14.C (two states, risk-averse manager) | 508–509 | Managing moral hazard | advanced | yes | — |
+| 14.C.5 | 14.C (unobservable state-dependent profits) | 508–509 | Bounded rationality, information and contracts | exam | yes | — |
+| 14.C.6 (C) | 14.C (labour-market screening, from 13.D.1) | 508–509 | Adverse selection (screening) | advanced | yes | — |
+| 14.C.7 | 14.C (Tirole: two consumer types) | 508–509 | Adverse selection (screening) | exam | yes | pratica-lecture-09 #9; lista-reais L9 #9 (sol.) |
+| 14.C.8 | 14.C (Air Shangri-la, business vs. tourist) | 508–510 | Adverse selection (screening) | exam | yes | — |
+| 23.B.2 | 23.B (bilateral trade, buyer misreports) | 918 | Mechanism design and screening | exam | yes | pratica-lecture-09 #6; lista-reais L9 #6 (sol.) |
+| 23.B.3 | 23.B (second-price auction, truthful bidding weakly dominant) | 918 | Mechanism design and screening; Auctions | foundational | yes | pratica-lecture-09 #2; lista-reais L9 #2 (sol.) |
+| 23.B.4 | 23.B (double auction, linear BNE, IC) | 918 | Mechanism design and screening | advanced | yes | pratica-lecture-09 #10; lista-reais L9 #10 (sol.) |
 
 ## Milgrom & Roberts (1992)
 
@@ -444,7 +449,10 @@ T-topic names.
 | 4.4 Kidney transplants (rp) | §4.1 | 88 | Efficiency and economic organization (kidney-market context for NEPKE; supply-and-demand exercise) | foundational | yes | — |
 | 5.1 Front yards (rp) | §5.1 | 117 | Efficiency and economic organization; Bargaining (externality, is the market inefficient?) | foundational | yes | — |
 | 5.6 Common facility (ch) | §5.1 | 118 | Coordination through management (divisions sharing a resource) | advanced | yes | — |
-| 6.15 Multiple two-part tariffs (ch) | §6.2 | 153 | Adverse selection (screening by self-selection) | advanced | yes | — |
+| 6.10 SpokenWord | §6.3 | 151 | Mechanism design and screening (versioning) | foundational | yes | pratica-lecture-09 #3; lista-reais L9 #3 (sol.) |
+| 6.11 SoS | §6.3 | 151–152 | Mechanism design and screening (versioning, exclusion) | exam | yes | pratica-lecture-09 #4; lista-reais L9 #4 (sol.) |
+| 6.14 BlackInk | §6.3 | 153 | Mechanism design and screening (quality degradation) | exam | yes | pratica-lecture-09 #5; lista-reais L9 #5 (sol.) |
+| 6.15 Multiple two-part tariffs (ch) | §6.3 (book says 6.2) | 153 | Adverse selection (screening by self-selection) | exam | yes | pratica-lecture-09 #8; lista-reais L9 #8 (sol.); part (d) false (errata) |
 | 7.6 Hernan Cortez (rp) | §7.2 | 180 | Bargaining (commitment) | foundational | yes | — |
 | 7.8 Finitely repeated game | Ch. 7 | 180 | Repeated games and the folk theorem; Multistage games (carrot and stick, one-stage deviation) | foundational | yes | pratica-lecture-05 #2 |
 | 7.9 American Express's spinoff of Shearson (rp) | §7.4 | 180 | Adverse selection (sale under asymmetric information) | exam | yes | — |

@@ -1,0 +1,108 @@
+% Solution: Tadelis (2013) Exercise 13.8 "Common Values" (oil field of Section 13.2). Input by \solitem.
+% New for block 8 (no practice-list solution). Check: check_H_L08.py.
+\begin{exsol}{Tadelis Exercise 13.8}{287}{Exam level}{4}
+\asked Find a Bayesian Nash equilibrium of the second-price sealed-bid auction of the oil field of
+Tadelis \S13.2: common value $v \in \{10, 20, 30\}$ with probabilities $\frac14, \frac12, \frac14$; each of two firms sees a
+signal $\theta_i \in \{L, H\}$; both signals are $L$ if $v = 10$, both $H$ if $v = 30$, one of each if $v = 20$.
+
+\method A firm's strategy is a bid for each signal, $s_i = (s_i(L), s_i(H))$. Fix the rival's strategy and
+compute each type's interim expected payoff of every bid, using the posteriors the book derives
+($\Pr\{\theta_j = L \mid \theta_i\} = \frac12$ for either $\theta_i$) and the \emph{value conditional on both signals}. The key
+step, as on Lecture~8, slide~52, is to evaluate a bid by what the field is worth \emph{in the events in which the
+bid wins}, not by $E[v \mid \theta_i]$ (Tadelis \S13.2, pp.~282--284). Ties are broken by a fair coin, as in the book.
+
+\solution
+\textbf{Values given both signals.} $v(L,L) = 10$, $v(L,H) = v(H,L) = 20$, $v(H,H) = 30$; each pair of signals has
+probability $\frac14$. The book shows that bidding $E[v \mid \theta_i]$, i.e.\ $(15, 25)$, is not an equilibrium: type $L$
+earns $\frac12\cdot\frac12(10 - 15) = -1.25$ and would rather never win.
+
+\textbf{Candidate.} Each firm bids the value of the field \emph{if the rival's signal equals its own}:
+\[
+  s^*(L) = v(L,L) = 10, \qquad s^*(H) = v(H,H) = 30 .
+\]
+Fix firm $j$ playing $s^*$ and check every bid $b$ of firm $i$.
+
+\emph{Type $L$.} With probability $\frac12$ the rival is $L$ (bids $10$, $v = 10$); with probability $\frac12$ it is $H$ (bids
+$30$, $v = 20$). Second price: the winner pays the rival's bid.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+bid $b$ & against $L$ (bids 10, $v = 10$) & against $H$ (bids 30, $v = 20$) & expected payoff\\
+\midrule
+$b < 10$ & lose: $0$ & lose: $0$ & $0$\\
+$b = 10$ & tie: $\frac12(10 - 10) = 0$ & lose: $0$ & $0$\\
+$10 < b < 30$ & win, pay 10: $0$ & lose: $0$ & $0$\\
+$b = 30$ & win, pay 10: $0$ & tie: $\frac12(20 - 30) = -5$ & $-2.5$\\
+$b > 30$ & win, pay 10: $0$ & win, pay 30: $-10$ & $-5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every bid below $30$ earns the maximum, $0$; in particular $s^*(L) = 10$ is a best reply.
+
+\emph{Type $H$.} With probability $\frac12$ the rival is $L$ (bids $10$, $v = 20$); with probability $\frac12$ it is $H$ (bids
+$30$, $v = 30$).
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+bid $b$ & against $L$ (bids 10, $v = 20$) & against $H$ (bids 30, $v = 30$) & expected payoff\\
+\midrule
+$b < 10$ & lose: $0$ & lose: $0$ & $0$\\
+$b = 10$ & tie: $\frac12(20 - 10) = 5$ & lose: $0$ & $2.5$\\
+$10 < b < 30$ & win, pay 10: $10$ & lose: $0$ & $5$\\
+$b = 30$ & win, pay 10: $10$ & tie: $\frac12(30 - 30) = 0$ & $5$\\
+$b > 30$ & win, pay 10: $10$ & win, pay 30: $0$ & $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every bid above $10$ earns the maximum, $5$; in particular $s^*(H) = 30$ is a best reply. Hence
+\[
+  \bigl(s_1^*, s_2^*\bigr), \qquad s_i^*(L) = 10,\ s_i^*(H) = 30,
+\]
+is a (symmetric, pure) Bayesian Nash equilibrium.
+
+\textbf{It is the only symmetric pure one.} Let both firms bid $(b_L, b_H)$. If $b_L > 10$, two $L$ types tie and
+pay $b_L > 10 = v(L,L)$, so type $L$ gains by bidding just below $b_L$; if $b_L < 10$, type $L$ gains by bidding just
+above $b_L$ (it then wins against $L$ at price $b_L < 10$ instead of half the time). So $b_L = 10$. If
+$b_H < 30$, type $H$ gains by bidding above $b_H$ (it wins against $H$ at price $b_H < 30 = v(H,H)$ instead of half
+the time); if $b_H > 30$, the tie against $H$ loses money and bidding a bit less is better. So $b_H = 30$.
+(Pooling on one bid fails too.) Asymmetric equilibria exist, as in item~3: for instance firm~1 always bids
+$30$ and firm~2 always bids $0$; firm~2 could win only by paying $30 \ge v$ in every state.
+
+\textbf{Outcome.} Prices: $(L,L) \to 10$, $(L,H)$ and $(H,L) \to 10$ (the $H$ firm wins), $(H,H) \to 30$. Expected
+revenue $\frac14(10 + 10 + 10 + 30) = 15$. Interim payoffs: type $L$ earns $0$, type $H$ earns $5$; ex ante each firm
+earns $\frac12\cdot 5 = 2.5$. Check: $15 + 2\cdot 2.5 = 20 = E[v]$, all the value is split between the government and
+the firms (with a common value every allocation is efficient).
+
+\interp Each type bids the value of the field \emph{conditional on just tying}, i.e.\ on the rival having the same
+signal. Type $L$ bids $10$, five below its expected value $15$, because it wins only when the rival is also
+$L$, and then the field is worth $10$; type $H$ bids $30 > 25$, because the only event in which its bid matters
+against $s^*$ is the meeting with another $H$, where the field is worth $30$; against an $L$ it wins anyway and
+pays $10$. This is the winner's curse
+handled in equilibrium (slide~52): rational bidders condition on the event of winning. The slide shows
+the naive first-price bids $(15, 25)$ losing $1.25$ for type $H$; the book shows the naive second-price bid
+$15$ losing $1.25$ for type $L$; neither loss survives in equilibrium.
+
+\verify \texttt{check\_H\_L08.py} recomputes $E[v] = 20$, $E[v \mid L] = 15$, $E[v \mid H] = 25$ and the book's $-1.25$;
+it searches every symmetric profile $(b_L, b_H) \in \{0, \dots, 40\}^2$ against deviations on the half-integer grid
+$\{0, \frac12, \dots, 41\}$ and finds exactly one BNE, $(10, 30)$; it confirms the two tables (type $L$: payoff $0$ for
+all bids below $30$, $-2.5$ at $30$, $-5$ above; type $H$: $5$ for all bids above $10$, $2.5$ at $10$), revenue $15$ and
+bidder surplus $5$, and that firm~1 bidding $30$ and firm~2 bidding $0$ is an (asymmetric) BNE. Tadelis prints no
+answer.
+
+\mistakes
+\begin{itemize}
+  \item Bidding the expected value $E[v \mid \theta_i]$ (15 and 25), the ``truthful'' bid of the private-value case.
+  The book shows type $L$ then loses $1.25$.
+  \item Concluding from the winner's curse that every type must bid below $E[v \mid \theta_i]$. In this
+  second-price auction type $H$ bids \emph{above} 25: the winner's curse lowers the value of the events in
+  which you win, and for $H$ the only event in which the bid binds is the tie with another $H$.
+  \item Using independent signals: the signals are correlated through $v$; the posterior that the rival is $L$
+  is $\frac12$, but the value in each event depends on both signals.
+  \item Forgetting ties: with discrete types and pure strategies, ties happen with positive probability
+  and must be split (the book's rule is equal probability).
+\end{itemize}
+
+\answer{$s_i^*(L) = 10$, $s_i^*(H) = 30$ for both firms is a BNE (the unique symmetric pure one): each type bids the
+field's value if the rival's signal equals its own. Type $L$ earns $0$, type $H$ earns $5$, the expected price is
+$15$ and $15 + 2\cdot 2.5 = 20 = E[v]$.}
+\end{exsol}

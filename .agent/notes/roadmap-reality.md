@@ -53,3 +53,10 @@ Built on the old plan (keep as background, do not extend): `Aula/aula-01-notes.m
 `Aula/aula-02-notes.md`, the six Aula 1–2 quizzes, `Listas/lista-aulas-01-02.*`,
 `Listas/pratica-aula-01*.md`, the Aula 1–2 study pack, companions and video. Reusable as-is:
 Aula 2 notes §5 (Nash bargaining, Rubinstein) and list 01–02 block 3 for L4.
+
+## 2026-12-02: Lectures 8–9 from the slides
+
+- Lecture 8 (`Aula/Lecture08.pdf`): adverse selection, PBE and Spence repeated from L7 (same numbers), then auctions (formats, IPV, second-price dominance, first-price theta/2 and (n-1)theta/n, revenue equivalence 1/3, failures, oil-field winner's curse -1.25). Auction case = HBS "Auction Vignettes" 9-902-070 + official answers 9-902-167 (`Cases/leilao/`).
+- Lecture 9 (`Aula/Lecture09.pdf`): mechanism design (Tadelis Ch. 14) + monopolist screening; presentations. Mechanism design is now in scope for the exam (Dec 8, Lectures 1-9).
+- Official Blackboard solutions `Cases/Aula0{1,2,4,5}_*_Solucao*.pdf` agree with the project's own (pharmacies (4,4); shirk 0.1/monitor 0.2; Brexit (-24.7,-14); collusion 9/17).
+- Tooling trap: commands sent through the Bash tool can turn a literal backslash-n into a newline, which is how `lista-reais-lectures-01-07.tex` got "ewpage" lines (fixed 2026-12-02). Build backslashes with chr(92) in Python, or write files with the Write tool, and grep for "^ewpage" after edits.

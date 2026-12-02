@@ -1,0 +1,52 @@
+% Solution: Tadelis (2013) Exercise 14.1 "Brothers". Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{Tadelis Exercise 14.1}{299}{Foundations}{1}
+\asked Whether truth-telling is a dominant strategy for brother~2 in the direct revelation mechanism of
+three choice functions.
+
+\method Direct revelation mechanism and truthful implementation (Tadelis \S14.1--14.2, pp.~291--295;
+slides~20--21): each player announces a type and the parents apply $f$ to the announcement. Truth-telling
+is dominant if no type of brother~2 strictly prefers the outcome assigned to the other type. Brother~1 has
+a single type, so his announcement cannot change anything; only brother~2's incentives matter, and they do
+not depend on what brother~1 says.
+
+\solution Preferences (best first): $\theta_2'$: $C \succ B \succ A$; $\theta_2''$: $B \succ A \succ C$.
+In the direct mechanism brother~2 can only choose which of the two outcomes $f(\theta_1,\theta_2')$ or
+$f(\theta_1,\theta_2'')$ is chosen.
+
+\textbf{(a)} $f(\theta_1,\theta_2') = B$, $f(\theta_1,\theta_2'') = A$.
+\begin{itemize}
+  \item Type $\theta_2'$: truth gives $B$, lying gives $A$; $B \succ A$, so he tells the truth.
+  \item Type $\theta_2''$: truth gives $A$, lying gives $B$; $B \succ A$, so he \emph{lies}.
+\end{itemize}
+Truth-telling is not a dominant strategy (it is not even a best response for $\theta_2''$).
+
+\textbf{(b)} $f(\theta_1,\theta_2') = C$, $f(\theta_1,\theta_2'') = A$. Type $\theta_2'$ gets $C$, his favourite,
+by telling the truth; type $\theta_2''$ gets $A$ by the truth and $C$ by lying, and $A \succ C$. Both types
+strictly prefer the truth: truth-telling is a (strictly) dominant strategy. The answer changes.
+
+\textbf{(c)} $f \equiv B$. The outcome does not depend on the report, so both reports give $B$: truth-telling
+is weakly dominant (every strategy is). The answer changes, trivially.
+
+\interp A choice rule is truthfully implementable only if it never gives a type an outcome he likes less
+than what another type gets. Rule (a) rewards type $\theta_2''$ with his second choice when announcing
+$\theta_2'$ would give him his first. Rule (b) moves each type's outcome in the direction of his own
+preferences, so lying never helps (a monotonicity property: the outcome responds to the type in the way
+that type wants). Rule (c) is implementable because it ignores the information altogether; the cost is
+that it cannot respond to the state. This is the trade-off of the lecture: the designer can only use the
+information that players are willing to reveal.
+
+\verify \texttt{check\_I\_L09.py} encodes the two rankings and tests, for each rule, whether either type
+prefers the other type's outcome: (a) fails for $\theta_2''$, (b) and (c) pass. Tadelis prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Checking only one type: dominance must hold for every type of brother~2.
+  \item Thinking brother~1's preferences matter for (a)--(c): with one type he has nothing to misreport.
+  \item Calling (c) ``not implementable'' because nobody reveals anything: a constant rule is trivially
+  truthfully implementable.
+\end{itemize}
+
+\answer{(a) No: type $\theta_2''$ announces $\theta_2'$ to get $B \succ A$. (b) Yes: each type gets an
+outcome he prefers to the other type's ($C$ is $\theta_2'$'s favourite; $A \succ C$ for $\theta_2''$), so
+truth is strictly dominant. (c) Yes, weakly: the outcome is $B$ whatever brother~2 says.}
+\end{exsol}

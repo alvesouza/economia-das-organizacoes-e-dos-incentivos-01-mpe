@@ -1,0 +1,50 @@
+% =============================================================================
+% Additions for block 8 (Lecture 8, auctions; items 71-80) of the real-exercise list.
+% Input right after preamble-06-07.tex by lista-reais-lecture-08.tex (and by a combined driver).
+% Block 8 statements are the fragments make_statements.py builds from pratica-lecture-07.md.
+% \howtouse and \tablenote are renewed so that their wording covers blocks 6 onwards.
+% =============================================================================
+
+\renewcommand{\howtouse}{{\small\noindent\textbf{How to use this list.} Every exercise below is a
+real exercise from one of the course books, reproduced verbatim under its source line (author,
+book, exercise, printed page and, in brackets, the page your PDF viewer shows for the file in
+\texttt{Livros/}, and whether the source gives the answer). Material the exercise refers to is
+copied into the same block. From Lecture 6 on the statements are printed from the practice lists
+\texttt{Listas/pratica-lecture-0N.md}, where they were transcribed and checked against the book
+pages; the ``Origin'' line names the chapter and the practice-list item. Muñoz-Garcia \&
+Toro-Gonzalez print a worked answer right after each exercise; MWG answers are in the MWG
+solutions manual; Tadelis and Gibbons give no answer in the book. There is one block per lecture
+of the real schedule, ten exercises in rising difficulty, rated from 1 (apply a definition) to 5
+(graduate level): three foundations, five exam level, two advanced. Detailed solutions:
+\texttt{lista-reais-lecture-0N-solutions.pdf}.\par}}
+
+\renewcommand{\tablenote}{{\footnotesize \ifperlecture \#: item number in this lecture's list,
+then its number in the combined list of all blocks in brackets.
+\fi Blocks 1--5 are those of \texttt{lista-reais-lectures-01-05.pdf}; blocks 6--7 were added on
+2026-11-20 from the slides of Lectures 6 and 7, block 8 on 2026-12-02 from the auction half of the
+Lecture 8 slides (its first half repeats Lecture 7 and is drilled by block 7). ``Diff.'':
+difficulty from 1 (apply a definition) to 5 (graduate level). Pages: printed page, then the PDF
+viewer page in brackets (offsets in \texttt{Livros/book-registry.json}). ``Answer'': \emph{book} =
+worked answer printed after the exercise; \emph{manual} = MWG solutions manual in
+\texttt{Livros/}; \emph{none} = no answer in the book. Books: Tadelis (2013), \emph{Game Theory:
+An Introduction}; Gibbons (1992), \emph{Game Theory for Applied Economists}; Muñoz-Garcia \&
+Toro-Gonzalez (2019), \emph{Strategy and Game Theory: Practice Exercises with Answers}, 2nd ed.;
+Mas-Colell, Whinston \& Green (1995), \emph{Microeconomic Theory} (MWG); Cabral (2017),
+\emph{Introduction to Industrial Organization}, 2nd ed.\par}}
+
+\newcommand{\rowsviii}{%
+L8 & \rownum{71} & Tadelis 13.1 & 285 [304] & Found. & Second-price: bidding above value is weakly dominated & 1 & none \\
+   & \rownum{72} & Muñoz-Garcia Ch.~8 Ex.~4 & 362 [372] & Found. & Truthful bidding with $N$ bidders; correlation, risk aversion & 1 & book \\
+   & \rownum{73} & Tadelis 13.2 & 285 [304] & Found. & Second-price under complete information: other Nash equilibria & 2 & none \\
+   & \rownum{74} & Muñoz-Garcia Ch.~8 Ex.~1 & 350 [360] & Exam & First-price, two uniform bidders: derive $b = v/2$ & 2 & book \\
+   & \rownum{75} & Gibbons 3.6 & 170 [176] & Exam & First-price with $n$ bidders: $b = (n-1)v/n$ & 3 & none \\
+   & \rownum{76} & Tadelis 13.9 & 287 [306] & Exam & Linear bidding with values $0.5 + \theta_i$ & 3 & none \\
+   & \rownum{77} & Tadelis 13.3 & 285--286 [304--305] & Exam & Reserve price, discrete values: revenue and optimal $r$ & 3 & none \\
+   & \rownum{78} & Tadelis 13.8 & 287 [306] & Exam & Oil field, common values: a BNE of the second-price auction & 4 & none \\
+   & \rownum{79} & Tadelis 13.6 & 286--287 [305--306] & Adv. & Third-price auction: bids above value; revenue equivalence & 4 & none \\
+   & \rownum{80} & Tadelis 13.10 & 287 [306] & Adv. & Common-value linear bidding: the winner's curse & 5 & none \\}
+
+\newcommand{\pathviii}{\textbf{Lecture 8}: from the dominance argument for truthful second-price
+bids (1) through first-price shading with two and $n$ bidders, reserve prices and the slides' own
+oil-field example to Tadelis 13.10 (5), where bidders who condition on winning bid their own
+signal, below the private-value bid of item 6: the winner's curse in equilibrium.}

@@ -1,0 +1,85 @@
+% Solution: Tadelis (2013) Exercise 13.6 "Third-Price Sealed-Bid Auction". Input by \solitem.
+% New for block 8 (no practice-list solution). Check: check_H_L08.py.
+\begin{exsol}{Tadelis Exercise 13.6}{286--287}{Advanced}{4}
+\asked Third-price sealed-bid auction (highest bid wins, winner pays the third-highest bid), $n$ bidders
+with i.i.d.\ private values $\theta_i \sim U[0,1]$: (a) a bidder's expected payoff function; (b) show that
+$s_i(\theta_i) = \frac{n-1}{n-2}\theta_i$ is a BNE; (c) why bidders bid above their values; (d) the seller's expected
+revenue, compared with the first- and second-price auctions.
+
+\method The auction needs $n \ge 3$. Let $k = \frac{n-1}{n-2} > 1$. Fix the other $n-1$ bidders at $s(\theta_j) = k\theta_j$ and use
+order statistics of the rivals' values: $Y_1$ the highest, $Y_2$ the second-highest. Bidder $i$ wins iff his bid
+beats $kY_1$, and then the third-highest bid of all is the second-highest rival bid, $kY_2$ (Tadelis \S13.1,
+pp.~270--282; the revenue comparison uses the revenue equivalence theorem, Lecture~8, slides~47--49).
+
+\solution
+\textbf{(a) Expected payoff.} In general, with rivals using an increasing strategy $s$, a bid $b$ earns
+\[
+  U_i(b \mid \theta_i) = \Pr\Bigl(b > \max_{j\ne i} s(\theta_j)\Bigr)\cdot
+  \Bigl(\theta_i - E\bigl[\text{second-highest rival bid} \bigm| b > \max_{j\ne i} s(\theta_j)\bigr]\Bigr).
+\]
+With $s(\theta_j) = k\theta_j$ write $x = \min\{b/k, 1\}$, the rival type $i$ just beats. $Y_1$ has density $(n-1)y^{n-2}$ on
+$[0,1]$; given $Y_1 = y$, the other $n-2$ rival values are i.i.d.\ uniform on $[0, y]$, so
+$E[Y_2 \mid Y_1 = y] = \frac{n-2}{n-1}\,y$ and the expected price when $i$ wins against top rival $y$ is
+$k\,E[Y_2 \mid Y_1 = y] = y$. Hence
+\[
+  U_i(b \mid \theta_i) = \int_0^{x}(\theta_i - y)(n-1)y^{n-2}\,dy
+  = \theta_i x^{n-1} - \frac{n-1}{n}\,x^{n}, \qquad x = \min\Bigl\{\frac{b}{k}, 1\Bigr\}.
+\]
+(For $n = 3$, directly: $U = \iint_{[0,x]^2}(\theta_i - 2\min\{y_1, y_2\})\,dy_1dy_2 = \theta_i x^2 - \frac23 x^3$, the same.)
+
+\textbf{(b) Best reply.}
+\[
+  \frac{dU_i}{dx} = (n-1)\,x^{n-2}\,(\theta_i - x),
+\]
+positive for $x < \theta_i$ and negative for $x > \theta_i$, so $U_i$ is maximized at $x = \theta_i$, i.e.\ at $b = k\theta_i$. Bids above
+$k$ give $x = 1$ and the payoff $U_i(k \mid \theta_i) \le U_i(k\theta_i \mid \theta_i)$, so no bid does better. Thus
+$s(\theta_i) = \frac{n-1}{n-2}\theta_i$ is a best reply to itself: a symmetric BNE. Equilibrium payoff:
+$U_i^*(\theta_i) = \theta_i^n - \frac{n-1}{n}\theta_i^n = \frac{\theta_i^n}{n}$.
+
+\textbf{(c) Why bid above value.} Raising the bid matters only in the events where it turns a loss into a win,
+i.e.\ where the top rival bid is just above the old bid. In those events you do not pay the top rival's bid,
+only the \emph{next} one, which is lower on average. At the margin the expected price is
+$k\,E[Y_2 \mid Y_1 = x] = x$, so the bidder keeps raising the bid until the rival type he just beats equals his
+own value, $x = \theta_i$; the bid that does this is $k\theta_i > \theta_i$. Overbidding does risk winning at a loss (when
+the third bid exceeds $\theta_i$), but on average the marginal win pays exactly $\theta_i$.
+
+\textbf{(d) Revenue.} The price is $k$ times the third-highest of $n$ values. For $n$ i.i.d.\ $U[0,1]$ values the
+expected $m$-th highest is $\frac{n+1-m}{n+1}$, so $E[\theta_{(3)}] = \frac{n-2}{n+1}$ and
+\[
+  E[R_{\text{3rd}}] = \frac{n-1}{n-2}\cdot\frac{n-2}{n+1} = \frac{n-1}{n+1}.
+\]
+First price (item~5): $\frac{n-1}{n}\,E[\theta_{(1)}] = \frac{n-1}{n}\cdot\frac{n}{n+1} = \frac{n-1}{n+1}$. Second price: $E[\theta_{(2)}] = \frac{n-1}{n+1}$.
+All three are equal (for $n = 3$: $\frac12$), and every type earns $\frac{\theta_i^n}{n}$ in all three.
+
+\interp This is revenue equivalence at work (slide~47): values are independent, bidders are risk neutral,
+the highest type wins (the bid is increasing), and the lowest type earns zero, so every such auction gives
+the same expected revenue and the same payoff to each type. The formats differ only in how the
+payment is split between the bid and the price rule: in the first-price auction bidders shade
+($k < 1$), in the second-price they bid their value ($k = 1$), in the third-price they overbid ($k > 1$), and the
+expected payment is the same. The comparison also shows that ``truthful bidding'' is special to the
+second-price rule.
+
+\verify \texttt{check\_H\_L08.py}, for $n = 3, \dots, 8$ with sympy: $E[Y_2 \mid Y_1 = y] = \frac{n-2}{n-1}y$ and
+$k\,E[Y_2 \mid Y_1 = y] = y$; the integral gives $\theta x^{n-1} - \frac{n-1}{n}x^n$ with derivative $(n-1)x^{n-2}(\theta - x)$; the
+payoff at $x = \theta$ is $\theta^n/n$, the same as in the second-price auction; $E[\theta_{(3)}] = \frac{n-2}{n+1}$ from the
+order-statistic density; revenue $\frac{n-1}{n+1}$ equal to the first- and second-price revenues; on a grid of bids up
+to $1.5k$ the best bid is exactly $k\theta$ for $\theta = \frac14, \frac35, 1$. For $n = 3$ the double integral over the two
+rivals reproduces $\theta x^2 - \frac23x^3$. Tadelis prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Taking the price to be the third-highest \emph{rival} bid. When $i$ wins, the third-highest bid of all
+  is the second-highest rival bid.
+  \item Arguing ``bidding above value is weakly dominated, as in the second-price auction''. It is not: in
+  the third-price auction a higher bid can win at a price below value even when the top rival bid is
+  above it.
+  \item Comparing realized prices instead of expected revenue: the third-price auction's price is lower
+  in every state with the same bids, but bids are higher, and in expectation the two effects cancel.
+\end{itemize}
+
+\answer{(a) $U_i(b \mid \theta_i) = \theta_i x^{n-1} - \frac{n-1}{n}x^n$ with $x = \min\{\frac{(n-2)b}{n-1}, 1\}$, against rivals bidding
+$\frac{n-1}{n-2}\theta_j$. (b) $dU_i/dx = (n-1)x^{n-2}(\theta_i - x)$, so $x = \theta_i$, i.e.\ $b = \frac{n-1}{n-2}\theta_i$, is the best reply: a symmetric
+BNE, with payoff $\theta_i^n/n$. (c) The marginal win costs only the next-highest bid, whose expected value
+equals $\theta_i$ at that bid. (d) $E[R] = \frac{n-1}{n+1}$, the same as the first- and second-price auctions (revenue
+equivalence).}
+\end{exsol}

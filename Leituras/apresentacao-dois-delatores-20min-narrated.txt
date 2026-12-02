@@ -1,132 +1,106 @@
-Como usar. Este é o roteiro falado de uma apresentação de 20 minutos dos slides "Dois delatores: quanto vale chegar em segundo?". Foi escrito para ser lido em voz alta por um aplicativo de leitura, ou ensaiado pelo grupo. Cada bloco começa com uma linha curta que diz o slide, quem fala e o tempo previsto. Os tempos somam 20 minutos, a um ritmo de cerca de 140 palavras por minuto. As fórmulas estão por extenso. Os valores do modelo estão em milhões de dólares, como no artigo de Sabino, Lara e Sarto.
+Como usar. Este é o roteiro falado de uma apresentação de 20 minutos da versão final dos slides, "Dois delatores: quanto vale chegar em segundo?", arquivo Apresentacao_10min_Dois_Delatores_1592. Foi escrito para ser lido em voz alta por um aplicativo de leitura, ou ensaiado pelo grupo. Cada bloco começa com uma linha curta que diz o slide, quem fala e o tempo previsto. Os tempos somam 20 minutos, a cerca de 130 palavras por minuto, um ritmo calmo de apresentação. As fórmulas estão por extenso. Os valores do modelo estão em milhões de dólares, como no artigo de Sabino, Lara e Sarto.
 
 Slide 1, Motivação. Pessoa 1, cerca de 2 minutos.
 
-Boa noite a todos. O nosso trabalho se chama "Dois delatores: quanto vale chegar em segundo?".
+Boa noite a todos. O nosso trabalho se chama "Dois delatores: quanto vale chegar em segundo?". E a melhor forma de explicar a pergunta é com um caso real.
 
-Vamos começar por um caso real. O cartel do cimento é provavelmente o maior caso de cartel da história do CADE. Há indícios de que ele funcionava desde 1987. Foi condenado em 2014, com multa de 3 vírgula 1 bilhões de reais, a maior da história do CADE até então. E o detalhe que importa para nós: o caso não começou com uma investigação brilhante de fora. Começou em 2006, com a denúncia de alguém de dentro, um funcionário.
+O cartel de licitações de obras da Petrobras, investigado na Lava Jato. Em 19 de março de 2015, a Setal Engenharia e a SOG Óleo e Gás assinaram um acordo de leniência com o CADE, junto com o Ministério Público Federal no Paraná. Foram as primeiras a delatar: confessaram, entregaram provas e, em troca, ganharam a extinção da punição administrativa e benefícios na esfera penal.
 
-Esse é o padrão em cartéis. Um cartel é um acordo secreto, e quem tem as provas são os próprios participantes. Por isso a delação é a principal fonte de prova contra cartéis no mundo inteiro, e por isso importa muito como a autoridade distribui os prêmios para quem delata.
+Depois vieram outras empresas do mesmo cartel. Mas a leniência já tinha dono. A Camargo Corrêa foi a segunda a confirmar o cartel e só pôde assinar um Termo de Compromisso de Cessação, o TCC, com uma contribuição de 104 milhões de reais e o compromisso de colaborar, sem benefícios penais e sem a extinção completa da punição. Depois, a UTC Engenharia assinou mais um TCC, com contribuição de cerca de 129 milhões de reais, a maior já negociada entre o CADE e uma empresa até então.
 
-No Brasil, o desenho tem três peças, que estão nos três destaques do slide. Primeira: só a primeira. A leniência, do artigo 86 da Lei 12.529 de 2011, vai só para a primeira empresa que se apresenta. Segunda: quem chega depois ainda pode assinar um Termo de Compromisso de Cessação, o TCC, e ganha um desconto na multa. Terceira: dois vezes. Desde a Lei 14.470 de 2022, as vítimas do cartel recebem o dano em dobro, exceto de quem fez leniência ou TCC, que paga só o dano simples.
+Repare na escada. A primeira sai quase ilesa. A segunda paga, mas paga menos do que pagaria se fosse condenada. A terceira paga mais. O benefício cai com a ordem de chegada.
 
-A nossa pergunta é como esse desenho de prêmios, e em especial o valor do segundo lugar, muda a corrida entre as empresas para delatar.
+E por que isso importa? Porque a ordem de chegada é exatamente o que move uma corrida. Se chegar em segundo for confortável demais, ninguém tem pressa de ser o primeiro a delatar, e o cartel dura mais. É essa a tensão que o nosso trabalho estuda.
 
-Slide 2, Literatura e lacuna. Pessoa 1, cerca de 4 minutos.
+Slide 2, Literatura. Pessoa 1, cerca de 3 minutos e meio.
 
-Partimos de seis artigos. Para cada um, a tabela mostra o que ele mostra e o que nós usamos no modelo.
+O título do slide resume o que a literatura já sabe: a leniência funciona quando gera desconfiança. Lemos seis trabalhos, que se dividem em três grupos.
 
-O primeiro é Sabino, Lara e Sarto, de 2024. Eles modelam a leniência do CADE como um jogo sequencial: uma empresa decide se propõe a leniência, e o CADE aceita ou rejeita. Com variáveis tiradas da própria lei, mostram que, sem imunidade à reparação civil, a empresa não delata. Esse artigo nos deu a planta do modelo: as variáveis, os payoffs e a árvore, resolvida por indução reversa. Mas no jogo deles só uma empresa decide. Os outros membros do cartel ficam parados. E o resultado depende de uma probabilidade de detecção, de 50 por cento, que os próprios autores admitem não ter base empírica.
+Primeiro, a teoria. Motta e Polo, em 2003, fizeram o modelo fundador. Eles mostram que, quando a autoridade tem orçamento escasso, vale a pena oferecer leniência mesmo depois de aberta a investigação: é o jeito mais barato de desmontar cartéis. Mostram também o outro lado: uma leniência generosa barateia a punição esperada e pode estimular a formação de cartéis.
 
-O segundo é Motta e Polo, o artigo fundador da teoria da leniência, publicado em 2003. Eles mostram que a leniência tem dois efeitos opostos: ajuda a desmontar cartéis depois de aberta a investigação, mas, ao baratear a punição, pode tornar mais barato coludir antes. E, principalmente, mostram que a delação é um jogo entre os próprios cartelistas. Daí vem a nossa versão às cegas, em que as empresas decidem sem saber o que a outra fez.
+Leslie, em 2006, explica por que delatar não é automático. Quando entram os custos de confessar, como a perda dos lucros do cartel, as indenizações às vítimas e a reputação, o cartel deixa de ser um dilema dos prisioneiros e vira um jogo de coordenação: confessar só compensa se você acha que o outro vai confessar. Por isso, diz ele, a anistia funciona criando desconfiança.
 
-O terceiro é Blatter, Emons e Sticher, na versão de 2017 aceita na Review of Industrial Organization. Eles já tinham duas delatoras, provas parciais e o sistema de senha. E tinham uma regra para o empate: se as duas delatam juntas, a ordem é sorteada. Essa regra inspirou o nosso sorteio.
+Blatter, Emons e Sticher, em 2017, modelam duas firmas com provas parciais, que se somam e são desiguais, e estudam o sistema de senha, que garante o lugar na fila de quem chega primeiro. O resultado: a senha só ajuda quando as firmas são assimétricas nas provas que têm. E quando as duas delatam juntas, a ordem é sorteada, uma ideia que vamos usar.
 
-O quarto é Leslie, de 2006. Leslie explica por que delatar não é automático. No dilema dos prisioneiros clássico, confessar é sempre melhor. Mas, quando entram as indenizações às vítimas, os lucros do cartel e a reputação, o jogo vira um jogo de coordenação: confessar só vale a pena se você acha que o outro vai confessar. A delação passa a ser movida pela confiança. Desse argumento vem o dano civil nos nossos payoffs.
+Segundo, a evidência. Marvão e Spagnolo, em 2016, fazem o balanço da literatura. A evidência empírica é mista. Mas o uso da leniência é enorme: na União Europeia, 52 por cento das multas de cartel entre 1998 e 2014 tiveram redução por leniência. E eles dão nome ao mecanismo que importa para nós: o risco estratégico, o medo de ser traído pelo parceiro.
 
-O quinto é Marvão e Spagnolo, de 2016, que fazem um balanço da literatura. Eles dizem que o que move a leniência é o risco estratégico: o medo de ser traído pelo parceiro. É exatamente isso que nós medimos com um índice, que vamos chamar de sigma estrela.
+Terceiro, o Brasil. Nunes, em 2016, motivado pelos acordos da Lava Jato, usa um jogo bayesiano e uma comparação jurídica para mostrar que a leniência do CADE domina a da Controladoria-Geral da União, porque só a do CADE protege também na esfera penal. E Sabino, Lara e Sarto, em 2024, modelam a leniência do CADE como um jogo entre a empresa e o CADE, com números tirados da lei, e mostram que, sem imunidade à reparação civil, a empresa não delata.
 
-O sexto é Nunes, de 2016, que compara a leniência do CADE com a da Controladoria-Geral da União. A conclusão dele é que vale mais fazer a leniência no CADE, porque só ela protege também na esfera penal. Isso justifica olharmos só para o CADE, e reforça a ideia de que a empresa decide comparando valores esperados.
-
-E o que falta em todos? Está na caixa da lacuna. Os artigos de economia, Motta e Polo e Blatter, têm modelos rigorosos, mas não têm o TCC nem o dano em dobro, nem as instituições brasileiras. Os artigos brasileiros, Sabino e Nunes, têm as instituições, mas só uma empresa decide. Nenhum modelo trata a corrida entre duas empresas com os instrumentos brasileiros: leniência só para a primeira, TCC com desconto para a segunda e dano em dobro da Lei 14.470.
+E o que falta? Está na caixa da lacuna. Nenhum desses modelos trata o segundo lugar brasileiro, o TCC com desconto, como parte da corrida para ser o primeiro a delatar. Os modelos estrangeiros dão à segunda a multa cheia, ou nada. Os modelos brasileiros têm uma empresa só. É esse buraco que queremos preencher.
 
 Slide 3, Pergunta de pesquisa. Pessoa 1, cerca de 1 minuto.
 
-A nossa pergunta, em uma frase: um segundo lugar confortável, isto é, um TCC com desconto generoso, freia a corrida entre empresas para delatar um cartel ao CADE?
+A nossa pergunta, em uma frase: como o prêmio do segundo delator, o TCC, altera o incentivo de cada empresa a ser a primeira a delatar um cartel ao CADE?
 
-A intuição pode ir para os dois lados. Um TCC generoso parece um incentivo a mais para colaborar. Mas, se chegar em segundo já é bom, talvez ninguém tenha pressa de chegar em primeiro.
+Os três quadros dizem como respondemos. O objeto é o programa de leniência e o TCC do CADE, regidos pela Lei 12.529 de 2011 e pela Lei 14.470 de 2022, que trouxe o dano em dobro para quem não colabora. O método é teoria dos jogos: partimos do jogo sequencial de Sabino e coautores e o estendemos para duas empresas. E a contribuição é tratar o TCC como o prêmio de quem chega em segundo e ver como ele muda a corrida pela leniência.
 
-Como o modelo também inclui a reparação civil, ele responde de quebra uma segunda pergunta: o dano em dobro da Lei 14.470 acelera ou atrapalha essa corrida?
+Com isso, passo a palavra para a Pessoa 2, que apresenta o modelo.
 
-E como respondemos: resolvemos o jogo de duas empresas em duas versões, com ordem visível e às cegas, e vemos como o equilíbrio muda com o desconto s do TCC e com a parte teta do dano civil que a primeira delatora paga.
+Slide 4, Modelo: jogo-base com informação perfeita. Pessoa 2, cerca de 3 minutos e meio.
 
-Vamos ao modelo.
+Partimos de Sabino, Lara e Sarto. No jogo deles, uma empresa, a Requerente, decide se propõe a leniência, e o CADE aceita ou rejeita. Com os números deles, o CADE sempre aceita, porque ganha mais aceitando. Por isso tiramos o CADE da árvore e colocamos no lugar dele uma segunda empresa.
 
-Slide 4, Modelo. Pessoa 2, cerca de 3 minutos e meio.
+Os elementos do jogo estão à esquerda. Quem joga: E1 e E2, duas empresas simétricas do mesmo cartel. O que escolhem: propor leniência ou não; e quem chega depois decide se faz TCC. O que sabem: informação perfeita, E2 vê o que E1 fez. A ordem: E1 decide primeiro, E2 responde.
 
-Partimos de Sabino, Lara e Sarto. Lá, uma empresa decide se propõe leniência e o CADE aceita ou rejeita. O CADE sempre aceita, porque ganha mais aceitando, e a empresa só delata se a chance de detecção for alta. Por isso, no nosso modelo, o CADE aceita por hipótese e deixa de ser um jogador estratégico.
+Cada empresa termina em uma de quatro situações, na tabela de payoffs. Ninguém delata: S, igual a L menos p vezes K. L é o lucro do cartel, p é a chance de o CADE descobrir o cartel sozinho, e K é o custo total de uma condenação: sanção administrativa, multa, dano em dobro e litígio. Primeira, com leniência: F, igual a menos teta vezes RC, a parte teta do dano civil simples. Segunda, com TCC: T, igual a menos, um menos s, vezes M, menos RC, isto é, a multa com o desconto s mais o dano simples. Fica de fora: O, igual a L menos K, condenada com certeza depois da delação da outra.
 
-Nós colocamos uma segunda empresa, e a árvore à esquerda mostra o jogo. A empresa E1 decide primeiro se propõe a leniência. Se propõe, E2 escolhe entre fazer TCC ou ficar de fora. Se E1 cala, E2 pode propor, e aí E1 ainda pode fazer TCC ou ficar de fora. Se ninguém propõe, as duas ficam em silêncio. E1 é só o rótulo de quem joga primeiro: as empresas são idênticas.
+Com os números de Sabino, teta igual a 1 e desconto de 40 por cento, esses payoffs valem menos 13, menos 20, menos 32 e menos 46.
 
-Cada empresa termina em uma de quatro situações, que estão na tabela.
+Agora a árvore, lida de baixo para cima, por indução reversa. Primeiro, os últimos nós: quem chega em segundo sempre prefere o TCC a ficar de fora, porque T é maior que O: menos 32 contra menos 46. Subindo: se E1 calou, E2 propõe? Propondo, vira a primeira e ganha F; calando, ninguém delata e ganha S. Ela propõe quando p passa de um limiar, p barra, igual a L mais teta vezes RC, dividido por K. Com os números de Sabino, 0 vírgula 61 hoje, e 0 vírgula 30 se houvesse imunidade civil.
 
-Ninguém delata. O payoff é S, igual a L menos p vezes K. L é o lucro do cartel no ano, p é a chance de o CADE detectar o cartel sozinho, e K é o custo total de uma condenação: sanção administrativa, multa, dano em dobro e custo de litígio. Com os números de Sabino, S vale menos 13.
+E na raiz? Se p passa de p barra, E1 delata logo, porque, se calasse, E2 delataria e E1 ficaria em segundo, com menos 32 em vez de menos 20. É o caminho verde: E1 delata, E2 faz TCC, payoffs F e T. Se p fica abaixo de p barra, é o caminho azul: ninguém delata, S e S. A barra embaixo mostra esse corte.
 
-Primeira, com leniência. O payoff é F, igual a menos teta vezes RC. A primeira paga só a parte teta do dano civil simples. Hoje teta é 1, e F vale menos 20. Com imunidade civil, teta seria zero, e F seria zero.
+E o ponto central deste slide: o desconto s do TCC não aparece em p barra. Com ordem visível, o TCC só muda quanto a segunda paga, não se há delação.
 
-Segunda, com TCC. O payoff é T, igual a menos, um menos s, vezes M, menos RC: a multa com desconto mais o dano simples. Com desconto de 40 por cento, T vale menos 32.
+Slide 5, Modelo: extensão às cegas. Pessoa 2, cerca de 3 minutos.
 
-Fica de fora. O payoff é O, igual a L menos K. A empresa é condenada com certeza depois da delação da outra. Vale menos 46.
+Na prática, porém, uma empresa não sabe se a outra já procurou o CADE. Então mudamos só uma coisa: a informação. Agora E2 não vê E1. As duas decidem ao mesmo tempo. Na árvore, isso aparece como a linha tracejada entre os nós de E2.
 
-Os parâmetros, todos de Sabino, estão no rodapé: lucro de 20, sanção de 5, multa de 20, dano civil de 20, litígio de 1, detecção de meio. Somando sanção, multa, dois danos e litígio, K vale 66.
+Se as duas propõem, quem chegou primeiro? Aqui usamos a ideia de Blatter, Emons e Sticher: a natureza sorteia, com chance de meio para cada uma. Em média, cada uma recebe B, igual a meio F mais meio T. O sorteio de quem chega primeiro vira um valor esperado. E quem fica para trás ainda faz TCC, por isso, fora da diagonal da matriz, temos F e T, ou T e F.
 
-A natureza entra em três pontos. Sem delação, o cartel é detectado com probabilidade p. Depois de uma delação, a condenação é certa. E, se as duas delatam ao mesmo tempo, um sorteio decide quem chegou primeiro, com chance de meio para cada uma.
+As novas variáveis são duas. O desconto s do TCC, que no CADE vai de 30 a 50 por cento para o primeiro compromissário, de 25 a 40 por cento para o segundo e até 25 por cento para os seguintes. E teta, a parte da reparação paga pela primeira. Lembrando que, pela Lei 12.529, artigo 47, parágrafo segundo, quem assina leniência ou TCC paga só o dano simples.
 
-As variáveis novas são duas: o desconto s do TCC, que no CADE vai de 30 a 50 por cento para o primeiro compromissário, e a parte teta do dano civil paga pela primeira.
+Quais são os equilíbrios? Primeiro: delatarem as duas é sempre equilíbrio. Se a outra delata, calar me deixa em segundo, com T; propor me dá meio de chance de ser a primeira. E B menos T é igual a metade de F menos T, que é positivo. É o caminho verde. Segundo: se p está abaixo de p barra, o silêncio também é equilíbrio, porque, se a outra cala, calar vale mais que delatar. É o caminho azul. Acima de p barra, só sobra a corrida.
 
-Uma hipótese merece ser dita em voz alta, e está na caixa do slide. É a hipótese de Sabino: quem confessa abre mão do lucro do ano; quem é condenado sem confessar já o realizou. Por isso L aparece em S e em O, mas não em F e T. Nós a mantivemos para comparar com o artigo. Testamos a alternativa, e ela muda os limiares numéricos, mas não os sinais dos resultados.
+Então, abaixo do limiar, há dois equilíbrios. Quem decide qual vale? A crença de cada empresa sobre a outra. Chamamos de q a chance que uma empresa dá de a outra delatar. Existe um valor crítico, o índice de confiança, sigma estrela. Se q passa de sigma estrela, a empresa delata, e as duas correm. Se q fica abaixo, ela fica calada, e o cartel se mantém. Com os números do artigo e desconto de 40 por cento, sigma estrela fica em cerca de 54 por cento. É a barra da esquerda.
 
-Esta é a versão com ordem visível. Na versão às cegas, E2 não sabe o que E1 fez.
-
-Slide 5, Resolução. Pessoa 2, cerca de 3 minutos e meio.
-
-Resolvemos o jogo duas vezes. Painel A, ordem visível. Lemos a árvore de baixo para cima, por indução reversa.
-
-Primeiro, os últimos nós. Quem chega em segundo sempre prefere o TCC a ficar de fora: menos 32 é melhor que menos 46. Isso vale sempre que o lucro do cartel for menor que a soma da sanção, do litígio, do dano simples e da parte descontada da multa, o que, com os números de Sabino, dá 20 contra 34.
-
-Subindo um nível: se E1 calou, E2 propõe? Se propõe, vira a primeira e ganha F. Se cala, ninguém delata e ganha S. Ela propõe quando p, a chance de detecção, passa de um limiar, que chamamos de p barra. p barra é igual a L mais teta vezes RC, dividido por K. É o mesmo limiar escondido no jogo de Sabino: 40 sobre 66, cerca de 0 vírgula 61, na regra atual, e 20 sobre 66, cerca de 0 vírgula 30, com imunidade civil. Pense em p barra como uma nota de corte. Abaixo dela, calar vale mais. Acima, delatar primeiro vale mais.
-
-Agora, a raiz. Se p passa do limiar, o caminho é o laranja contínuo. E1 propõe logo, porque, se calasse, E2 delataria e E1 ficaria em segundo, com menos 32 em vez de menos 20. E E2 faz TCC. Repare num detalhe: o nó em que E2 delata depois do silêncio de E1 nunca é alcançado, mas é a ameaça dele que faz E1 propor.
-
-Se p fica abaixo do limiar, o caminho é o azul tracejado: ninguém delata, e as duas ficam com menos 13. Com os 50 por cento de Sabino, estamos nesse caso.
-
-E a lição do painel A: o desconto s do TCC não aparece em p barra. Ele só muda quanto a segunda paga, não se há delação. Com ordem visível, o TCC não importa para a corrida.
-
-Painel B, às cegas. Na prática, a empresa não sabe se a outra já procurou o CADE. Então as duas decidem ao mesmo tempo, e o jogo vira a matriz da direita. Se as duas calam, S e S. Se só uma propõe, ela ganha F e a outra faz TCC, com T. Se as duas propõem, cada uma é a primeira com chance de meio, e ganha em média B, igual a F mais T sobre dois.
-
-Dois resultados. Primeiro: delatarem juntas é sempre um equilíbrio. Se a outra delata, calar me deixa em segundo, com T; propor me dá meio de chance de ser a primeira. E B menos T é igual a metade de F menos T, que é positivo. Segundo: abaixo do limiar, o silêncio também é equilíbrio, porque, se a outra cala, eu prefiro calar. Acima do limiar, propor é dominante.
-
-Então, abaixo do limiar há dois equilíbrios, o silêncio e a corrida, e o que decide entre eles é a crença de cada empresa sobre a outra.
-
-Então: o que move essa crença?
+Ou seja: com ordem visível, o que decide é a chance de detecção. Às cegas, o que decide é a confiança. E é aí que o TCC vai entrar. Passo para a Pessoa 3.
 
 Slide 6, Equilíbrio, previsões e estática comparativa. Pessoa 3, cerca de 3 minutos e meio.
 
-Abaixo do limiar, cada empresa olha para a chance de a outra delatar. Chamamos de sigma estrela a chance que deixa a empresa indiferente. Se ela acha que a chance de a outra delatar passa de sigma estrela, ela delata. Se acha que fica abaixo, cala.
+O título resume o resultado: delatar juntas é sempre equilíbrio, e o índice de confiança sigma estrela decide se o cartel cai.
 
-A fórmula está no slide: sigma estrela é igual a S menos F, dividido por S menos F mais metade de F menos T. O numerador, S menos F, é o que a empresa perde se delata e a outra cala. A metade de F menos T é o que ela ganha delatando quando a outra também delata. É meio, e não um inteiro, porque na corrida ela só chega em primeiro metade das vezes.
+Recapitulando os três resultados do quadro. Com ordem visível, há delação se p é maior ou igual a p barra, o limiar de Sabino, e o desconto s não muda isso. Às cegas, as duas proporem é sempre equilíbrio, porque B menos T é igual a metade de F menos T, que é positivo; abaixo do limiar, calar também é. E o índice de confiança é sigma estrela, igual a S menos F, dividido por S menos F mais metade de F menos T.
 
-Com os números de Sabino, teta igual a 1 e desconto de 40 por cento, S menos F dá 7, e metade de F menos T dá 6. Então sigma estrela é 7 sobre 13, cerca de 54 por cento. Quem acha que a outra delata com 60 por cento de chance delata; quem acha 40 por cento cala.
+Vale entender essa fórmula. S menos F é o que a empresa perde se delata e a outra cala. Metade de F menos T é o que ela ganha delatando quando a outra também delata; é a metade porque, na corrida, ela só chega em primeiro metade das vezes. Com os números de Sabino, S menos F é 7, metade de F menos T é 6, e sigma estrela é 7 sobre 13, cerca de 54 por cento. Se a chance de a outra delatar passa disso, a empresa delata.
 
-E qual dos dois equilíbrios é mais provável? Pelo critério de dominância de risco, de Harsanyi e Selten, vence o equilíbrio que resiste melhor à dúvida sobre o outro. A corrida venceria se sigma estrela fosse menor que meio. Como 7 é maior que 6, o silêncio vence, mas por pouco.
+A tabela mostra como sigma estrela se move, e o que isso significa para o risco de o cartel cair. Um sigma estrela menor quer dizer que basta menos desconfiança para a corrida começar. Mais detecção, p, derruba sigma estrela, e o risco de o cartel cair aumenta. Sanções maiores, multa, sanção administrativa ou litígio, também. Do outro lado, mais lucro de cartel eleva sigma estrela e diminui o risco. Um TCC mais generoso, um s maior, também eleva sigma estrela, porque o segundo lugar fica confortável. E mais reparação para a primeira, um teta maior, também, porque o prêmio da primeira encolhe. O dano civil, com a regra atual, é ambíguo: só aumenta o risco de o cartel cair se p passar de meio.
 
-A tabela mostra como sigma estrela se move. A regra de leitura é: sigma estrela menor significa que basta menos desconfiança para a corrida começar.
+Daí as duas previsões, em palavras simples.
 
-Mais detecção derruba sigma estrela: o silêncio fica arriscado. Multas, sanções e custos de litígio maiores também derrubam sigma estrela: a condenação fica cara. Esses aceleram a corrida.
+H1: segundo lugar confortável, menos pressa. Se o CADE der um desconto grande a quem confessa em segundo, as empresas perdem o medo de chegar atrasadas. No modelo, isso é um sigma estrela maior: é preciso mais desconfiança para alguém correr. Na prática, espera-se que os pedidos de leniência demorem mais.
 
-Do outro lado: mais lucro de cartel eleva sigma estrela, porque o cartel vale mais. Um TCC mais generoso eleva sigma estrela, porque o segundo lugar fica confortável. E mais dano para a primeira, um teta maior, eleva sigma estrela, porque o prêmio da primeira encolhe. Esses freiam a corrida.
+H2: castigo maior só assusta quando o risco já é alto. Desde 2022, quem não colabora paga o dobro do prejuízo aos clientes. Isso só apressa a confissão quando a chance de o cartel ser descoberto passa de 50 por cento, porque quem confessa também paga a reparação, com certeza, enquanto quem cala paga o dobro, mas só se for pego.
 
-E o dano civil, com a regra atual, é ambíguo. A delatora paga o dano simples com certeza; quem cala paga o dano em dobro, mas só com chance p. Então aumentar o dano só pesa mais sobre quem cala se p passar de meio.
-
-Daí as duas previsões. P1: descontos maiores no TCC tornam a corrida para delatar menos provável, porque sigma estrela sobe. P2: o dano em dobro só acelera a delação se a detecção passar de meio; com imunidade civil, acelera sempre. Lembrando que o trabalho é teórico: P1 e P2 são previsões do modelo, não testes.
-
-Slide 7, Conclusão e limitações. Pessoa 3, cerca de 1 minuto e meio.
+Slide 7, Conclusão e limitações. Pessoa 3, cerca de 2 minutos.
 
 A tese, no título: delatar é uma corrida movida pelo medo de chegar em segundo.
 
-Respondendo à pergunta. Com ordem visível, só o limiar p barra decide; o TCC muda quanto a segunda paga, não se há delação. Às cegas, um TCC generoso eleva sigma estrela e freia a corrida: sim, um segundo lugar confortável freia. E o dano em dobro só ajuda se a detecção passar de meio. Com imunidade civil e os parâmetros de Sabino, o jogo vira um dilema dos prisioneiros: delatar é dominante, e as duas ficam pior do que se tivessem calado.
+A resposta à pergunta tem três partes. Com ordem visível, o TCC só muda quanto a segunda paga, não se há delação. Às cegas, a incerteza sobre a outra empresa pode criar a corrida ou estabilizar o cartel, conforme a grandeza dos payoffs. E um TCC generoso eleva sigma estrela e freia a corrida, mas, em compensação, traz provas à autoridade.
 
-O que o modelo deixa de fora. É um jogo de um período só, então não captura o conluio repetido nem o efeito pró-colusivo de Motta e Polo. Supõe que a delação garante a condenação; com provas parciais, como em Blatter, mudaria quem delata. Resolve o empate por sorteio, e o CADE aceita por hipótese, sem escolher o desconto. E mantém a hipótese de Sabino sobre o lucro, que mexe nos limiares, não nos sinais.
+O recado para o CADE: concentrar o prêmio na primeira empresa e calibrar o desconto do segundo lugar. Não se trata de acabar com o TCC, que traz provas e economiza processo, mas de não deixar o segundo lugar confortável demais.
 
-O recado para o CADE: concentrar o prêmio na primeira empresa e não tornar o segundo lugar confortável demais. O TCC continua útil, porque traz provas e economiza processo. A conclusão é calibrar o desconto, não acabar com ele.
+O que o modelo deixa de fora. Primeiro, o CADE aceita leniência e TCC por hipótese, e falta medir o valor das provas que o TCC traz. Segundo, a delação garante a condenação; com provas parciais, como em Blatter, isso mudaria. Terceiro, o empate é resolvido por sorteio, enquanto a senha real ordena por ordem de chegada. Quarto, há um só período: o modelo não tem tempo nem reincidência.
 
-Slide 8, Declaração de IA e contribuição individual. Pessoa 3, com cada integrante falando da sua parte, cerca de 1 minuto.
+E os próximos passos: testar H1 e H2 com dados do CADE. Por exemplo, comparar o tempo até a leniência antes e depois das faixas de desconto do TCC, e comparar setores com detecção alta e baixa depois da Lei 14.470.
 
-Por fim, quem fez o quê. A pessoa 1 cuidou da motivação, da literatura e da pergunta. A pessoa 2, do modelo e da resolução dos jogos. A pessoa 3, das previsões, da conclusão e desta declaração. O tema, a pergunta e a revisão final foram de todos.
+Slide 8, Declaração de IA e contribuição individual. Pessoa 3, com cada integrante falando da sua parte, cerca de 1 minuto e meio.
 
-Sobre a inteligência artificial: usamos o Claude, da Anthropic, para resumir os seis artigos, revisar as derivações, montar o guia de estudo e os slides.
+Por fim, quem fez cada parte. Na motivação e na literatura, os slides 1 a 3, o Pedro fez a seleção, e todos fizemos as leituras. O modelo, nos slides 4 e 5, ficou com o Cláudio e o Pedro. O equilíbrio e a estática comparativa, no slide 6, com o Celso e o Cláudio. A conclusão, os slides e o roteiro, com o Celso e o Pedro.
 
-O que nós verificamos: refizemos as contas dos payoffs, dos limiares e de sigma estrela, conferimos os sinais da estática comparativa, as citações nos PDFs originais e o texto da Lei 14.470. A pergunta, as hipóteses do modelo e a escolha dos parâmetros foram decisões do grupo.
+Sobre a inteligência artificial: usamos o Claude, da Anthropic, como assistente de pesquisa e redação. Para resumir os artigos e buscar referências, consolidar as informações da legislação brasileira de concorrência, formalizar a extensão com duas empresas, fazer a derivação de p barra e de sigma estrela e as contas de conferência, e na redação e diagramação dos slides.
+
+O que nós verificamos: lemos os artigos e as notícias do CADE, conferimos os payoffs com o artigo de Sabino e com a Lei 12.529, refizemos as derivações à mão e fizemos a revisão final do texto. Toda conclusão apresentada foi conferida e debatida pelo grupo.
 
 Obrigado. Ficamos à disposição para as perguntas.
 

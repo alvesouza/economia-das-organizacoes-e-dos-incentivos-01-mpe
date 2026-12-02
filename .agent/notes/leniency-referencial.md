@@ -28,3 +28,6 @@ Guide v2.0 (2026-12-01, pt-br on user request): concept TTS `Leituras/guia-dois-
 - Guide v2.0 §1.9 still lists "exposição penal" among Leslie's costs (inherited from Sabino p. 343); Leslie has securities liability.
 - With theta = 1, p-bar falls in RC only if A + M + C < 2L (change log); race is risk dominant iff s < 0.3, i.e. never in CADE's 30-50% band.
 Articles-behind-the-talk TTS (pt-br): `Leituras/artigos-apresentacao-dois-delatores-narrated.txt` (6 papers + cement DT 003, per-slide use and cautions).
+
+Final deck (2026-12-01): `Artigos/trabalho/Apresentacao_10min_Dois_Delatores_1592.pptx` — slide 1 is Lava Jato (Setal/SOG leniency 19/03/2015; Camargo Correa TCC R$104 mi; UTC TCC ~R$129 mi), slide 6 uses H1/H2 (H1 says "pedidos demorem mais"). Scripts on it: `Leituras/apresentacao-dois-delatores-20min-narrated.txt`, `Leituras/apresentacao-dois-delatores-slides1-3-10min-narrated.txt`, `Leituras/uso-dos-artigos-na-apresentacao-narrated.txt`. `artigos-apresentacao-dois-delatores-narrated.txt` still follows the earlier deck (cement slide 1).
+- Nunes cites Lava Jato only as motivation (abstract); his Bayesian game is generic. Hinloopen-Soetevent exploitable treatment (90%/70% joint) is 2008a; 50%-second design is 2008b.

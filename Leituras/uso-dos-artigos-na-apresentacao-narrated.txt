@@ -1,0 +1,225 @@
+Como ouvir. Este é um roteiro de narração para um aplicativo de leitura em voz alta. Ele explica como a versão final da apresentação "Dois delatores: quanto vale chegar em segundo?", arquivo Apresentacao_10min_Dois_Delatores_1592, usa cada um dos artigos em que se apoia.
+
+O foco aqui é o uso. Para cada artigo, você vai ouvir, em poucas frases, o que ele é, e depois, com detalhe, o que a apresentação tira dele, em que slide, como o grupo transformou o que tirou, o que deixou de fora e por quê, e uma frase pronta para responder à banca.
+
+São seis artigos, os da tabela do slide 2, na ordem em que aparecem lá: Motta e Polo; Leslie; Blatter, Emons e Sticher; Marvão e Spagnolo; Nunes; e Sabino, Lara e Sarto. O slide 1 não usa artigos: usa notícias do CADE sobre os acordos da Lava Jato e as leis. Ele aparece aqui só para mostrar como prepara o terreno.
+
+O roteiro tem seis partes. Primeiro, as quatro maneiras pelas quais a apresentação usa um artigo. Depois, o uso slide por slide. Em seguida, o uso artigo por artigo. Depois, cada peça do modelo com a sua origem. Então, o que é contribuição do próprio grupo. E, por fim, perguntas rápidas.
+
+As fórmulas são faladas por extenso, e os valores do modelo estão em milhões de dólares, como em Sabino.
+
+Parte 1. As quatro maneiras de usar um artigo.
+
+A apresentação usa os artigos de quatro maneiras, e vale saber distinguir, porque a banca pode perguntar "o que exatamente vocês tiraram deste artigo?".
+
+A primeira maneira é como diagnóstico. O artigo diz o que já se sabe e onde está a lacuna. É o uso dos seis artigos no slide 2, que agora mostra só a coluna "o que mostram", organizada em teoria, evidência e Brasil.
+
+A segunda maneira é como peça do modelo. O artigo fornece uma variável, um payoff, uma hipótese ou uma estrutura de jogo. É o uso de Sabino, de Motta e Polo e de Blatter nos slides 3, 4 e 5.
+
+A terceira maneira é como chave de leitura. O artigo dá a ideia que dá sentido a um resultado. É o uso de Leslie e de Marvão e Spagnolo nos slides 5 e 6: eles explicam por que o índice de confiança sigma estrela importa.
+
+A quarta maneira é como limite ou como apoio a uma recomendação. O artigo mostra o que o modelo deixa de fora, ou sustenta o recado final. É o uso de Blatter, de Motta e Polo e de Marvão e Spagnolo no slide 7.
+
+Nunes aparece de um jeito particular: justifica o recorte, olhar só para o CADE.
+
+Parte 2. O uso, slide por slide.
+
+Slide 1, Motivação. O título é: na Lava Jato, a primeira empresa ganhou leniência; as seguintes pagaram para fazer TCC. As fontes são notícias do CADE sobre os acordos com Setal e SOG, de 19 de março de 2015, e com Camargo Corrêa e UTC no cartel de licitações da Petrobras. Setal e SOG foram as primeiras a delatar e assinaram leniência com o CADE e o Ministério Público Federal no Paraná. A Camargo Corrêa foi a segunda a confirmar o cartel e assinou TCC, com 104 milhões de reais. A UTC assinou mais um TCC, com cerca de 129 milhões. Não há artigo aqui, mas o slide prepara o uso dos artigos: mostra uma escada de benefícios que cai com a ordem de chegada, e a frase final, se chegar em segundo for confortável demais, ninguém tem pressa de ser o primeiro, é a intuição de Leslie e de Marvão e Spagnolo aplicada ao Brasil.
+
+Slide 2, Literatura. É o slide em que os seis artigos aparecem, numa tabela com duas colunas: autores e o que mostram. O título, a leniência funciona quando gera desconfiança, é a síntese de Leslie e de Marvão e Spagnolo. As linhas seguem três grupos: teoria, com Motta e Polo, Leslie e Blatter; evidência, com Marvão e Spagnolo; e Brasil, com Nunes e Sabino. Embaixo, a caixa da lacuna: nenhum modelo trata o segundo lugar brasileiro, o TCC com desconto, como parte da corrida para ser o primeiro a delatar. O rodapé remete ao guia de estudo para as referências completas.
+
+Slide 3, Pergunta. A pergunta, como o prêmio do segundo delator altera o incentivo de cada empresa a ser a primeira a delatar, nasce direto da lacuna do slide 2. O quadro do método cita um artigo pelo nome: o jogo sequencial de Sabino e coautores, estendido para duas empresas. O quadro do objeto cita a Lei 12.529 e a Lei 14.470, que também são o ponto de partida de Sabino.
+
+Slide 4, Modelo, jogo-base com informação perfeita. O rodapé diz a base: Sabino, Lara e Sarto, 2024, e explica por que o CADE sai da árvore: no jogo deles, o CADE sempre aceita a proposta. Os payoffs partem de Sabino: S é o payoff sem acordo de Sabino, reescrito, e K junta as sanções de Sabino. O limiar p barra, mostrado na barra embaixo, generaliza o resultado escondido no jogo de Sabino.
+
+Slide 5, Modelo, extensão às cegas. A decisão simultânea é a forma do jogo de revelação de Motta e Polo e de Blatter. O sorteio de meio no empate, que vira B igual a meio F mais meio T, é a regra de Blatter, e também a regra da primeira empresa de Motta e Polo com duas empresas. O índice de confiança sigma estrela, na barra da esquerda, formaliza a desconfiança de Leslie e o risco estratégico de Marvão e Spagnolo. O rodapé traz as faixas de desconto do TCC do CADE e o artigo 47, parágrafo segundo, da Lei 12.529.
+
+Slide 6, Equilíbrio, previsões e estática comparativa. O rodapé diz: derivação própria a partir de Sabino. O limiar p barra é chamado de limiar de Sabino. A previsão H2, sobre o dano em dobro, refina a conclusão de Sabino de que o dano civil sem imunidade pode desestimular a delação.
+
+Slide 7, Conclusão e limitações. Os limites conversam com a literatura. A delação garante a condenação, e provas parciais mudariam isso: é Blatter. O empate é por sorteio, e a senha real ordena por chegada: também Blatter, que estuda justamente a senha. Um só período, sem tempo nem reincidência: é Motta e Polo, com seu jogo repetido, e Marvão e Spagnolo, que discutem reincidentes. O valor das provas do TCC, que falta no modelo, também ecoa Blatter: com senha, a segunda empresa retém as provas, e o TCC é um jeito de fazê-las vir. E o recado, concentrar o prêmio na primeira e calibrar o desconto do segundo lugar, tem apoio em Marvão e Spagnolo e em Motta e Polo.
+
+Slide 8, Declaração de IA. Não usa a literatura diretamente, mas diz que o Claude foi usado para resumir os artigos e conferir os modelos considerando a literatura, e que toda conclusão foi conferida pelo grupo. Por isso, saber exatamente o que cada artigo diz e não diz faz parte da apresentação.
+
+Parte 3. O uso, artigo por artigo.
+
+Artigo 1. Motta e Polo, 2003.
+
+O que é. O artigo fundador da teoria da leniência, publicado em 2003 no International Journal of Industrial Organization; a pasta tem o working paper de 1999. Num jogo repetido, com uma autoridade de orçamento limitado, mostra que, aberta uma investigação, revelar é sempre equilíbrio, e que o silêncio só se sustenta pelas rendas futuras do cartel. Mostra os dois efeitos da leniência: acelera o fim de cartéis investigados, mas, ao baratear a punição, pode estimular cartéis. Com orçamento intermediário, a leniência total é ótima, e deve valer também depois de aberta a investigação. E restringir o desconto à primeira empresa reduz o efeito pró-colusão.
+
+O que o slide 2 diz. Leniência mesmo após aberta a investigação melhora a dissuasão com orçamento escasso. Uma forma mais precisa de falar, se perguntarem: com orçamento escasso, a autoridade não consegue impedir que cartéis se formem, e a leniência, inclusive depois de aberta a investigação, é o jeito mais barato de desmontá-los.
+
+O que a apresentação tira dele. Três coisas. A ideia de que a delação é um jogo entre os próprios cartelistas, e não só entre uma empresa e a autoridade, que é o que falta em Sabino. O formato da decisão de revelar: depois do cartel formado, as empresas decidem ao mesmo tempo, que é a versão às cegas do slide 5. E a regra da primeira: quando todas revelam, cada uma é a primeira com chance um sobre n; com duas, meio.
+
+Como o grupo transformou. Tirou o jogo repetido e ficou com um período só, para isolar a corrida. Trocou a multa cheia da segunda pelo TCC com desconto s. Acrescentou a reparação civil, que Motta e Polo não têm. E adaptou o resultado de que revelar é sempre equilíbrio: no grupo, delatarem juntas é sempre equilíbrio, porque B menos T, igual a metade de F menos T, é positivo.
+
+Onde aparece. Slide 2, primeira linha. Slide 5, na decisão simultânea e no sorteio. Slide 7, no limite de um só período e no recado de concentrar o prêmio na primeira.
+
+O que fica de fora e por quê. A formação do cartel, o orçamento da autoridade e o efeito pró-colusão, porque a pergunta é sobre a corrida depois do cartel formado. Por isso aparece como limite.
+
+Frase pronta para a banca. "De Motta e Polo tiramos a ideia de que a delação é um jogo entre os cartelistas e a regra da primeira, que com duas empresas vira o nosso sorteio. Diferente deles, nossa segunda empresa tem o TCC, e nosso jogo tem um período só."
+
+O cuidado. Pela lógica de Motta e Polo, o desconto da segunda devolve parte do efeito pró-colusão que a regra da primeira eliminava. É mais um argumento para calibrar o TCC, que é o recado do slide 7.
+
+Artigo 2. Leslie, 2006.
+
+O que é. Um artigo de direito, sem modelo formal, sobre a leniência americana. Leslie mostra que, quando se incluem os custos de confessar, como a perda dos lucros do cartel, as indenizações, os processos em outros países e a reputação, o jogo deixa de ser um dilema dos prisioneiros e vira um jogo de coordenação, com dois equilíbrios: o silêncio mútuo e a confissão mútua. A corrida para confessar, diz ele, só começa quando há desconfiança suficiente.
+
+O que o slide 2 diz. A anistia funciona criando desconfiança: o cartel vira um jogo de coordenação. E o título do slide, a leniência funciona quando gera desconfiança, é essencialmente a tese dele.
+
+O que a apresentação tira dele. Duas coisas centrais. O dano civil como custo de confessar, que entra nos payoffs como RC; a ideia chega ao grupo pela via de Sabino, que se inspira em Leslie. E o papel da confiança: a decisão de delatar depende do que cada empresa acredita que a outra fará.
+
+Como o grupo transformou. Leslie descreve em palavras; o grupo põe números. A versão às cegas do slide 5, com dois equilíbrios abaixo do limiar, o silêncio e a corrida, é a coordenação de Leslie com payoffs em dinheiro e regras do CADE. O limiar de crença que Leslie descreve vira sigma estrela, com fórmula: S menos F sobre S menos F mais metade de F menos T. E a frase de Leslie de que aumentar a distância entre o prêmio de confessar e a perda de ser traído destrói a confiança vira o termo metade de F menos T. Quanto maior essa distância, menor sigma estrela e mais fácil a corrida começar. Um TCC generoso encurta a distância e eleva sigma estrela. É a previsão H1, dita na linguagem de Leslie.
+
+Onde aparece. Slide 2, segunda linha e título. Slide 1, na frase final sobre a pressa de ser o primeiro. Slide 5, nos dois equilíbrios e no índice de confiança. Slide 7, no título: delatar é uma corrida movida pelo medo de chegar em segundo.
+
+O que fica de fora e por quê. As propostas de política para o sistema americano, como tornar os líderes elegíveis à anistia. O trabalho é sobre o CADE.
+
+Frase pronta para a banca. "Leslie diz em palavras que a corrida só começa com desconfiança suficiente. Nós calculamos quanta desconfiança basta: é sigma estrela, cerca de 54 por cento com os números de Sabino."
+
+Os cuidados. Não chame o jogo de dilema dos prisioneiros quando há dois equilíbrios: o próprio Leslie conclui que é coordenação. E Leslie não inclui exposição penal entre os custos de confessar; isso é atribuído a ele por Sabino. O item mais próximo na lista dele é a responsabilidade pela legislação de valores mobiliários.
+
+Artigo 3. Blatter, Emons e Sticher, 2017.
+
+O que é. Um artigo publicado em 2018 na Review of Industrial Organization; a pasta tem a versão aceita de 2017. Duas firmas num jogo repetido, com provas parciais, que se somam e podem ser desiguais. Se as duas delatam, a natureza sorteia quem chegou primeiro, e a multa esperada de cada uma é p dois vezes F sobre dois: uma média sobre o sorteio, não uma divisão da multa. O artigo estuda o padrão mínimo de prova, o sistema de senha e a exclusão do líder.
+
+O que o slide 2 diz. Duas firmas com provas parciais: a senha só ajuda se as firmas forem assimétricas. Para ser exato, os autores acrescentam uma condição: a senha só ajuda se as firmas forem assimétricas e a multa for grande, e fica redundante quando há um bom padrão mínimo de prova.
+
+O que a apresentação tira dele. O precedente de duas delatoras num modelo formal e, principalmente, a regra do sorteio: se as duas delatam ao mesmo tempo, cada uma é a primeira com chance de meio.
+
+Como o grupo transformou. Em Blatter, a segunda empresa não recebe nada, como na regra americana. No grupo, recebe o TCC. Por isso a média do sorteio passa a ser entre ser a primeira e ser a segunda com desconto: B igual a meio F mais meio T. E, no grupo, a delação garante a condenação.
+
+Onde aparece. Slide 2, terceira linha. Slide 5, no sorteio e no B. Slide 7, em três limites: a delação garante a condenação, e provas parciais mudariam isso; o empate é por sorteio, enquanto a senha real ordena por chegada; e falta o valor das provas do TCC.
+
+O que fica de fora e por quê. Toda a estrutura de provas: provas parciais, assimetria, padrão mínimo e senha. Com condenação certa, essa estrutura desaparece; o modelo do grupo é o caso de prova perfeita, do qual o artigo se afasta. O grupo escolheu isso para manter o foco no desconto da segunda.
+
+Frase pronta para a banca. "De Blatter tiramos a regra do sorteio: uma média sobre quem chega primeiro. A nossa média é entre F e T, porque a segunda tem o TCC. As provas parciais e a senha ficam como limites, no slide 7."
+
+Os cuidados. Não diga que Blatter divide a multa entre as delatoras. E lembre que Blatter escolhe o silêncio por dominância de Pareto, enquanto o grupo usa o índice de confiança, na lógica da dominância de risco; a justificativa é o risco estratégico de Spagnolo.
+
+Uma ponte útil. Blatter mostra que, com senha, a segunda empresa retém suas provas, porque não ganha nada entregando-as. O desconto do TCC mantém a segunda delação vindo. É o que o slide 7 diz: um TCC generoso freia a corrida, mas traz provas à autoridade.
+
+Artigo 4. Marvão e Spagnolo, 2016.
+
+O que é. Um survey da literatura, preparado para um handbook de teoria dos jogos e organização industrial. Organiza a teoria em torno do risco estratégico, o medo de ser traído quando a primeira ganha imunidade e as parceiras sofrem sanções duras, lido como dominância de risco de Harsanyi e Selten. Relata a evidência, que os autores consideram em geral fraca, e recomenda anistia total só para a primeira, com reduções limitadas para as seguintes quando a autoridade não tem provas suficientes.
+
+O que o slide 2 diz. Evidência mista; na União Europeia, 52 por cento das multas de cartel de 1998 a 2014 tiveram redução por leniência. É o único artigo do grupo da evidência.
+
+O que a apresentação tira dele. Três coisas. O fato de que a leniência é muito usada, mas tem evidência mista, que é o que o slide 2 cita. O conceito de risco estratégico, que dá nome ao que sigma estrela mede. E a recomendação de concentrar o prêmio na primeira, que é o recado do slide 7.
+
+Como o grupo transformou. O survey não tem modelo próprio. O grupo pega o conceito e o mede: sigma estrela é a chance de a outra delatar a partir da qual delatar compensa. Com os números de Sabino, fica em cerca de 54 por cento.
+
+Onde aparece. Slide 2, quarta linha e título. Slide 5, no índice de confiança. Slide 7, no recado ao CADE, no limite sobre reincidência e nos próximos passos: testar H1 e H2 com dados, que é o tipo de trabalho empírico que o survey resume.
+
+O que fica de fora e por quê. Os detalhes da evidência econométrica e dos experimentos, porque o trabalho é teórico, e as recompensas a delatores individuais, que estão fora da pergunta.
+
+Frase pronta para a banca. "Marvão e Spagnolo dizem que o medo de ser traído é o que move a leniência. Sigma estrela é a nossa medida desse medo."
+
+Os cuidados. O survey não diz que um segundo lugar generoso freia a corrida nem que atrasa os pedidos; a previsão H1 é resultado do modelo do grupo. O apoio indireto mais próximo, citado no survey, é Gärtner, de 2013: a antecipação é maior quando quem não se antecipa é punido com dureza. Se perguntarem como testar H1, o survey relata que, na Europa, cerca de 40 por cento dos pedidos de leniência vieram atrasados, muitas vezes mais de 10 meses depois do colapso do cartel, segundo Gärtner e Zhou: é o tipo de medida de demora que um teste usaria. E o survey admite reduções limitadas para as seguintes, que é a justificativa usual do TCC; por isso o recado do grupo é calibrar o desconto, não acabar com ele.
+
+Artigo 5. Nunes, 2016.
+
+O que é. Um artigo da Revista do IBRAC, premiado em 2015, que compara a leniência do CADE com a da Controladoria-Geral da União num cartel em licitações. O autor cita a Lava Jato como o que torna a discussão atual. Usa um exemplo de jogo bayesiano para concluir que a empresa deve sair do cartel, e uma análise jurídica para concluir que a leniência do CADE é melhor, porque só ela suspende a prescrição, impede a denúncia e extingue a punibilidade penal.
+
+O que o slide 2 diz. Jogo bayesiano aplicado à Lava Jato; a leniência do CADE domina a da CGU. Para ser exato: a Lava Jato é a motivação do artigo; o jogo bayesiano é um exemplo genérico de cartel em licitações, com números ilustrativos, e não uma modelagem do caso.
+
+O que a apresentação tira dele. A justificativa do recorte: o modelo considera só a leniência do CADE e o TCC, sem a CGU, porque a leniência do CADE é a mais vantajosa, inclusive na esfera penal. E uma ponte com o slide 1: Nunes também olha para os acordos da Lava Jato, que é o caso da motivação.
+
+Como o grupo transformou. Nunes tira conclusões de um exemplo com probabilidade de um terço. O grupo faz o contrário: resolve o jogo com variáveis e mostra o que acontece para qualquer chance de detecção. Nesse sentido, Nunes também é um contraponto de método.
+
+Onde aparece. Slide 2, quinta linha. Indiretamente, slides 1 e 3, no foco no CADE.
+
+O que fica de fora e por quê. O jogo bayesiano, a comparação detalhada com a CGU e a afirmação de Nunes de que a esfera civil não é estratégica. Esta última está superada pela Lei 14.470, e o modelo do grupo depende do dano civil.
+
+Frase pronta para a banca. "Nunes mostra que a leniência do CADE domina a da CGU, porque protege também na esfera penal. Por isso o nosso modelo olha só para o CADE."
+
+Artigo 6. Sabino, Lara e Sarto, 2024.
+
+O que é. Um artigo da Revista Direito Público que modela a leniência do CADE como um jogo sequencial: uma empresa propõe ou não, e o CADE aceita ou rejeita. Com parâmetros tirados da lei e chance de detecção de meio, conclui que, sem imunidade civil, a empresa não propõe, porque menos 20 é pior que menos 13; com imunidade, propõe, porque zero é melhor que menos 13.
+
+O que o slide 2 diz. Jogo da leniência no CADE: sem imunidade civil, a empresa não delata.
+
+O que a apresentação tira dele. É o artigo mais usado, e é o único citado pelo nome fora do slide 2: no método do slide 3, no rodapé do slide 4 e no rodapé do slide 6. Tira as variáveis: L, o lucro do cartel; A, a sanção administrativa; M, a multa; RC, a reparação civil, em dobro para quem não fez acordo; C, o custo de litígio; e p, a chance de detecção. Tira os valores: L igual a 20, A igual a 5, M igual a 20, RC igual a 20, C igual a 1, p igual a meio. Tira a natureza como valor esperado nos payoffs, a árvore resolvida por indução reversa e a hipótese de que quem confessa abre mão do lucro do ano. E tira a razão para o CADE sair do jogo: em Sabino, o CADE sempre aceita, 80 contra 41 vírgula 5.
+
+Como o grupo transformou. Juntou as sanções num custo de condenação, K, igual a A mais M mais dois RC mais C, que vale 66. Trocou a escolha entre o jogo 1 e o jogo 2 por uma variável contínua, teta, a parte do dano paga pela primeira: teta igual a 1 é o jogo 1, teta igual a zero é o jogo 2. Trocou o p fixo por um limiar, p barra, igual a L mais teta RC sobre K: 0 vírgula 61 hoje e 0 vírgula 30 com imunidade. Isso mostra que a conclusão de Sabino depende de o p de meio cair entre os dois. E acrescentou a segunda empresa e o TCC.
+
+Onde aparece. Slide 2, sexta linha. Slide 3, no método. Slide 4, na base, nos payoffs e no limiar. Slide 6, no rodapé, derivação própria a partir de Sabino, no limiar de Sabino e na previsão H2, que refina a conclusão dele sobre o dano em dobro: sem imunidade, aumentar o dano só apressa a confissão se a chance de detecção passar de meio.
+
+O que fica de fora e por quê. O payoff do CADE, que soma multas e perda social, e a ideia de que a conclusão vale para p igual a meio: o grupo mostra o que acontece para qualquer p.
+
+Frase pronta para a banca. "Sabino é o único modelo feito para a leniência do CADE com variáveis da lei. Usamos a mesma planta e acrescentamos o que falta: a segunda empresa, o TCC e a estática comparativa."
+
+Os cuidados. O limiar p barra e a estática comparativa são do grupo, como diz o rodapé do slide 6. Ao citar os números, use 41 vírgula 5 para o CADE e A igual a 5; o artigo tem erros de texto nesses pontos.
+
+Parte 4. Cada peça do modelo e a sua origem.
+
+As variáveis L, A, M, RC, C e p, e seus valores: Sabino.
+
+O custo de condenação K: agregação do grupo sobre as variáveis de Sabino.
+
+O dano em dobro para quem não fez acordo e o dano simples para os signatários: Lei 12.529, artigo 47, com a redação da Lei 14.470; a ideia de colocá-lo nos payoffs vem de Leslie, via Sabino.
+
+O payoff S, ninguém delata: o payoff sem acordo de Sabino.
+
+O payoff F, primeira com leniência: generaliza os dois jogos de Sabino com teta, que é do grupo.
+
+O payoff T, segunda com TCC: do grupo, com base na política de TCC do CADE, que o slide 5 cita. Nenhum artigo modela esse desconto.
+
+O payoff O, fica de fora: do grupo, com a hipótese do lucro de Sabino.
+
+A segunda empresa e o jogo entre as empresas: Motta e Polo.
+
+O CADE fora da árvore: Sabino, onde o CADE sempre aceita.
+
+A ordem visível e a indução reversa: Sabino e as aulas.
+
+A decisão simultânea às cegas: o jogo de revelação de Motta e Polo e de Blatter.
+
+O sorteio de meio e a média B: Blatter, e a regra da primeira de Motta e Polo com duas empresas; a média entre F e T é do grupo.
+
+A condenação certa após uma delação: hipótese de Motta e Polo e de Sabino; o contrário de Blatter.
+
+O limiar p barra: generalização do grupo do limiar escondido em Sabino.
+
+Os dois equilíbrios abaixo do limiar: a coordenação de Leslie; e, para a corrida como equilíbrio, o resultado de Motta e Polo de que revelar é sempre equilíbrio.
+
+O índice sigma estrela e a chance q: do grupo, formalizando Leslie e medindo o risco estratégico de Marvão e Spagnolo.
+
+A estática comparativa e as previsões H1 e H2: do grupo.
+
+O recado de concentrar o prêmio na primeira: Marvão e Spagnolo e Motta e Polo.
+
+Os limites do slide 7: CADE passivo, hipótese do grupo apoiada em Sabino; condenação certa e senha, Blatter; um só período e reincidência, Motta e Polo e Marvão e Spagnolo.
+
+Parte 5. O que é do próprio grupo.
+
+Primeiro, o TCC como variável do modelo, o desconto s da segunda empresa. É exatamente a lacuna do slide 2 e a contribuição do slide 3.
+
+Segundo, a combinação de leniência, TCC e dano em dobro num mesmo jogo, com teta como a parte do dano paga pela primeira.
+
+Terceiro, o mesmo jogo resolvido em duas versões, com o contraste entre elas: com ordem visível, o desconto não decide se há delação; às cegas, decide.
+
+Quarto, o limiar p barra e o índice sigma estrela, com fórmulas, e a estática comparativa.
+
+Quinto, as previsões H1 e H2.
+
+Em uma frase: os artigos de economia têm modelos rigorosos, mas sem reparação civil e sem as instituições brasileiras; os artigos brasileiros têm as instituições, mas uma empresa só. O trabalho fica no meio: as instituições do CADE num jogo de duas empresas resolvido em variáveis.
+
+Parte 6. Perguntas rápidas.
+
+De qual artigo vocês mais dependem? De Sabino, para as variáveis, os payoffs e a árvore. Mas a pergunta e a segunda empresa vêm da lacuna que os outros cinco mostram.
+
+O que tiraram de Motta e Polo? A ideia de que a delação é um jogo entre os cartelistas, a decisão simultânea e a regra da primeira, que com duas empresas vira o sorteio.
+
+E de Leslie? O dano civil como custo de confessar e o papel da confiança, que sigma estrela formaliza.
+
+E de Blatter? A regra do sorteio. As provas parciais e a senha ficam como limites.
+
+E de Marvão e Spagnolo? A evidência mista e o uso enorme da leniência, o risco estratégico e o recado de concentrar o prêmio na primeira.
+
+E de Nunes? O foco no CADE.
+
+Algum artigo confirma H1? Não diretamente. É resultado do nosso modelo. O apoio indireto mais próximo é Gärtner, de 2013, citado no survey, e a frase de Leslie sobre a distância entre o prêmio de confessar e a perda de ser traído.
+
+Por que o slide 1 é a Lava Jato e não um artigo? Porque o slide 1 é um caso, não uma teoria: mostra a escada de benefícios da leniência e do TCC acontecendo de verdade. Os artigos entram a partir do slide 2.
+
+Fim do roteiro.

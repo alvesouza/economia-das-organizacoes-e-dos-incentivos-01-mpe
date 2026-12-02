@@ -1,0 +1,67 @@
+% Solution: Tadelis (2013) Exercise 13.10 "Common Values Linear Bidding". Input by \solitem.
+% Rewritten and deepened from ../pratica-lecture-07-solutions/sol-tadelis-13-10.tex. Check: check_H_L08.py.
+\begin{exsol}{Tadelis Exercise 13.10}{287}{Advanced}{5}
+\asked Two bidders, first-price sealed-bid auction, common value $\theta_1 + \theta_2$, signals $\theta_i \sim U[0,1]$ private:
+(a) a symmetric BNE of the form $s_i^*(\theta_i) = a + b\theta_i$; (b) the expected payoff of type $\theta_i$; (c) show the bid
+is below the private-value bid of Tadelis 13.9 (item~6) for every $\theta_i$.
+
+\method Same steps as item~6, with one change: the value of winning depends on the rival's signal, so the
+payoff of a bid must use $E[\theta_j \mid \text{the bid wins}]$, not the unconditional $E[\theta_j] = \frac12$. That
+conditioning is the winner's curse (Tadelis \S13.2, pp.~282--284; Lecture~8, slides~51--52). Write the bid as
+$x = a + bt$, where $t$ is the rival type that $x$ just beats.
+
+\solution
+\textbf{(a)} Let the rival bid $a + b\theta_j$, $b > 0$. A bid $x = a + bt$ with $t \in [0,1]$ wins iff $\theta_j < t$ (probability $t$),
+and then $E[\theta_j \mid \theta_j < t] = \frac t2$. So
+\[
+  EU_i(t \mid \theta_i) = \underbrace{t}_{\Pr(\text{win})}\Bigl(\underbrace{\theta_i + \frac t2}_{E[\text{value}\mid\text{win}]} - (a + bt)\Bigr).
+\]
+FOC in $t$: $\theta_i - a + t - 2bt = 0$, so
+\[
+  t = \frac{\theta_i - a}{2b - 1}, \qquad \frac{\partial^2 EU_i}{\partial t^2} = 1 - 2b < 0 \iff b > \tfrac12 .
+\]
+In a symmetric equilibrium type $\theta_i$'s own bid $a + b\theta_i$ beats exactly the rival types below $\theta_i$, so the
+best reply must be $t = \theta_i$ for every $\theta_i$:
+\[
+  (2b - 1)\,\theta_i = \theta_i - a \quad \forall\,\theta_i \ \Longrightarrow\ 2b - 1 = 1,\ a = 0
+  \ \Longrightarrow\ a = 0,\ b = 1 .
+\]
+So $s^*(\theta_i) = \theta_i$: each bidder bids his own signal ($b = 1 > \frac12$, so the FOC gives a maximum; bids above
+$1$ win surely at a higher price than $1$). Check directly: against $s(\theta_j) = \theta_j$, a bid $x \in [0,1]$ earns
+$\int_0^x(\theta_i + y - x)\,dy = x\theta_i - \frac{x^2}{2}$, maximized at $x = \theta_i$.
+
+\textbf{(b)} With $t = \theta_i$: $EU_i^*(\theta_i) = \theta_i\bigl(\theta_i + \frac{\theta_i}{2} - \theta_i\bigr) = \dfrac{\theta_i^2}{2}$.
+
+\textbf{(c)} Item~6 (private value $0.5 + \theta_i$) has $s(\theta_i) = \frac12 + \frac12\theta_i$. The difference is
+\[
+  \Bigl(\tfrac12 + \tfrac12\theta_i\Bigr) - \theta_i = \tfrac12\,(1 - \theta_i) > 0 \quad \text{for } \theta_i < 1,
+\]
+so the common-value bid is strictly lower for every $\theta_i < 1$ (the two coincide only at $\theta_i = 1$, a single
+type of probability zero).
+
+\interp In both exercises a bidder with signal $\theta_i$ expects the object to be worth $0.5 + \theta_i$. With private
+values that is also its worth when he wins. With common values, he wins only when the rival's signal is
+lower than his, and then the object is worth $\theta_i + \theta_i/2 = 1.5\,\theta_i \le 0.5 + \theta_i$ in expectation. Bidding as in item~6
+would make him overpay exactly in the events in which he wins: the winner's curse of slide~52. A rational
+bidder shades more, bidding $\theta_i$, which is $\frac{\theta_i}{2}$ below the value conditional on winning. The expected payoff,
+$\theta_i^2/2$, is the same in both exercises; the extra shading is what it takes to keep it there. This is why
+acquirers who ignore the conditioning tend to overpay in takeover contests (slide~53).
+
+\verify \texttt{check\_H\_L08.py}: sympy solves the FOC ($t = (\theta - a)/(2b-1)$, second derivative $1 - 2b$), finds the
+unique match $(a,b) = (0,1)$, checks the direct integral $x\theta - x^2/2$ with maximizer $\theta$ and payoff $\theta^2/2$, and the
+difference $\frac12(1-\theta)$; on a grid of bids from $0$ to $1.5$ the payoff against $s(\theta_j) = \theta_j$ is maximized exactly at
+$x = \theta$ with value $\theta^2/2$ for $\theta = \frac{1}{10}, \frac25, \frac45$. Tadelis prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Plugging in the unconditional expected value $0.5 + \theta_i$ as the prize: that reproduces item~6's bid and
+  ignores that winning reveals a low rival signal.
+  \item Matching coefficients on the FOC solved for $x$ without the conditional expectation $t/2$; the
+  correct FOC has the extra $+t$ term that the conditioning creates.
+  \item Reading (c) as ``common-value bidders earn less''. They earn the same expected payoff, $\theta_i^2/2$; they
+  bid less because the object is worth less in the events in which they win.
+\end{itemize}
+
+\answer{(a) $s^*(\theta_i) = \theta_i$ ($a = 0$, $b = 1$). (b) $EU_i^*(\theta_i) = \theta_i^2/2$. (c) The bid is below item~6's $\frac12 + \frac12\theta_i$ by
+$\frac12(1 - \theta_i) > 0$ for every $\theta_i < 1$: conditioning on winning (the winner's curse) lowers the bid.}
+\end{exsol}

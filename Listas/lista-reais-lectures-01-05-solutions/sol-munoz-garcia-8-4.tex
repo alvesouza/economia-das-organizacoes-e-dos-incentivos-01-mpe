@@ -1,0 +1,59 @@
+% Solution: Munoz-Garcia & Toro-Gonzalez (2019) Ch. 8 Exercise 4 "Second Price Auction". Input by \solitem.
+% Rewritten and deepened from ../pratica-lecture-07-solutions/sol-munoz-garcia-8-4.tex. Check: check_H_L08.py.
+\begin{exsol}{\MG{} Ch.~8, Exercise 4}{362}{Foundations}{1}
+\asked (a) Argue that bidding one's value is weakly dominant in the second-price auction with $N$
+bidders; (b) whether correlated values change optimal bids; (c) whether the number of bidders or risk
+aversion changes them.
+
+\method A weakly dominant strategy is a best reply to \emph{every} profile of the others' bids,
+hence to every belief about them. So once (a) is proved state by state, (b) and (c) follow by asking
+whether the change touches the state-by-state comparison or only the beliefs (Tadelis \S13.1.1,
+pp.~271--273). Slides: Lecture~8, slides~42--43 (``the result does not depend on beliefs, on the
+number of bidders, or on the distribution of values'').
+
+\solution
+Let $r = \max_{j \ne i} b_j$ be the highest rival bid and $v_i$ bidder $i$'s value.
+
+\textbf{(a)} \emph{Overbidding}, $b_i > v_i$: if $r < v_i$ both bids win and pay $r$; if $r > b_i$ both
+lose; if $v_i < r < b_i$ the overbid wins and earns $v_i - r < 0$ while $v_i$ loses and earns $0$ (a tie
+$r = b_i$ gives a share of $v_i - r < 0$). \emph{Underbidding}, $b_i < v_i$: if $r < b_i$ both win and pay
+$r$; if $r > v_i$ both lose; if $b_i < r < v_i$ the underbid loses ($0$) while $v_i$ wins and earns
+$v_i - r > 0$ (a tie $r = b_i$ gives only a share of $v_i - r$). So $b_i = v_i$ is never worse than any other
+bid and strictly better against some $r$: it is weakly dominant, whatever $N$.
+
+\textbf{(b) No.} Correlation changes what bidder $i$ believes about $r$ after seeing $v_i$, but the
+comparison in (a) holds for each value of $r$ separately. Whatever the joint distribution of values
+(independent, positively or negatively correlated), the expected payoff of $b_i = v_i$ is an average of
+payoffs each at least as large as those of any other bid. Bidding the value stays optimal.
+
+\textbf{(c) No, to both.} $N$ affects only the distribution of $r$, which is irrelevant for a dominant
+strategy. Risk aversion: with a strictly increasing utility $u$, $u(0) = 0$, each case of (a) compares
+$u(v_i - r)$ with $u(0)$, and its sign is the sign of $v_i - r$, exactly as with money. So the ranking of
+bids is the same in every state, and $b_i(v_i) = v_i$ for any $N$ and any attitude to risk.
+
+\interp In the second-price auction the bid only decides whether you win, and you want to win exactly
+when the price (set by others) is below your value; bidding $v_i$ achieves that in every state.
+Contrast the first-price auction (items~4--6), where the bid also sets the price, so the optimal bid
+depends on $N$, on the value distribution and on risk attitude (slide~50: risk-averse bidders bid more
+in a first-price auction, which breaks revenue equivalence).
+
+\verify \texttt{check\_H\_L08.py}: (i) pointwise weak dominance on the grid $\{0, \frac14, \dots, 6\}$ of
+values, bids and rival bids for three strictly increasing utilities with $u(0)=0$ (linear, concave
+$z/(1+|z|)$, convex $z|z|$); (ii) for $N = 2, 3, 5$ and 40 arbitrary laws of the highest rival bid, the
+expected payoff of $b = v$ equals the maximum over all grid bids. The book's worked answer reaches the
+same conclusions on all three parts.
+
+\mistakes
+\begin{itemize}
+  \item Answering (b) ``yes, because a bidder with a high value expects high rival bids''. That changes
+  beliefs, and a dominant strategy does not depend on beliefs. (Correlation does matter in common-value
+  auctions, items~8 and~10, because there the rivals' information changes the \emph{value}.)
+  \item Answering (c) by analogy with the first-price auction, where both $N$ and risk aversion change the
+  bid.
+  \item Proving only that overbidding is dominated and forgetting underbidding (or vice versa).
+\end{itemize}
+
+\answer{(a) For every highest rival bid, bidding $v_i$ is at least as good as any other bid and strictly
+better for some: weakly dominant. (b) No: dominance holds state by state, under any joint distribution
+of values. (c) No: neither $N$ nor risk aversion changes the optimal bid $b_i(v_i) = v_i$.}
+\end{exsol}

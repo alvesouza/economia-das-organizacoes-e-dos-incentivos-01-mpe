@@ -145,3 +145,8 @@ Items 58 and 60 are the two homework problems of the Lecture 6 slides (frame 37)
 Not chosen on purpose: MWG 13.B.1-13.B.2 (they need the whole §13.B model copied in; the slides'
 appendix, frames 56-58, covers the same result) and the auction items of practice list 7 (auctions
 are Lecture 8 in the new schedule).
+
+
+## Lectures 8 and 9
+
+Blocks 8 (auctions, items 71–80) and 9 (mechanism design and screening, items 81–90) were added on 2026-12-02; their tables are in `order-08.md` and `order-09.md`. Combined driver: `Listas/lista-reais-lectures-01-09.tex`; solutions `lista-reais-lectures-01-05-solutions/main-01-09.tex`.

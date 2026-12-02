@@ -1,0 +1,19 @@
+Explain and describe in detail (1/2) Lecture 9, "Mechanism design": the general framework, implementation and the revelation principle. Build on `Aula_Lecture09 - Mechanism Design.pdf` (pages 1 to 23), the Tadelis book (Ch. 14, §14.1 to §14.3) and, for the formal side, MWG Ch. 23 (sections 23.B and 23.C). The listener knows Bayesian games, Bayesian Nash equilibrium and auctions from Lectures 6 to 8; this is the last topic before the final exam, so make every definition precise enough to write in an answer.
+
+From playing games to designing them: until now the game was given. Now a central authority chooses the rules, wants decisions that depend on information it lacks, the players' types, and designs a game whose equilibrium reveals that information and acts on it. Call it game theory in reverse, and give the slides' examples: auctions, price menus and quantity discounts, insurance contracts, procurement, public goods, online advertising.
+
+The setup, element by element:
+- players and a set of public alternatives X, which can be a public good's attributes or the allocation of a private good (a patent, a pollution licence, the auctioned object); explain why even a private good is a public alternative;
+- types and the state of the world, drawn from a common-knowledge prior;
+- quasilinear payoffs, the money value of the alternative plus the transfer, with private values;
+- the designer has no funds, so transfers must sum to at most zero, and may keep money, as a seller does;
+- the choice rule f of theta: a decision rule x of theta and a transfer rule m of theta.
+State the problem: f depends on theta, which only the players know, and a high-value buyer may pretend to value little.
+
+Mechanisms: action sets and an outcome function g. A strategy maps each type to an action, so the mechanism is just a Bayesian game. Use the second-price auction as the example: actions are bids, g gives the object to the highest bid at the second-highest price. Define implementation: some Bayesian Nash equilibrium of the mechanism produces f of theta in every state. Describe the slides' diagram, from types through equilibrium strategies to actions and through g to outcomes, matching f.
+
+Direct mechanisms and truth-telling: in a direct revelation mechanism each player announces a type and the designer applies f to the announcements. f is truthfully implementable if telling the truth is a Bayesian Nash equilibrium of it, which is the incentive compatibility condition: given that others tell the truth, my expected payoff from reporting my true type is at least that from any other report. Show the screening case: a menu of two contracts, each type preferring her own.
+
+The revelation principle: state it, then tell the slides' computer-program story. If a clever mechanism implements f, each player could write a program that computes her equilibrium action from her type; the designer runs the programs herself, asks for types, and lying to the program cannot help, because the equilibrium action was already a best response. Explain why this matters so much: instead of searching over every possible mechanism, the designer maximizes her objective over truthful direct mechanisms, subject to incentive compatibility and individual rationality, the participation constraint. Note what the principle does not say: it gives an equilibrium with truth-telling, not uniqueness, and real mechanisms like auctions need not ask for types directly.
+
+Bridge to Tadelis §14.3 briefly: implementation in dominant strategies and the Vickrey–Clarke–Groves mechanisms, where each player pays the externality her report imposes on the others, so truth-telling is dominant; the second-price auction is the simplest case. Close by announcing Part 2: screening, the revelation principle at work on a monopolist's price menu.

@@ -80,3 +80,6 @@ verbatim statement in the list.
 | MWG solutions manual 13.C.4 | Drops $w(0)=\underline\theta$: correct $w(e)=\sqrt{2e^2+\underline\theta^2}$; the manual's $\sqrt2\,e$ is the case $\underline\theta=0$. |
 | Tadelis Def. 16.1 | Prints $v_2$ where the sender's $v_1$ belongs (intuitive criterion). |
 | Muñoz-Garcia Ch. 9 Ex. 1 | Extracted text garbles the pooling-belief condition; best reply gives $q\le1/3$. |
+| Cabral 6.15(d) | False as printed for (b) to (c): total surplus per consumer is 9/16, 45/64, 11/16 in (a), (b), (c), so it falls from the single two-part tariff to the menu (check_I_L09.py). |
+| Cabral 6.15 | Says "the model of non-linear pricing introduced in Section 6.2"; the model is in Section 6.3 "Non-linear pricing" (pp. 135-140). |
+| Muñoz-Garcia Ch. 9 Ex. 8 (answer) | Objective prints "-2c" (expected cost per traveler is c); the summary "serve everyone if c < v/theta_T" ignores the profit comparison: business-only wins for c > v[theta_B-(1-lambda)theta_T]/(lambda theta_B theta_T) (e.g. v=1, theta_B=0.9, theta_T=1, lambda=0.2: threshold 5/9 < 1). |

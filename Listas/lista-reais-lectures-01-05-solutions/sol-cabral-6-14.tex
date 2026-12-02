@@ -1,0 +1,65 @@
+% Solution: Cabral (2017) Exercise 6.14 "BlackInk". Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{Cabral Exercise 6.14}{153}{Exam level}{3}
+\asked How many printer versions to sell, at which speeds and prices, when professionals value speed $a$
+at $800(a - 0.5)$ and students at $100a$, one million each, zero production cost.
+
+\method Screening with a continuous quality (slides~28--32): offer $(a_P, P_P)$ for professionals and
+$(a_S, P_S)$ for students; the students' IR binds, the professionals' IC (or IR) binds; choose $a_S$ to
+trade the students' revenue against the professionals' rent. Professionals' value of a slow printer is
+$\max\{0, 800(a - 0.5)\}$: a printer slower than $0.5$ is worthless to them (they can always not use it).
+Cabral \S6.2, pp.~130--134.
+
+\solution \textbf{Top version.} Raising $a_P$ raises the professionals' willingness to pay and makes their
+item less attractive to students, so $a_P = 1$ (no distortion at the top), with value $800 \times 0.5 =
+\$400$.
+
+\textbf{Low version.} Students' IR binds: $P_S = 100 a_S$. Professionals' IC:
+\[
+  400 - P_P \ \ge\ \max\{0, 800(a_S - 0.5)\} - 100 a_S .
+\]
+The right side is $-100a_S \le 0$ for $a_S \le \frac12$ and $700 a_S - 400$ for $a_S \ge \frac12$, which is
+$\le 0$ iff $a_S \le \frac47$. So:
+\begin{itemize}
+  \item for $a_S \le \frac47$ the IC is slack, IR binds: $P_P = 400$, profit per pair $400 + 100 a_S$,
+  increasing in $a_S$;
+  \item for $a_S \ge \frac47$ the IC binds: $P_P = 800 - 700 a_S$, profit $800 - 600 a_S$, decreasing.
+\end{itemize}
+The maximum is at $a_S = \frac47 \approx 0.571$: $P_S = \frac{400}{7} \approx \$57.14$, $P_P = \$400$, profit
+$400 + \frac{400}{7} = \frac{3200}{7} \approx \$457.1$M. At $a_S = \frac47$ professionals value the slow
+printer at $800 \times \frac1{14} = \frac{400}{7}$, exactly its price, so they are indifferent between the two
+versions (both give zero surplus); the tie is broken toward the fast printer, or the slow one is priced a cent
+higher. Students' IC: $0 \ge 100 - 400$.
+
+\textbf{Against one version.} A single printer ($a = 1$) sells at \$400 to professionals (\$400M) or at \$100 to
+everyone (\$200M); both are below \$457.1M. With $a_S = \frac12$ (the first speed professionals find worthless)
+profit is \$450M, also below.
+
+\textbf{Answer.} Two versions: speed $1$ at \$400 for professionals and speed $\frac47$ at \$$\frac{400}{7}$
+($\approx \$57$) for students; profit $\approx \$457$M.
+
+\interp Production is free, so the efficient speed is $a = 1$ for everyone. The firm deliberately slows the
+student version: degrading it to $\frac47$ keeps professionals from wanting it while still selling to
+students. The two forces are the slides' (frame~32): no distortion at the top ($a_P = 1$) and downward
+distortion of the low type ($a_S = \frac47 < 1$) to cut the high type's information rent, which here is driven
+to zero because professionals' value of a slow printer falls so fast. The optimum is where the rent would start
+to be positive: any faster student version would force a price cut on professionals of \$700 per unit of
+speed while raising student revenue by only \$100.
+
+\verify \texttt{check\_I\_L09.py} computes the profit for every $a_S$ on a grid of step $\frac1{700}$
+(which contains $\frac47$): maximum $\frac{3200}{7}$ at $a_S = \frac47$, with professionals exactly indifferent;
+$a_S = \frac12$ gives 450 and $a_S = 1$ gives 200. Cabral prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Stopping at $a_S = 0.5$ because ``professionals do not want it below 0.5'': the IC stays slack up to
+  $\frac47$, since the student price rises with $a_S$ too.
+  \item Treating $800(a - 0.5) < 0$ as a negative willingness to pay that relaxes nothing: a buyer can always
+  refuse, so the value is $\max\{0,\cdot\}$.
+  \item Selling a single fast printer at \$100 ``to reach everyone'': it gives away \$300 to every professional.
+\end{itemize}
+
+\answer{Two versions. Full speed $a = 1$ at \$400 (professionals pay their full value) and a slowed version
+$a = \frac47$ at \$$\frac{400}{7} \approx \$57.14$ for students; professionals are just indifferent to the slow
+one. Profit $\frac{3200}{7} \approx \$457$M, against \$400M (one version for professionals) or \$450M (slow
+version at $a = 0.5$).}
+\end{exsol}

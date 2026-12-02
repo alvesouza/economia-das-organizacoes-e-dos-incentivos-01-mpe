@@ -1,0 +1,75 @@
+% Solution: Tadelis (2013) Exercise 13.3 "Reserve Prices (Easier)". Input by \solitem.
+% Rewritten and deepened from ../pratica-lecture-07-solutions/sol-tadelis-13-3.tex. Check: check_H_L08.py.
+\begin{exsol}{Tadelis Exercise 13.3}{285--286}{Exam level}{3}
+\asked Second-price auction with reserve price $r$, two buyers with independent values in $\{0,1,2\}$, each
+with probability $\frac13$: (a) is truthful bidding still weakly dominant for $r > 0$? Expected revenue at
+(b) $r = 0$ and (c) $r = 1$; (d) why they differ; (e) the optimal $r$ and what it says about reserve prices.
+
+\method (a) The case comparison of items~1--2 with the price $\max\{r, \text{rival bid}\}$. (b)--(e) With
+truthful bids, enumerate the nine equally likely value pairs (probability $\frac19$ each) and add up the
+prices (Tadelis \S13.1.1). Slides: Lecture~8, slide~50 (``few bidders: the seller can gain from a reserve
+price, even at the risk of not selling'').
+
+\solution
+\textbf{(a) Yes.} With a reserve, bidder $i$ wins iff his bid is at least $r$ and beats the rival's (or the rival
+is below $r$), and then pays $p = \max\{r, \text{rival bid}\}$, which his own bid does not affect. If $v_i < r$: bidding
+$v_i$ never wins; any winning bid pays at least $r > v_i$, a loss. If $v_i \ge r$: winning is worth $v_i - p$, and
+bidding $v_i$ wins exactly when $p < v_i$, as in items~1--2; overbidding adds wins at $p > v_i$, underbidding
+loses wins at $p < v_i$. So $b_i = v_i$ is still weakly dominant.
+
+\textbf{(b) $r = 0$.} The price is the lower value $\min(v_1, v_2)$. Among the nine pairs it is $0$ in five
+(any pair with a $0$), $1$ in three ($(1,1), (1,2), (2,1)$) and $2$ in one ($(2,2)$):
+\[
+  E[R \mid r = 0] = \tfrac19\,(0\cdot5 + 1\cdot3 + 2\cdot1) = \tfrac59 .
+\]
+\textbf{(c) $r = 1$.} Value-0 buyers are below the reserve. $(0,0)$: no sale. The four pairs with exactly one
+value of $0$ ($(0,1),(1,0),(0,2),(2,0)$): the other buyer pays $r = 1$. Both values at least $1$: price
+$\min$, i.e.\ $1, 1, 1, 2$. So
+\[
+  E[R \mid r = 1] = \tfrac19\,(4\cdot1 + 1 + 1 + 1 + 2) = 1 .
+\]
+\textbf{(d)} The gain, $1 - \frac59 = \frac49$, comes entirely from the four pairs with exactly one value-0 buyer:
+there the second-highest bid used to be $0$, and now the remaining buyer pays $r = 1$. Nothing is lost:
+the only excluded buyers have value $0$ and would have paid nothing, and when both values are at least
+$1$ the price $\min \ge 1 = r$ is unchanged. The reserve acts as a phantom bidder who bids $r$.
+
+\textbf{(e)} Revenue as a function of $r$:
+\[
+  E[R](r) =
+  \begin{cases}
+    \frac59 + \frac49 r & 0 < r \le 1,\\[2pt]
+    \frac{4r + 2}{9} & 1 < r \le 2,\\[2pt]
+    0 & r > 2 .
+  \end{cases}
+\]
+(For $1 < r \le 2$ only value-2 buyers bid at least $r$: the four pairs with exactly one value-2 buyer pay $r$,
+and $(2,2)$ pays $2$.) Both pieces increase, so the optimum is $r = 2$ with $E[R] = \frac{10}{9}$, twice the
+no-reserve revenue and above the $1$ of $r = 1$. Conclusion: a reserve above the seller's own value (here
+$0$) raises expected revenue, at the cost of sometimes not selling (with $r = 2$ the good is destroyed in
+the four pairs with no value-2 buyer, probability $\frac49$).
+
+\interp A reserve price is a monopoly price inside the auction. With few bidders, competition often
+leaves the price low, and the reserve trades a lower probability of sale for a higher price when it sells.
+The auction then fails to be efficient (it may destroy a good some buyer values): condition~3 of
+revenue equivalence (slide~47, the highest type wins) fails, and the format of the sale, including its
+reserve, changes revenue (slide~50). Tadelis 13.4 does the same with continuous values.
+
+\verify \texttt{check\_H\_L08.py} enumerates the nine pairs for $r$ on a grid of step $0.01$ in $[0,3]$: revenue
+$\frac59$, $1$ and $\frac{10}{9}$ at $r = 0, 1, 2$; the two linear pieces on $(0,1]$ and $(1,2]$; $0$ above $2$; the grid
+maximum $\frac{10}{9}$ at $r = 2$; and the gain $\frac49$ from $r = 0$ to $r = 1$. It also checks that bidding the value is
+a best reply to every rival bid for reserves $\frac12, 1, \frac32, 2$. Tadelis prints no answer.
+
+\mistakes
+\begin{itemize}
+  \item Thinking the reserve makes bidders shade: the reserve changes when you win and the price you pay,
+  but your own bid still never sets the price.
+  \item In (c), charging the winner the rival's bid $0$ when the rival is below the reserve; the rules say the
+  winner pays $r$.
+  \item In (e), stopping at $r = 1$ because ``higher reserves exclude the value-1 buyers''. The exclusion costs
+  less than the extra price paid by value-2 buyers, so revenue keeps rising up to $r = 2$.
+\end{itemize}
+
+\answer{(a) Yes, bidding the value is still weakly dominant. (b) $\frac59$. (c) $1$. (d) In the four pairs with exactly
+one value-0 buyer the other buyer now pays $r = 1$ instead of $0$, and nothing is lost elsewhere. (e) $r = 2$,
+revenue $\frac{10}{9}$: a reserve price above the seller's value raises revenue, at the risk of not selling.}
+\end{exsol}

@@ -1,6 +1,6 @@
 ---
 tags: [map, cross-reference]
-date: 2026-11-20
+date: 2026-12-02
 ---
 
 # Class plan and study guide
@@ -32,9 +32,9 @@ the organizational and IO applications. Pages are printed pages, verified on 202
 | 5 | **Fri Nov 6** | Repeated games and bargaining (per L4 wrap-up; no slides yet) | Ch. 9 (175–189); Ch. 10 (190–219); Ch. 11 (220–237) | §2.1.D (68), §2.2, §2.3.A–B (82–102) | notes units L05 + L04 §03, §05–07 · `Listas/pratica-lecture-0{4,5}.md`, quizzes `quiz-lecture0{4,5}-*`, 2 audio prompts (estimated) · real-exercise list `Listas/lista-reais-lectures-01-05.pdf` |
 | 6 | **Wed Nov 11** | Closing repeated games (tit-for-tat, folk theorem), bargaining, Bayesian games (slides) | §10.6 (209–212); Ch. 11 (220–237); §12.1–12.2 (241–257) | §2.1.D (68–70); §3.1 (144–152) | Slides `Aula/Lecture06.pdf` · real list `Listas/lista-reais-lecture-06.pdf` + solutions · 3 exercise prompts `NotebookLM/audio/lecture-06-exercises-part{1,2,3}.md` · short paper: groups and questions |
 | 7 | Tue Nov 17 | Bayesian games, adverse selection, PBE and signaling (slides) | Ch. 12 (241–269); Ch. 15 (303–317); Ch. 16 (318–338) | Ch. 4 (§4.1–4.2, 175–210) | Slides `Aula/Lecture07.pdf` · real list `Listas/lista-reais-lecture-07.pdf` + solutions · 3 exercise prompts `NotebookLM/audio/lecture-07-exercises-part{1,2,3}.md` · short paper: topic due in class · homework: auction case (Blackboard) |
-| 8 | Tue Nov 24 | Auctions (per the Lecture 7 wrap-up; no slides yet) | Ch. 13 (270–287) | §3.2.B–C (155–163) | `Listas/pratica-lecture-07.md` auction items 5–8, 16–17, 23–24 · short paper: 3 papers from the literature and the idea of the model |
-| 9 | Tue Dec 1 | Mechanism design (half class) and short-paper presentations | Ch. 14 (288–302) | — | — |
-| 10 | Tue Dec 8 | Final exam (55%) | — | — | — |
+| 8 | Tue Nov 24 | Adverse selection, PBE and signaling (again) and auctions (slides) | Ch. 12.3, 15, 16 (recap); Ch. 13 (270–287) | §3.2.B–C (155–163); §4.2 | Slides `Aula/Lecture08.pdf` · real list `Listas/lista-reais-lecture-08.pdf` + solutions · audio `lecture-08-audio-part{1,2}` (from the slides) · auction case `Cases/leilao/` (HBS Auction Vignettes + official answers) · short paper: 3 papers and the idea of the model |
+| 9 | Tue Dec 1 | Mechanism design and screening (slides), short-paper presentations | Ch. 14 (288–302) | — | Slides `Aula/Lecture09.pdf` · practice list `Listas/pratica-lecture-09.md` + solutions · real list `Listas/lista-reais-lecture-09.pdf` + solutions · audio `lecture-09-audio-part{1,2}` · group presentation `Artigos/trabalho/` |
+| 10 | Tue Dec 8 | Final exam (55%), Lectures 1–9 | — | — | Exam-review audio `NotebookLM/audio/exam-review-part{1,2}.md` · real lists 1–9 |
 
 **Real schedule vs. the estimate (2026-11-06).** The slides run about half a lecture behind the
 estimated plan: Lecture 3 finished mixed strategies before dynamic games, Lecture 4 taught
@@ -54,18 +54,20 @@ design (Tadelis Ch. 14) is now in scope for Lecture 9. The kit files for Lecture
 the slides (`pratica-lecture-0{6,7,8}.md`, `Notas/L06`–`L08`, quizzes, `lecture-0{6,7,8}-audio-*`)
 follow the estimate; the real-exercise lists and exercise prompts for Lectures 6–7 follow the slides.
 
+**Real schedule, Lectures 8–9 (2026-12-02, from the slides).** Lecture 8 (`Aula/Lecture08.pdf`, 56 frames + appendix) repeated Lecture 7's adverse selection, PBE and Spence signaling with the same numbers, then taught auctions. Lecture 9 (`Aula/Lecture09.pdf`, 37 frames) taught mechanism design from Tadelis Ch. 14 (setup, implementation, direct mechanisms, IC, revelation principle, IR) and monopolist screening, then hosted the presentations. The estimated notes units still apply: auctions are in `Notas/L07` §06–09, PBE and signaling in `Notas/L08`; there is no notes unit for mechanism design yet. Official case solutions from Blackboard are in `Cases/Aula0{1,2,4,5}_*_Solucao*.pdf`; they match ours (pharmacies (4,4); shirk 0.1, monitor 0.2; Brexit (−24.7, −14); tacit collusion $\delta^* = 9/17$).
+
 **Short-paper milestones** (Lecture 6 slides, frames 3 and 40; Lecture 7, frame 52): Lecture 6
 groups and questions; Lecture 7 each group hands in, in class, its members, a real organizational
 or business situation with a strategic interaction, a research question in one or two sentences
 and the course tools it expects to use; Lecture 8 three papers from the literature and the idea of
 the model; Lecture 9 presentations, 10 minutes per group plus Q&A.
 
-**Per-lecture kit** (every lecture N = 1–8): notes [[Notas/00-index|`Notas/LNN/`]] and their PDF
+**Per-lecture kit** (every lecture N = 1–8; Lecture 9 has a practice list, a real list and audio, but no notes unit or quizzes): notes [[Notas/00-index|`Notas/LNN/`]] and their PDF
 `Notas/LNN/LNN-notes.pdf` · narration `Leituras/lecture-NN-notes-narrated.txt` · NotebookLM audio
 `NotebookLM/audio/lecture-NN-audio-part{1,2}.md` ([[NotebookLM/README|README]]) · quizzes
 `Simulados/quiz-lectureNN-{1,2,3}-*.md` · practice list `Listas/pratica-lecture-NN.md` with worked solutions `Listas/pratica-lecture-NN-solutions.pdf` (re-aligned to the real lectures on 2026-11-12; book
-exercises verbatim) · for Lectures 1–7, a 10-exercise real list with detailed solutions,
-`Listas/lista-reais-lecture-0N.pdf` and `-solutions.pdf` · for Lectures 1–7, three NotebookLM
+exercises verbatim) · for Lectures 1–9, a 10-exercise real list with detailed solutions,
+`Listas/lista-reais-lecture-0N.pdf` and `-solutions.pdf` · for Lectures 1–9, three NotebookLM
 prompts that talk through that list's problems, solutions and traps,
 `NotebookLM/audio/lecture-0N-exercises-part{1,2,3}.md`. Topic view: [[Map/topics-index|topics-index]]; exercise lookup:
 [[Map/exercises-index|exercises-index]]. The kit files follow the estimated units (audio prompts
@@ -152,22 +154,30 @@ were written before any slides; Lecture 3's slides arrived 2026-11-03 and Lectur
 - **Applications:** M&R adverse selection (p. 149), signaling and screening (p. 154) · Cabral §7.4 (p. 174) · [[rules/07_selecao_adversa|Topic 7]]
 - **Notes:** [[Notas/L07/L07-00-map|L07 unit]] (Bayesian games, lemons) and [[Notas/L08/L08-00-map|L08 unit]] (PBE, signaling, intuitive criterion); estimated units, not reconciled with the slides.
 
-### Lecture 8 — Auctions (Tue Nov 24)
+### Lecture 8 — Adverse selection, signaling and auctions (Tue Nov 24)
 #lecture/8
-- **Content (from the Lecture 7 wrap-up; no slides yet):** auctions. Prepare the auction case (Blackboard). Short paper: present three papers from the literature and the idea of the model.
+- **Content (slides `Aula/Lecture08.pdf`, 56 frames + appendix):** Lecture 7 repeated with the same numbers: lemons (good 8/10, lemon 2/4, value 7 < 8, only lemons at $p^* \in [2,4]$; general model in the appendix), remedies (warranties, inspection, reputation); the entry game with types C/W, BNE $(OO,F)$ and $(EO,A)$, beliefs, Requirements 1–4, PBE; Spence: separating iff $c_H \le w \le c_L$, reverse profile fails, pooling on E iff $\Pr(H\mid NE) \le w/\pi \le \Pr(H)$ and $c_L \le w$, pooling on NE and off-path beliefs, Akerlof vs. Spence. **Auctions (frames 33–53):** four formats; private vs. common values; IPV as a Bayesian game; in-class bidding exercise; second-price: bidding $\theta_i$ weakly dominant (region argument), efficiency, English and eBay proxy; first-price: shading, BNE $b^* = \theta/2$ (two bidders, U[0,1]) by the first-order condition, $(n-1)\theta/n$ with $n$ bidders; revenue equivalence (four conditions; expected revenue 1/3 in both formats); when it fails (risk aversion, collusion, reserve price, common values); oil field $v \in \{10,20,30\}$, $E[v\mid L]=15$, $E[v\mid H]=25$, naive bidding loses 1.25: the winner's curse; auctions in organizations (procurement, M&A).
+- **Short paper (frame 55):** each group shows its topic, three papers and the idea of its model, ungraded.
+- **Case (homework):** Subramanian, *Auction Vignettes* (HBS 9-902-070) with the official *Answers & Discussion* (9-902-167), `Cases/leilao/`; audio prompt `NotebookLM/audio/case-lecture-08-auction-vignettes-audio.md`.
 - **Before class:** Tadelis Ch. 13 (pp. 270–287) · Gibbons §3.2.B (p. 155), §3.2.C double auction (p. 158)
-- **After class:** `Listas/pratica-lecture-07.md` auction items (Tadelis 13.1–13.3, 13.5, 13.9, 13.10; Muñoz-Garcia Ch. 8 Ex. 1, 4) with solutions `Listas/pratica-lecture-07-solutions.pdf` · Muñoz-Garcia Ch. 8 (pp. 349–373)
+- **After class:** **real list** `Listas/lista-reais-lecture-08.pdf` (10 auction items) with solutions `Listas/lista-reais-lecture-08-solutions.pdf` · exercise prompts `NotebookLM/audio/lecture-08-exercises-part{1,2,3}.md` · `Listas/pratica-lecture-07.md` auction items with solutions `Listas/pratica-lecture-07-solutions.pdf` · quizzes `Simulados/quiz-lecture07-3-auctions-*`, `quiz-topic-T17-auctions-hard-*` · Muñoz-Garcia Ch. 8 (pp. 349–373) · for the PBE/signaling half: Lecture 7's real list and prompts
+- **Audio:** `NotebookLM/audio/lecture-08-audio-part{1,2}.md` (rewritten from the slides on 2026-12-02)
 - **Applications:** Cabral §6.4 auctions and negotiations (p. 140)
-- **Notes:** [[Notas/L07/L07-00-map|L07 unit]] auction sections (estimated)
+- **Notes:** [[Notas/L07/L07-00-map|L07 unit]] §06–09 (auctions) and [[Notas/L08/L08-00-map|L08 unit]] (PBE, signaling); estimated units
 
 ## Paper and exam
 
-### Lecture 9 — Mechanism design (half class) and short-paper presentations (Tue Dec 1)
-- **Mechanism design** (half the class): Tadelis Ch. 14 (pp. 288–302). In scope since the Lecture 6 slides scheduled it.
-- **Presentations:** 10 minutes per group plus Q&A. Group paper: motivation, literature review, research question and a small game-theoretic model of a real organizational or business situation (35%: content 15%, presentation and Q&A 15%, written comments on another group's paper 5%).
+### Lecture 9 — Mechanism design and screening; short-paper presentations (Tue Dec 1)
+#lecture/9
+- **Content (slides `Aula/Lecture09.pdf`, 37 frames; reference Tadelis Ch. 14):** from playing games to designing them; setup: players, public alternatives $X$, types and the state of the world with a common prior, quasilinear payoffs $u_i(x,\theta_i)+m_i$, no outside funds ($\sum m_i \le 0$), choice rule $f(\theta) = (x(\theta), m(\theta))$; mechanism $\Gamma = \langle A_1,\dots,A_n, g\rangle$ as a Bayesian game; implementation in BNE; direct revelation mechanisms; truthful implementation and IC; the revelation principle (the "computer program" intuition); IR. **Screening:** monopolist with cost $c(q)$ and buyer $\theta q - p$, $\theta \in \{\theta_L,\theta_H\}$; complete information ($\theta = c'(q)$, two-part tariff; $c = q^2/2$, $\theta_L=1$, $\theta_H=2$ gives (1,1) and (2,4), not IC); private information: IR$_L$, IR$_H$, IC$_L$, IC$_H$; monotonicity $q_H \ge q_L$; IR$_H$ redundant, IR$_L$ and IC$_H$ bind; $p_L = \theta_L q_L$, $p_H = \theta_H q_H - (\theta_H-\theta_L) q_L$; FOCs $\theta_H = c'(q_H)$, $\theta_L - \tfrac{\alpha_H}{\alpha_L}(\theta_H-\theta_L) = c'(q_L)$; no distortion at the top, downward distortion and information rent $(\theta_H-\theta_L) q_L$; screening vs. signaling.
+- **Presentations (frame 37):** 10 minutes per group plus questions; each group comments on another. Our group's deck and scripts: `Artigos/trabalho/Apresentacao_10min_Dois_Delatores_1592.pptx`, `Leituras/apresentacao-dois-delatores-*-narrated.txt`.
+- **Reading:** Tadelis Ch. 14 (pp. 288–302) · MWG §14.C (hidden information, monopolistic screening), §23.B–23.D (formal mechanism design) · Cabral §6.3 (non-linear pricing, versioning; pp. 136–139). Tadelis §14.5 has a single exercise (14.1), so the real list draws on Cabral, MWG and Muñoz-Garcia; book errors found (Cabral 6.15(d), Muñoz-Garcia 9.8's printed answer) are in `.agent/notes/errata-game-theory-books.md`
+- **Practice:** `Listas/pratica-lecture-09.md` with solutions `Listas/pratica-lecture-09-solutions.pdf` · **real list** `Listas/lista-reais-lecture-09.pdf` with solutions `Listas/lista-reais-lecture-09-solutions.pdf` · exercise prompts `NotebookLM/audio/lecture-09-exercises-part{1,2,3}.md`
+- **Audio:** `NotebookLM/audio/lecture-09-audio-part{1,2}.md`
+- **Notes:** no notes unit yet (`/notes` can build `Notas/L09` from the slides)
 
 ### Lecture 10 — Final exam (Tue Dec 8)
-- Individual, 55%. Covers Lectures 1–9. **Real book exercises, Lectures 1–7 (current, 2026-11-20):** 70 exercises, 10 per lecture, each block ordered easy → graduate-level (difficulty 1–5) and following the real schedule: combined `Listas/lista-reais-lectures-01-07.pdf` with detailed solutions `Listas/lista-reais-lectures-01-07-solutions.pdf`; per lecture `Listas/lista-reais-lecture-0N.pdf` and `Listas/lista-reais-lecture-0N-solutions.pdf` (order: `Listas/lista-reais-lectures-01-05/order.md`). Lectures 1–5 alone: `Listas/lista-reais-lectures-01-05.pdf`. Earlier version (old plan's blocks), Lectures 1–4: `Listas/lista-reais-lectures-01-04.pdf`, solutions `Listas/lista-reais-lectures-01-04-solutions.pdf`, book pages `Listas/study-pack-roteiro-lectures-01-04.pdf` (roadmap `Listas/roteiro-lectures-01-04.md`). Exam-style practice: `Listas/lista-lecture-01.tex`.
+- Individual, 55%. Covers Lectures 1–9. **Real book exercises, Lectures 1–9 (2026-12-02):** 90 exercises in `Listas/lista-reais-lectures-01-09.pdf` with solutions `Listas/lista-reais-lectures-01-09-solutions.pdf`; review audio `NotebookLM/audio/exam-review-part{1,2}.md`. **Lectures 1–7 (2026-11-20):** 70 exercises, 10 per lecture, each block ordered easy → graduate-level (difficulty 1–5) and following the real schedule: combined `Listas/lista-reais-lectures-01-07.pdf` with detailed solutions `Listas/lista-reais-lectures-01-07-solutions.pdf`; per lecture `Listas/lista-reais-lecture-0N.pdf` and `Listas/lista-reais-lecture-0N-solutions.pdf` (order: `Listas/lista-reais-lectures-01-05/order.md`). Lectures 1–5 alone: `Listas/lista-reais-lectures-01-05.pdf`. Earlier version (old plan's blocks), Lectures 1–4: `Listas/lista-reais-lectures-01-04.pdf`, solutions `Listas/lista-reais-lectures-01-04-solutions.pdf`, book pages `Listas/study-pack-roteiro-lectures-01-04.pdf` (roadmap `Listas/roteiro-lectures-01-04.md`). Exam-style practice: `Listas/lista-lecture-01.tex`.
 
 ---
 

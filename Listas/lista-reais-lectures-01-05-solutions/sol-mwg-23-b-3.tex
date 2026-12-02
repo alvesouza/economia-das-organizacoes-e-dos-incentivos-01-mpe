@@ -1,0 +1,55 @@
+% Solution: Mas-Colell, Whinston & Green (1995) Exercise 23.B.3. Input by \solitem. Check: check_I_L09.py.
+\begin{exsol}{MWG Exercise 23.B.3}{918}{Foundations}{2}
+\asked Prove that bidding one's value, $b_i(\theta_i) = \theta_i$, is weakly dominant for every bidder in the
+second-price sealed-bid auction (Example~23.B.6).
+
+\method Weak dominance (Lecture~1): a strategy is weakly dominant if it does at least as well as any other
+strategy against \emph{every} profile of the others' bids, and strictly better against some. Fix the others'
+bids and compare payoffs case by case. Tadelis \S14.3 (pp.~295--299, Example~14.3) shows that this auction
+is the pivotal (VCG) mechanism; slide~15 uses it as the example of a mechanism.
+
+\solution Fix bidder~$i$ with value $\theta_i \in [0,1]$ and any bids of the others; let
+$\bar b = \max_{j \ne i} b_j$. If $i$ wins he pays $\bar b$ and gets $\theta_i - \bar b$; if he loses he
+gets $0$. Ties go to the lowest-numbered bidder (footnote~10), so whether $i$ wins with $b_i = \bar b$
+depends on his index; this only affects cases where his payoff is $\theta_i - \bar b$ at $b_i = \bar b$.
+
+\textbf{Case 1: $\theta_i > \bar b$.} Bidding $\theta_i$ wins and gives $\theta_i - \bar b > 0$. Any bid
+$b_i > \bar b$ gives the same (the price does not depend on $b_i$); a bid $b_i < \bar b$ loses and gives
+$0$; a bid $b_i = \bar b$ gives $\theta_i - \bar b$ or $0$. No bid does better than $\theta_i$.
+
+\textbf{Case 2: $\theta_i < \bar b$.} Bidding $\theta_i$ loses: payoff $0$. Any $b_i < \bar b$ also loses;
+any $b_i > \bar b$ wins and pays $\bar b$, giving $\theta_i - \bar b < 0$; $b_i = \bar b$ gives $0$ or
+$\theta_i - \bar b < 0$. No bid does better than $0$.
+
+\textbf{Case 3: $\theta_i = \bar b$.} Every bid gives $0$ (winning pays exactly $\theta_i$).
+
+Hence $b_i = \theta_i$ is never worse than any other bid. It is strictly better against some profiles: a bid
+$b_i < \theta_i$ loses strictly when $b_i < \bar b < \theta_i$ (truth earns $\theta_i - \bar b > 0$), and a
+bid $b_i > \theta_i$ loses strictly when $\theta_i < \bar b < b_i$ (it earns $\theta_i - \bar b < 0$). So
+truthful bidding is weakly dominant, and with $I = 2$ the auction implements the social choice function
+listed in Example~23.B.6 in dominant strategies.
+
+\interp The bid only decides \emph{whether} $i$ wins, never \emph{what} he pays: the price is set by the
+others. Bidding one's value wins exactly when winning is profitable. In mechanism-design terms, $i$ pays the
+externality he imposes on the others (the surplus the second-highest bidder would have had), which is the
+VCG/pivotal transfer; this aligns his incentive with efficiency. Contrast the first-price auction, where the
+bid also sets the price and bidders shade (Example~23.B.5).
+
+\verify \texttt{check\_I\_L09.py} takes three bidders, values and bids on a grid of step $\frac1{20}$, every
+position of the deviating bidder (so every tie case under the lowest-index rule), and checks that bidding
+the value is never worse than any grid bid. The MWG solutions manual has an entry (it follows the argument at the end of Example~23.B.4; its scanned text is too garbled to compare line by line).
+
+\mistakes
+\begin{itemize}
+  \item Proving only that truth is a best reply to truthful rivals: that is a Bayesian Nash equilibrium,
+  weaker than dominance.
+  \item Forgetting the strictness part of weak dominance (some profile where truth does strictly better).
+  \item Thinking overbidding is harmless because ``you pay the second price'': it makes you win in exactly
+  the cases where winning loses money.
+\end{itemize}
+
+\answer{For any rival bids with highest $\bar b$: if $\theta_i > \bar b$, bidding $\theta_i$ wins and earns
+$\theta_i - \bar b$, the most any bid can earn; if $\theta_i < \bar b$, it loses and earns $0$, while any
+winning bid earns $\theta_i - \bar b < 0$. Under- and overbidding are strictly worse for some rival bids.
+So $b_i(\theta_i) = \theta_i$ is weakly dominant.}
+\end{exsol}
