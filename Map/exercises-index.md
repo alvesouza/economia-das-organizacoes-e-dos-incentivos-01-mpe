@@ -31,6 +31,8 @@ items (exercise ID, combined and per-lecture number, difficulty 1–5, and for i
 whose statement it prints) are in `Listas/lista-reais-lectures-01-05/order.md` (blocks 8–9: `order-08.md`, `order-09.md`), and every one of the 90 has a detailed
 solution in `Listas/lista-reais-lectures-01-09-solutions.pdf` (per lecture: `lista-reais-lecture-0N-solutions.pdf`).
 
+**Exam review (2026-12-04):** `Listas/lista-exam-review.pdf` takes 30 of those 90 items (difficulty 3–5: combined items 6–8, 16–18, 25, 27, 30, 34, 37, 38, 45, 46, 48, 49, 56–58, 60, 64, 67, 68, 70, 77, 78, 80, 85, 87, 88), statements unchanged, each headed by the list and item it comes from; solutions in the same order `Listas/lista-exam-review-solutions.pdf`; TTS `Leituras/exam-review-30-narrated.txt`. Selection: `Listas/make_exam_review.py`.
+
 ## Game-theory books (Tadelis, Gibbons, Muñoz-Garcia & Toro-Gonzalez, MWG Ch. 7–9, 12–13)
 
 Rows parsed from the tier tables and "Optional extras" paragraphs of

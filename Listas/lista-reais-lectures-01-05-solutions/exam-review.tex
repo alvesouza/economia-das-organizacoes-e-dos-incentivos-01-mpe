@@ -1,0 +1,86 @@
+% Detailed solutions to the 30 items of Listas/lista-exam-review.tex (exam review, Lectures 1-9),
+% in that list's order. Reuses sol-<slug>.tex unchanged; only the item heading is renewed so it
+% shows the exam-review number and the list each item comes from. Selection: make_exam_review.py.
+% Compile here: pdflatex exam-review.tex (twice), copy the PDF to ../lista-exam-review-solutions.pdf.
+% Check: pdffonts exam-review.pdf (all Type 1, uni = yes).
+\documentclass[11pt,a4paper]{article}
+\newcommand{\soltema}{Exam review, Lectures 1--9: detailed solutions}
+\input{sol-preamble}
+\input{sol-items}
+
+% \examitem{<lecture>}{<item in the lecture list>}{<combined n>}{<slug>}: one exam-review item.
+\newcounter{ExamNo}
+\newcommand{\ExamLec}{0}
+\newcommand{\ExamK}{0}
+\newcommand{\examitem}[4]{\stepcounter{ExamNo}\renewcommand{\ExamLec}{#1}\renewcommand{\ExamK}{#2}%
+  \solitem{#3}{#4}}
+\renewenvironment{exsol}[4]{%
+  \ifafterlecture\global\afterlecturefalse\else\clearpage\fi\phantomsection
+  \addcontentsline{toc}{section}{Exercise \theExamNo: #1 (p.~#2)}%
+  \section*{\large Exercise \theExamNo: #1\hfill{\normalsize\mdseries #3 $\cdot$ difficulty #4/5}}%
+  {\raggedright\textbf{Originally from:} \texttt{lista-reais-lecture-0\ExamLec.pdf}, Exercise~\ExamK{}
+  (item~\CombNo{} of \texttt{lista-reais-lectures-01-09.pdf}). \textbf{Source:} #1, page~#2. The
+  statement is reproduced verbatim in \texttt{lista-exam-review.pdf}, Exercise~\theExamNo; it is not
+  repeated here.\par}}{\par}
+
+\title{\textbf{Exam Review, Lectures 1--9: Detailed Solutions}\\[4pt]
+  \large Economics of Organizations and Incentives (MPE Insper)}
+\author{Solutions to the 30 exercises of \texttt{Listas/lista-exam-review.pdf}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent{\sloppy These are the detailed solutions of the 30 exam-level and hard exercises of
+\texttt{lista-exam-review.pdf}, in its order. Each one is the solution already written for the
+real-exercise list the item comes from (named under each heading), unchanged. Every solution has
+six parts: (a) what is asked; (b) the method, with book section, page and lecture slide; (c) the
+solution, every step shown; (d) the economic interpretation; (e) the verification, by the Python
+check scripts in this folder (\texttt{check\_*.py}) and against any printed answer; (f) common
+mistakes. Notation follows the slides; in bimatrices player~1 picks rows, the first payoff is
+player~1's, and \underline{underlined} payoffs are best replies.\par}
+
+\tableofcontents
+
+\sollecture{\lectureititle}
+\examitem{1}{6}{6}{tadelis-4-7}
+\examitem{1}{7}{7}{tadelis-4-3}
+\examitem{1}{8}{8}{tadelis-4-6}
+\sollecture{\lectureiititle}
+\examitem{2}{6}{16}{gibbons-1-6}
+\examitem{2}{7}{17}{gibbons-1-7}
+\examitem{2}{8}{18}{tadelis-6-8}
+\sollecture{\lectureiiititle}
+\examitem{3}{5}{25}{tadelis-8-10}
+\examitem{3}{7}{27}{tadelis-7-9}
+\examitem{3}{10}{30}{gibbons-2-1}
+\sollecture{\lectureivtitle}
+\examitem{4}{4}{34}{tadelis-8-6}
+\examitem{4}{7}{37}{tadelis-8-4}
+\examitem{4}{8}{38}{tadelis-8-13}
+\sollecture{\lecturevtitle}
+\examitem{5}{5}{45}{tadelis-10-3}
+\examitem{5}{6}{46}{tadelis-9-1}
+\examitem{5}{8}{48}{tadelis-11-5}
+\examitem{5}{9}{49}{tadelis-10-7}
+\sollecture{\lecturevititle}
+\examitem{6}{6}{56}{tadelis-11-2}
+\examitem{6}{7}{57}{tadelis-12-3}
+\examitem{6}{8}{58}{tadelis-12-2}
+\examitem{6}{10}{60}{tadelis-11-7}
+\sollecture{\lectureviititle}
+\examitem{7}{4}{64}{tadelis-12-5}
+\examitem{7}{7}{67}{tadelis-15-5}
+\examitem{7}{8}{68}{tadelis-16-4}
+\examitem{7}{10}{70}{tadelis-16-8}
+\sollecture{\lectureviiititle}
+\examitem{8}{7}{77}{tadelis-13-3}
+\examitem{8}{8}{78}{tadelis-13-8}
+\examitem{8}{10}{80}{tadelis-13-10}
+\sollecture{\lectureixtitle}
+\examitem{9}{5}{85}{cabral-6-14}
+\examitem{9}{7}{87}{munoz-garcia-9-8}
+\examitem{9}{8}{88}{cabral-6-15}
+
+\end{document}
