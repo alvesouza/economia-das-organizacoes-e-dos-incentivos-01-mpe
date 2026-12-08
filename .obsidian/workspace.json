@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Listas/prep-mini-case-lecture-01.md",
+                "file": "Listas/theory/concepts/C24-signaling.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "prep-mini-case-lecture-01"
+              "title": "C24-signaling"
             }
           }
         ]
@@ -190,20 +190,22 @@
   },
   "active": "777f95f269dea259",
   "lastOpenFiles": [
+    "Notas/guides/equilibrium-types-pareto.pdf",
+    "Notas/guides/equilibrium-types-pareto.tex.tmp.6828.cd83d06a2ff1",
+    "Notas/guides/equilibrium-types-pareto.toc",
+    "Notas/guides/equilibrium-types-pareto.out",
+    "Notas/guides/equilibrium-types-pareto.aux",
+    "Notas/guides/equilibrium-types-pareto.log",
+    "Notas/guides/equilibrium-types-pareto.tex",
+    "Notas/guides/equilibrium-types-pareto.tex.tmp.6828.7706f9bc122a",
+    "Notas/guides",
+    "Listas/prep-mini-case-lecture-01.md",
     "Listas/theory/maps/lista-exam-review.md",
     "Listas/theory/maps/lista-reais-lectures-01-04.md",
     "Listas/theory/maps/lista-reais-lectures-01-09.md",
     "Listas/theory/concepts/C01-normal-form-games.md.tmp.14828.2145be0455a6",
     "Listas/theory/concepts/C01-normal-form-games.md.tmp.14828.15e98dcce5fd",
-    "Listas/theory/concepts/C01-normal-form-games.md.tmp.14828.9d155f176830",
-    "Listas/theory/math/M10-counting-and-proofs.md.tmp.14828.cf9cc50682dd",
-    "Listas/theory/math/M10-counting-and-proofs.md.tmp.14828.188c6dc0dfa7",
     "Listas/theory/math/M10-counting-and-proofs.md",
-    "Listas/theory/math/M10-counting-and-proofs.md.tmp.14828.112cc01f46f4",
-    "Listas/theory/concepts/C17-infinitely-repeated.md.tmp.14828.e7b1da94fa5e",
-    "Listas/theory/concepts/C15-bargaining.md.tmp.14828.b766d225d282",
-    "Listas/theory/concepts/C28-monopoly-and-surplus.md.tmp.14828.555a41afc6ad",
-    "Listas/theory/concepts/C28-monopoly-and-surplus.md.tmp.14828.13a39b8d768a",
     "Listas/theory/concepts/C28-monopoly-and-surplus.md",
     "Listas/theory/concepts/C06-continuous-games.md",
     "Listas/theory/math/M09-multivariable-optimization.md",
@@ -224,8 +226,6 @@
     "Listas/theory/concepts/C15-bargaining.md",
     "Listas/theory/math/M07-continuous-distributions.md",
     "Listas/theory/concepts/C03-iesds.md",
-    "Listas/theory/concepts/C19-relational-contracts.md",
-    "Listas/theory/concepts/C08-bertrand.md",
     "Listas/figures/munoz-garcia-1-2.png",
     "Listas/figures/cabral-7.14.png"
   ]

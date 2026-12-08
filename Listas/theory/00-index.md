@@ -283,6 +283,7 @@ and the build script fails on a link to a heading that does not exist. Every not
 
 #### concepts/C24-signaling | Signaling games
 - Senders receivers and messages
+- Matrix form of a signaling game
 - Separating equilibria
 - Pooling equilibria
 - Semi-separating equilibria

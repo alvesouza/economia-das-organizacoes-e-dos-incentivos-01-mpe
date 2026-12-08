@@ -152,6 +152,153 @@ $\mu=\tfrac12$). Cutoff $\bar\mu=\tfrac12$.
 - Mixing up signaling with screening, where the **uninformed** side moves first
   ([[Listas/theory/concepts/C25-screening#Screening versus signaling|C25 · screening versus signaling]]).
 
+## Matrix form of a signaling game
+
+### Statement
+
+A question that says "write the game in matrix form" or "find all pure BNE from the matrix" asks for the
+**Bayesian normal form** of the signaling game: an ordinary matrix whose rows and columns are whole
+plans.
+
+- **Rows: the sender's plans.** One message **per type**, written in a fixed type order: with types
+  $(t_1,t_2)$ the label $m_1m_2$ means "$t_1$ sends $m_1$, $t_2$ sends $m_2$". The number of rows is the
+  product of the types' message counts ($|M|^{|T|}$ when every type has the same options).
+- **Columns: the receiver's plans.** One action **per message she can observe** (one per information
+  set), in a fixed message order: with messages $(m,m')$ the label $a\,a'$ means "$a$ after $m$, $a'$ after
+  $m'$". A message that ends the game (an exit) gives her no move and no letter. The number of
+  columns is $|A|^{\#\text{information sets}}$.
+- **Cells: ex ante expected payoffs.** For a row $m(\cdot)$ and a column $a(\cdot)$,
+  $$\bar U_j\big(m(\cdot),a(\cdot)\big)=\sum_{t}p(t)\,U_j\big(t,\ m(t),\ a(m(t))\big),\qquad j\in\{S,R\}.$$
+- **Reading the matrix.** Underline the sender's best payoff in each column and the receiver's best
+  payoff in each row; cells with both underlined are the pure BNE (equivalence of BNE and Nash
+  equilibrium of the Bayesian normal form,
+  [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|C20 · Bayesian Nash equilibrium]]).
+  Every PBE is among them; which ones are PBE is decided afterwards, with beliefs.
+
+### Intuition
+
+Each player moves **once**. The two letters are not two moves: they are a complete contingent plan
+([[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|C11 · contingent plans]]),
+one entry for each situation the player might be in when she moves. What counts as a "situation"
+depends on what the player knows:
+
+- the **sender** knows her type, so her situations are her types: "if I am $t_1$ I send this, if I am
+  $t_2$ I send that". She must plan for the type she is not, because the receiver's forecast of her
+  behaviour depends on what every type would do;
+- the **receiver** sees the message but not the type, so her situations are the messages (her
+  information sets): "if I see $m$ I do this, if I see $m'$ I do that". She cannot have a reply per
+  type: both types' nodes after $m$ are in the same information set.
+
+A cell then tells one story per type: that type sends the message its letter says, the receiver
+answers with the letter for **that** message, and the outcome is weighted by the type's prior.
+
+### Derivation
+
+The guide, step by step.
+
+1. **List the primitives.** Types with their prior; each type's available messages; the receiver's
+   actions; who observes what. Draw the tree if it helps: Nature, the sender's move, the receiver's
+   information sets (one per observable message).
+2. **Fix the label conventions and write them down.** Rows: (message of $t_1$, message of $t_2$).
+   Columns: (action after $m$, action after $m'$). Every later step reads letters by position, so a
+   convention stated once prevents most errors.
+3. **Enumerate the rows.** Every combination of one message per type; count them by the multiplication
+   principle ([[Listas/theory/math/M10-counting-and-proofs#Counting with the multiplication principle|M10]]).
+   If one type has an extra option, the count is the product of the separate counts.
+4. **Enumerate the columns.** Every combination of one action per information set of the receiver.
+   Messages that end the game do not create an information set.
+5. **Build the terminal-payoff table.** One line per (type, message, action): the pair
+   $(U_S,U_R)$ at that terminal node. All cells are assembled from this table.
+6. **Fill one cell.** For the row $m(\cdot)$ and column $a(\cdot)$, for each type $t$:
+   (i) read $t$'s message $m(t)$ from the row; (ii) read the receiver's reply **to that message** from
+   the column, $a(m(t))$; (iii) look up $(U_S,U_R)$ for $(t,m(t),a(m(t)))$; (iv) multiply by $p(t)$.
+   Add over types, separately for each player
+   ([[Listas/theory/math/M06-probability#Expected value and linearity|M06 · expected value]]).
+7. **Fill the rest, with two shortcuts.** (a) Each type's contribution depends only on its own letter
+   and on the column letter for that message, so compute each $p(t)\,U(t,m,a)$ once and reuse it.
+   (b) If no type sends some message under a row, the column's letter for that message is never read:
+   in that row, columns that differ only in that letter have **identical** cells.
+8. **Underline best replies.** Sender: in each column, the highest first payoff. Receiver: in each row,
+   the highest second payoff. Ties: underline all.
+9. **Read off the pure BNE**: cells with both payoffs underlined. Write each as (row, column), the full
+   plans, never only the outcome.
+10. **Then test for PBE outside the matrix.** Shortcut 7(b) is the warning: the matrix cannot tell
+    whether a reply to an unused message is a best reply to some belief. For each BNE, check the
+    receiver's reply at every information set against beliefs (Bayes' rule on used messages, any
+    supporting belief on unused ones), with the recipe of the previous section.
+
+### Generic illustration
+
+**The warranty game, case I** ($\rho=0.4$, $k_G=1$, $k_B=4$). To avoid a clash with the message $N$,
+write the buyer's actions as $Y$ (buy) and $O$ (not buy).
+
+**Step 2, conventions.** Rows: (message of $G$, message of $B$): $WW$, $WN$, $NW$, $NN$. Columns: (reply
+after $W$, reply after $N$): $YY$, $YO$, $OY$, $OO$. Four rows ($2^2$), four columns ($2^2$).
+
+**Step 5, terminal payoffs** (seller, buyer):
+
+| Type | $W$, $Y$ | $W$, $O$ | $N$, $Y$ | $N$, $O$ |
+|---|---|---|---|---|
+| $G$ (0.4) | $(2,\ 1)$ | $(-1,\ 0)$ | $(3,\ 1)$ | $(0,\ 0)$ |
+| $B$ (0.6) | $(-1,\ -1)$ | $(-4,\ 0)$ | $(3,\ -1)$ | $(0,\ 0)$ |
+
+**Step 6, two cells in full.**
+
+- $(WN,\ YO)$. $G$ sends $W$; the reply to $W$ is the first letter, $Y$: $(2,1)$. $B$ sends $N$; the
+  reply to $N$ is the second letter, $O$: $(0,0)$. Seller $0.4(2)+0.6(0)=0.8$; buyer
+  $0.4(1)+0.6(0)=0.4$. Cell $(0.8,\ 0.4)$.
+- $(WW,\ YY)$. Both types send $W$, both are answered $Y$: $G$ gives $(2,1)$, $B$ gives $(-1,-1)$.
+  Seller $0.4(2)+0.6(-1)=0.2$; buyer $0.4(1)+0.6(-1)=-0.2$. Cell $(0.2,\ -0.2)$.
+
+**Steps 7–8, the whole matrix**, best replies underlined:
+
+| | $YY$ | $YO$ | $OY$ | $OO$ |
+|---|---|---|---|---|
+| $WW$ | $0.2,\ -0.2$ | $0.2,\ -0.2$ | $-2.8,\ \underline{0}$ | $-2.8,\ \underline{0}$ |
+| $WN$ | $2.6,\ -0.2$ | $\underline{0.8},\ \underline{0.4}$ | $1.4,\ -0.6$ | $-0.4,\ 0$ |
+| $NW$ | $0.6,\ -0.2$ | $-0.6,\ -0.6$ | $-1.2,\ \underline{0.4}$ | $-2.4,\ 0$ |
+| $NN$ | $\underline{3},\ -0.2$ | $0,\ \underline{0}$ | $\underline{3},\ -0.2$ | $\underline{0},\ \underline{0}$ |
+
+Shortcut 7(b) is visible: in row $WW$ no one sends $N$, so $YY=YO$ and $OY=OO$; in row $NN$ no one sends
+$W$, so $YY=OY$ and $YO=OO$.
+
+**Step 9.** Pure BNE: $(WN,\ YO)$, separating, and $(NN,\ OO)$, pooling on no warranty.
+
+**Step 10, why the off-path letter still matters.** $(NN,\ YO)$ and $(NN,\ OO)$ have the same cell
+$(0,0)$, yet only the second is a BNE. Under $YO$ the buyer would buy after a warranty, so $G$ gains by
+switching to $W$ ($2>0$): in column $YO$ the row $WN$ (0.8) beats $NN$ (0). The reply to an unused
+message changes the sender's incentive to deviate even though it never shows in the equilibrium cell.
+Whether $O$ after $W$ is a best reply to some belief is the PBE question
+([[Listas/theory/concepts/C23-pbe#Off-path beliefs|C23 · off-path beliefs]]): here $O$ needs
+$\mu(W)\le\frac12$, which is allowed off the path.
+
+**A type with an extra option.** If $B$ could also leave the market ($X$, which ends the game), $B$ would
+have three messages and the rows would be $2\times3=6$ ($WW$, $WN$, $WX$, $NW$, $NN$, $NX$). The columns
+would not change: $X$ gives the buyer no move, so she still has one letter per information set ($W$,
+$N$). In a cell, the type that exits contributes its exit payoff whatever the column says.
+
+### Recognize it when
+
+- "Write the game in matrix (normal, strategic) form", "Bayesian normal form", "find all pure-strategy
+  BNE" for a game where an informed player moves first and an uninformed player answers.
+- Row labels are pairs or triples of messages ($SX$, $BB$, $EG$) and column labels pairs of replies
+  ($AF$, $FA$, $JN$).
+- The next part asks which of the BNE are PBE: the matrix comes first, beliefs second.
+
+### Common mistakes
+
+- Reading $AF$ as "first $A$, then $F$": it is "$A$ if I see the first message, $F$ if I see the
+  second". Each player moves once.
+- Giving the receiver one reply per **type**: she cannot see the type, only the message.
+- Using the wrong column letter: a type that sends the second message reads the **second** letter of
+  the column. Write the conventions down (Step 2) and read by position.
+- Creating a receiver letter for a message that ends the game, or forgetting a type's extra option
+  in the row count.
+- Weighting only the sender's payoffs by the prior: the receiver's cell entry is the same weighted
+  average over types.
+- Declaring a matrix BNE a PBE without checking the replies to unused messages against beliefs
+  (Step 10).
+
 ## Separating equilibria
 
 ### Statement
@@ -711,6 +858,11 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#4. Muñoz-Garcia Ch. 9 Ex. 1|4. Muñoz-Garcia Ch. 9 Ex. 1]] · [[Listas/theory/maps/pratica-lecture-08#5. Gibbons 4.3|5. Gibbons 4.3]] · [[Listas/theory/maps/pratica-lecture-08#6. Gibbons 4.4|6. Gibbons 4.4]] · [[Listas/theory/maps/pratica-lecture-08#7. Tadelis 16.5|7. Tadelis 16.5]] · [[Listas/theory/maps/pratica-lecture-08#15. Tadelis 16.6|15. Tadelis 16.6]]
 - **PS 4:** [[Listas/theory/maps/ps-4#Question 4|Question 4]]
+
+### Matrix form of a signaling game
+
+- **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#10. Tadelis 15.5|10. Tadelis 15.5]] · [[Listas/theory/maps/pratica-lecture-08#12. Tadelis 16.4|12. Tadelis 16.4]] · [[Listas/theory/maps/pratica-lecture-08#16. Tadelis 16.8|16. Tadelis 16.8]]
+- **PS 4:** [[Listas/theory/maps/ps-4#Question 3|Question 3]] · [[Listas/theory/maps/ps-4#Question 4|Question 4]]
 
 ### Separating equilibria
 

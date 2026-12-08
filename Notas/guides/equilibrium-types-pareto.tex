@@ -1,0 +1,485 @@
+%% Guide: the types of equilibrium in the course and Pareto efficiency.
+%% Sources: Notas/L0N/*-formulas.md (numbers asserted in each unit's Python note); Spence and matrix
+%% Pareto sets re-checked for this guide. Plan: .agent/plans/equilibrium-types-pareto-guide.md.
+%% Compile: pdflatex equilibrium-types-pareto.tex (twice); pdffonts ... (all Type 1, uni = yes).
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{hd}{RGB}{30,80,150}
+\definecolor{tr}{RGB}{170,40,40}
+\definecolor{pa}{RGB}{20,110,70}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Economics of Organizations and Incentives --- MPE Insper}
+\rhead{\footnotesize Types of equilibrium and Pareto efficiency}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{hd}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{hd}}{\thesubsection}{0.5em}{}
+
+\newtcolorbox{defbox}[1]{colback=hd!4,colframe=hd,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  title={\small\bfseries #1},fonttitle=\color{white},coltitle=white,breakable}
+\newtcolorbox{paretobox}{colback=pa!5,colframe=pa,boxrule=0.5pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+  title={\small\bfseries Pareto check},breakable}
+\newcommand{\trap}{\textcolor{tr}{\textbf{Trap.}}\ }
+\newcommand{\br}[1]{\underline{#1}}
+\newcommand{\E}{\mathbb{E}}
+%% \bimat{row1 label}{row2}{col1}{col2}{c11}{c12}{c21}{c22}: a 2x2 bimatrix, row player first.
+\newcommand{\bimat}[8]{\begin{tabular}{r|c|c|}
+  \multicolumn{1}{r}{} & \multicolumn{1}{c}{#3} & \multicolumn{1}{c}{#4}\\\cline{2-3}
+  #1 & #5 & #6\\\cline{2-3}
+  #2 & #7 & #8\\\cline{2-3}\end{tabular}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{hd} Types of equilibrium and Pareto efficiency}\\[4pt]
+{\large What each solution concept asks, when to use it, how to find it,\\ and whether its outcome is efficient}\\[4pt]
+{\small Lectures 1--9 \quad$\cdot$\quad Tadelis (2013); Gibbons (1992); Milgrom \& Roberts (1992); MWG (1995)}
+\end{center}
+
+\tableofcontents
+
+%% =====================================================================================
+\section{Two different questions}
+
+Every game in the course is analysed with two separate questions, and it pays to keep them apart.
+
+\begin{enumerate}
+\item \textbf{The positive question: what will the players do?} A \textbf{solution concept} is a rule
+that picks out the ``reasonable'' strategy profiles of a game. The profiles it picks are its
+\textbf{equilibria}. An equilibrium is always a \emph{profile of strategies}, one strategy per player,
+never a list of payoffs. Concepts are judged by three criteria: \emph{existence} (does every game have
+one?), \emph{uniqueness} (does it make a sharp prediction?) and \emph{invariance} (does the prediction
+survive small changes in the payoffs?).
+\item \textbf{The normative question: is the outcome good for the players?} \textbf{Pareto efficiency}
+compares outcomes by asking whether someone could be made better off without anyone being made worse
+off. It says nothing about what the players will do.
+\end{enumerate}
+
+The two questions have \textbf{no logical link}. An equilibrium can be Pareto efficient (Battle of the
+Sexes), Pareto dominated (prisoner's dilemma), or one of several equilibria ranked by Pareto (stag
+hunt). Much of the economics in the course --- cartels, the commons, unravelling, adverse selection,
+wasteful signals, screening distortions --- is about the \emph{gap} between the two answers, and about
+the institutions (repetition, contracts, commitment, mechanism design) that close it.
+
+%% =====================================================================================
+\section{Pareto efficiency}
+
+\begin{defbox}{Definitions}
+Let $s$ and $s'$ be two strategy profiles (or outcomes), with payoffs $u_i(s)$ for each player $i$.
+\begin{itemize}
+\item $s$ \textbf{Pareto dominates} $s'$ if $u_i(s)\ge u_i(s')$ for \emph{every} player $i$, with strict
+inequality for \emph{at least one} player.
+\item Moving from $s'$ to $s$ is then a \textbf{Pareto improvement}: nobody loses, somebody gains.
+\item $s$ is \textbf{Pareto optimal} (Pareto efficient) if no profile Pareto dominates it.
+\item The \textbf{Pareto set} (Pareto frontier) is the set of Pareto-optimal profiles.
+\end{itemize}
+\end{defbox}
+
+\textbf{How to find the Pareto set in a matrix.} Take each cell and look for another cell in which
+\emph{both} payoffs are at least as large and one is larger. If you find one, the cell is dominated;
+if no cell beats it in this way, it is Pareto optimal. Two cells where one player prefers the first and
+the other prefers the second are \emph{not comparable}: both can be Pareto optimal.
+
+\textbf{Five facts worth knowing.}
+\begin{enumerate}
+\item \textbf{Pareto is a partial order.} Many outcomes cannot be ranked. ``Not Pareto dominated'' does
+not mean ``best''; it means ``no unanimous improvement exists''.
+\item \textbf{Every finite game has at least one Pareto-optimal outcome} (the cell that maximizes the sum
+of payoffs, for instance), but Pareto optimality is not an equilibrium property.
+\item \textbf{Pareto is judged among the players of the game only.} In Cournot the Nash equilibrium is
+Pareto dominated \emph{for the firms} by the cartel (900 each vs 1012.5 each), but consumers are better
+off at the Nash equilibrium. Whether an outcome is ``efficient for society'' depends on who is counted.
+\item \textbf{Constant-sum games}: what one player gains the other loses, so \emph{every} outcome is
+Pareto optimal (campaigning, matching pennies, the split of a pie in bargaining without delay).
+\item \textbf{With transferable payoffs (quasilinear utility, money transfers)}, an allocation is Pareto
+optimal iff it maximizes the total surplus $\sum_iu_i$ (Tadelis Prop.\ 14.2). Then ``efficient'',
+``surplus-maximizing'' and ``Pareto optimal'' coincide: any allocation with less total surplus can be
+improved for everybody by redistributing the extra surplus.
+\end{enumerate}
+
+\textbf{Social dilemma.} A game in which individually rational behaviour (a dominant strategy, a Nash
+equilibrium) leads to a Pareto-dominated outcome. Slide Lesson~2: \emph{individually rational choices
+can lead to socially undesirable outcomes.}
+
+%% =====================================================================================
+\section{The map: which concept for which game}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}|X|X@{}}
+\toprule
+ & \textbf{Complete information} (payoffs common knowledge) & \textbf{Incomplete information} (private types)\\
+\midrule
+\textbf{Static} (simultaneous moves) & dominant-strategy equilibrium; IESDS; rationalizability; \textbf{Nash equilibrium} (pure, mixed) & \textbf{Bayesian Nash equilibrium} (auctions, Cournot with private costs, adverse selection)\\
+\midrule
+\textbf{Dynamic} (sequential moves) & backward induction; \textbf{subgame-perfect equilibrium} (also repeated games, bargaining) & \textbf{perfect Bayesian equilibrium}; sequential equilibrium; pooling / separating / semi-separating; intuitive criterion\\
+\midrule
+\textbf{Designer chooses the game} & \multicolumn{2}{l}{implementation in dominant strategies or in BNE; revelation principle; screening}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Each row-to-row step \emph{refines} the concept above it: it keeps only some of its equilibria by adding
+a requirement. Figure~\ref{fig:nest} shows the nesting.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=4pt,thick},
+  lab/.style={font=\footnotesize\bfseries,anchor=north west,inner sep=2pt,align=left}]
+% complete information
+\draw[box,hd!80] (0,0) rectangle (7.6,5.6); \node[lab] at (0.1,5.55) {All strategy profiles};
+\draw[box,hd!70] (0.25,0.2) rectangle (7.35,5.0); \node[lab] at (0.35,4.95) {Survive IESDS};
+\draw[box,hd!60] (0.5,0.4) rectangle (7.1,4.4); \node[lab] at (0.6,4.35) {Rationalizable};
+\draw[box,hd] (0.75,0.6) rectangle (6.85,3.8); \node[lab] at (0.85,3.75) {Nash equilibria};
+\draw[box,pa,fill=pa!8] (0.95,0.8) rectangle (3.8,3.1);
+  \node[lab,text=pa,text width=2.6cm,font=\scriptsize\bfseries] at (1.0,3.05) {Subgame-perfect equilibria\\[1pt]\mdseries(dynamic games)};
+\draw[box,tr,fill=tr!8] (4.0,0.8) rectangle (6.65,3.1);
+  \node[lab,text=tr,text width=2.45cm,font=\scriptsize\bfseries] at (4.05,3.05) {Strict dominant-strategy eq.\\[1pt]\mdseries(static games; unique if it exists)};
+% incomplete information
+\begin{scope}[xshift=8.3cm]
+\draw[box,hd!80] (0,0) rectangle (7.2,5.6); \node[lab] at (0.1,5.55) {All profiles (type-contingent)};
+\draw[box,hd] (0.25,0.2) rectangle (6.95,5.0); \node[lab] at (0.35,4.95) {Bayesian Nash equilibria};
+\draw[box,pa,fill=pa!8] (0.5,0.4) rectangle (6.7,4.4);
+  \node[lab,text=pa] at (0.6,4.35) {Perfect Bayesian equilibria\\[1pt]\mdseries(BNE + beliefs + sequential rationality)};
+\draw[box,hd!70,fill=white] (0.75,0.6) rectangle (3.6,3.1);
+  \node[lab,text width=2.6cm,font=\scriptsize\bfseries] at (0.8,3.05) {Sequential equilibria\\[1pt]\mdseries(consistent beliefs)};
+\draw[box,tr,fill=tr!8] (3.8,0.6) rectangle (6.45,3.1);
+  \node[lab,text=tr,text width=2.5cm,font=\scriptsize\bfseries] at (3.85,3.05) {Pass the intuitive criterion\\[1pt]\mdseries(signaling games)};
+\end{scope}
+\end{tikzpicture}
+\caption{Each concept keeps a subset of the profiles kept by the box around it; boxes side by side are
+different refinements, not nested in each other. Left: complete information (rationalizable = IESDS
+survivors with two players). Right: incomplete information, for a dynamic game. With no private
+information, PBE reduces to SPE.}
+\label{fig:nest}
+\end{figure}
+
+%% =====================================================================================
+\section{Static games of complete information}
+
+\subsection{Dominant-strategy equilibrium}
+\begin{defbox}{Definition}
+$s_i$ is \textbf{strictly dominant} if it gives $i$ a strictly higher payoff than any other strategy,
+\emph{whatever} the others do: $u_i(s_i,s_{-i})>u_i(s_i',s_{-i})$ for all $s_i'\ne s_i$ and all
+$s_{-i}$ (\textbf{weakly} dominant: $\ge$ always, $>$ against some $s_{-i}$). A
+\textbf{dominant-strategy equilibrium} (DSE) is a profile in which every player plays a dominant
+strategy.
+\end{defbox}
+\textbf{Requires:} only that each player is rational --- no beliefs about the others are needed.
+\textbf{Existence:} rare; most games have none. \textbf{Uniqueness:} a strict DSE is the unique DSE
+(Prop.\ 4.1). \textbf{How to find it:} for each player, compare each strategy with every other column by
+column. \textbf{Examples:} prisoner's dilemma (confess is strictly dominant); second-price auction
+(bidding your value is \emph{weakly} dominant).
+
+\begin{center}
+\small Prisoner's dilemma (Tadelis p.~48): $M$ = mum, $F$ = fink.\quad
+\bimat{$M$}{$F$}{$M$}{$F$}{$-2,\,-2$}{$-5,\,\br{-1}$}{$\br{-1},\,-5$}{$\br{-4},\,\br{-4}$}
+\end{center}
+\begin{paretobox}
+$(F,F)$ with $(-4,-4)$ is the DSE (and the unique NE), but $(M,M)$ gives $(-2,-2)$ to both: the
+equilibrium is \textbf{Pareto dominated}. The Pareto set is $\{(M,M),(M,F),(F,M)\}$ --- every cell except
+the equilibrium. The same structure: the grade game, the partnership with $y/n<c<y$, a cartel, the commons.
+\end{paretobox}
+
+\subsection{Iterated elimination of strictly dominated strategies (IESDS)}
+\begin{defbox}{Definition}
+Delete every strictly dominated strategy of every player; in the reduced game, delete again; repeat
+until nothing is strictly dominated. Any profile that survives is an \textbf{iterated-elimination
+equilibrium}.
+\end{defbox}
+\textbf{Requires:} \emph{common knowledge of rationality} (round~1 needs rationality; round $k$ needs
+that players know that others know \dots, $k-1$ times). \textbf{Existence:} always (something survives).
+\textbf{Uniqueness:} often fails (nothing may be dominated: Battle of the Sexes). Strict elimination
+does not depend on the order; weak elimination can. \textbf{Link to NE:} every NE survives IESDS; if a
+single profile survives, it is the unique NE.
+
+\begin{paretobox}
+Tadelis's matrix (4.1): IESDS leaves $(U,L)$ with payoffs $(4,3)$, yet $(M,C)$ gives $(8,4)$ and $(D,C)$
+gives $(9,6)$. The prediction is Pareto dominated; the Pareto set is $\{(D,C),(D,R)\}$. Cournot by IESDS
+converges to 30 each (profit 900), Pareto dominated for the firms by 22.5 each (1012.5).
+\end{paretobox}
+
+\subsection{Rationalizability}
+A strategy is \textbf{never a best response} if no belief about the others makes it optimal.
+\textbf{Rationalizable} strategies survive the iterated deletion of never-best-responses. Requires
+common knowledge of rationality; with two players it gives exactly the IESDS survivors (Prop.\ 6.2).
+Every NE profile is rationalizable. Its Pareto properties are those of IESDS: it predicts a set, not a
+point, and nothing ties that set to efficiency.
+
+\subsection{Nash equilibrium in pure strategies}
+\begin{defbox}{Definition}
+$s^*$ is a \textbf{Nash equilibrium} if no player gains by deviating alone:
+$u_i(s_i^*,s_{-i}^*)\ge u_i(s_i',s_{-i}^*)$ for every $s_i'$ and every $i$. Equivalently, every
+$s_i^*$ is a best response to $s_{-i}^*$: a profile of \emph{mutual best responses}.
+\end{defbox}
+\textbf{Requires:} rationality \emph{and} correct beliefs (each player correctly anticipates the others'
+strategies). Readings: a self-enforcing agreement; the steady state of learning or of a social
+convention. \textbf{Existence:} pure NE may not exist (matching pennies, Bertrand with capacity
+constraints). \textbf{Uniqueness:} often several (coordination games). \textbf{How to find it:} the
+underline method (mark each player's best payoff against each strategy of the other; cells with all
+payoffs marked) or, with continuous strategies, solve the system of best-response functions from the
+first-order conditions.
+
+\begin{center}\small
+\begin{tabular}{ccc}
+Stag hunt & Battle of the Sexes & \\
+\bimat{$S$}{$H$}{$S$}{$H$}{$\br5,\,\br5$}{$0,\,3$}{$3,\,0$}{$\br3,\,\br3$} &
+\bimat{$O$}{$F$}{$O$}{$F$}{$\br2,\,\br1$}{$0,\,0$}{$0,\,0$}{$\br1,\,\br2$} &
+\end{tabular}
+\end{center}
+\begin{paretobox}
+\textbf{Stag hunt:} two pure NE, \textbf{Pareto ranked}: $(S,S)$ with $(5,5)$ Pareto dominates
+$(H,H)$ with $(3,3)$. Both are equilibria: if you expect the other to hunt hare, hunting hare is a best
+response. Nash equilibrium alone does not select the efficient one; a focal point, communication or
+history may (the \emph{payoff-dominant} equilibrium is a natural focal point, but it is riskier).\\
+\textbf{Battle of the Sexes:} two pure NE, \textbf{both Pareto optimal} and not comparable (each player
+prefers a different one): the conflict is distributional, not about efficiency.\\
+\textbf{Prisoner's dilemma, Cournot, Bertrand, commons:} the unique NE is Pareto dominated for the
+players (Bertrand: $p=c$ and zero profits; commons: $K/3$ each against the optimum $K/4$).
+\end{paretobox}
+
+\subsection{Nash equilibrium in mixed strategies}
+\begin{defbox}{Definition}
+A \textbf{mixed strategy} $\sigma_i$ is a probability distribution over $i$'s pure strategies. A profile
+$\sigma^*$ is a \textbf{mixed-strategy NE} if no player gains from any other (pure or mixed) strategy.
+\textbf{Principle of indifference:} every pure strategy played with positive probability earns the same
+expected payoff, and none outside the support earns more.
+\end{defbox}
+\textbf{Existence:} \textbf{Nash's theorem} --- every finite game has at least one NE, possibly mixed.
+\textbf{How to find it ($2\times2$):} the probability of player~1 is the one that makes \emph{player~2}
+indifferent, and vice versa. \textbf{Readings:} genuine randomization (penalty kicks, audits); a
+population of players; beliefs of the others (purification: pure strategies of slightly uncertain
+types).
+
+\begin{paretobox}
+Battle of the Sexes: the mixed NE ($O$ with $\frac23$ for player~1, $\frac13$ for player~2) gives each
+player $\frac23$, because they miscoordinate with probability $\frac59$. Both pure NE give each player at
+least 1, so \textbf{the mixed NE is Pareto dominated by both pure NE}. Mixed equilibria of coordination
+games are typically inefficient: randomness causes miscoordination. In constant-sum games (matching
+pennies, rock--paper--scissors) the mixed NE is Pareto optimal, like every outcome.
+\end{paretobox}
+
+\trap A NE is a \emph{profile}, not a payoff pair; Pareto compares \emph{outcomes}. ``The NE is
+inefficient'' means ``its payoffs are Pareto dominated by those of another profile'', which is usually
+\emph{not} an equilibrium.
+
+%% =====================================================================================
+\section{Dynamic games of complete information}
+
+\subsection{Backward induction and subgame-perfect equilibrium}
+\begin{defbox}{Definitions}
+\textbf{Sequential rationality:} a player best-responds at \emph{every} information set where she may
+be called to move, including those not reached in equilibrium.\\
+\textbf{Backward induction} (finite games of perfect information): solve the last movers' choices,
+replace those subtrees by their payoffs, move one step up, repeat.\\
+A \textbf{subgame} starts at a single decision node, contains all its successors, and cuts no
+information set. A profile is a \textbf{subgame-perfect equilibrium} (SPE) if it induces a Nash
+equilibrium in \emph{every} subgame (the whole game included).
+\end{defbox}
+\textbf{Why it is needed.} A Nash equilibrium of a dynamic game can rest on a \textbf{non-credible
+threat}: a strategy that is never carried out on the equilibrium path and that the player would not
+want to carry out if the moment came. SPE removes such threats. \textbf{Existence:} every finite game of
+perfect information has a pure SPE (Zermelo; Prop.\ 8.1), unique if no player is indifferent between two
+terminal nodes. \textbf{Link:} every SPE is a NE; not conversely.
+
+\textbf{Examples.} Entry deterrence: (stay out, fight if entry) is a NE, but fighting is not a best reply
+after entry, so the only SPE is (enter, accommodate). Brexit (slides): the UK's sunk, observable
+preparation makes rejecting a bad deal credible, and the SPE gives the UK a favourable deal.
+Stackelberg: the leader produces 45, the follower 22.5; ``the follower always produces 30'' supports a NE
+that is not an SPE.
+
+\begin{paretobox}
+\textbf{Centipede:} backward induction ends the game at the first node with $(1,1)$, while continuing to
+the end gives $(3,3)$: the SPE is \textbf{Pareto dominated}. Each player would like to commit to
+continue, but cannot.\\
+\textbf{Stackelberg vs Cournot:} leader $1012.5$, follower $506.25$ against 900 each: the two outcomes are
+\textbf{not Pareto comparable} (one gains, one loses).\\
+\textbf{Commitment} can create Pareto improvements (a bond, a contract, a sunk investment) or only shift
+surplus (Brexit: the UK gains at the EU's expense).
+\end{paretobox}
+
+\subsection{Repeated games}
+\begin{defbox}{Definitions}
+A stage game $G$ is played $T$ times (or forever) with discount factor $\delta$. A strategy maps every
+history into an action. An SPE of the repeated game must be a Nash equilibrium after \emph{every}
+history. \textbf{One-stage deviation principle:} it suffices to check that no player gains by deviating
+at a single history and then following the strategy.
+\end{defbox}
+\begin{itemize}
+\item \textbf{Unique stage NE and a known last period:} the only SPE repeats the stage NE every period
+(unravelling). The Pareto-dominated outcome of the prisoner's dilemma persists.
+\item \textbf{Several stage NE:} a good NE as a reward (carrot) and a bad NE as a punishment (stick) can
+support non-Nash, more efficient play in early periods.
+\item \textbf{Infinite horizon:} grim trigger (cooperate until someone defects, then play the stage NE
+forever) is an SPE iff $\delta\ge\frac{T-R}{T-P}$ (Tadelis's PD: $\delta\ge\frac14$).
+\item \textbf{Folk theorem:} every feasible payoff vector that gives each player more than his stage-NE
+(or minmax) payoff is an SPE average payoff when $\delta$ is close enough to 1.
+\end{itemize}
+\begin{paretobox}
+Repetition is how the course escapes the prisoner's dilemma: with patient players, the
+\textbf{Pareto-efficient} cooperative outcome $(4,4)$ becomes an equilibrium. The same logic supports
+tacit collusion (Pareto efficient \emph{for the firms}, not for consumers), reputation, trust,
+efficiency wages and relational contracts. But the folk theorem also says that inefficient outcomes are
+equilibria too: repetition widens the set of equilibria, it does not select the efficient one.
+\end{paretobox}
+
+\subsection{Bargaining}
+Ultimatum game: every split is a NE, but the unique SPE gives (almost) everything to the proposer.
+Alternating offers with discounting (Rubinstein): the unique SPE has \textbf{immediate agreement}, the
+proposer getting $\frac1{1+\delta}$.
+\begin{paretobox}
+Every split of a pie agreed without delay is Pareto optimal (giving one more to one player takes it from
+the other). Delay is what destroys value, and the SPE has none: the Rubinstein outcome is Pareto
+efficient; the equilibrium question is only \emph{distributional} (patience is bargaining power). With
+private information about values (M\&R), efficient trade can fail: no rule is both truthful and always
+efficient.
+\end{paretobox}
+
+%% =====================================================================================
+\section{Games of incomplete information}
+
+\subsection{Bayesian Nash equilibrium}
+\begin{defbox}{Definition}
+Nature draws each player's \textbf{type} from a common prior; each player sees only his own type. A
+strategy is a plan $s_i(\theta_i)$ with \emph{one action per type}. A profile is a \textbf{Bayesian Nash
+equilibrium} (BNE) if every type of every player maximizes his expected payoff, given his beliefs
+about the others' types (from the prior, by Bayes' rule) and the others' strategies.
+\end{defbox}
+\textbf{How to find it (slides' recipe):} (1) for each type of each player, find the best action given
+the others' strategies; (2) players who do not know the others' types maximize expected payoffs using
+their beliefs; (3) an equilibrium is a profile in which all types of all players best-respond at the same
+time. Equivalently, build the Bayesian normal form (rows and columns are type-contingent plans, cells
+are prior-weighted payoffs) and find its Nash equilibria. \textbf{Examples:} Munich Agreement,
+outsourcing (hire iff the belief in a responsible supplier is $p\ge0.4$), Cournot with private costs,
+first-price auctions (bid $\frac{n-1}{n}v$).
+
+\begin{paretobox}
+\textbf{Adverse selection (lemons):} with full information all cars would trade; with private quality the
+average price drives good cars out and only lemons trade. The BNE outcome is \textbf{Pareto
+inefficient}: the gains from trading good cars are lost. Remedies (warranties, certification,
+reputation) are ways to restore the missing trades.\\
+\textbf{Auctions:} the second-price (and English) auction gives the object to the highest value: with
+transferable payoffs, the allocation is efficient. Revenue equivalence is about the seller's revenue,
+not about efficiency.
+\end{paretobox}
+
+\subsection{Perfect Bayesian equilibrium}
+\begin{defbox}{Definition}
+A \textbf{system of beliefs} assigns a probability distribution over the nodes of every information set.
+A \textbf{perfect Bayesian equilibrium} (PBE) is a strategy profile plus beliefs such that
+(1) every player has a belief at each of his information sets; (2) strategies are \textbf{sequentially
+rational} given those beliefs, at every information set; (3) on the equilibrium path, beliefs follow
+Bayes' rule; (4) off the path, beliefs follow Bayes' rule where possible (Tadelis: any belief).
+\end{defbox}
+\textbf{Why it is needed.} With imperfect information the only subgame may be the whole game, so SPE
+cannot remove non-credible threats. Beliefs let us ask whether a threat is a best reply at an information
+set that is not a subgame. \textbf{Links:} every PBE is a BNE; a BNE that reaches every information set
+(with Bayes beliefs) is a PBE; with complete information PBE reduces to SPE. A \textbf{sequential
+equilibrium} adds \emph{consistency}: off-path beliefs must be limits of Bayes beliefs along small
+trembles.
+
+\subsection{Signaling: pooling, separating, semi-separating}
+In a signaling game the informed player (sender) moves first; the uninformed player (receiver) sees the
+message and replies.
+\begin{itemize}
+\item \textbf{Separating equilibrium:} each type sends a different message; the receiver learns the type
+exactly. Slides' Spence game: exists iff $c_H\le w\le c_L$.
+\item \textbf{Pooling equilibrium:} all types send the same message; the receiver learns nothing and keeps
+the prior. Off-path beliefs (what the receiver would think after an unused message) support it.
+\item \textbf{Semi-separating (hybrid) equilibrium:} some type mixes; the receiver learns partially.
+\item \textbf{Refinement --- intuitive criterion:} off-path beliefs must put no weight on types for whom the
+deviation could never pay (equilibrium dominated). It typically eliminates pooling equilibria and keeps
+the \emph{least-cost} separating one.
+\end{itemize}
+
+\begin{paretobox}
+Spence with M\&R's numbers (productivity 50 or 20; education cost per unit 10 for high, 20 for low; least-cost
+separating education $e^*=\frac{50-20}{20}=1.5$): in the separating equilibrium the high type nets
+$50-10(1.5)=35$ and the low type 20; in the pooling equilibrium without education both earn the average
+productivity.
+\begin{itemize}[leftmargin=1.2em]
+\item Share of high types 30\%: pooled wage $0.3(50)+0.7(20)=29$. High prefers separating ($35>29$), low
+prefers pooling ($29>20$): \textbf{not Pareto comparable}.
+\item Share of high types 70\%: pooled wage $0.7(50)+0.3(20)=41$. Both types prefer pooling ($41>35$,
+$41>20$) and firms earn zero in both: \textbf{the separating equilibrium is Pareto dominated} --- yet it is
+the one that survives the intuitive criterion.
+\end{itemize}
+Education here is pure waste (it does not raise productivity): the private return of a signal need not
+equal its social return. The high type prefers signalling iff the share of high types is at most
+$1-\frac{c_H}{c_L}=\frac12$.
+\end{paretobox}
+
+%% =====================================================================================
+\section{Mechanism design and screening}
+\begin{defbox}{Definitions}
+The designer chooses the rules (a \textbf{mechanism}) so that the equilibrium of the induced game produces
+a desired outcome. \textbf{Implementation} in dominant strategies (truth is a dominant strategy) or in BNE
+(truth is a BNE). \textbf{Revelation principle:} anything implementable can be implemented by a direct
+mechanism in which every type reports truthfully: impose \textbf{incentive compatibility} (IC) and
+\textbf{individual rationality} (IR).
+\end{defbox}
+\begin{paretobox}
+\textbf{VCG / Clarke pivot:} implements the efficient (surplus-maximizing, hence Pareto optimal in the
+quasilinear sense) decision in dominant strategies, but generally cannot balance the budget.\\
+\textbf{Screening (monopolist with two buyer types):} the high type gets the efficient quantity (no
+distortion at the top) and an information rent; the low type's quantity is cut below the efficient
+level to make the menu incentive compatible. The outcome is \textbf{Pareto inefficient} relative to
+complete information (the low type's extra units are worth more than they cost), but it is the best the
+seller can do given IC and IR. Private information has a cost, and somebody bears it.
+\end{paretobox}
+
+%% =====================================================================================
+\section{Summary table}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+\textbf{Concept} & \textbf{Game} & \textbf{Requirement} & \textbf{Exists?} & \textbf{Pareto example}\\
+\midrule
+Dominant-strategy eq. & static, complete & best whatever others do & rarely & PD: dominated\\
+IESDS / rationalizable & static, complete & common knowledge of rationality & always (a set) & matrix (4.1): dominated\\
+Nash (pure) & static, complete & mutual best responses & not always & stag hunt: ranked; BoS: optimal\\
+Nash (mixed) & finite games & indifference on the support & always (Nash) & BoS mixed: dominated\\
+Subgame perfect & dynamic, complete & NE in every subgame & finite perfect info: yes & centipede: dominated\\
+SPE, repeated & repeated & NE after every history & yes & grim trigger: efficient if $\delta$ high\\
+Bayesian Nash & static, incomplete & every type best-responds to beliefs & finite: yes & lemons: inefficient\\
+Perfect Bayesian & dynamic, incomplete & BNE + beliefs + sequential rationality & yes & Spence: separating may be dominated\\
+Mechanism (IC, IR) & designed & truth-telling is an equilibrium & by design & screening: distorted\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%% =====================================================================================
+\section{Traps}
+\begin{itemize}
+\item An equilibrium is a strategy profile; in dynamic games it includes actions off the path, and in
+games with types it includes an action for every type (and, for PBE, beliefs).
+\item ``Inefficient equilibrium'' means its payoffs are Pareto dominated by \emph{some} profile, usually one
+that is not an equilibrium. Saying which profile dominates it is part of the answer.
+\item Pareto optimal $\ne$ fair, $\ne$ ``best for everyone'', $\ne$ equilibrium. Two Pareto-optimal outcomes
+are often not comparable.
+\item Check whose payoffs count: a cartel is Pareto efficient for the firms and harmful to consumers.
+\item Refinements remove implausible equilibria; they do not select efficient ones (the intuitive
+criterion can keep a Pareto-dominated separating equilibrium).
+\item Weakly dominated strategies can be part of a NE (Bertrand at $p=c$), and weak elimination can delete NE.
+\item With transfers (quasilinear payoffs) check efficiency by total surplus; without transfers,
+compare payoff vectors cell by cell.
+\end{itemize}
+
+\end{document}
