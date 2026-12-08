@@ -82,6 +82,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Muñoz-Garcia Ch. 2 Ex. 2 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 2, Exercise 2 "Battle of the Sexes", p. 41 [PDF p. 54]. Answer in the source: yes, a worked answer follows the exercise. Reproduced verbatim (statement only; the book's worked answer follows it).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#1. Muñoz-Garcia Ex. 2 (Ch. 2)|theory map]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Beliefs and best responses|C04 · best responses]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|C05 · multiplicity and coordination]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|C10 · indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Best-response diagrams|C10 · best-response diagrams]] <!-- theory -->
+
 > A husband and a wife are leaving work, and do not remember which event they are attending to tonight. Both of them, however, remember that last night's argument was about either attending to the football game (the most preferred event for the husband) or the opera (the most preferred event for the wife). To make matters worse, their cell phones broke, so they cannot call each other to confirm which event they are attending to. As a consequence, they must simultaneously and independently decide whether to attend to the football game or the opera.
 >
 > The payoff matrix in Fig. 2.4 describes the preference of the husband (wife) for the football game (opera, respectively), but also indicates that both players prefer to be together rather than being alone (even if they are alone at their most preferred event). Find the set of Nash Equilibria of this game.
@@ -98,6 +100,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Tadelis 5.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.6 "Hawk-Dove", p. 96 [PDF p. 115]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim (with the book's footnote 12).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#2. Tadelis 5.6|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#Symmetric mixed equilibria with n players|C10 · symmetric mixed equilibria]] <!-- theory -->
+
 > **Hawk-Dove:** The following game has been widely used in evolutionary biology to understand how fighting and display strategies by animals could coexist in a population. For a typical Hawk-Dove game there are resources to be gained (e.g., food, mates, territories), denoted as $v$. Each of two players can choose to be aggressive, as Hawk ($H$), or compromising, as Dove ($D$). If both players choose $H$ then they split the resources but lose some payoff from injuries, denoted as $k$. Assume that $k > \frac{v}{2}$. If both choose $D$ then they split the resources but engage in some display of power that carries a display cost $d$, with $d < \frac{v}{2}$. Finally, if player $i$ chooses $H$ while $j$ chooses $D$ then $i$ gets all the resources while $j$ leaves with no benefits and no costs.
 >
 > a. Describe this game in a matrix.
@@ -111,6 +115,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Tadelis 5.5 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.5 "Public Good Contribution", p. 96 [PDF p. 115]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#3. Tadelis 5.5|theory map]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Best-response correspondences|C04 · best-response correspondences]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] · [[Listas/theory/concepts/C06-continuous-games#Public goods and the commons|C06 · public goods]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|C02 · Pareto efficiency]] <!-- theory -->
+
 > **Public Good Contribution:** Three players live in a town, and each can choose to contribute to fund a streetlamp. The value of having the streetlamp is 3 for each player, and the value of not having it is 0. The mayor asks each player to contribute either 1 or nothing. If at least two players contribute then the lamp will be erected. If one player or no players contribute then the lamp will not be erected, in which case any person who contributed will not get his money back.
 >
 > a. Write out or graph each player's best-response correspondence.
@@ -122,6 +128,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Gibbons 1.3 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §1.1 Problems, Problem 1.3, p. 49 [PDF p. 57]. Answer in the source: none (Gibbons prints no answers). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#4. Gibbons 1.3|theory map]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|C05 · multiplicity]] <!-- theory -->
+
 > 1.3. Players 1 and 2 are bargaining over how to split one dollar. Both players simultaneously name shares they would like to have, $s_1$ and $s_2$, where $0 \le s_1, s_2 \le 1$. If $s_1 + s_2 \le 1$, then the players receive the shares they named; if $s_1 + s_2 > 1$, then both players receive zero. What are the pure-strategy Nash equilibria of this game?
 
 #### 5. Muñoz-Garcia Ex. 7 (Ch. 2)
@@ -129,12 +137,16 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Muñoz-Garcia Ch. 2 Ex. 7 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 2, Exercise 7 "Cournot Game of Quantity Competition", p. 48 [PDF p. 61]. Answer in the source: yes, a worked answer follows the exercise. Reproduced verbatim (statement only; the book's worked answer follows it).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#5. Muñoz-Garcia Ex. 7 (Ch. 2)|theory map]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|C07 · Cournot duopoly]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|C06 · best responses from FOC]] · [[Listas/theory/concepts/C06-continuous-games#Solving for the equilibrium|C06 · solving for the equilibrium]] · [[Listas/theory/concepts/C06-continuous-games#Strategic complements and substitutes|C06 · strategic substitutes]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|C07 · against monopoly and competition]] <!-- theory -->
+
 > Consider an industry with two firms competing in quantities, i.e., Cournot competition. For simplicity, assume that firms are symmetric in costs, $c > 0$, with no fixed costs and that they face a linear inverse demand $p(Q) = a - bQ$, where $a > c$, $b > 0$, and $Q$ denotes aggregate output. Note that the assumption $a > c$ implies that the highest willingness to pay for the first unit is larger than the marginal cost that firms must incur in order to produce the first unit, thus indicating that a positive production level is profitable in this industry. If firms simultaneously and independently select their output level, $q_1$ and $q_2$, find the Nash Equilibrium (NE) of the Cournot game of quantity competition.
 
 #### 6. Muñoz-Garcia Ex. 1 (Ch. 3)
 
 <!-- id: Muñoz-Garcia Ch. 3 Ex. 1 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 3, Exercise 1 "Game of Chicken", pp. 86–87 [PDF p. 99–100]. Answer in the source: yes, a worked answer follows the exercise. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#6. Muñoz-Garcia Ex. 1 (Ch. 3)|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Beliefs and best responses|C04 · best responses]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|C10 · mixed strategies and expected payoffs]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|C10 · indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|C10 · solving 2x2 games]] · [[Listas/theory/concepts/C10-mixed-strategies#Best-response diagrams|C10 · best-response diagrams]] <!-- theory -->
 
 > Consider the game of Chicken (depicted in Fig. 3.1), in which two players driving their cars against each other must decide whether or not to swerve.
 >
@@ -160,6 +172,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Tadelis 6.1 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 6.1 "Best Responses in the Battle of the Sexes", p. 123 [PDF p. 142]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#7. Tadelis 6.1|theory map]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|C10 · mixed strategies and expected payoffs]] · [[Listas/theory/concepts/C10-mixed-strategies#Best-response diagrams|C10 · best-response diagrams]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|C10 · indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|C10 · solving 2x2 games]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|C05 · multiplicity]] <!-- theory -->
+
 > **Best Responses in the Battle of the Sexes:** Use the best-response correspondences in the Battle of the Sexes game to find all the Nash equilibria. (Follow the approach used for the example in Section 6.2.3.)
 
 **Referred to in the statement.** The Battle of the Sexes (Tadelis §3.3, pp. 53–54 [PDF p. 72–73]) (reproduced from the book):
@@ -175,6 +189,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 
 <!-- id: Gibbons 1.12 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §1.3 Problems, Problem 1.12, p. 51 [PDF p. 59]. Answer in the source: none (Gibbons prints no answers). Reproduced verbatim.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#8. Gibbons 1.12|theory map]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|C10 · mixed strategies and expected payoffs]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|C10 · indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|C10 · solving 2x2 games]] · [[Listas/theory/concepts/C10-mixed-strategies#Best-response diagrams|C10 · best-response diagrams]] · [[Listas/theory/concepts/C10-mixed-strategies#Existence of Nash equilibrium|C10 · existence]] <!-- theory -->
 
 > 1.12. Find the mixed-strategy Nash equilibrium of the following normal-form game.
 >
@@ -204,6 +220,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Tadelis 5.1 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.1, p. 95 [PDF p. 114]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#9. Tadelis 5.1|theory map]] · [[Listas/theory/concepts/C05-nash-equilibrium#Relation to dominance and IESDS|C05 · Nash and dominance/IESDS]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Never-best responses and rationalizability|C04 · rationalizability]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] <!-- theory -->
+
 > **Prove Proposition 5.1.**
 
 **Referred to in the statement.** Proposition 5.1 (Tadelis pp. 80–81 [PDF p. 99–100]) (reproduced from the book):
@@ -221,12 +239,16 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Tadelis 5.2 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.2 "Weak Dominance", p. 95 [PDF p. 114]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#10. Tadelis 5.2|theory map]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|C05 · multiplicity]] <!-- theory -->
+
 > **Weak Dominance:** A strategy $s^W \in S$ is a weakly dominant strategy equilibrium if $s_i^W \in S_i$ is a weakly dominant strategy for all $i \in N$, that is, if $v_i(s_i^W, s_{-i}) \ge v_i(s_i', s_{-i})$ for all $s_i' \in S_i$ and for all $s_{-i} \in S_{-i}$. Provide an example of a game for which there is a weakly dominant strategy equilibrium as well as another Nash equilibrium.
 
 #### 11. Tadelis 5.3
 
 <!-- id: Tadelis 5.3 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.3 "Nash and IESDS", pp. 95–96 [PDF p. 114–115]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#11. Tadelis 5.3|theory map]] · [[Listas/theory/concepts/C05-nash-equilibrium#Relation to dominance and IESDS|C05 · Nash and IESDS]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Best-response correspondences|C04 · best-response correspondences]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Never-best responses and rationalizability|C04 · never-best responses]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|C03 · dominance by mixed strategies]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] <!-- theory -->
 
 > **Nash and IESDS:** Consider a two-player game with $m$ pure strategies for each player that can be represented by an $m \times m$ matrix.
 >
@@ -238,6 +260,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 
 <!-- id: Tadelis 5.8 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.8 "The $n$-Firm Cournot Model", pp. 96–97 [PDF p. 115–116]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim (the printed "$Q = q_i + \cdots + q_n$" is kept as printed).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#12. Tadelis 5.8|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Players strategies and payoffs|C01 · players, strategies, payoffs]] · [[Listas/theory/concepts/C07-cournot#n firms and the competitive limit|C07 · n firms and the competitive limit]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|C06 · best responses from FOC]] · [[Listas/theory/concepts/C06-continuous-games#Symmetric equilibria and n players|C06 · symmetric equilibria with n players]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|C07 · against monopoly and competition]] <!-- theory -->
 
 > **The $n$-Firm Cournot Model:** Suppose there are $n$ firms in the Cournot oligopoly model. Let $q_i$ denote the quantity produced by firm $i$, and let $Q = q_i + \cdots + q_n$ denote the aggregate production. Let $P(Q)$ denote the market clearing price (when demand equals $Q$) and assume that the inverse demand function is given by $P(Q) = a - Q$, where $Q \le a$. Assume that firms have no fixed cost and that the cost of producing quantity $q_i$ is $cq_i$ (all firms have the same marginal cost, and assume that $c < a$).
 >
@@ -251,6 +275,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 
 <!-- id: Gibbons 1.5 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §1.2 Problems, Problem 1.5, p. 49 [PDF p. 57]. Answer in the source: none (Gibbons prints no answers). Reproduced verbatim.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#13. Gibbons 1.5|theory map]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|C07 · Cournot duopoly]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|C07 · against monopoly (half-monopoly output)]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|C02 · Pareto and the prisoner's dilemma]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|C03 · dominance by mixed strategies]] <!-- theory -->
 
 > 1.5. Consider the following two finite versions of the Cournot duopoly model. First, suppose each firm must choose either half the monopoly quantity, $q_m/2 = (a - c)/4$, or the Cournot equilibrium quantity, $q_c = (a - c)/3$. No other quantities are feasible. Show that this two-action game is equivalent to the Prisoners' Dilemma: each firm has a strictly dominated strategy, and both are worse off in equilibrium than they would be if they cooperated. Second, suppose each firm can choose either $q_m/2$, or $q_c$, or a third quantity, $q'$. Find a value for $q'$ such that the game is equivalent to the Cournot model in Section 1.2.A, in the sense that $(q_c, q_c)$ is a unique Nash equilibrium and both firms are worse off in equilibrium than they could be if they cooperated, but neither firm has a strictly dominated strategy.
 
@@ -267,6 +293,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Gibbons 1.6 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §1.2 Problems, Problem 1.6, p. 49 [PDF p. 57]. Answer in the source: none (Gibbons prints no answers). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#14. Gibbons 1.6|theory map]] · [[Listas/theory/concepts/C07-cournot#Asymmetric costs|C07 · asymmetric costs]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|C06 · best responses from FOC]] · [[Listas/theory/concepts/C06-continuous-games#Solving for the equilibrium|C06 · solving for the equilibrium]] <!-- theory -->
+
 > 1.6. Consider the Cournot duopoly model where inverse demand is $P(Q) = a - Q$ but firms have asymmetric marginal costs: $c_1$ for firm 1 and $c_2$ for firm 2. What is the Nash equilibrium if $0 < c_i < a/2$ for each firm? What if $c_1 < c_2 < a$ but $2c_2 > a + c_1$?
 
 #### 15. Gibbons 1.7
@@ -274,12 +302,16 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: Gibbons 1.7 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §1.2 Problems, Problem 1.7, pp. 49–50 [PDF p. 57–58]. Answer in the source: none (Gibbons prints no answers). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#15. Gibbons 1.7|theory map]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|C08 · homogeneous Bertrand]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] <!-- theory -->
+
 > 1.7. In Section 1.2.B, we analyzed the Bertrand duopoly model with differentiated products. The case of homogeneous products yields a stark conclusion. Suppose that the quantity that consumers demand from firm $i$ is $a - p_i$ when $p_i < p_j$, 0 when $p_i > p_j$, and $(a - p_i)/2$ when $p_i = p_j$. Suppose also that there are no fixed costs and that marginal costs are constant at $c$, where $c < a$. Show that if the firms choose prices simultaneously, then the unique Nash equilibrium is that both firms charge the price $c$.
 
 #### 16. Tadelis 6.8
 
 <!-- id: Tadelis 6.8 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 6.8 "Market Entry", p. 125 [PDF p. 144]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#16. Tadelis 6.8|theory map]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] · [[Listas/theory/concepts/C10-mixed-strategies#Symmetric mixed equilibria with n players|C10 · symmetric mixed equilibria with n players]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|C10 · indifference principle]] <!-- theory -->
 
 > **Market Entry:** Three firms are considering entering a new market. The payoff for each firm that enters is $\frac{150}{n}$, where $n$ is the number of firms that enter. The cost of entering is 62.
 >
@@ -291,6 +323,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 
 <!-- id: MWG 8.D.2 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.D.2^B, p. 263 [PDF p. 142]. Answer in the source: none in the book (the MWG solutions manual covers Chapter 8). Reproduced verbatim.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#17. MWG 8.D.2|theory map]] · [[Listas/theory/concepts/C05-nash-equilibrium#Relation to dominance and IESDS|C05 · Nash and IESDS]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|C03 · dominance by mixed strategies]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] <!-- theory -->
 
 > Show that if there is a unique profile of strategies that survives iterated removal of strictly dominated strategies, this profile is a Nash equilibrium.
 
@@ -311,12 +345,16 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: MWG 8.C.1 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.C.1^A, p. 262 [PDF p. 142]. Answer in the source: none in the book (the MWG solutions manual covers Chapter 8). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#18. MWG 8.C.1|theory map]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Never-best responses and rationalizability|C04 · never-best responses and rationalizability]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Beliefs and best responses|C04 · beliefs and best responses]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|C03 · dominance by mixed strategies]] <!-- theory -->
+
 > Argue that if elimination of strictly dominated strategies yields a unique prediction in a game, this prediction also results from eliminating strategies that are never a best response.
 
 #### 19. MWG 8.D.3
 
 <!-- id: MWG 8.D.3 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.D.3^B, p. 263 [PDF p. 142]. Answer in the source: none in the book (the MWG solutions manual covers Chapter 8). Reproduced verbatim.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#19. MWG 8.D.3|theory map]] · [[Listas/theory/concepts/C21-auctions#First-price auction and bid shading|C21 · first-price auction]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|C03 · dominance by mixed strategies]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] · [[Listas/theory/concepts/C08-bertrand#Asymmetric costs and discrete prices|C08 · undercutting on a grid]] <!-- theory -->
 
 > Consider a first-price sealed-bid auction of an object with two bidders. Each bidder $i$'s valuation of the object is $v_i$, which is known to both bidders. The auction rules are that each player submits a bid in a sealed envelope. The envelopes are then opened, and the bidder who has submitted the highest bid gets the object and pays the auctioneer the amount of his bid. If the bidders submit the same bid, each gets the object with probability $\frac{1}{2}$. Bids must be in dollar multiples (assume that valuations are also).
 >
@@ -330,6 +368,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 
 <!-- id: Tadelis 5.12 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.12 "Asymmetric Bertrand", p. 98 [PDF p. 117]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#20. Tadelis 5.12|theory map]] · [[Listas/theory/concepts/C08-bertrand#Asymmetric costs and discrete prices|C08 · asymmetric costs and discrete prices]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|C08 · undercutting]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] <!-- theory -->
 
 > **Asymmetric Bertrand:** Consider the Bertrand game with $c_1(q_1) = q_1$ and $c_2(q_2) = 2q_2$ and demand equal to $p = 100 - q$, in which firms must choose prices in increments of \$0.01. We have seen in Section 5.2.4 that one possible Nash equilibrium is $(p_1^*, p_2^*) = (1.99, 2.00)$.
 >
@@ -346,6 +386,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 <!-- id: MWG 8.D.6 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.D.6^B, p. 264 [PDF p. 143]. Answer in the source: none in the book (the MWG solutions manual covers Chapter 8). Reproduced verbatim.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#21. MWG 8.D.6|theory map]] · [[Listas/theory/concepts/C10-mixed-strategies#Existence of Nash equilibrium|C10 · existence]] · [[Listas/theory/concepts/C10-mixed-strategies#Best-response diagrams|C10 · best-response diagrams]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|C10 · indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|C10 · solving 2x2 games]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|C10 · mixed strategies and expected payoffs]] <!-- theory -->
+
 > Consider any two-player game of the following form (where letters indicate arbitrary payoffs):
 >
 > | Player 1 \ Player 2 | $b_1$ | $b_2$ |
@@ -359,6 +401,8 @@ in class**: Hotelling appears only as the last item, flagged as reading.
 
 <!-- id: Tadelis 5.15 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 5.15 "Hotelling's Continuous Model", p. 99 [PDF p. 118]. Answer in the source: none (the preface, p. xiii, says about half of the exercises are solved on Princeton UP's website). Reproduced verbatim. **Reading, not covered in class** (Tadelis §5.2.5, pp. 93–95).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-02#22. Tadelis 5.15|theory map]] · [[Listas/theory/concepts/C09-hotelling#The Hotelling location game|C09 · Hotelling location game]] · [[Listas/theory/concepts/C09-hotelling#Median voter logic|C09 · median voter]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Best-response correspondences|C04 · best-response correspondences]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] <!-- theory -->
 
 > **Hotelling's Continuous Model:** Consider Hotelling's model, in which citizens are a continuum of voters on the interval $A = [-a, a]$, with uniform distribution $U(a)$.
 >

@@ -36,5 +36,7 @@ When the slides arrive, run `/notes NN --reconcile`.
 
 **Cross-lecture guide:** [How to write strategies](strategies-guide/how-to-write-strategies.pdf) (complete contingent plans in trees, repeated, Bayesian and signaling games; templates, mistakes, self-check). NotebookLM audio prompt: `NotebookLM/audio/strategies-guide-audio.md`.
 
+**Theory behind the lists:** [[../Listas/theory/00-index|Listas/theory]], technique-order notes (math M01–M10, concepts C01–C28, every step down to basic calculus) and one theory map per list linking each question to the sections its solution uses.
+
 Book misprints found while writing these notes: `.agent/notes/errata-game-theory-books.md`.
 Schedule and readings: [[../Map/study-guide|study guide]].

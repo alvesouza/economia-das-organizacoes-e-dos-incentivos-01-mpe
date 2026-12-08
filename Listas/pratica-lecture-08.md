@@ -81,6 +81,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 15.1 "Equilibrium Selection", p. 314 [PDF p. 333]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 1.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#1. Tadelis 15.1|theory map]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C23-pbe#Beliefs at information sets|beliefs at information sets]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|dominance by mixed strategies]] <!-- theory -->
+
 > **Equilibrium Selection:** Consider the extensive-form game in Figure 15.5.
 >
 > a. Find all the Bayesian Nash equilibria of this game.
@@ -97,6 +99,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §4.1 Problems, Problem 4.1, p. 245 [PDF p. 251]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 2.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#2. Gibbons 4.1|theory map]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|subgames]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C23-pbe#Beliefs at information sets|beliefs at information sets]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] · [[Listas/theory/concepts/C23-pbe#Why subgame perfection is not enough|why subgame perfection is not enough]] <!-- theory -->
+
 > 4.1. In the following extensive-form games, derive the normal-form game and find all the pure-strategy Nash, subgame-perfect, and perfect Bayesian equilibria.
 >
 > ![Problem 4.1, game a](figures/gibbons-4-1a.png)
@@ -108,6 +112,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 <!-- id: Tadelis 15.3 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 15.3 "Trust Thy Neighbor", pp. 315–316 [PDF pp. 334–335]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 3.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#3. Tadelis 15.3|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees and information sets]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C19-relational-contracts#Trust games and reputation|trust games]] · [[Listas/theory/concepts/C20-bayesian-games#Types priors and the Harsanyi transformation|Harsanyi transformation]] · [[Listas/theory/concepts/C20-bayesian-games#Type-contingent strategies|type-contingent strategies]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
 
 > **Trust Thy Neighbor:** A student, player 1, has to hand in a problem set at the other end of (a large) campus but needs to rush into an exam. She has two options. She can deliver the problem set after the exam (call this option $L$) and incur a late penalty. Alternatively she can give the problem set to player 2, a random student who happens to be next to player 1 (call this option $S$). Player 2 can then either deliver the problem set on time (call this option $D$) or throw it away in the nearest trash can (call this option $T$). For player 1 the payoff is 1 if the problem set is delivered on time, $-1$ if it is thrown away, and 0 if it is delivered late. The payoffs for player 2 are $x$ if he delivers and $y$ if he throws it away.
 >
@@ -125,6 +131,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 9, Exercise 1 "Finding Separating and Pooling Equilibria", pp. 376–377 [PDF pp. 385–386]. Reproduced verbatim (statement only; the book's worked answer follows it). Answer: yes, the book's worked answer follows the exercise.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 4.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#4. Muñoz-Garcia Ch. 9 Ex. 1|theory map]] · [[Listas/theory/concepts/C24-signaling#Senders receivers and messages|senders, receivers and messages]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] <!-- theory -->
+
 > Consider the following game of incomplete information: nature first determines player 1's type, either high or low, with equal probabilities. Then player 1, observing his own type, decides whether to choose left (L) or Right (R). If he chooses left, the game ends and players' payoffs become $(u_1, u_2) = (2, 0)$, regardless of player 1's type. Figure 9.1 depicts these payoffs in the left-hand side of the tree. If, instead, player 1 chooses Right, player 2 is called on to move. In particular, without observing whether player 1's type is high or low, player 2 must respond by either selecting Up (U) or Down (D). As indicated by the payoffs in the right-hand side of the tree, when player 1's type is high, player 2 prefers to play Up. The opposite preference ranking applies when player 1's type is low.
 >
 > ![Fig. 9.1 Game tree where player 2 is uninformed](figures/munoz-garcia-9-1.png)
@@ -141,6 +149,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §4.2 Problems, Problem 4.3, pp. 246–247 [PDF pp. 252–253]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 5.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#5. Gibbons 4.3|theory map]] · [[Listas/theory/concepts/C24-signaling#Senders receivers and messages|senders, receivers and messages]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] <!-- theory -->
+
 > 4.3. a. Specify a pooling perfect Bayesian equilibrium in which both Sender types play $R$ in the following signaling game.
 >
 > ![Problem 4.3(a) signaling game](figures/gibbons-4-3a.png)
@@ -155,6 +165,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §4.2 Problems, Problem 4.4, p. 248 [PDF p. 254]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 6.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#6. Gibbons 4.4|theory map]] · [[Listas/theory/concepts/C24-signaling#Senders receivers and messages|senders, receivers and messages]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] <!-- theory -->
+
 > 4.4. Describe all the pure-strategy pooling and separating perfect Bayesian equilibria in the following signaling games.
 >
 > ![Problem 4.4, game a](figures/gibbons-4-4a.png)
@@ -166,6 +178,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 <!-- id: Tadelis 16.5 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 16.5 "Drug Ads", p. 337 [PDF p. 356]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 7.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#7. Tadelis 16.5|theory map]] · [[Listas/theory/concepts/C24-signaling#Senders receivers and messages|senders, receivers and messages]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling (single crossing)]] <!-- theory -->
 
 > **Drug Ads:** A pharmaceutical company (player 1) introduces a new cold medicine. The medicine may either be highly effective ($H$) or have little effect ($L$). The company knows the effectiveness of the drug, but a representative consumer (player 2) knows only that the prior probability that it is highly effective is $\frac{1}{2}$. The company can choose either to advertise the drug excessively ($A$), at a cost $c > 0$, or not to advertise ($N$), which costs nothing. The representative consumer decides whether or not to buy the product after observing whether the company advertised the drug. The net payoff to the representative consumer from buying the drug is 1 if it is highly effective and $-1$ if it has little effect, and his payoff from not buying the drug is 0. If the drug is highly effective then if consumers buy the drug once they will learn of its efficacy and buy it many more times, in which case the company earns a high payoff equal to $R > c$. If instead consumers learn that the drug has little effect then the company will sell the drug to them only once, and the company's returns are equal to $r > 0$. If the representative consumer does not buy the drug then the revenue of the company is 0. Assume that $R > c > r > 0$.
 >
@@ -182,6 +196,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 <!-- id: Muñoz-Garcia Ch. 9 Ex. 2 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 9, Exercise 2 "Job-Market Signaling Game", pp. 385–386 [PDF pp. 394–395] (figure on p. 386). Reproduced verbatim (statement and its footnote 3 only; the book's worked answer follows it). Answer: yes, the book's worked answer follows the exercise.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 8.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#8. Muñoz-Garcia Ch. 9 Ex. 2|theory map]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] <!-- theory -->
 
 > Let us consider the sequential game with incomplete information depicted in Fig. 9.11. A worker privately observes whether he has a High productivity or a Low productivity, and then decides whether to acquire some education, such as a college degree, which he will subsequently be able to use as a signal about his innate productivity to potential employers. For simplicity, assume that education is not productivity enhancing. A firm that considers hiring the candidate, however, does not observe the real productivity of the worker, but only knows whether the worker decided to acquire a college education or not (the firm can observe whether the candidate has a valid degree). In this setting, the firm must respond hiring the worker as a manager (M) or as a cashier (C).³
 >
@@ -222,6 +238,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §4.1 Problems, Problem 4.2, pp. 245–246 [PDF pp. 251–252]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 9.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#9. Gibbons 4.2|theory map]] · [[Listas/theory/concepts/C23-pbe#Beliefs at information sets|beliefs at information sets]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|mixed strategies and expected payoffs]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] <!-- theory -->
+
 > 4.2. Show that there does not exist a pure-strategy perfect Bayesian equilibrium in the following extensive-form game. What is the mixed-strategy perfect Bayesian equilibrium?
 >
 > ![Problem 4.2 extensive-form game](figures/gibbons-4-2.png)
@@ -231,6 +249,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 <!-- id: Tadelis 15.5 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 15.5 "Entry (again)", pp. 316–317 [PDF pp. 335–336]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 10.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#10. Tadelis 15.5|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees and information sets]] · [[Listas/theory/concepts/C20-bayesian-games#Types priors and the Harsanyi transformation|Harsanyi transformation]] · [[Listas/theory/concepts/C20-bayesian-games#Type-contingent strategies|type-contingent strategies]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|matrix representation]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|entry deterrence]] <!-- theory -->
 
 > **Entry (again):** The market for widgets has an incumbent firm. The total value of having 100% of the market is 10, which the incumbent receives if no one enters. A potential entrant arrives, and it can be one of two types: tough ($T$) or weak ($W$). A weak entrant can choose one of three options: small entry ($S$), big entry ($B$), or exit ($X$). A tough entrant can choose only between $S$ or $B$ (it is inconceivable that it would choose $X$). There is no cost for a tough entrant to enter at any level. However, it costs a weak entrant 6 to enter at any level. Exiting costs nothing to the entrant. The entrant knows his type, but the incumbent knows only the prior distribution: $\Pr\{T\} = \frac{1}{2}$.
 >
@@ -250,6 +270,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 9, Exercise 5 "Finding Semi-Separating Equilibrium", pp. 422–423 [PDF pp. 431–432]. Reproduced verbatim (statement only; the book's worked answer follows it). "Obviously, player makes his choice" is as printed. Answer: yes, the book's worked answer follows the exercise.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 11.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#11. Muñoz-Garcia Ch. 9 Ex. 5|theory map]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Semi-separating equilibria|semi-separating equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] <!-- theory -->
+
 > Consider the sequential game with incomplete information depicted in Fig. 9.46. Two players are playing the following super-simple poker game. The first player gets his cards, and obviously he is the only one who can observe them. He can either get a High hand or a Low hand, with equal probabilities. After observing his hand, he must decide whether to Bet (let us imagine that he is betting a fixed amount of a dollar) or Resign from the game. If he resigns his payoff is $-1$, independent of whether he has a High or a Low hand, and player 2 gets a dollar. If he bets, player 2 must decide whether to Call or Fold from the game. Obviously, player makes his choice without being able to observe player 1's hands, but only observing that player 1 Bets.
 >
 > ![Fig. 9.46 A simple poker game](figures/munoz-garcia-9-5.png)
@@ -267,6 +289,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 <!-- id: Tadelis 16.4 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 16.4 "School Choice", pp. 336–337 [PDF pp. 355–356]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 12.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#12. Tadelis 16.4|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees and information sets]] · [[Listas/theory/concepts/C20-bayesian-games#Type-contingent strategies|type-contingent strategies]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|matrix representation]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|strict dominance]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C23-pbe#Why subgame perfection is not enough|why subgame perfection is not enough]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
 
 > **School Choice:** A prospective student, player 1, is deciding whether to go to Brown Bear University ($B$) or Silly Tree University ($S$). Both are top-rated universities that accept only the very best students. The difference is that Silly Tree offers a more holistic and comfortable lifestyle, while Brown Bear requires harder work and imposes more "studying" costs on its students. For this reason a player who goes to Brown Bear learns to become more self-sufficient and becomes more productive in the workforce. The cost of learning and level of final productivity depend on the type of player 1, who can be either excellent ($E$) or just really good ($G$) (because no other type would be accepted into these universities). Player 1 knows his type, but all others in society know only that a proportion $p$ of young adults are type $E$. The cost of learning and the level of productivity from each choice are given as follows:
 >
@@ -294,6 +318,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 <!-- id: Tadelis 16.3 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 16.3 "More Limit Pricing", pp. 335–336 [PDF pp. 354–355]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 13.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#13. Tadelis 16.3|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees and information sets]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|matrix representation]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Limit pricing|limit pricing]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] <!-- theory -->
 
 > **More Limit Pricing:** An incumbent firm (player 1) is either a low-cost type $\theta_1 = \theta_L$ or a high-cost type $\theta_1 = \theta_H$, each with equal probability. In period $t = 1$ the incumbent is a monopolist and sets one of two prices $p_L$ or $p_H$, and its profits in this period depend on its type and the price it chooses, given by the following table:
 >
@@ -325,6 +351,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 11, Exercise 5 "Entry Deterrence Through Price Wars", p. 505 [PDF p. 512]. Reproduced verbatim (statement only; the book's worked answer follows it). Answer: yes, the book's worked answer follows the exercise.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 14.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#14. Muñoz-Garcia Ch. 11 Ex. 5|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees and information sets]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C16-finitely-repeated#Reputation and finite horizons|reputation and finite horizons]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|entry deterrence]] <!-- theory -->
+
 > Consider two firms competing in an industry, an incumbent and an entrant. The entrant has already entered the market, and in period 1 the incumbent must decide whether to fight or accommodate; if she fights, the entrant loses $f_E > 0$ (i.e., profit $= -f_E$) and if she accommodates the entrant makes a profit of $a_E > 0$. The incumbent may be either "sane", in which case he loses $f_I > 0$ from fighting, and gains $a_I > 0$ from accommodating; or "crazy", in which case his only available action is to fight. In period 2, the entrant must choose whether to stay in the market or exit; if she exits, the incumbent makes a profit of m; if she stays, the incumbent gets to fight or accommodate again and the payoffs are as described before. Assume that there is no discounting, and that the prior probability of a "sane" incumbent is $0 < p < 1$ (the actual type of the incumbent is private knowledge to the incumbent).
 >
 > **Part (a)** Draw the game in its extensive form.
@@ -338,6 +366,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 <!-- id: Tadelis 16.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 16.6 "Publish or Perish", pp. 337–338 [PDF pp. 356–357]. Reproduced verbatim (with the book's footnote 6). Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 15.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#15. Tadelis 16.6|theory map]] · [[Listas/theory/concepts/C24-signaling#Senders receivers and messages|senders, receivers and messages]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees and information sets]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling]] <!-- theory -->
 
 > **Publish or Perish:**⁶ Imagine that any newly minted Ph.D. who starts a tenure-track assistant professor job (player 1) is one of two types: high-ability ($\theta_H$) or low-ability ($\theta_L$), where $\theta_H > \theta_L > 0$. The assistant professor knows his type, but the department that hires him (player 2) knows only that he has high ability with probability $p < \frac{1}{2}$. The assistant professor first chooses how hard to work, which is effectively how many papers to publish in period 1 (the pre-tenure period). After observing how many papers the assistant professor published, the department decides whether to grant him tenure ($T$) or not to do so ($N$). If the department chooses to grant tenure then the assistant professor's payoff is $v_1(q, T \mid \theta) = V - \frac{q}{\theta}$, where $V$ is the value of being tenured. The department's payoff is 1 if it tenures a high-ability type and $-1$ if it tenures a low-ability type. If the department denies tenure, it gets a payoff of 0 and the assistant professor's payoff is $v_1(q, N \mid \theta) = -\frac{q}{\theta}$. Denote by $\mu(q)$ the department's belief that the professor is a high-ability type given that he published $q$ papers.
 >
@@ -357,6 +387,8 @@ discrimination) and MWG 13.D are screening, not signaling. Tadelis 15.2 builds o
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 16.8 "Beer or Quiche?", p. 338 [PDF p. 357]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 16.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#16. Tadelis 16.8|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees and information sets]] · [[Listas/theory/concepts/C20-bayesian-games#Type-contingent strategies|type-contingent strategies]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Semi-separating equilibria|semi-separating equilibria]] · [[Listas/theory/concepts/C24-signaling#Intuitive criterion|intuitive criterion]] <!-- theory -->
+
 > **Beer or Quiche?** Cho and Kreps (1987) introduced what is now a famous two-player signaling game. First, Nature selects player 1, who knows his type, to be either a wimp ($W$), with probability $p = 0.1$, or surly ($S$), with probability $1 - p = 0.9$. Player 1 then chooses what to have for breakfast: beer ($B$) or quiche ($Q$). A surly type prefers beer while a wimp prefers quiche. Player 1's preferred breakfast gives him a payoff of 1 while his less-preferred choice gives him 0. After breakfast player 2 observes what player 1 ate but does not know whether he is a wimp or surly. Player 2 then chooses whether to duel ($D$) with player 1 or not to duel ($N$). Player 1, regardless of his type, prefers no duel, yielding him an extra payoff of 2, to a duel, which gives him 0. (For example, if player 1 eats his preferred breakfast and avoids a duel then his final payoff is 3, while if he eats his preferred breakfast and is forced into a duel then his final payoff is 1.) Player 2, however, prefers to duel if and only if player 1 is a wimp. If player 1 is surly then player 2's payoff is 0 from $D$ and 1 from $N$. If player 1 is a wimp then player 2's payoff is 2 from $D$ and 1 from $N$.
 >
 > a. Draw the extensive form of this game.
@@ -374,6 +406,8 @@ Note (errata, `.agent/notes/errata-game-theory-books.md`): Tadelis's Def. 16.1 (
 <!-- id: Gibbons 4.16 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §4.4 Problems, Problem 4.16, p. 253 [PDF p. 259]. Reproduced verbatim. Problem 4.3, to which it refers, is copied below the statement (it is also item 5). Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 17.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#17. Gibbons 4.16|theory map]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Dominated messages|dominated messages]] · [[Listas/theory/concepts/C24-signaling#Intuitive criterion|intuitive criterion]] <!-- theory -->
 
 > 4.16. Consider the pooling equilibria described in Problem 4.3 (a) and (b). For each equilibrium: (i) determine whether the equilibrium can be supported by beliefs that satisfy Signaling Requirement 5; (ii) determine whether the equilibrium can be supported by beliefs that satisfy Signaling Requirement 6 (The Intuitive Criterion).
 
@@ -409,6 +443,8 @@ Note (errata, `.agent/notes/errata-game-theory-books.md`): Tadelis's Def. 16.1 (
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 13 Exercises, Exercise 13.C.1^B, p. 474 [PDF p. 248]. Reproduced verbatim. Answer: none in the book; entries for 13.C.1, 13.C.2, 13.C.4 and 13.C.5 are in the MWG solutions manual (`Livros/`).
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 22.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#18. MWG 13.C.1|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C22-adverse-selection#Competitive equilibrium with adverse selection|competitive wages at expected productivity]] · [[Listas/theory/concepts/C22-adverse-selection#Hidden information|hidden information]] · [[Listas/theory/concepts/C22-adverse-selection#Unraveling with continuous quality|unraveling with continuous quality]] · [[Listas/theory/concepts/C22-adverse-selection#Remedies for adverse selection|remedies for adverse selection]] <!-- theory -->
+
 > **13.C.1^B** Consider a game in which, first, nature draws a worker's type from some continuous distribution on $[\underline{\theta}, \bar{\theta}]$. Once the worker observes her type, she can choose whether to submit to a costless test that reveals her ability perfectly. Finally, after observing whether the worker has taken the test and its outcome if she has, two firms bid for the worker's services. Prove that in any subgame perfect Nash equilibrium of this model all worker types submit to the test, and firms offer a wage no greater than $\underline{\theta}$ to any worker not doing so.
 
 #### 19. MWG 13.C.5
@@ -416,6 +452,8 @@ Note (errata, `.agent/notes/errata-game-theory-books.md`): Tadelis's Def. 16.1 (
 <!-- id: MWG 13.C.5 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 13 Exercises, Exercise 13.C.5^B, p. 475 [PDF p. 248]. Reproduced verbatim. Answer: none in the book; entries for 13.C.1, 13.C.2, 13.C.4 and 13.C.5 are in the MWG solutions manual (`Livros/`).
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 23.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#19. MWG 13.C.5|theory map]] · [[Listas/theory/concepts/C22-adverse-selection#Hidden information|hidden information]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling (single crossing)]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] <!-- theory -->
 
 > **13.C.5^B** Assume a single firm and a single consumer. The firm's product may be either high or low quality and is of high quality with probability $\lambda$. The consumer cannot observe quality before purchase and is risk neutral. The consumer's valuation of a high-quality product is $v_H$; her valuation of a low-quality product is $v_L$. The costs of production for high ($H$) and low ($L$) quality are $c_H$ and $c_L$, respectively. The consumer desires at most one unit of the product. Finally, the firm's price is regulated and is set at $p$. Assume that $v_H > p > v_L > c_H > c_L$.
 >
@@ -428,6 +466,8 @@ Note (errata, `.agent/notes/errata-game-theory-books.md`): Tadelis's Def. 16.1 (
 <!-- id: Tadelis 15.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 15.6 "Selten's Horse", p. 317 [PDF p. 336]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 18.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#20. Tadelis 15.6|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as contingent plans]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|mutual best responses]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C23-pbe#Beliefs at information sets|beliefs at information sets]] · [[Listas/theory/concepts/C23-pbe#Sequential rationality|sequential rationality]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C23-pbe#Why subgame perfection is not enough|why subgame perfection is not enough]] · [[Listas/theory/concepts/C23-pbe#Sequential equilibrium|sequential equilibrium]] <!-- theory -->
 
 > **Selten's Horse:** Consider the three-person game described in Figure 15.6, known as Selten's horse (for the obvious reason).
 >
@@ -447,6 +487,8 @@ Note (errata, `.agent/notes/errata-game-theory-books.md`): Tadelis's Def. 16.1 (
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §4.2 Problems, Problem 4.7, p. 249 [PDF p. 255]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 20.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#21. Gibbons 4.7|theory map]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling]] · [[Listas/theory/concepts/C24-signaling#Semi-separating equilibria|semi-separating equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] <!-- theory -->
+
 > 4.7. Draw indifference curves and production functions for a two-type job-market signaling model. Specify a hybrid perfect Bayesian equilibrium in which the high-ability worker randomizes.
 
 #### 22. Tadelis 16.7
@@ -454,6 +496,8 @@ Note (errata, `.agent/notes/errata-game-theory-books.md`): Tadelis's Def. 16.1 (
 <!-- id: Tadelis 16.7 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 16.7 "Intuitive Limit Pricing", p. 338 [PDF p. 357]. Reproduced verbatim. Answer: none in the book.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 19.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#22. Tadelis 16.7|theory map]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|monopoly against Cournot]] · [[Listas/theory/concepts/C07-cournot#Asymmetric costs|Cournot with asymmetric costs]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Limit pricing|limit pricing]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Intuitive criterion|intuitive criterion]] <!-- theory -->
 
 > **Intuitive Limit Pricing:** Show that of all the separating equilibria of the limit pricing–entry deterrence game in Section 16.2 only the best separating equilibrium does not fail the intuitive criterion.
 
@@ -477,6 +521,8 @@ Note: the game of Tadelis §16.2 (pp. 323–332) is worked in `Notas/L08/L08-07-
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 11, Exercise 4 "Labor Market Signaling Game and Equilibrium Refinements", p. 500 [PDF p. 507]. Reproduced verbatim (statement only; the book's worked answer follows it). Answer: yes, the book's worked answer follows the exercise.
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 21.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#23. Muñoz-Garcia Ch. 11 Ex. 4|theory map]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling]] · [[Listas/theory/concepts/C22-adverse-selection#Competitive equilibrium with adverse selection|competitive wages at expected productivity]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C23-pbe#Bayes consistency on the path|Bayes on the path]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Intuitive criterion|intuitive criterion]] <!-- theory -->
+
 > Consider the following labor market signaling model. A worker with privately known productivity $\theta$ chooses an education level $e$. Upon observing $e$, each firm responds with a wage offer that corresponds to the worker's expected productivity (That is, we assume that the labor market is perfectly competitive, so firms pay the value of the expected marginal productivity to every worker. Otherwise, competing firms would have incentives to increase their salaries in order to attract workers with higher productivities.). The worker's payoff from receiving a wage $w$ and acquiring an education level $e$, given an innate productivity $\theta$, is $u(w, e \mid \theta) = w - \frac{e^3}{\theta}$, i.e., the cost of acquiring education, $\frac{e^3}{\theta}$, is convex, and decreases in the worker's innate productivity, $\theta$ (Note that, for simplicity, we assume that the worker's innate productivity, $\theta$, is unaffected by the education level he acquires.).
 >
 > **Part (a)** Assuming that there are two equally likely types $\theta_1 = 1$ and $\theta_2 = 2$, characterize the set of all separating equilibria.
@@ -488,6 +534,8 @@ Note: the game of Tadelis §16.2 (pp. 323–332) is worked in `Notas/L08/L08-07-
 <!-- id: MWG 13.C.2 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 13 Exercises, Exercise 13.C.2^C, p. 475 [PDF p. 248]. Reproduced verbatim. Answer: none in the book; entries for 13.C.1, 13.C.2, 13.C.4 and 13.C.5 are in the MWG solutions manual (`Livros/`).
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 24.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#24. MWG 13.C.2|theory map]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling]] · [[Listas/theory/concepts/C22-adverse-selection#Competitive equilibrium with adverse selection|competitive wages at expected productivity]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] · [[Listas/theory/concepts/C24-signaling#Pooling equilibria|pooling equilibria]] <!-- theory -->
 
 > **13.C.2^C** Reconsider the two-type signaling model with $r(\theta_L) = r(\theta_H) = 0$, assuming a worker's productivity is $\theta(1 + \mu e)$ with $\mu > 0$. Identify the separating and pooling perfect Bayesian equilibria, and relate them to the perfect information competitive outcome.
 
@@ -502,6 +550,8 @@ Note: the game of Tadelis §16.2 (pp. 323–332) is worked in `Notas/L08/L08-07-
 <!-- id: MWG 13.C.4 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 13 Exercises, Exercise 13.C.4^B, p. 475 [PDF p. 248]. Reproduced verbatim. The upper bound's accent is blurred in the scan; read as $\bar{\theta}$, the notation of §13.C and of 13.C.1. Answer: none in the book; entries for 13.C.1, 13.C.2, 13.C.4 and 13.C.5 are in the MWG solutions manual (`Livros/`).
 **Moved here from.** Old Lecture 8 list (`git show fe47ead:Listas/pratica-lecture-08.md`), item 25.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-08#25. MWG 13.C.4|theory map]] · [[Listas/theory/concepts/C24-signaling#Education signaling|education signaling]] · [[Listas/theory/concepts/C20-bayesian-games#Continuous types and threshold strategies|continuous types]] · [[Listas/theory/concepts/C24-signaling#Separating equilibria|separating equilibria]] · [[Listas/theory/concepts/C22-adverse-selection#Competitive equilibrium with adverse selection|competitive wages at expected productivity]] · [[Listas/theory/concepts/C23-pbe#Off-path beliefs|off-path beliefs]] <!-- theory -->
 
 > **13.C.4^B** Reconsider the signaling model discussed in Section 13.C, now assuming that worker types are drawn from the interval $[\underline{\theta}, \bar{\theta}]$ with a density function $f(\theta)$ that is strictly positive everywhere on this interval. Let the cost function be $c(e, \theta) = (e^2/\theta)$. Derive the (unique) perfect Bayesian equilibrium.
 

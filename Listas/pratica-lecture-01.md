@@ -69,6 +69,8 @@ Lecture 2.
 <!-- id: Tadelis 3.2 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.2 "Penalty Kicks", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#1. Tadelis 3.2|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Players strategies and payoffs|C01 · players, strategies, payoffs]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C01-normal-form-games#Zero-sum games and minimax|C01 · zero-sum games]] <!-- theory -->
+
 > **Penalty Kicks:** Imagine a kicker and a goalie who confront each other in a penalty kick that will determine the outcome of a soccer game. The kicker can kick the ball left or right, while the goalie can choose to jump left or right. Because of the speed of the kick, the decisions need to be made simultaneously. If the goalie jumps in the same direction as the kick, then the goalie wins and the kicker loses. If the goalie jumps in the opposite direction of the kick, then the kicker wins and the goalie loses. Model this as a normal-form game and write down the matrix that represents the game you modeled.
 
 #### 2. Tadelis 3.4
@@ -76,12 +78,16 @@ Lecture 2.
 <!-- id: Tadelis 3.4 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.4 "Hunting", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#2. Tadelis 3.4|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|C05 · coordination and Pareto ranking]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|C02 · Pareto efficiency]] <!-- theory -->
+
 > **Hunting:** Two hunters, players 1 and 2, can each choose to hunt a stag, which provides a rather large and tasty meal, or hunt a hare—also tasty, but much less filling. Hunting stags is challenging and requires mutual cooperation. If either hunts a stag alone, then the stag will get away, while hunting the stag together guarantees that the stag will be caught. Hunting hares is an individualistic enterprise that is not done in pairs, and whoever chooses to hunt a hare will catch one. The payoff from hunting a hare is 1, while the payoff to each from hunting a stag together is 3. The payoff from an unsuccessful stag hunt is 0. Represent this game as a matrix.
 
 #### 3. Muñoz-Garcia Ex. 2
 
 <!-- id: Muñoz-Garcia Ex. 2 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 1, Exercise 2 "From Extensive Form to Normal Form Representation-II", p. 4 [PDF 17]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#3. Muñoz-Garcia Ex. 2|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|C11 · trees and information sets]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|C11 · strategies as contingent plans]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|C11 · tree to normal form]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] <!-- theory -->
 
 > Consider the extensive form game in Fig. 1.3.
 >
@@ -99,6 +105,8 @@ Lecture 2.
 
 <!-- id: Muñoz-Garcia Ex. 5 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 1, Exercise 5 "Prisoners' Dilemma Game", p. 8 [PDF 21]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#4. Muñoz-Garcia Ex. 5|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|C11 · trees and information sets]] · [[Listas/theory/concepts/C11-extensive-form#Perfect and imperfect information|C11 · imperfect information]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|C11 · strategies as contingent plans]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|C02 · Pareto efficiency]] <!-- theory -->
 
 > Two individuals have been detained for a minor offense and confined in separate cells. The investigators suspect that these individuals are involved in a major crime, and separately offer each prisoner the following deal, as depicted in Fig. 1.8: if you confess while your partner doesn't, you will leave today without serving any time in jail; if you confess and your partner also confesses, you will have to serve 5 years in jail (since prosecutors probably can accumulate more evidence against each prisoner when they both confess); if you don't confess and your partner does, you will have to serve 15 years in jail (since you did not cooperate with the prosecution but your partner's confession provides the police with enough evidence against you); finally, if neither of you confess, you will have to serve one year in jail.
 >
@@ -119,6 +127,8 @@ Lecture 2.
 
 <!-- id: Muñoz-Garcia Ex. 13 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 1, Exercise 13 "Iterated Deletion of Strictly Dominated Strategies (IDSDS)", p. 26 [PDF 39]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#5. Muñoz-Garcia Ex. 13|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C01-normal-form-games#Common knowledge and rationality|C01 · common knowledge of rationality]] <!-- theory -->
 
 > Consider the following normal form game (Fig. 1.33)
 >
@@ -141,6 +151,8 @@ Lecture 2.
 <!-- id: Tadelis 4.5 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.5 "Iterated Elimination", p. 77 [PDF 96]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#6. Tadelis 4.5|theory map]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C01-normal-form-games#Common knowledge and rationality|C01 · common knowledge of rationality]] <!-- theory -->
+
 > **Iterated Elimination:** In the following normal-form game, which strategy profiles survive iterated elimination of strictly dominated strategies?
 > 
 > | Player 1 \ Player 2 | $L$ | $C$ | $R$ |
@@ -154,6 +166,8 @@ Lecture 2.
 <!-- id: Gibbons 1.2 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §1.1 Problems, Problem 1.2, p. 48 [PDF 56]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#7. Gibbons 1.2|theory map]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|C05 · Nash as mutual best responses]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|C05 · pure equilibria in a matrix]] · [[Listas/theory/concepts/C05-nash-equilibrium#Relation to dominance and IESDS|C05 · Nash and IESDS]] <!-- theory -->
+
 > 1.2. In the following normal-form game, what strategies survive iterated elimination of strictly dominated strategies? What are the pure-strategy Nash equilibria?
 >
 > |   | $L$ | $C$ | $R$ |
@@ -166,6 +180,8 @@ Lecture 2.
 
 <!-- id: Muñoz-Garcia Ex. 9 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 1, Exercise 9 "Applying IDSDS in the Battle of the Sexes Game", p. 17 [PDF 30]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#8. Muñoz-Garcia Ex. 9|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Beliefs and best responses|C04 · beliefs and best responses]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|C05 · coordination games]] · [[Listas/theory/concepts/C01-normal-form-games#Evaluating solution concepts|C01 · evaluating solution concepts]] <!-- theory -->
 
 > A husband and a wife are leaving work, and do not remember which event they are attending to tonight. Both of them, however, remember that last night's argument was about attending either the football game (the most preferred event for the husband) or the opera (the most preferred event for the wife). To make matters worse, their cell phones broke, so they cannot call each other to confirm which event they are attending to. As a consequence, they must simultaneously and independently decide whether to attend to the football game or the opera.
 >
@@ -201,12 +217,16 @@ Lecture 2.
 <!-- id: Tadelis 3.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.6 "Price Competition", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#9. Tadelis 3.6|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Players strategies and payoffs|C01 · players, strategies, payoffs]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|C08 · homogeneous Bertrand]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] <!-- theory -->
+
 > **Price Competition:** Imagine a market with demand $p(q) = 100 - q$. There are two firms, 1 and 2, and each firm $i$ has to simultaneously choose its price $p_i$. If $p_i < p_j$, then firm $i$ gets all of the market while no one demands the good of firm $j$. If the prices are the same then both firms split the market demand equally. Imagine that there are no costs to produce any quantity of the good. (These are two large dairy farms, and the product is manure.) Write down the normal form of this game.
 
 #### 10. Tadelis 3.7
 
 <!-- id: Tadelis 3.7 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.7 "Public Good Contribution", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#10. Tadelis 3.7|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C06-continuous-games#Public goods and the commons|C06 · public goods]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] <!-- theory -->
 
 > **Public Good Contribution:** Three players live in a town, and each can choose to contribute to fund a streetlamp. The value of having the streetlamp is 3 for each player, and the value of not having it is 0. The mayor asks each player to contribute either 1 or nothing. If at least two players contribute then the lamp will be erected. If one player or no players contribute then the lamp will not be erected, in which case any person who contributed will not get his money back. Write down the normal form of this game.
 
@@ -215,12 +235,16 @@ Lecture 2.
 <!-- id: Tadelis 4.1 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.1, p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#11. Tadelis 4.1|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] <!-- theory -->
+
 > **Prove Proposition 4.1:** If the game $\Gamma = \langle N, \{S_i\}_{i=1}^{n}, \{v_i\}_{i=1}^{n} \rangle$ has a strictly dominant strategy equilibrium $s^D$, then $s^D$ is the unique dominant strategy equilibrium.
 
 #### 12. Tadelis 4.2
 
 <!-- id: Tadelis 4.2 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.2 "Weak Dominance", p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#12. Tadelis 4.2|theory map]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] <!-- theory -->
 
 > **Weak Dominance:** We call the strategy profile $s^W \in S$ a **weakly dominant strategy equilibrium** if $s_i^W \in S_i$ is a weakly dominant strategy for all $i \in N$, that is, if $v_i(s_i, s_{-i}) \ge v_i(s_i', s_{-i})$ for all $s_i' \in S_i$ and for all $s_{-i} \in S_{-i}$.
 > 
@@ -233,6 +257,8 @@ Lecture 2.
 <!-- id: MWG 8.B.1 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.B.1^A, p. 262 [PDF 142]. Reproduced verbatim. Answer in the source: none in the book (see the MWG solutions manual in `Livros/`).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#13. MWG 8.B.1|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|C06 · best responses from FOC]] · [[Listas/theory/concepts/C06-continuous-games#Strategic complements and substitutes|C06 · strategic complements]] <!-- theory -->
+
 > There are $I$ firms in an industry. Each can try to convince Congress to give the industry a subsidy. Let $h_i$ denote the number of hours of effort put in by firm $i$, and let $c_i(h_i) = w_i(h_i)^2$, where $w_i$ is a positive constant, be the cost of this effort to firm $i$. When the effort levels of the firms are $(h_1, \ldots, h_I)$, the value of the subsidy that gets approved is $\alpha \sum_i h_i + \beta(\prod_i h_i)$, where $\alpha$ and $\beta$ are constants.
 >
 > Consider a game in which the firms decide simultaneously and independently how many hours they will each devote to this effort. Show that each firm has a strictly dominant strategy if and only if $\beta = 0$. What is firm $i$'s strictly dominant strategy when this is so?
@@ -241,6 +267,8 @@ Lecture 2.
 
 <!-- id: Muñoz-Garcia Ex. 12 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 1, Exercise 12 "IDSDS and Rationality", p. 23 [PDF 36]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#14. Muñoz-Garcia Ex. 12|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C01-normal-form-games#Common knowledge and rationality|C01 · common knowledge of rationality]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] <!-- theory -->
 
 > Consider the following $3 \times 3$ matrix (Fig. 1.30):
 >
@@ -265,6 +293,8 @@ Lecture 2.
 <!-- id: Tadelis 4.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.6 "Roommates", p. 77 [PDF 96]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#15. Tadelis 4.6|theory map]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Best-response correspondences|C04 · best-response correspondences]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|C06 · best responses from FOC]] · [[Listas/theory/concepts/C03-iesds#IESDS in continuous games|C03 · IESDS in continuous games]] · [[Listas/theory/concepts/C06-continuous-games#Strategic complements and substitutes|C06 · strategic substitutes]] <!-- theory -->
+
 > **Roommates:** Two roommates each need to choose to clean their apartment, and each can choose an amount of time $t_i \ge 0$ to clean. If their choices are $t_i$ and $t_j$, then player $i$'s payoff is given by $(10 - t_j)t_i - t_i^2$. (This payoff function implies that the more one roommate cleans, the less valuable is cleaning for the other roommate.)
 > 
 > a. What is the best response correspondence of each player $i$?
@@ -277,6 +307,8 @@ Lecture 2.
 
 <!-- id: Tadelis 4.7 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.7 "Campaigning", pp. 77–78 [PDF 96–97]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#16. Tadelis 4.7|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|C02 · Pareto and dilemmas]] · [[Listas/theory/concepts/C01-normal-form-games#Zero-sum games and minimax|C01 · zero-sum games]] <!-- theory -->
 
 > **Campaigning:** Two candidates, 1 and 2, are running for office. Each has one of three choices in running his campaign: focus on the positive aspects of one's own platform (call this a positive campaign [$P$]), focus on the positive aspects of one's own platform while attacking one's opponent's campaign (call this a balanced campaign [$B$]), or finally focus only on attacking one's opponent (call this a negative campaign [$N$]). All a candidate cares about is the probability of winning, so assume that if a candidate expects to win with probability $\pi \in [0, 1]$, then his payoff is $\pi$. The probability that a candidate wins depends on his choice of campaign and his opponent's choice. The probabilities of winning are given as follows:
 > 
@@ -299,6 +331,8 @@ Lecture 2.
 <!-- id: Tadelis 4.3 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.3 "Discrete First-Price Auction", p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#17. Tadelis 4.3|theory map]] · [[Listas/theory/concepts/C21-auctions#Auction formats and private values|C21 · auction formats]] · [[Listas/theory/concepts/C21-auctions#First-price auction and bid shading|C21 · first-price auction]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] <!-- theory -->
+
 > **Discrete First-Price Auction:** An item is up for auction. Player 1 values the item at 3 while player 2 values the item at 5. Each player can bid either 0, 1, or 2. If player $i$ bids more than player $j$ then $i$ wins the good and pays his bid, while the loser does not pay. If both players bid the same amount then a coin is tossed to determine who the winner is, and the winner gets the good and pays his bid while the loser pays nothing.
 > 
 > a. Write down the game in matrix form.
@@ -311,6 +345,8 @@ Lecture 2.
 
 <!-- id: Tadelis 4.10 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.10 "Popsicle Stands", p. 78 [PDF 97]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#18. Tadelis 4.10|theory map]] · [[Listas/theory/concepts/C09-hotelling#The Hotelling location game|C09 · Hotelling location game]] · [[Listas/theory/concepts/C09-hotelling#Discrete locations and more players|C09 · discrete locations]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Never-best responses and rationalizability|C04 · rationalizability]] <!-- theory -->
 
 > **Popsicle Stands:** Five lifeguard towers are lined up along a beach; the leftmost tower is number 1 and the rightmost tower is number 5. Two vendors, players 1 and 2, each have a popsicle stand that can be located next to one of five towers. There are 25 people located next to each tower, and each person will purchase a popsicle from the stand that is closest to him or her. That is, if player 1 locates his stand at tower 2 and player 2 at tower 3, then 50 people (at towers 1 and 2) will purchase from player 1, while 75 (from towers 3, 4, and 5) will purchase from vendor 2. Each purchase yields a profit of \$1.
 > 
@@ -337,6 +373,8 @@ Lecture 2.
 <!-- id: Muñoz-Garcia Ex. 16 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 1, Exercise 16 "Equilibrium Predictions from IDSDS Versus IDWDS", p. 31 [PDF 44]. Reproduced verbatim (statement only; the book's worked answer follows it).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#19. Muñoz-Garcia Ex. 16|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C03-iesds#Order independence and weak elimination|C03 · order independence and weak elimination]] <!-- theory -->
+
 > In previous exercises applying IDSDS we sometimes started finding strictly dominated strategies for the row player, while in other exercises we began identifying strictly dominated strategies for the column player (or the matrix player in games with three players). While the order of deletion does not affect the equilibrium outcome when applying IDSDS, it *can* affect the set of equilibrium outcomes when we delete weakly (rather than strictly) dominated strategies.
 >
 > Use the game in Fig. 1.37 to show that the order in which weakly dominated strategies are eliminated can affect equilibrium outcomes.
@@ -354,12 +392,16 @@ Lecture 2.
 <!-- id: MWG 8.B.4 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.B.4^C, p. 262 [PDF 142]. Reproduced verbatim. Answer in the source: none in the book (see the MWG solutions manual in `Livros/`).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#20. MWG 8.B.4|theory map]] · [[Listas/theory/concepts/C03-iesds#Order independence and weak elimination|C03 · order independence]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] <!-- theory -->
+
 > Show that the order of deletion does not matter for the set of strategies surviving a process of iterated deletion of strictly dominated strategies.
 
 #### 21. MWG 8.B.5
 
 <!-- id: MWG 8.B.5 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.B.5^C, p. 262 [PDF 142]. Reproduced verbatim. Answer in the source: none in the book (see the MWG solutions manual in `Livros/`).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#21. MWG 8.B.5|theory map]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|C07 · Cournot duopoly]] · [[Listas/theory/concepts/C07-cournot#n firms and the competitive limit|C07 · n firms]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|C06 · best responses from FOC]] · [[Listas/theory/concepts/C03-iesds#IESDS in continuous games|C03 · IESDS in continuous games]] · [[Listas/theory/concepts/C06-continuous-games#Strategic complements and substitutes|C06 · strategic substitutes]] <!-- theory -->
 
 > Consider the Cournot duopoly model (discussed extensively in Chapter 12) in which two firms, 1 and 2, simultaneously choose the quantities they will sell on the market, $q_1$ and $q_2$. The price each receives for each unit given these quantities is $P(q_1, q_2) = a - b(q_1 + q_2)$. Their costs are $c$ per unit sold.
 >
@@ -372,6 +414,8 @@ Lecture 2.
 <!-- id: MWG 8.B.7 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.B.7^B, p. 262 [PDF 142]. Reproduced verbatim. Answer in the source: none in the book (see the MWG solutions manual in `Livros/`).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#22. MWG 8.B.7|theory map]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|C10 · mixed strategies and expected payoffs]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|C03 · dominance by mixed strategies]] <!-- theory -->
+
 > Show that any strictly dominant strategy in game $[I, \{\Delta(S_i)\}, \{u_i(\cdot)\}]$ must be a pure strategy.
 
 #### 23. MWG 8.B.3
@@ -379,12 +423,16 @@ Lecture 2.
 <!-- id: MWG 8.B.3 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 8 Exercises, Exercise 8.B.3^B, p. 262 [PDF 142]. Reproduced verbatim. Answer in the source: none in the book (see the MWG solutions manual in `Livros/`).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#23. MWG 8.B.3|theory map]] · [[Listas/theory/concepts/C21-auctions#Second-price auction and weak dominance|C21 · second-price auction]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|C10 · mixed strategies]] <!-- theory -->
+
 > Consider the following auction (known as a *second-price*, or *Vickrey*, auction). An object is auctioned off to $I$ bidders. Bidder $i$'s valuation of the object (in monetary terms) is $v_i$. The auction rules are that each player submit a bid (a nonnegative number) in a sealed envelope. The envelopes are then opened, and the bidder who has submitted the highest bid gets the object but pays the auctioneer the amount of the *second-highest* bid. If more than one bidder submits the highest bid, each gets the object with equal probability. Show that submitting a bid of $v_i$ with certainty is a weakly dominant strategy for bidder $i$. Also argue that this is bidder $i$'s unique weakly dominant strategy.
 
 #### 24. Tadelis 4.4
 
 <!-- id: Tadelis 4.4 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.4 "eBay's Recommendation", pp. 76–77 [PDF 95–96]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-01#24. Tadelis 4.4|theory map]] · [[Listas/theory/concepts/C21-auctions#Second-price auction and weak dominance|C21 · second-price auction]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C21-auctions#Common values and the winners curse|C21 · common values (caveat)]] <!-- theory -->
 
 > **eBay's Recommendation:** It is hard to imagine that anyone is not familiar with eBay, the most popular auction web site by far. In a typical eBay auction a good is placed for sale, and each bidder places a "proxy bid," which eBay keeps in memory. If you enter a proxy bid that is lower than the current highest bid, then your bid is ignored. If, however, it is higher, then the current bid increases up to one increment (say, \$0.01) above the *second highest* proxy bid. For example, imagine that three people have placed bids on a used laptop of \$55, \$98, and \$112. The current price will be at \$98.01, and if the auction ended the player who bid \$112 would win at a price of \$98.01. If you were to place a bid of \$103.45 then the player who bid \$112 would still win, but at a price of \$103.46, while if your bid was \$123.12 then you would win at a price of \$112.01.
 > 

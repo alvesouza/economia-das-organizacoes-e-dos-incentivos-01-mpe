@@ -1,0 +1,85 @@
+%% Two-page cheat sheet for the final exam (Lectures 1-9): every term, compressed, key formulas.
+%% Long version with traps, cases and numbers: cheat-sheet-full.tex (same sources, same results).
+%% Plan: .agent/plans/cheat-sheets-final.md.
+%% Compile: pdflatex cheat-sheet-2page.tex (twice); must stay exactly 2 pages; pdffonts all Type 1.
+\documentclass[a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,landscape,margin=0.7cm,top=0.6cm,bottom=0.7cm]{geometry}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{hd}{RGB}{30,80,150}
+\definecolor{tr}{RGB}{170,40,40}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\columnsep}{9pt}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
+\newcommand{\sect}[1]{\par\vspace{2.5pt}{\color{hd}\bfseries #1}\par\vspace{-1pt}{\color{hd}\hrule height 0.4pt}\vspace{1pt}}
+\newcommand{\tm}[1]{\textbf{#1}}
+\newcommand{\trap}{\textcolor{tr}{\textbf{Trap:}}\ }
+\newcommand{\E}{\mathbb{E}}
+
+\begin{document}
+\fontsize{10.8}{12.5}\selectfont
+\begin{multicols}{4}
+{\color{hd}\bfseries\large Final exam --- 2-page cheat sheet}\\
+{\raggedright Game theory \& incentives, L1--9. Static+complete: NE $\cdot$ dynamic+complete: SPE $\cdot$ static+incomplete: BNE $\cdot$ dynamic+incomplete: PBE $\cdot$ designer: mechanism (IC, IR). SPE$\subseteq$NE. Always give \emph{complete strategies} (every info set, every type).\par}
+
+\sect{1 Foundations (L1)}
+\tm{Game}: players, strategies, timing, information, payoffs, Nature. \tm{Normal form} $G=\langle I,\{S_i\},\{u_i\}\rangle$. \tm{Pure strategy} deterministic complete plan; \tm{profile} $s=(s_i,s_{-i})$. \tm{Finite game}; bimatrix (row = player 1, first payoff 1's). \tm{Static/dynamic}; \tm{complete/incomplete} info (types); \tm{perfect/imperfect} info. \tm{Common knowledge}: all know, all know all know, \dots \tm{Rationality}: maximize expected payoff given beliefs. \tm{Strategy} = complete contingent plan: $a^m$ strategies. \tm{Belief}: $s_{-i}$ or $\pi_i\in\Delta S_{-i}$. \tm{Solution concept}; \tm{equilibrium} = profile. \tm{Criteria}: existence, uniqueness, invariance. \tm{Ordinal invariance}: dominance/IESDS survive monotone transforms (mixed NE needs cardinal payoffs).
+
+\sect{2 Dominance, IESDS, Pareto (L1)}
+\tm{Strictly dominated}: $\exists s_i'$, $u_i(s_i',s_{-i})>u_i(s_i,s_{-i})$ \emph{for all} $s_{-i}$. \tm{Weakly dominated}: $\ge$ all, $>$ some. \tm{Dominant} strategy; \tm{DSE} (strict DSE unique, Prop.\ 4.1; uniquely survives IESDS, Prop.\ 4.2). \tm{Dominated by a mixed strategy}. \tm{IESDS}: delete strictly dominated strategies round by round (name the dominator); round $k$ needs $(k-1)$-th order knowledge of rationality; strict: \tm{order independent}, weak: not. \tm{Iterated-elimination eq.}. \tm{Pareto dominates} ($\ge$ all, $>$ some); \tm{Pareto optimal}. \tm{Social dilemma}: NE Pareto dominated. \tm{Lesson 1}: never play strictly dominated. \tm{Lesson 2}: individual rationality can be socially bad. PD: $T>R>P>S$, defect dominant. Partnership dilemma iff $y/n<c<y$. Spatial competition: IESDS $\to$ centre. Second-price: bid $=v$ weakly dominant.
+
+\sect{3 Best response, NE, oligopoly (L2)}
+\tm{Best response} $u_i(s_i,s_{-i})\ge u_i(s_i',s_{-i})\,\forall s_i'$; \tm{BR correspondence} (a set). \tm{Never a BR} (strictly dominated $\Rightarrow$ never BR; $\Leftrightarrow$ with 2 players, mixed beliefs). \tm{Rationalizability}. \tm{Lesson 3}: never play a never-BR. \tm{Lesson 4}: best-respond to beliefs. \tm{NE}: mutual BRs, no profitable unilateral deviation; \tm{interpretations}: self-enforcing agreement, steady state, correct beliefs. NE survives IESDS; unique IESDS survivor = NE. NE can use weakly dominated strategies. \tm{Coordination game}, \tm{focal point}, \tm{underline method}.\\
+\tm{Cournot} $P=a-bQ$: $q^m=\frac{a-c}{2b}$; $BR_i=\frac{a-c-bq_j}{2b}$; $q_i^*=\frac{a-c}{3b}$, $P^*=\frac{a+2c}3$, $\pi^*=\frac{(a-c)^2}{9b}$; asym.\ $q_i^*=\frac{a-2c_i+c_j}{3b}$ (out iff $c_i\ge\frac{a+c_j}2$); $n$ firms $q_i=\frac{a-c}{(n+1)b}$, $P\to c$. Cartel = PD ($BR(q^m/2)=\frac{3(a-c)}{8b}$). ($a=100,c=10$: NE 30, $P=40$, $\pi=900$; cartel 22.5, 1012.5; deviate 33.75.) \tm{Bertrand} homogeneous: unique NE $p=c$ (\tm{Bertrand paradox}); fixes: capacity, differentiation ($p^*=\frac{a+c}{2-b}$), repetition. \tm{Capacity-constrained Bertrand}: no pure NE, mixed = \tm{price dispersion}. \tm{Tragedy of the commons}: NE $K/3$ vs optimum $K/4$. \tm{Median voter}: convergence.
+
+\sect{4 Mixed strategies (L2--3)}
+\tm{Mixed strategy} $\sigma_i\in\Delta S_i$; \tm{support}; \tm{expected payoff}; \tm{mixed NE}. \tm{Principle of indifference}: all pure strategies in the support earn the same, none outside more. $2\times2$: $p$ makes \emph{player 2} indifferent, $q$ makes \emph{player 1} indifferent. \tm{Nash's theorem}: finite games have a mixed NE. BoS: $(\frac23,\frac13)$, payoffs $\frac23$. MP $(\frac12,\frac12)$, RPS $\frac13$ each. Monitoring ($w,g,v,h$): work $1-\frac hw$, monitor $\frac gw$. \trap own mix set by the \emph{other's} payoffs.
+
+\sect{5 Dynamic games, SPE (L3--4)}
+\tm{Extensive form}/\tm{game tree} (root, terminal nodes, payoffs); \tm{Nature} (chance). \tm{Information set} (can't tell nodes apart; same actions). \tm{Perfect information}: all singletons. \tm{Strategy} $s_i:H_i\to A_i$ (every info set, reached or not), $|S_i|=\prod m_k$. \tm{Behavioral strategy}; \tm{perfect recall}; \tm{Kuhn}: mixed $\equiv$ behavioral. \tm{On/off path}. \tm{Sequential rationality}: optimal at \emph{every} info set. \tm{Backward induction} (``look forward, reason backward''); \tm{Zermelo}: finite perfect info $\Rightarrow$ pure SPE, unique without ties. \tm{Subgame}: single node, all successors, cuts no info set. \tm{SPE}: NE in every subgame. \tm{Credible threat}; non-credible threats support NE only. \tm{Commitment}; \tm{sunk investment}; \tm{outside option}; \tm{observability}. \tm{First-mover advantage}. \tm{Time inconsistency} ($\beta$--$\delta$).\\
+\tm{Stackelberg}: $q_1=\frac{a-c}{2b}$, $q_2=\frac{a-c}{4b}$, $Q^S=\frac34\frac{a-c}b>Q^C$ (45, 22.5, $P=32.5$, $\pi=1012.5/506.25$). \tm{Brexit}: UK prepares (sunk, observed); accepts only favorable if prepared; EU: FU; $(-24.7,-14)$. Seq.\ BoS SPE $(O,of)$. \tm{Centipede}: stop at once. Entry: bond $B>D_I-F_I$ makes fighting credible. \trap SPE = strategies, e.g.\ $(q_1,q_2(\cdot))$.
+
+\sect{6 Repeated games (L4--6)}
+\tm{Stage game}; \tm{multistage game}; \tm{repeated game} $G(T,\delta)$. \tm{Discount factor} $\delta=\frac1{1+r}$ (\tm{continuation probability} $p$: $p\delta$). \tm{Present value} $\sum\delta^{t-1}v^t$ ($\frac v{1-\delta}$); \tm{average payoff} $(1-\delta)\sum\delta^{t-1}v^t$. \tm{History}; \tm{continuation strategy}. \tm{Unraveling}: unique stage NE + known end $\Rightarrow$ stage NE every period (Prop.\ 10.1). \tm{Carrot and stick}: two stage NE, $\delta\ge\frac{g}{c-s}$. \tm{One-stage deviation principle}: SPE iff no single-history deviation pays. \tm{Grim trigger}/\tm{Nash reversion}: $\delta\ge\frac{v^d-v^c}{v^d-v^*}$; PD $\frac{T-R}{T-P}$ ($\frac14$ for $(4,4),(-1,5),(5,-1),(1,1)$). \tm{Tit-for-tat}: SPE iff $\delta=\frac{T-R}{R-S}=\frac{P-S}{T-P}$ (Tadelis PD: never; $(2,2),(-1,3),(3,-1),(0,0)$: $\delta=\frac13$ knife edge); fails off path. \tm{Feasible} (convex hull), \tm{individually rational} (above minmax/stage NE), \tm{folk theorem}: any such payoff for $\delta\to1$. \tm{Tacit collusion}: Cournot $\delta\ge\frac9{17}$ ($n$: $\frac{(n+1)^2}{n^2+6n+1}$); Bertrand $\frac12$ ($1-\frac1n$); harder with more firms, rare interaction, decline, high $r$. \tm{Price war}; \tm{Abreu} stick-and-carrot. \tm{Reputation}/trust: $\delta\ge\frac G{V+G}$ ($\frac12$). \tm{Efficiency wage}: $w^*\ge w_0+e+\frac{(1-\delta)e}{\delta(1-p)}$; M\&R $w=\bar w+\frac g{Np}$. \tm{Relational contract}.
+
+\sect{7 Bargaining (L5--6)}
+\tm{Ultimatum}: any split is NE; SPE: proposer takes all, responder accepts. \tm{Alternating offers}: $t$ periods left, proposer $\frac{1-(-\delta)^t}{1+\delta}$; 2 periods $(1-\delta,\delta)$. \tm{Rubinstein}: $\frac1{1+\delta}$, immediate agreement; asym.\ $\frac{1-\delta_2}{1-\delta_1\delta_2}$; frequent offers $\to\frac{r_2}{r_1+r_2}$ (\tm{Nash bargaining} weights). \tm{Patience = bargaining power}; \tm{stationarity}; offer = what the other gets by waiting. \tm{Legislative bargaining}: closed rule $1-\delta\frac{N-1}{2N}$, open $\frac1{1+2\delta}$. \tm{Coase}: private info can block efficient trade.
+
+\sect{8 Bayesian games, BNE (L6--7)}
+\tm{Type} $\theta_i$; \tm{Harsanyi transformation} (Nature draws types); \tm{common prior}; \tm{Bayes' rule} $\Pr(A|B)=\frac{\Pr(B|A)\Pr(A)}{\Pr(B)}$. \tm{Bayesian game} $\langle I,A_i,\Theta_i,u_i,\phi_i\rangle$. \tm{Strategy} $s_i:\Theta_i\to A_i$ (every type). \tm{BNE}: each type maximizes expected payoff given beliefs. \tm{Ex ante/interim}. \tm{Recipe}: best action per type; uninformed maximize expectations; all types best-respond at once. \tm{Threshold strategy}; \tm{purification}. \tm{Munich}: concede $2.2>2$. \tm{Outsourcing}: $R$/$I$ dominant per type; hire iff $p\ge\frac25$. Cournot private costs: $q_1^*=\frac{a-2c+\theta c_H+(1-\theta)c_L}3$. \tm{Adverse selection}/\tm{lemons}: cars 8/10 and 2/4, mean 7 $<$ 8 $\Rightarrow$ only lemons, $p\in[2,4]$; remedies: warranty, certification, reputation. \tm{Swing voter's curse}.
+
+\sect{9 Auctions (L8)}
+\tm{English} (ascending), \tm{Dutch} (descending), \tm{first-price}, \tm{second-price (Vickrey)}. Dutch $\equiv$ first-price, English $\equiv$ second-price (\tm{strategic equivalence}). \tm{IPV} vs \tm{common values}. Second-price: bid $v$ weakly dominant, efficient. First-price: \tm{bid shading}, $b=\frac{n-1}nv$ ($v/2$ for 2), $b=\E[Y|Y<v]$. \tm{Revenue equivalence}: IPV, independent types, risk neutral, highest type wins, lowest type gets 0 $\Rightarrow$ same revenue ($\frac{n-1}{n+1}$; $\frac13$). Fails with risk aversion (first-price $\uparrow$), collusion (open formats), few bidders (\tm{reserve price}), common values. \tm{Winner's curse}: oil $\E[v|H]=25$, naive 25 earns $-1.25$; condition on winning. \tm{Reverse auction}/procurement; \tm{all-pay}. Auction = mechanism.
+
+\sect{10 PBE and signaling (L7--8)}
+SPE fails without singleton subgames. \tm{System of beliefs} $\mu$. \tm{Req.\ 1} beliefs at every info set; \tm{Req.\ 2} sequential rationality; \tm{Req.\ 3} Bayes on path; \tm{Req.\ 4} Bayes where possible off path (Tadelis: any). \tm{PBE} = $(\sigma,\mu)$ meeting 1--4; BNE reaching all info sets is PBE. \tm{Sequential equilibrium} = \tm{consistent} beliefs. \tm{Signaling game}: Nature, sender, message, receiver. \tm{Pooling}, \tm{separating}, \tm{semi-separating (hybrid)}. Method: candidate $\to$ beliefs (Bayes / off-path) $\to$ receiver BR $\to$ sender deviations $\to$ refine. \tm{Spence (slides)}: separating iff $c_H\le w\le c_L$; reverse separating never; pooling on $E$ iff $\Pr(H|NE)\theta\le w\le\Pr(H)\theta$ and $c_L\le w$; pooling on $NE$: hire iff $\Pr(H)\theta\ge w$, off-path belief free. \tm{Single crossing}; \tm{least-cost separating} $e^*=\frac{\theta_H-\theta_L}{c_L}$ (M\&R: $[1.5,3]$, $e^*=1.5$). \tm{Equilibrium dominated}; \tm{intuitive criterion} (kills pooling in MBA, beer--quiche, limit pricing). \tm{Limit pricing}. Akerlof vs Spence; signal: private $\ne$ social return. \trap PBE = strategies \emph{and} beliefs; state off-path beliefs.
+
+\sect{11 Mechanism design, screening (L9)}
+\tm{Mechanism design} (game in reverse); \tm{public alternatives} $x$; \tm{state} $\theta$; \tm{quasilinear} $u_i(x,\theta_i)+m_i$; \tm{no outside funds} $\sum m_i\le0$ (\tm{budget balance} $=0$); \tm{choice rule} $f=(x(\theta),m(\theta))$ (decision + transfer rule). \tm{Mechanism} $\Gamma=\langle A_i,g\rangle$; \tm{implementation} (partial/full). \tm{Direct revelation mechanism} ($A_i=\Theta_i$); \tm{truthful implementation}; \tm{IC}; \tm{IR}. \tm{Revelation principle}: restrict to direct IC mechanisms w.l.o.g. \tm{Dominant-strategy implementation}; \tm{VCG/Groves}: efficient $x$, pay externality; \tm{Clarke pivot} = second-price for one object (project $(6,-3,-2)$: 1 pays 5); no budget balance.\\
+\tm{Screening} (menu, self-selection). Buyer $\theta q-p$, cost $c(q)$. Full info: $c'(q)=\theta$, $p=\theta q$, \tm{two-part tariff}. Private info: IR$_L$ and IC$_H$ bind, IR$_H$ slack, \tm{monotonicity} $q_H\ge q_L$. $p_L=\theta_Lq_L$, $p_H=\theta_Hq_H-(\theta_H-\theta_L)q_L$, $c'(q_H)=\theta_H$ (\tm{no distortion at the top}), $c'(q_L)=\theta_L-\frac{\alpha_H}{\alpha_L}(\theta_H-\theta_L)$ (\tm{downward distortion}); \tm{information rent} $(\theta_H-\theta_L)q_L$; \tm{exclusion} iff $\alpha_H\ge\frac{\theta_L}{\theta_H}$ ($c=\frac{q^2}2$). ($\theta=(1,2)$, $\alpha_H=\frac14$: $q=(\frac23,2)$, $p=(\frac23,\frac{10}3)$.) \tm{Versioning}, quantity discounts, fares. \tm{Signaling vs screening}: informed vs uninformed moves first; PBE vs IC/IR optimization; wasted signal vs distortion + rent.
+
+\sect{12 Methods, step by step}
+\tm{IESDS}: per round name strategy, dominator, column-by-column comparison; alternate players on the reduced matrix. \tm{Pure NE}: underline BRs; cells fully underlined. \tm{Mixed $2\times2$}: $q$ from $u_1(\text{row}_1,q)=u_1(\text{row}_2,q)$, $p$ from $u_2(p,\text{col}_1)=u_2(p,\text{col}_2)$; list pure + mixed NE. \tm{Continuous NE}: FOC $\Rightarrow BR_i$; solve the system; check corners. \tm{SPE}: backward induction; with simultaneous stages solve each subgame's NE, branch on multiple NE, fold back; write full strategies. \tm{Repeated game}: per player, $\frac{v^c}{1-\delta}\ge v^d+\frac{\delta v^p}{1-\delta}$; check every type of history (on and off path) with one-stage deviations. \tm{Bargaining}: from the last period, the proposer offers the responder her continuation value; infinite: $v=1-\delta v$. \tm{BNE}: best action per type; uninformed player's expected payoff with prior/Bayes; fixed point. \tm{PBE}: candidate $\to$ Bayes beliefs on path, chosen off path $\to$ receiver BR $\to$ sender deviations $\to$ intuitive criterion. \tm{First-price}: $\E u=(v-b)\Pr(\text{win}\mid b)$, FOC, impose symmetry. \tm{Screening}: drop IR$_H$, IC$_L$; bind IR$_L$, IC$_H$; substitute prices; FOCs in $q$; check $q_H\ge q_L$ and $q_L\ge0$.
+
+\sect{13 Classic games and numbers}
+\tm{PD} $(4,4),(-1,5),(5,-1),(1,1)$: grim $\delta\ge\frac14$; TFT never. \tm{Grade game} $(0,0),(3,-1),(-1,3),(1,1)$. \tm{BoS} $(2,1),(0,0)/(0,0),(1,2)$: 2 pure + $(\frac23,\frac13)$. \tm{Stag hunt} $(S,S)$, $(H,H)$. \tm{Matrix 4.1}: IESDS $\to(U,L)$. \tm{Cournot} 30/40/900; \tm{Stackelberg} 45/22.5; cartel 22.5, $\delta\ge\frac9{17}$. \tm{Bertrand} $p=c$, cartel $\delta\ge\frac12$. \tm{Commons} $K/3$ vs $K/4$. \tm{Seq.\ BoS} SPE $(O,of)$. \tm{Brexit} SPE: prepare, FU. \tm{Ultimatum} SPE (all, accept). \tm{Rubinstein} $\frac1{1+\delta}$ ($\delta=0.6$: 0.625). \tm{Munich} 2.2 vs 2. \tm{Outsourcing} $p\ge0.4$. \tm{Cars} mean 7 $<$ 8. \tm{2nd-price} $v$; \tm{1st-price} $v/2$; revenue $\frac13$. \tm{Oil} naive H bid: $-1.25$. \tm{Spence slides} $c_H\le w\le c_L$; M\&R $e^*=1.5$, $[1.5,3]$. \tm{MBA}: pooling fails IC. \tm{Screening} $(1,2)$: full info $q=(1,2)$, $p=(1,4)$; $\alpha_H=\frac14$: $q_L=\frac23$, rent $\frac23$; $\alpha_H\ge\frac12$: exclude L.
+
+\sect{14 Traps}
+Dominance quantifier is ``for all $s_{-i}$''. Weak elimination can delete NE and depends on order. A NE is a profile, not payoffs; $BR$ is a set. Mixed: each mix comes from the \emph{other} player's indifference. An SPE is a full strategy (off-path actions). Subgames never start inside a non-singleton info set. Unique stage NE + known end: no cooperation for any $\delta$. TFT fails off the path. Bargaining: order of limits matters. Bayesian strategy = action for every type. PBE needs off-path beliefs stated; Bayes says nothing off path. Revenue equivalence $\ne$ equal bids. Winner's curse: condition on winning. Screening binds IR$_L$ and IC$_H$. Show every substitution; number equations; T/F: one counterexample kills ``always''.
+
+\sect{Book misprints}
+Tadelis cartel firm 2: $v^d=1156$, $\delta^*=0.473$ (book 1122, 0.392); MBA $(DU,BB)=(5.5,3.5)$; limit-pricing entrant $\frac7{36}$; Stackelberg flood reply 35 (book 40); commons gain $\ln\frac98=0.118$; M\&R trust: $NV\ge V+G$.
+\end{multicols}
+\end{document}

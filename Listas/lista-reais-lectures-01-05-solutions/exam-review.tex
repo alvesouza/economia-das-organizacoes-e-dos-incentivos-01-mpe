@@ -1,27 +1,59 @@
 % Detailed solutions to the 30 items of Listas/lista-exam-review.tex (exam review, Lectures 1-9),
-% in that list's order. Reuses sol-<slug>.tex unchanged; only the item heading is renewed so it
-% shows the exam-review number and the list each item comes from. Selection: make_exam_review.py.
+% in that list's order. Each item is ../lista-exam-review/solutions/<slug>.tex, which
+% make_exam_review.py generates from sol-<slug>.tex (left unchanged) by adding the full statement
+% after the heading and each part's statement before that part's solution (rules/00_estilo_avaliacao.md
+% §4). Rerun make_exam_review.py after editing a sol file or a block, then recompile.
 % Compile here: pdflatex exam-review.tex (twice), copy the PDF to ../lista-exam-review-solutions.pdf.
 % Check: pdffonts exam-review.pdf (all Type 1, uni = yes).
 \documentclass[11pt,a4paper]{article}
 \newcommand{\soltema}{Exam review, Lectures 1--9: detailed solutions}
 \input{sol-preamble}
 \input{sol-items}
+\input{../statement-hook}  % pandoc support for the practice-list fragments; its exsol is renewed below
+\graphicspath{{../}}       % block items name figures/x.png relative to Listas/
+
+% The list's own statement macros, as the blocks use them; the header keeps only its source line.
+\newcounter{questao}
+\newcommand{\exercicio}[4][]{\noindent{\small\color{black!70}\textbf{Source.} #4}\par\smallskip}
+\newcommand{\exercicioreal}[4][]{\noindent{\small\color{black!70}\textbf{Origin.} #4}\par\smallskip}
+\newcommand{\resolespaco}{}
+\newcommand{\stmtfrag}[2]{{\sloppy\input{../pratica-lecture-#1-solutions/stmt/item-#2}}\par}
+\newcommand{\rot}[1]{\textbf{#1}\quad}
+\newcommand{\jogo}[3]{\begin{center}\begin{tabular}{@{}r@{\hspace{6pt}}c@{}}
+  & #2\\[2pt] #1 & #3\end{tabular}\end{center}}
+\newcommand{\hd}[1]{\multicolumn{1}{c}{#1}}
+\newenvironment{partes}{\begin{enumerate}[label=\alph*.,leftmargin=2em]}{\end{enumerate}}
+\newenvironment{referencia}[1]{\par\smallskip\noindent
+  \begin{minipage}{\linewidth}\small\leftskip=1.2em
+  \noindent\textbf{Referenced material.} {\color{black!70}\textbf{Source.} #1}\par\smallskip}%
+  {\end{minipage}\par}
+
+% examstmt: the whole item, verbatim, between two rules (no box: fragments may hold longtables).
+\newenvironment{examstmt}{\par\smallskip\noindent{\color{stmtrule}\rule{\linewidth}{0.6pt}}\par
+  \nopagebreak\noindent{\color{stmtrule}\textbf{Statement}} {\small(verbatim, as printed in
+  \texttt{lista-exam-review.pdf}, Exercise~\theExamNo)}\par\nopagebreak\small\sloppy}%
+  {\par\noindent{\color{stmtrule}\rule{\linewidth}{0.6pt}}\par\medskip}
+% partstmt{<letter>}: one part's statement, repeated right before that part's solution.
+% \if@noskipsec: right after a run-in \paragraph head, end that line first.
+\makeatletter
+\newenvironment{partstmt}[1]{\if@noskipsec\leavevmode\fi\par\smallskip\noindent
+  {\color{stmtrule}\textbf{Statement of part (#1).}}\par\nopagebreak
+  \begin{list}{}{\leftmargin=1.2em\rightmargin=0pt\topsep=0pt}\item\relax\small\itshape}%
+  {\end{list}\par\smallskip}
+\makeatother
 
 % \examitem{<lecture>}{<item in the lecture list>}{<combined n>}{<slug>}: one exam-review item.
 \newcounter{ExamNo}
 \newcommand{\ExamLec}{0}
 \newcommand{\ExamK}{0}
 \newcommand{\examitem}[4]{\stepcounter{ExamNo}\renewcommand{\ExamLec}{#1}\renewcommand{\ExamK}{#2}%
-  \solitem{#3}{#4}}
+  \stepcounter{ItemNo}\renewcommand{\CombNo}{#3}\input{../lista-exam-review/solutions/#4}}
 \renewenvironment{exsol}[4]{%
   \ifafterlecture\global\afterlecturefalse\else\clearpage\fi\phantomsection
   \addcontentsline{toc}{section}{Exercise \theExamNo: #1 (p.~#2)}%
   \section*{\large Exercise \theExamNo: #1\hfill{\normalsize\mdseries #3 $\cdot$ difficulty #4/5}}%
   {\raggedright\textbf{Originally from:} \texttt{lista-reais-lecture-0\ExamLec.pdf}, Exercise~\ExamK{}
-  (item~\CombNo{} of \texttt{lista-reais-lectures-01-09.pdf}). \textbf{Source:} #1, page~#2. The
-  statement is reproduced verbatim in \texttt{lista-exam-review.pdf}, Exercise~\theExamNo; it is not
-  repeated here.\par}}{\par}
+  (item~\CombNo{} of \texttt{lista-reais-lectures-01-09.pdf}). \textbf{Source:} #1, page~#2.\par}}{\par}
 
 \title{\textbf{Exam Review, Lectures 1--9: Detailed Solutions}\\[4pt]
   \large Economics of Organizations and Incentives (MPE Insper)}
@@ -34,10 +66,11 @@
 
 \noindent{\sloppy These are the detailed solutions of the 30 exam-level and hard exercises of
 \texttt{lista-exam-review.pdf}, in its order. Each one is the solution already written for the
-real-exercise list the item comes from (named under each heading), unchanged. Every solution has
-six parts: (a) what is asked; (b) the method, with book section, page and lecture slide; (c) the
-solution, every step shown; (d) the economic interpretation; (e) the verification, by the Python
-check scripts in this folder (\texttt{check\_*.py}) and against any printed answer; (f) common
+real-exercise list the item comes from (named under each heading), unchanged, with the full
+statement printed right after the heading and each part's statement repeated right before that
+part's solution. Every solution has six parts: what is asked; the method, with book section, page and lecture slide; the
+solution, every step shown; the economic interpretation; the verification, by the Python
+check scripts in this folder (\texttt{check\_*.py}) and against any printed answer; common
 mistakes. Notation follows the slides; in bimatrices player~1 picks rows, the first payoff is
 player~1's, and \underline{underlined} payoffs are best replies.\par}
 

@@ -60,13 +60,14 @@
     #1\hfill{\normalsize\mdseries #3 $\cdot$ difficulty #4/5}}%
   \textbf{Source:} #1, page~#2. The statement is reproduced verbatim in the list (item
   \CombNo); it is not repeated here.\par}{\par}
-% Fixed sub-heads, in this order inside each exsol.
-\newcommand{\asked}{\paragraph{(a) What is asked.}}
-\newcommand{\method}{\paragraph{(b) Method.}}
-\newcommand{\solution}{\paragraph{(c) Solution.}}
-\newcommand{\interp}{\paragraph{(d) Interpretation.}}
-\newcommand{\verify}{\paragraph{(e) Verification.}}
-\newcommand{\mistakes}{\paragraph{(f) Common mistakes.}}
+% Fixed sub-heads, in this order inside each exsol. Bullets, not letters: (a), (b)... belong to the
+% statement's parts, and part solutions are headed \textbf{(a) ...}.
+\newcommand{\asked}{\paragraph{\textbullet\ What is asked.}}
+\newcommand{\method}{\paragraph{\textbullet\ Method.}}
+\newcommand{\solution}{\paragraph{\textbullet\ Solution.}}
+\newcommand{\interp}{\paragraph{\textbullet\ Interpretation.}}
+\newcommand{\verify}{\paragraph{\textbullet\ Verification.}}
+\newcommand{\mistakes}{\paragraph{\textbullet\ Common mistakes.}}
 % Boxed final answer: \answer{...}
 \newcommand{\answer}[1]{\begin{tcolorbox}[colback=ans!5,colframe=ans,boxrule=0.6pt,
   left=5pt,right=5pt,top=3pt,bottom=3pt]\textbf{Answer.} #1\end{tcolorbox}}

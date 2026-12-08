@@ -90,6 +90,15 @@ Aula numbers follow the draft class plan (`Map/study-guide.md`); update them whe
   diagram, the Edgeworth box, the bargaining frontier, the incentive–insurance trade-off). The
   rubric scores **labelled axes, named curves and the equilibrium point** separately from the
   verbal conclusion.
+- **Statement before solution (every solution file and answer key).** Each exercise's solution
+  opens with the exercise's full statement (source line included, §5), and each item's solution
+  opens with a verbatim replica of that item's statement: (a) statement → (a) solution →
+  (b) statement → (b) solution. This holds in separate solution files too. A pointer such as
+  "see Exercise 3" or "Tadelis 4.5, p. 77" does not replace the statement. Set the replica apart
+  visually (a quote block in Markdown, a statement box in LaTeX).
+  *Why:* a solution read without the question beside it forces the reader to flip back to the list
+  or the book for each item, and a misread item hides when its own wording is not next to the answer.
+  *Check:* in every solution file, each `(a)`, `(b)`… answer is preceded by the item's statement text.
 - **Equations, notation and layout (every solution).**
   1. Number every equation a later step uses (`\label`/`\eqref`, or `(1)`, `(2)`... in
      Markdown) and name the source at each step: "Using (2) and (4)...", "Substituting (7)
@@ -288,6 +297,31 @@ algebra loses the graph points.
   long build the student may not want. (`/exam-gen` lists already ship their answer key.)
   *Check:* the plan's final question offers both PDFs; a "yes" produces
   `Listas/pratica-<topic>-solutions.pdf`.
-- On "yes", solve every exercise of the plan with `/solution` in plan order, cite each one by
-  number and page without restating it, and compile one pdflatex PDF (lmodern + cmap) from
+- On "yes", solve every exercise of the plan with `/solution` in plan order, put the full statement
+  before each solution and each item's statement before that item's solution (§4), and compile one pdflatex PDF (lmodern + cmap) from
   `Listas/pratica-<topic>-solutions.tex`, with a check script for every computed number.
+
+## 10. Theory notes and theory map (every solved list, problem set or project)
+
+- Whenever exercises are solved (a practice plan's solutions, an `/exam-gen` list, a course problem
+  set, a homework, a case or project with worked answers), also write its **theory map**
+  `Listas/theory/maps/<list>.md`: one block per question, in the block format of
+  `Listas/theory/00-index.md`, naming the concept and math notes (and their sections) the solution
+  uses and saying, part by part, how each enters: the method, never the result.
+  *Why:* a solution shows what was done but not which theory licensed each step; without the map the
+  student cannot tell which result to revise when a step fails to make sense, nor find every
+  question that trains a given result.
+  *Check:* `python Listas/theory/build_theory_links.py --check` reports no broken link and no
+  practice item without a block.
+- A concept or math step the catalog lacks gets a new note (or a new section) in
+  `Listas/theory/concepts/` or `math/`, added to the catalog first. Notes derive every step down to
+  basic calculus (each algebra or calculus move on its own line, with its justification and a link
+  to the math note that builds it from the definition), use generic illustrations, and never solve
+  a list exercise.
+  *Why:* a map that links to a note skipping steps sends the student to the same gap the solution
+  had; an illustration taken from a list leaks that list's answer.
+- Then run `python Listas/theory/build_theory_links.py`: it refreshes the "Used in" section of every
+  note, the "Theory used" line under each item of the `Listas/pratica-*.md` lists, and the maps of
+  lists that reprint already-mapped exercises (keyed by the `<!-- ex: slug -->` line).
+- The same holds without being asked: it is part of delivering solutions, not an optional extra.
+  Ask only when the user explicitly declines notes for that list.

@@ -70,6 +70,8 @@ lecture.
 <!-- id: Tadelis 14.1 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Ch. 14 Exercises, Exercise 14.1 "Brothers", p. 299 [PDF p. 318]. Reproduced verbatim. Answer: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#1. Tadelis 14.1|theory map]] · [[Listas/theory/concepts/C26-mechanism-design#Mechanisms and the revelation principle|mechanisms and the revelation principle]] · [[Listas/theory/concepts/C20-bayesian-games#Types priors and the Harsanyi transformation|types]] · [[Listas/theory/concepts/C26-mechanism-design#Truthful implementation|truthful implementation]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|weak dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|dominant-strategy equilibrium]] <!-- theory -->
+
 > **Brothers:** Imagine two brothers who have preferences over the next possible family vacation. The possible options are traveling to Amsterdam ($A$), to Barcelona ($B$), or to Calcutta ($C$). Brother 1's preferences are fixed and his type is $\theta_1$; he prefers $A$ to $B$ and $B$ to $C$. Brother 2 can be one of two types, $\theta_2 \in \{\theta_2', \theta_2''\}$, where type $\theta_2'$ prefers $C$ to $B$ and $B$ to $A$ while type $\theta_2''$ prefers $B$ to $A$ and $A$ to $C$. Their parents wish to implement the following choice function: $f(\theta_1, \theta_2') = B$ and $f(\theta_1, \theta_2'') = A$.
 >
 > a. If the parents use the direct revelation mechanism, is it a dominant strategy for brother 2 to reveal his type truthfully?
@@ -82,6 +84,8 @@ lecture.
 
 <!-- id: MWG 23.B.3 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 23 Exercises, Exercise 23.B.3^B, p. 918 [PDF p. 470]. Reproduced verbatim. Example 23.B.6, which defines the auction, and the setting of Example 23.B.4, to which Example 23.B.6 refers, are copied below the statement; the rest of Example 23.B.4 (pp. 863–864: a first-best social choice function and the buyers' incentive to understate under it) is not needed and is left out. Answer: none in the book; an entry is in the MWG solutions manual (`Livros/`).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#2. MWG 23.B.3|theory map]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|weak dominance]] · [[Listas/theory/concepts/C21-auctions#Second-price auction and weak dominance|second-price auction]] · [[Listas/theory/concepts/C26-mechanism-design#Truthful implementation|truthful implementation]] · [[Listas/theory/concepts/C26-mechanism-design#VCG and the pivot mechanism|VCG and the pivot mechanism]] <!-- theory -->
 
 > **23.B.3^B** Show that $b_i(\theta_i) = \theta_i$ for all $\theta_i \in [0, 1]$ is a weakly dominant strategy for each agent $i$ in the second-price sealed-bid auction.
 
@@ -128,6 +132,8 @@ lecture.
 <!-- id: Cabral 6.10 -->
 **Source.** Cabral (2017), *Introduction to Industrial Organization*, 2nd ed., Ch. 6 Exercises, Exercise 6.10 "SpokenWord", p. 151 [PDF p. 163]. Reproduced verbatim ("worth \$50 to consumers" is as printed; the context says students). Answer: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#3. Cabral 6.10|theory map]] · [[Listas/theory/concepts/C28-monopoly-and-surplus#Monopoly pricing|monopoly pricing]] · [[Listas/theory/concepts/C25-screening#Screening versus signaling|screening versus signaling]] · [[Listas/theory/concepts/C25-screening#Versioning quality and two-part tariffs|versioning]] · [[Listas/theory/concepts/C25-screening#Participation constraints|participation constraints]] · [[Listas/theory/concepts/C25-screening#Incentive-compatibility constraints|incentive-compatibility constraints]] · [[Listas/theory/concepts/C25-screening#Which constraints bind|which constraints bind]] · [[Listas/theory/concepts/C25-screening#Excluding the low type|excluding the low type]] <!-- theory -->
+
 > **6.10. SpokenWord.** Your software company has just completed the first version of SpokenWord, a voice-activated word processor. As marketing manager, you have to decide on the pricing of the new software. You commissioned a study to determine the potential demand for SpokenWord. From this study, you know that there are essentially two market segments of equal size, professionals and students (one million each). Professionals would be willing to pay up to \$400 and students up to \$100 for the full version of the software. A substantially scaled-down version of the software would be worth \$50 to consumers and worthless to professionals. It is equally costly to sell any version. In fact, other than the initial development costs, production costs are zero. Although you know there are two market segments, you cannot directly identify a consumer as belonging to a specific market segment.
 >
 > (a) What are the optimal prices for each version of the software?
@@ -154,6 +160,8 @@ lecture.
 <!-- id: Cabral 6.11 -->
 **Source.** Cabral (2017), *Introduction to Industrial Organization*, 2nd ed., Ch. 6 Exercises, Exercise 6.11 "SoS", pp. 151–152 [PDF pp. 163–164]. Reproduced verbatim. Answer: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#4. Cabral 6.11|theory map]] · [[Listas/theory/concepts/C28-monopoly-and-surplus#Monopoly pricing|monopoly pricing]] · [[Listas/theory/concepts/C25-screening#Versioning quality and two-part tariffs|versioning]] · [[Listas/theory/concepts/C25-screening#Participation constraints|participation constraints]] · [[Listas/theory/concepts/C25-screening#Incentive-compatibility constraints|incentive-compatibility constraints]] · [[Listas/theory/concepts/C25-screening#Which constraints bind|which constraints bind]] · [[Listas/theory/concepts/C25-screening#Excluding the low type|excluding the low type]] <!-- theory -->
+
 > **6.11. SoS.** SoS (Sounds of Silence, Inc.) prepares to launch a revolutionary system of Bluetooth-enabled noise-cancellation headphones. It is estimated that about 800,000 consumers would be willing to pay \$450 for the headphones; an additional 1,500,000 consumers would be willing to pay \$250 for the headphones. Though SoS knows this marketing information, it cannot identify a consumer as belonging to one group or the other.
 >
 > SoS is considering the launch of a stripped-down version of the headphones (the stripped-down version uses wires instead of bluetooth). The 800,000 high-valuation consumers would only be willing to pay \$325 for the stripped-down version. The remaining 1,500,000 consumers don't particularly care about bluetooth vs. wire connections; they are willing to pay the same \$250 for either version.
@@ -171,6 +179,8 @@ lecture.
 <!-- id: Cabral 6.14 -->
 **Source.** Cabral (2017), *Introduction to Industrial Organization*, 2nd ed., Ch. 6 Exercises (Challenging exercises), Exercise 6.14 "BlackInk", p. 153 [PDF p. 165]. Reproduced verbatim. Answer: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#5. Cabral 6.14|theory map]] · [[Listas/theory/concepts/C25-screening#Versioning quality and two-part tariffs|versioning quality]] · [[Listas/theory/concepts/C25-screening#Participation constraints|participation constraints]] · [[Listas/theory/concepts/C25-screening#Incentive-compatibility constraints|incentive-compatibility constraints]] · [[Listas/theory/concepts/C25-screening#Which constraints bind|which constraints bind]] <!-- theory -->
+
 > **6.14. BlackInk.** *Printing Solutions*, the maker of the printer *BlackInk*, faces an important product design dilemma: deciding the speed of its popular laser printer. There are two market segments: Professionals are willing to pay up to \$800 $(a - .5)$ for the printer, where $a$ is printer speed. Students, in turn, are willing to pay up to \$100 $a$. Maximum printer speed corresponds to $a = 1$, whereas $a = 0$ corresponds to a worthless printer. There are one million professionals and one million students. It is equally costly to produce a printer with any level of $a$. In fact, other than the initial development costs, production costs are zero.
 >
 > How many versions of the *BlackInk* should *Printing Solutions* sell? Which versions? What are the optimal prices of each version?
@@ -179,6 +189,8 @@ lecture.
 
 <!-- id: MWG 23.B.2 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 23 Exercises, Exercise 23.B.2^A, p. 918 [PDF p. 470]. Reproduced verbatim. The setting of Example 23.B.4, to which it refers, is copied below the statement. Answer: none in the book; an entry is in the MWG solutions manual (`Livros/`).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#6. MWG 23.B.2|theory map]] · [[Listas/theory/concepts/C26-mechanism-design#Mechanisms and the revelation principle|direct mechanisms]] · [[Listas/theory/concepts/C26-mechanism-design#Truthful implementation|truthful implementation]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C21-auctions#First-price auction and bid shading|bid shading]] <!-- theory -->
 
 > **23.B.2^A** Consider a bilateral trade setting (see Example 23.B.4) in which both the seller's (agent 1) and the buyer's (agent 2) types are drawn independently from the uniform distribution on $[0, 1]$. Suppose that we try to implement the social choice function $f(\cdot) = (y_1(\cdot), y_2(\cdot), t_1(\cdot), t_2(\cdot))$ such that
 >
@@ -213,6 +225,8 @@ lecture.
 <!-- id: Muñoz-Garcia Ch. 9 Ex. 8 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 9, Exercise 8 "Second-Degree Price Discrimination", pp. 442–443 [PDF pp. 451–452]. Reproduced verbatim (statement only; the book's worked answer follows it). "between the Seattle and Pullman" is as printed. The same model is MWG Exercise 14.C.8 (Air Shangri-la, pp. 509–510). Answer: yes, the book's worked answer follows the exercise.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#7. Muñoz-Garcia Ch. 9 Ex. 8|theory map]] · [[Listas/theory/concepts/C25-screening#Screening versus signaling|screening versus signaling]] · [[Listas/theory/concepts/C25-screening#Participation constraints|participation constraints]] · [[Listas/theory/concepts/C25-screening#Incentive-compatibility constraints|incentive-compatibility constraints]] · [[Listas/theory/concepts/C25-screening#Which constraints bind|which constraints bind]] · [[Listas/theory/concepts/C25-screening#Versioning quality and two-part tariffs|versioning (damaged goods)]] · [[Listas/theory/concepts/C25-screening#Excluding the low type|excluding the low type]] <!-- theory -->
+
 > Assume that Alaska Airlines is the only airline flying between the Seattle and Pullman. There are two types of passengers, tourist and businessmen, with the latter being willing to pay more than tourists. The airline, however, cannot directly tell whether a ticket purchaser is a tourist or a business traveler. Nevertheless, the two types differ in how much they are willing to pay to avoid having to purchase their tickets in advance (Passengers do not like to commit themselves in advance to traveling at a particular time.).
 >
 > More specifically, the utility functions of each traveler net of the price of the ticket, $p$, are:
@@ -229,6 +243,8 @@ lecture.
 
 <!-- id: Cabral 6.15 -->
 **Source.** Cabral (2017), *Introduction to Industrial Organization*, 2nd ed., Ch. 6 Exercises (Challenging exercises), Exercise 6.15 "Multiple two-part tariffs", p. 153 [PDF p. 165]. Reproduced verbatim. The exercise says "Section 6.2", but the non-linear pricing model is in Section 6.3 "Non-linear pricing" (pp. 135–140; Section 6.2 is "Self selection", pp. 130–134); the passages of Section 6.3 that define the model are copied below the statement. Answer: none in the book.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#8. Cabral 6.15|theory map]] · [[Listas/theory/concepts/C28-monopoly-and-surplus#Monopoly pricing|monopoly pricing]] · [[Listas/theory/concepts/C25-screening#Versioning quality and two-part tariffs|two-part tariffs]] · [[Listas/theory/concepts/C25-screening#Participation constraints|participation constraints]] · [[Listas/theory/concepts/C25-screening#Incentive-compatibility constraints|incentive-compatibility constraints]] · [[Listas/theory/concepts/C25-screening#Which constraints bind|which constraints bind]] · [[Listas/theory/concepts/C25-screening#Excluding the low type|excluding the low type]] · [[Listas/theory/concepts/C28-monopoly-and-surplus#Consumer producer and total surplus|consumer, producer and total surplus]] <!-- theory -->
 
 > **6.15. Multiple two-part tariffs.** Consider the model of non-linear pricing introduced in Section 6.2. Suppose there are two types of consumers, in equal number: type 1 have demand $D_1(p) = 1 - p$, and type 2 have demand $D_2(p) = 2\,(1 - p)$. Marginal cost is zero.
 >
@@ -275,6 +291,8 @@ Note: part (d) is false as printed for the step from (b) to (c): total surplus p
 <!-- id: MWG 14.C.7 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 14 Exercises, Exercise 14.C.7^B (J. Tirole), p. 509 [PDF p. 265]. Reproduced verbatim. Answer: none in the book; the MWG solutions manual (`Livros/`) only refers to Tirole (1988), *The Theory of Industrial Organization*, §3.3 (pp. 142–152) and §3.5.1 (pp. 153–154).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#9. MWG 14.C.7|theory map]] · [[Listas/theory/concepts/C28-monopoly-and-surplus#Monopoly pricing|monopoly pricing]] · [[Listas/theory/concepts/C28-monopoly-and-surplus#Third-degree price discrimination|third-degree price discrimination]] · [[Listas/theory/concepts/C25-screening#Versioning quality and two-part tariffs|two-part tariffs and menus]] · [[Listas/theory/concepts/C25-screening#Participation constraints|participation constraints]] · [[Listas/theory/concepts/C26-mechanism-design#Mechanisms and the revelation principle|revelation principle]] · [[Listas/theory/concepts/C25-screening#Incentive-compatibility constraints|incentive-compatibility constraints]] · [[Listas/theory/concepts/C25-screening#Which constraints bind|which constraints bind]] · [[Listas/theory/concepts/C25-screening#Excluding the low type|excluding the low type]] <!-- theory -->
+
 > **14.C.7^B** (J. Tirole) Assume that there are two types of consumers for a firm's product, $\theta_H$ and $\theta_L$. The proportion of type $\theta_L$ consumers is $\lambda$. A type $\theta$'s utility when consuming amount $x$ of the good and paying a total of $T$ for it is $u(x, T) = \theta v(x) - T$, where
 >
 > $$v(x) = \frac{1 - (1 - x)^2}{2}.$$
@@ -293,6 +311,8 @@ Note: part (d) is false as printed for the step from (b) to (c): total surplus p
 
 <!-- id: MWG 23.B.4 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 23 Exercises, Exercise 23.B.4^C, p. 918 [PDF p. 470]. Reproduced verbatim. The setting of Example 23.B.4, to which it refers, is copied below the statement. Answer: none in the book; an entry is in the MWG solutions manual (`Livros/`).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-09#10. MWG 23.B.4|theory map]] · [[Listas/theory/concepts/C20-bayesian-games#Bayesian Nash equilibrium|Bayesian Nash equilibrium]] · [[Listas/theory/concepts/C20-bayesian-games#Continuous types and threshold strategies|continuous types]] · [[Listas/theory/concepts/C21-auctions#First-price auction and bid shading|bid shading]] · [[Listas/theory/concepts/C26-mechanism-design#Mechanisms and the revelation principle|social choice functions and the revelation principle]] · [[Listas/theory/concepts/C26-mechanism-design#Truthful implementation|truthful implementation]] · [[Listas/theory/concepts/C26-mechanism-design#Budget balance and impossibility|budget balance and impossibility]] <!-- theory -->
 
 > **23.B.4^C** Consider a bilateral trade setting (see Example 23.B.4) in which both the seller's and the buyer's types are drawn independently from the uniform distribution on $[0, 1]$.
 >

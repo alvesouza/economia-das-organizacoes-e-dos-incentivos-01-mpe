@@ -87,6 +87,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Tadelis 6.5 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 6.5 "Cops and Robbers", p. 124 [PDF 143]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#1. Tadelis 6.5|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|matrix representation]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|mixed strategies and expected payoffs]] · [[Listas/theory/concepts/C10-mixed-strategies#Best-response diagrams|best-response diagrams]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|solving 2x2 games]] · [[Listas/theory/concepts/C10-mixed-strategies#Existence of Nash equilibrium|existence of Nash equilibrium]] <!-- theory -->
+
 **Moved here from:** old Lecture 2 list, item 16.
 
 > **Cops and Robbers:** Player 1 is a police officer who must decide whether to patrol the streets or to hang out at the coffee shop. His payoff from hanging out at the coffee shop is 10, while his payoff from patrolling the streets depends on whether he catches a robber, who is player 2. If the robber prowls the streets then the police officer will catch him and obtain a payoff of 20. If the robber stays in his hideaway then the officer's payoff is 0. The robber must choose between staying hidden or prowling the streets. If he stays hidden then his payoff is 0, while if he prowls the streets his payoff is $-10$ if the officer is patrolling the streets and 10 if the officer is at the coffee shop.
@@ -103,6 +105,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Tadelis 7.1 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 7.1 "Strategies", p. 147 [PDF 166]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#2. Tadelis 7.1|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|information sets]] · [[Listas/theory/concepts/C11-extensive-form#Behavioral strategies and perfect recall|behavioral strategies and perfect recall]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 1.
 
 > **Strategies:** Imagine an extensive-form game in which player $i$ has $K$ information sets.
@@ -116,6 +120,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: Muñoz-Garcia Ch. 4 Ex. 3 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 4, Exercise 3 "Sequential Version of the Prisoner's Dilemma Game", p. 160 [PDF 172]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#3. Muñoz-Garcia Ex. 3|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|strict dominance]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 3.
 
@@ -137,6 +143,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Tadelis 7.2 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 7.2 "Strategies and Equilibrium", p. 147 [PDF 166]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#4. Tadelis 7.2|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees]] · [[Listas/theory/concepts/C11-extensive-form#Perfect and imperfect information|perfect information]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 2.
 
 > **Strategies and Equilibrium:** Consider a two-player game in which player 1 can choose $A$ or $B$. The game ends if he chooses $A$ while it continues to player 2 if he chooses $B$. Player 2 can then choose $C$ or $D$, with the game ending after $C$ and continuing again with player 1 after $D$. Player 1 can then choose $E$ or $F$, and the game ends after each of these choices.
@@ -154,6 +162,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: Muñoz-Garcia Ch. 4 Ex. 4 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 4, Exercise 4 "Sequential Version of the Battle of the Sexes Game", p. 163 [PDF 175]. Reproduced verbatim (statement only; the book's worked answer follows it). *Note (not in the book):* part (a) as printed swaps the roles; the wife moves first, so read it as the husband's best responses to each of the wife's actions, which is what the book's answer computes.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#5. Muñoz-Garcia Ex. 4|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|multiplicity and coordination]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|solving 2x2 games]] · [[Listas/theory/concepts/C13-commitment-stackelberg#First-mover advantage and disadvantage|first-mover advantage]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 4.
 
@@ -175,6 +185,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Tadelis 7.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 7.6 "Entering an Industry", pp. 148–149 [PDF 167–168]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#6. Tadelis 7.6|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|entry deterrence]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 5.
 
 > **Entering an Industry:** A firm (player 1) is considering entering an established industry with one incumbent firm (player 2). Player 1 must choose whether or not to enter the industry. If player 1 enters the industry then player 2 can either accommodate the entry or fight the entry by waging a price war. Player 1's most-preferred outcome is entering with player 2 not fighting, and its least-preferred outcome is entering with player 2 fighting. Player 2's most-preferred outcome is player 1 not entering, and its least-preferred outcome is player 1 entering with player 2 fighting.
@@ -190,6 +202,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: Muñoz-Garcia Ch. 4 Ex. 9 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 4, Exercise 9 "Centipede Game", pp. 176–177 [PDF 188–189]. Reproduced verbatim (statement only; the book's worked answer follows it). The figure is printed with the book's subgame boxes already drawn. *Note (not in the book):* the text says depositor 1 moves at the 100th stage, but Fig. 4.31 and the book's answer have depositor 2 as the last mover, choosing between $(99, 101)$ and $(100, 100)$; follow the figure.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#7. Muñoz-Garcia Ex. 9|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 7.
 
@@ -227,6 +241,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Tadelis 7.4 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 7.4 "Centipedes", p. 148 [PDF 167]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#8. Tadelis 7.4|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees]] · [[Listas/theory/concepts/C11-extensive-form#Perfect and imperfect information|perfect information]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 9.
 
 > **Centipedes:** Imagine a two-player game that proceeds as follows. A pot of money is created with \$6 in it initially. Player 1 moves first, then player 2, then player 1 again, and finally player 2 again. At each player's turn to move, he has two possible actions: grab ($G$) or share ($S$). If he grabs he gets $\frac{2}{3}$ of the current pot of money, the other player gets $\frac{1}{3}$ of the pot, and the game ends. If he shares then the size of the current pot is multiplied by $\frac{3}{2}$ and the next player gets to move. At the last stage at which player 2 moves, if he chooses $S$ then the pot is still multiplied by $\frac{3}{2}$, player 2 gets $\frac{1}{3}$ of the pot, and player 1 gets $\frac{2}{3}$ of the pot.
@@ -247,6 +263,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Tadelis 7.9 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 7.9 "The Dean's Dilemma", pp. 149–150 [PDF 168–169]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#9. Tadelis 7.9|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|Nature and information sets]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|strict dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|IESDS]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|solving 2x2 games]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 10.
 
 > **The Dean's Dilemma:** A student stole the DVD player from the student lounge. The dean of students (player 1) suspects the student (player 2) and begins collecting evidence. However, evidence collection is a random process, and concrete evidence will be available to the dean only with probability $\frac{1}{2}$. The student knows that the evidence-gathering process is under way but does not know whether the dean has collected evidence or not. The game proceeds as follows: The dean realizes whether or not he has evidence and can then choose his action, whether to accuse the student ($A$) or bounce the case ($B$) and forget it. Once accused, the student has two options: he can either confess ($C$) or deny ($D$). Payoffs are realized as follows: If the dean bounces the case then both players get 0. If the dean accuses the student and the student confesses, the dean gains 2 and the student loses 2. If the dean accuses the student and the student denies, then payoffs depend on the evidence: If the dean has no evidence then he loses face, which gives him a loss of 4, while the student gains glory, which gives him a payoff of 4. If, however, the dean has evidence then he is triumphant and gains 4, while the student is put on probation and loses 4.
@@ -262,6 +280,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: Tadelis 7.10 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 7.10 "Perfect and Imperfect Recall", p. 150 [PDF 169]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#10. Tadelis 7.10|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|information sets]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|mixed strategies]] · [[Listas/theory/concepts/C11-extensive-form#Behavioral strategies and perfect recall|behavioral strategies and perfect recall]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 11.
 
@@ -283,6 +303,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Tadelis 8.5 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.5 "Technology Adoption", p. 170 [PDF 189]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#11. Tadelis 8.5|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|information sets for simultaneous moves]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria in a matrix]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|solving 2x2 games]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|subgames]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 12.
 
 > **Technology Adoption:** During the adoption of a new technology a CEO (player 1) can design a new task for a division manager. The new task can be either high level ($H$) or low level ($L$). The manager simultaneously chooses to invest in good training ($G$) or bad training ($B$). The payoffs from this interaction are given by the following matrix:
@@ -303,6 +325,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: Tadelis 8.10 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.10 "Playing It Safe", p. 172 [PDF 191]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#12. Tadelis 8.10|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|information sets for simultaneous moves]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|subgames]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|solving 2x2 games]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|larger games and supports]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 13.
 
@@ -326,6 +350,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: Tadelis 8.11 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.11 "Resident Assistant Selection with a Twist", pp. 172–173 [PDF 191–192]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#13. Tadelis 8.11|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|credible commitment]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 14.
 
@@ -360,6 +386,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Gibbons 1.14 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §1.3 Problems, Problem 1.14, p. 51 [PDF 59]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#14. Gibbons 1.14|theory map]] · [[Listas/theory/concepts/C03-iesds#The procedure|IESDS]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|dominance by mixed strategies]] · [[Listas/theory/concepts/C10-mixed-strategies#Mixed strategies and expected payoffs|mixed strategies and expected payoffs]] · [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|indifference principle]] · [[Listas/theory/concepts/C05-nash-equilibrium#Relation to dominance and IESDS|Nash and IESDS]] <!-- theory -->
+
 **Moved here from:** old Lecture 2 list, item 20.
 
 > 1.14. Show that Proposition B in Appendix 1.1.C holds for mixed- as well as pure-strategy Nash equilibria: the strategies played with positive probability in a mixed-strategy Nash equilibrium survive the process of iterated elimination of strictly dominated strategies.
@@ -369,6 +397,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: Tadelis 6.3 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 6.3 "Mixed Dominance 2", p. 123 [PDF 142]. Reproduced verbatim. **Reading, not covered in class** (Tadelis §6.3, pp. 114–117). Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#15. Tadelis 6.3|theory map]] · [[Listas/theory/concepts/C03-iesds#Dominance by mixed strategies|dominance by mixed strategies]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|strict dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|IESDS]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Never-best responses and rationalizability|never-best responses]] <!-- theory -->
 
 **Moved here from:** old Lecture 2 list, item 24.
 
@@ -390,6 +420,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: MWG 9.B.4 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 9 Exercises, Exercise 9.B.4^B, p. 302 [PDF 162]. Reproduced verbatim. Answer in the source: none in the book (see the MWG solutions manual in `Livros/`).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#16. MWG 9.B.4|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction (Zermelo)]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|subgames]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C01-normal-form-games#Zero-sum games and minimax|zero-sum games and minimax]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 19.
 
 > Prove that in a finite *zero-sum* game of perfect information, there are unique subgame perfect Nash equilibrium payoffs.
@@ -400,6 +432,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 <!-- id: Gibbons 2.1 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §2.6 Problems (Section 2.1), Problem 2.1, p. 130 [PDF 137]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#17. Gibbons 2.1|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 24.
 
 > 2.1. Suppose a parent and child play the following game, first analyzed by Becker (1974). First, the child takes an action, $A$, that produces income for the child, $I_C(A)$, and income for the parent, $I_P(A)$. (Think of $I_C(A)$ as the child's income net of any costs of the action $A$.) Second, the parent observes the incomes $I_C$ and $I_P$ and then chooses a bequest, $B$, to leave to the child. The child's payoff is $U(I_C + B)$; the parent's is $V(I_P - B) + kU(I_C + B)$, where $k > 0$ reflects the parent's concern for the child's well-being. Assume that: the action is a nonnegative number, $A \geq 0$; the income functions $I_C(A)$ and $I_P(A)$ are strictly concave and are maximized at $A_C > 0$ and $A_P > 0$, respectively; the bequest $B$ can be positive or negative; and the utility functions $U$ and $V$ are increasing and strictly concave. Prove the "Rotten Kid" Theorem: in the backwards-induction outcome, the child chooses the action that maximizes the family's aggregate income, $I_C(A) + I_P(A)$, even though only the parent's payoff exhibits altruism.
@@ -409,6 +443,8 @@ IESDS to mixed equilibria, which the principle of indifference (slides 21–26) 
 
 <!-- id: MWG 9.B.5 -->
 **Source.** Mas-Colell, Whinston & Green (1995), *Microeconomic Theory*, Ch. 9 Exercises, Exercise 9.B.5^B (E. Maskin), p. 302 [PDF 162]. Reproduced verbatim. Answer in the source: none in the book (see the MWG solutions manual in `Livros/`).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-03#18. MWG 9.B.5|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|Nash equilibrium]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|solving 2x2 games]] · [[Listas/theory/concepts/C13-commitment-stackelberg#First-mover advantage and disadvantage|first-mover advantage and disadvantage]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 20.
 

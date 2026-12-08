@@ -90,6 +90,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Muñoz-Garcia Ch. 5 Ex. 4 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 5, Exercise 4 "Cartel with Firms Competing a la Cournot—Unsustainable in a One-Shot game", p. 228 [PDF 240]. Reproduced verbatim (statement only; the book's worked answer follows it).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#1. Muñoz-Garcia Ch. 5 Ex. 4|theory map]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C06-continuous-games#Strategic complements and substitutes|strategic substitutes]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|Cournot duopoly]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|Cournot against monopoly]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|Nash as mutual best responses]] · [[Listas/theory/concepts/C18-collusion#The cartel as a repeated prisoners dilemma|the cartel as a prisoners' dilemma]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|social dilemmas]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 1.
 
 > Consider two firms competing in output levels (a la Cournot) and facing linear inverse demand $p(Q) = 100 - Q$, where $Q = q_1 + q_2$ denotes aggregate output. For simplicity, assume that firms face a common marginal cost of production $c = 10$.
@@ -109,6 +111,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Cabral 9.1 -->
 **Source.** Cabral (2017), *Introduction to Industrial Organization*, 2nd ed., Ch. 9 Review and practice exercises, Exercise 9.1 "Tacit collusion", p. 242 [PDF 254]. Reproduced verbatim. Answer in the source: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#2. Cabral 9.1|theory map]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C17-infinitely-repeated#Probability of continuation|probability of continuation]] · [[Listas/theory/concepts/C18-collusion#Bertrand collusion|Bertrand collusion]] · [[Listas/theory/concepts/C18-collusion#Number of firms demand and monitoring|number of firms, demand growth]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 5.
 
 > **9.1. Tacit collusion.** Industries A and B can be characterized by a series of parameters: $n$, the number of firms, is 8 in both industries; $r$, the annual interest rate, is 10% in both countries; $f$, the frequency with which firms interact (number of times per year), is 1 in industry A and 12 in industry B; $g$, the industry growth rate, is 10% in industry A and −30% in industry B; finally, $h$, the likelihood that the industry will continue in existence into the next period, is 80% in industry A and 100% in industry B.
@@ -120,6 +124,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Tadelis 11.1 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 11.1 "Disagreement", p. 236 [PDF 255]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#3. Tadelis 11.1|theory map]] · [[Listas/theory/concepts/C15-bargaining#Ultimatum game|ultimatum game]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|Nash as mutual best responses]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C15-bargaining#Finite alternating offers|finite alternating offers]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 4 list, item 6.
 
 > **Disagreement:** Construct a pair of strategies for the ultimatum game ($T = 1$ bargaining game) that constitute a Nash equilibrium and together support the outcome that there is no agreement reached by the two players and the payoffs are zero to each. Show that this disagreement outcome can be supported by a Nash equilibrium regardless of the number of bargaining periods.
@@ -128,6 +134,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Muñoz-Garcia Ch. 4 Ex. 1 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 4, Exercise 1 "Ultimatum Bargaining Game", p. 154 [PDF 166]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#4. Muñoz-Garcia Ex. 1|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Other-regarding preferences|other-regarding preferences]] · [[Listas/theory/concepts/C15-bargaining#Ultimatum game|ultimatum game]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 4 list, item 7.
 
@@ -150,6 +158,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: M&R Math 4 -->
 **Source.** Milgrom & Roberts (1992), *Economics, Organization and Management*, Ch. 8 Exercises, Mathematical Exercise 4, p. 286 [PDF 301]. Reproduced verbatim. Answer in the source: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#5. Milgrom & Roberts Mathematical Exercise 4|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Trust games and reputation|trust game]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C16-finitely-repeated#Unraveling with a unique stage equilibrium|unraveling]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] · [[Listas/theory/concepts/C16-finitely-repeated#Reputation and finite horizons|reputation and finite horizons]] · [[Listas/theory/concepts/C17-infinitely-repeated#Probability of continuation|probability of continuation]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 6.
 
 > 4. In the discussion of the game of offering trust in the text, it was shown that if the game is being played only once, then trust will not be offered and, if it should be offered, it will not be honored. Suppose instead the two parties know they will interact exactly twice. Would trust be offered and honored in the second, final interaction? Why or why not? If the parties anticipate this and trust is offered in the first round, will it be honored? Why or why not? [Hint: Will honoring trust affect behavior at the last round?] Will trust then be offered? By this logic, what would happen if the parties knew they would interact exactly three times? Any arbitrary, but finite and known number of times? Do you find this to be a credible prediction about how people actually would behave? Why or why not?
@@ -158,6 +168,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: M&R FfT 3 -->
 **Source.** Milgrom & Roberts (1992), *Economics, Organization and Management*, Ch. 8 Exercises, Food for Thought 3, p. 284 [PDF 299]. Reproduced verbatim. Answer in the source: none in the book.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#6. Milgrom & Roberts Food for Thought 3|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Trust games and reputation|trust games and reputation]] · [[Listas/theory/concepts/C19-relational-contracts#Efficiency wages and the no-shirking condition|no-cheating condition]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Hold-up and specific investment|hold-up]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 6 list, item 7.
 
@@ -168,6 +180,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: M&R FfT 4 -->
 **Source.** Milgrom & Roberts (1992), *Economics, Organization and Management*, Ch. 8 Exercises, Food for Thought 4, pp. 284–285 [PDF 299–300]. Reproduced verbatim. Answer in the source: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#7. Milgrom & Roberts Food for Thought 4|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Efficiency wages and the no-shirking condition|efficiency wages]] · [[Listas/theory/concepts/C25-screening#Participation constraints|participation constraint]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 8.
 
 > 4. The proper level of salaries for public officials is often a matter of debate. In many countries, public officials supplement their incomes by performing other duties. In the United States, Congressmen deliver lectures for pay and former bureaucrats cash in on their connections by becoming high-paid lobbyists. Recent U.S. proposals call for tying pay increases to limits on these activities. Discuss the efficacy of such a plan.
@@ -176,6 +190,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Tadelis 11.3 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 11.3 "Even/Odd Symmetry", p. 236 [PDF 255]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#8. Tadelis 11.3|theory map]] · [[Listas/theory/concepts/C15-bargaining#Finite alternating offers|finite alternating offers]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] · [[Listas/theory/concepts/C15-bargaining#Infinite alternating offers|infinite-horizon limit]] · [[Listas/theory/concepts/C13-commitment-stackelberg#First-mover advantage and disadvantage|first- and last-mover advantage]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 4 list, item 14.
 
@@ -248,6 +264,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Tadelis 10.8 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 10.8 "Tacit Collusion", p. 218 [PDF 237]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#9. Tadelis 10.8|theory map]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|Cournot duopoly]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|monopoly benchmark]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C18-collusion#Cournot collusion and punishments|Cournot collusion]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|Bertrand undercutting]] · [[Listas/theory/concepts/C18-collusion#Bertrand collusion|Bertrand collusion]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 10.
 
 > **Tacit Collusion:** Two firms, which have zero marginal cost and no fixed cost, produce some good, each producing $q_i \ge 0$, $i \in \{1, 2\}$. The demand for this good is given by $p = 200 - Q$, where $Q = q_1 + q_2$.
@@ -267,6 +285,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Tadelis 11.2 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 11.2 "Holdup", p. 236 [PDF 255]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#10. Tadelis 11.2|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game tree]] · [[Listas/theory/concepts/C15-bargaining#Ultimatum game|ultimatum game]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|Pareto efficiency]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|complete contingent plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Hold-up and specific investment|hold-up]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 4 list, item 13.
 
 > **Holdup:** Consider an ultimatum game ($T = 1$ bargaining game) in which before player 1 makes his offer to player 2, player 2 can invest in the size of the pie. If player 2 chooses a low level of investment ($L$) then the size of the pie is small, equal to $v_L$, while if player 2 chooses a high level of investment ($H$) then the size of the pie is large, equal to $v_H$. The cost to player 2 of choosing $L$ is $c_L$, while the cost of choosing $H$ is $c_H$. Assume that $v_H > v_L > 0$, $c_H > c_L > 0$, and $v_H - c_H > v_L - c_L$.
@@ -279,6 +299,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Gibbons 2.19 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, Ch. 2 Problems (Section 2.4), Problem 2.19, p. 137 [PDF 144]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#11. Gibbons 2.19|theory map]] · [[Listas/theory/concepts/C15-bargaining#Finite alternating offers|finite alternating offers]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] · [[Listas/theory/concepts/C14-multistage-carrot-stick#The one-stage deviation principle|one-stage deviation principle]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 4 list, item 17.
 
@@ -311,6 +333,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Tadelis 11.5 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 11.5 "Asymmetric Patience 1", pp. 236–237 [PDF 255–256]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#12. Tadelis 11.5|theory map]] · [[Listas/theory/concepts/C15-bargaining#Finite alternating offers|finite alternating offers]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] · [[Listas/theory/concepts/C13-commitment-stackelberg#First-mover advantage and disadvantage|first- and last-mover advantage]] · [[Listas/theory/concepts/C15-bargaining#Outside options and bargaining power|bargaining power]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 4 list, item 16.
 
 > **Asymmetric Patience 1:** Consider a three-period sequential (alternating-offer) bargaining model in which two players have to split a pie worth 1 (starting with player 1 making the offer). Now the players have different discount factors, $\delta_1$ and $\delta_2$.
@@ -325,6 +349,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Muñoz-Garcia Ch. 6 Ex. 3 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 6, Exercise 3 "Temporary Punishments from Deviation", pp. 282–283 [PDF 293–294]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#13. Muñoz-Garcia Ch. 6 Ex. 3|theory map]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|Cournot duopoly]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|collusive benchmark]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C18-collusion#Cournot collusion and punishments|Cournot collusion and punishments]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 6 list, item 11.
 
@@ -347,6 +373,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Gibbons 2.15 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, Ch. 2 Problems, Section 2.3, Problem 2.15, p. 136 [PDF 143]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#14. Gibbons 2.15|theory map]] · [[Listas/theory/concepts/C07-cournot#n firms and the competitive limit|n-firm Cournot]] · [[Listas/theory/concepts/C06-continuous-games#Symmetric equilibria and n players|symmetric n-player equilibria]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|monopoly benchmark]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C18-collusion#Cournot collusion and punishments|Cournot collusion]] · [[Listas/theory/concepts/C18-collusion#Number of firms demand and monitoring|number of firms]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 13.
 
 > 2.15. Suppose there are $n$ firms in a Cournot oligopoly. Inverse demand is given by $P(Q) = a - Q$, where $Q = q_1 + \cdots + q_n$. Consider the infinitely repeated game based on this stage game. What is the lowest value of $\delta$ such that the firms can use trigger strategies to sustain the monopoly output level in a subgame-perfect Nash equilibrium? How does the answer vary with $n$, and why? If $\delta$ is too small for the firms to use trigger strategies to sustain the monopoly output, what is the most-profitable symmetric subgame-perfect Nash equilibrium that can be sustained using trigger strategies?
@@ -366,6 +394,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Tadelis 10.4 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 10.4 "Trust Off the Equilibrium Path", p. 216 [PDF 235]. Reproduced verbatim. Figure 10.1 (p. 205) is not part of the exercise text; it is added because the statement refers to it. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#15. Tadelis 10.4|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Trust games and reputation|trust game]] · [[Listas/theory/concepts/C17-infinitely-repeated#Histories and strategies|histories and strategies]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|Nash as mutual best responses]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|threats off the path]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 14.
 
 > **Trust Off the Equilibrium Path:** Recall the trust game depicted in Figure 10.1. We argued that for $\delta \ge \frac{1}{2}$ the following pair of strategies is a subgame-perfect equilibrium. For player 1: "In period 1 I will trust player 2, and as long as there were no deviations from the pair $(T, C)$ in any period, then I will continue to trust him. Once such a deviation occurs then I will not trust him forever after." For player 2: "In period 1 I will cooperate, and as long as there were no deviations from the pair $(T, C)$ in any period, then I will continue to do so. Once such a deviation occurs then I will deviate forever after." Show that if instead player 2 uses the strategy "as long as player 1 trusts me I will cooperate" then the path $(T, C)$ played forever is a Nash equilibrium for $\delta \ge \frac{1}{2}$ but is not a subgame-perfect equilibrium for any value of $\delta$.
@@ -379,6 +409,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: M&R Math 5 -->
 **Source.** Milgrom & Roberts (1992), *Economics, Organization and Management*, Ch. 8 Exercises, Mathematical Exercise 5, p. 286 [PDF 301]. Reproduced verbatim. Answer in the source: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#16. Milgrom & Roberts Mathematical Exercise 5|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Trust games and reputation|trust game]] · [[Listas/theory/concepts/C17-infinitely-repeated#Probability of continuation|probability of continuation]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C16-finitely-repeated#Unraveling with a unique stage equilibrium|contrast with unraveling]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 16.
 
 > 5. Suppose instead that each time the parties interact, there is a probability $p > 0$ that they will interact again, and, correspondingly, a probability of $(1 - p)$ that this will be their last interaction. Then at any point, the probability that they will interact twice more is $p^2$, the probability of three more interactions is $p^3$, and so on. Suppose the parties are interested in the expected value of the total payoffs they receive. Thus, each seeks to maximize the sum of the payoff at the current round, plus $p$ times the payoff that accrues if they interact again, plus $p^2$ times the payoff if they should interact a third time, plus $p^3$ times the payoff from a possible fourth interaction, and so on. In summation notation, the objective of each party $i$ is to maximize $\Sigma p^n u_{in}$, where $n$ runs from 0 (the current round) to infinity and $u_{in}$ is the payoff to party $i$ at the corresponding round. Show that so long as the payoff $V$ to each party when trust is offered and honored is strictly larger than the payoff when trust is not offered (which we set equal to zero in the text), then for any values of the gain $G$ to abusing trust and loss $L$ to having trust not be honored there is a value of $p$ that makes it Nash equilibrium behavior to offer trust and honor it at each round. What threats and punishments can be used in achieving this outcome? [Note: for any number $\Delta$, $\sum_{n=1}^{\infty} p^n \Delta = p\Delta/(1 - p)$.]
@@ -388,6 +420,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: M&R Math 3 -->
 **Source.** Milgrom & Roberts (1992), *Economics, Organization and Management*, Ch. 8 Exercises, Mathematical Exercise 3, p. 286 [PDF 301]. Reproduced verbatim. Answer in the source: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#17. Milgrom & Roberts Mathematical Exercise 3|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Efficiency wages and the no-shirking condition|efficiency wages]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 17.
 
 > 3. In the efficiency wage model, suppose there is some probability $q$ that the worker will appear to be cheating, even though he or she has actually worked hard and honestly. Determine the proper efficiency wage in that case.
@@ -396,6 +430,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Tadelis 10.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 10.6 "Regulating Medications", p. 217 [PDF 236]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#18. Tadelis 10.6|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game tree]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to matrix]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|strict dominance]] · [[Listas/theory/concepts/C05-nash-equilibrium#Finding pure equilibria in a matrix|pure equilibria]] · [[Listas/theory/concepts/C10-mixed-strategies#Larger games and supports|mixed equilibria and supports]] · [[Listas/theory/concepts/C16-finitely-repeated#Unraveling with a unique stage equilibrium|unraveling]] · [[Listas/theory/concepts/C19-relational-contracts#Trust games and reputation|quality reputation]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 6 list, item 15.
 
@@ -431,6 +467,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Gibbons 2.20 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, Ch. 2 Problems (Section 2.4), Problem 2.20, pp. 137–138 [PDF 144–145]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#19. Gibbons 2.20|theory map]] · [[Listas/theory/concepts/C15-bargaining#Infinite alternating offers|infinite alternating offers]] · [[Listas/theory/concepts/C05-nash-equilibrium#Definition as mutual best responses|Nash as mutual best responses]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|complete contingent plans]] · [[Listas/theory/concepts/C14-multistage-carrot-stick#The one-stage deviation principle|one-stage deviation principle]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 4 list, item 21.
 
 > 2.20. Consider the following strategies in the infinite-horizon version of Rubinstein's bargaining model. (Recall the notational convention that the offer $(s, 1 - s)$ means that Player 1 will get $s$ and Player 2 will get $1 - s$, independent of who made the offer.) Let $s^* = 1/(1 + \delta)$. Player 1 always offers $(s^*, 1 - s^*)$ and accepts an offer $(s, 1 - s)$ only if $s \ge \delta s^*$. Player 2 always offers $(1 - s^*, s^*)$ and accepts an offer $(s, 1 - s)$ only if $1 - s \ge \delta s^*$. Show that these strategies are a Nash equilibrium. Show that this equilibrium is subgame-perfect.
@@ -439,6 +477,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Muñoz-Garcia Ch. 6 Ex. 5 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 6, Exercise 5 "Collusion When N Firms Compete in Prices", pp. 290–291 [PDF 301–302]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#20. Muñoz-Garcia Ch. 6 Ex. 5|theory map]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|Bertrand undercutting]] · [[Listas/theory/concepts/C18-collusion#Bertrand collusion|Bertrand collusion]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C18-collusion#Number of firms demand and monitoring|number of firms and demand growth]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 6 list, item 18.
 
@@ -455,6 +495,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Cabral 9.15 -->
 **Source.** Cabral (2017), *Introduction to Industrial Organization*, 2nd ed., Ch. 9 Review and practice exercises, Exercise 9.15 "Multimarket contact", p. 244 [PDF 256]. Reproduced verbatim. Answer in the source: none in the book.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#21. Cabral 9.15|theory map]] · [[Listas/theory/concepts/C08-bertrand#Asymmetric costs and discrete prices|asymmetric-cost Bertrand]] · [[Listas/theory/concepts/C18-collusion#Bertrand collusion|Bertrand collusion]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C18-collusion#Multimarket contact|multimarket contact]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 6 list, item 19.
 
@@ -477,6 +519,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Muñoz-Garcia Ch. 6 Ex. 10 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 6, Exercise 10 "Collusion and Imperfect Monitoring", p. 310 [PDF 321]. Reproduced verbatim (statement only; the book's worked answer follows it).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#22. Muñoz-Garcia Ch. 6 Ex. 10|theory map]] · [[Listas/theory/concepts/C08-bertrand#Differentiated products|differentiated products]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C06-continuous-games#Solving for the equilibrium|solving for the equilibrium]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|joint-profit benchmark]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] · [[Listas/theory/concepts/C18-collusion#Cournot collusion and punishments|Cournot collusion]] · [[Listas/theory/concepts/C18-collusion#Number of firms demand and monitoring|monitoring lag]] · [[Listas/theory/concepts/C18-collusion#Bertrand collusion|Bertrand collusion]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 20.
 
 > Two firms produce a differentiated product, and every firm $i = \{1, 2\}$ faces the following linear demand:
@@ -494,6 +538,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Gibbons 2.14 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, Ch. 2 Problems, Section 2.3, Problem 2.14, pp. 135–136 [PDF 142–143]. Reproduced verbatim (the book's spelling "Rotemburg" kept). Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#23. Gibbons 2.14|theory map]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|Bertrand undercutting]] · [[Listas/theory/concepts/C18-collusion#Bertrand collusion|Bertrand collusion]] · [[Listas/theory/concepts/C18-collusion#Number of firms demand and monitoring|demand fluctuations]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 21.
 
 > 2.14. Suppose that demand fluctuates randomly in the infinitely repeated Bertrand game described in Problem 2.13: in each period, the demand intercept is $a_H$ with probability $\pi$ and $a_L$ ($< a_H$) with probability $1 - \pi$; demands in different periods are independent. Suppose that each period the level of demand is revealed to both firms before they choose their prices for that period. What are the monopoly price levels ($p_H$ and $p_L$) for the two levels of demand? Solve for $\delta^*$, the lowest value of $\delta$ such that the firms can use trigger strategies to sustain these monopoly price levels (i.e., to play $p_i$ when demand is $a_i$, for $i = H, L$) in a subgame-perfect Nash equilibrium. For each value of $\delta$ between 1/2 and $\delta^*$, find the highest price $p(\delta)$ such that the firms can use trigger strategies to sustain the price $p(\delta)$ when demand is high and the price $p_L$ when demand is low in a subgame-perfect Nash equilibrium. (See Rotemburg and Saloner 1986.)
@@ -506,6 +552,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: Tadelis 11.7 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 11.7 "Legislative Bargaining Revisited", p. 237 [PDF 256]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#24. Tadelis 11.7|theory map]] · [[Listas/theory/concepts/C15-bargaining#Multilateral bargaining|multilateral bargaining]] · [[Listas/theory/concepts/C15-bargaining#Ultimatum game|ultimatum logic]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|SPE]] · [[Listas/theory/concepts/C15-bargaining#Finite alternating offers|finite alternating offers]] · [[Listas/theory/concepts/C15-bargaining#Infinite alternating offers|infinite horizon]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 4 list, item 25.
 
@@ -554,6 +602,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Cabral 9.19 -->
 **Source.** Cabral (2017), *Introduction to Industrial Organization*, 2nd ed., Ch. 9 Challenging exercises, Exercise 9.19 "Secret price cuts", p. 245 [PDF 257]. Reproduced verbatim, with the margin note (s) it cites (the book's "price cups" kept). Answer in the source: none in the book.
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#25. Cabral 9.19|theory map]] · [[Listas/theory/concepts/C18-collusion#Imperfect monitoring and price wars|imperfect monitoring and price wars]] · [[Listas/theory/concepts/C18-collusion#Bertrand collusion|Bertrand collusion]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|undercutting]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 22.
 
 > **9.19. Secret price cuts.** This exercise formalizes the model of secret price cups presented in Section 9.2. Suppose that all consumers are willing to pay $u$ for the (homogeneous) product sold by two duopolists. In each period, demand can be high (probability $1 - \alpha$) or low (probability $\alpha$). When demand is high, $h = 1$ units can be sold at price $u$ (or any lower price). When demand is low, only $l = 0 < h$ units can be sold. The probability that demand is high or low in each period is independent of what it was in the previous period. Moreover, *firms are unable to observe the state of market demand*; all they can observe is whether *their own* demand is high or low. Finally, for simplicity, assume that production costs are zero.
@@ -578,6 +628,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Tadelis 10.10 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 10.10 "Law Merchants Revisited", p. 219 [PDF 238]. Reproduced verbatim. Figure 10.2 (p. 206) is not part of the exercise text; it is added because Section 10.5.2, which the statement cites, builds the game on it. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#26. Tadelis 10.10|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Trust games and reputation|trust game with a bond]] · [[Listas/theory/concepts/C19-relational-contracts#Bonds and third-party enforcement|bonds and third-party enforcement]] · [[Listas/theory/concepts/C19-relational-contracts#Relational contracts|institutions as relational contracts]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|stage-game backward induction]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 23.
 
 > **Law Merchants Revisited:** Consider the three-person game described in Section 10.5.2. A subgame-perfect equilibrium was constructed with a bond equal to 2, a fee equal to $w = 0.1$ was paid by every player $P_2^t$ to player 3, and it was shown that it is indeed an equilibrium for any discount factor $\delta \ge 0.95$. Show that a similar equilibrium exists in which players $P_1^t$ trust players $P_2^t$ who post bonds, players $P_2^t$ post bonds and cooperate, and player 3 follows the contract in every period, for any discount factor $0 < \delta < 1$.
@@ -591,6 +643,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 <!-- id: Gibbons 2.17 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, Ch. 2 Problems, Section 2.3, Problem 2.17, pp. 136–137 [PDF 143–144]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#27. Gibbons 2.17|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|one-period backward induction]] · [[Listas/theory/concepts/C19-relational-contracts#Relational contracts|relational contracts]] · [[Listas/theory/concepts/C19-relational-contracts#Efficiency wages and the no-shirking condition|efficiency wages]] · [[Listas/theory/concepts/C17-infinitely-repeated#Histories and strategies|histories and strategies]] · [[Listas/theory/concepts/C17-infinitely-repeated#Grim trigger|grim trigger]] · [[Listas/theory/concepts/C17-infinitely-repeated#One-shot deviation check|one-shot deviation]] · [[Listas/theory/concepts/C17-infinitely-repeated#The critical discount factor|critical discount factor]] <!-- theory -->
+
 **Moved here from.** Previous Lecture 6 list, item 24.
 
 > 2.17. Consider the following infinite-horizon game between a single firm and a sequence of workers, each of whom lives for one period. In each period the worker chooses either to expend effort and so produce output $y$ at effort cost $c$ or to expend no effort, produce no output, and incur no cost. If output is produced, the firm owns it but can share it with the worker by paying a wage, as described next. Assume that at the beginning of the period the worker has an alternative opportunity worth zero (net of effort cost) and that the worker cannot be forced to accept a wage less than zero. Assume also that $y > c$ so that expending effort is efficient.
@@ -603,6 +657,8 @@ Ch. 5 Ex. 8 (a static asymmetric Cournot cartel: the same algebra as item 1 and 
 
 <!-- id: M&R Math 1 -->
 **Source.** Milgrom & Roberts (1992), *Economics, Organization and Management*, Ch. 8 Exercises, Mathematical Exercise 1, p. 285 [PDF 300]. Reproduced verbatim (dollar amounts written with an escaped sign, `\$`). Answer in the source: none in the book.
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-06#28. Milgrom & Roberts Mathematical Exercise 1|theory map]] · [[Listas/theory/concepts/C19-relational-contracts#Efficiency wages and the no-shirking condition|efficiency wages and monitoring]] <!-- theory -->
 
 **Moved here from.** Previous Lecture 6 list, item 25.
 

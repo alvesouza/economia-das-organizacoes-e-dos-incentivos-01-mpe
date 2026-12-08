@@ -84,6 +84,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 <!-- id: Tadelis 8.8 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.8 "Entry Deterrence 1", pp. 171–172 [PDF 190–191]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#1. Tadelis 8.8|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|payoffs from a story]] · [[Listas/theory/concepts/C11-extensive-form#Game trees and information sets|game trees]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|entry deterrence and credible commitment]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 6.
 
 > **Entry Deterrence 1:** NSG Corporation is considering entry into the local phone market in the San Francisco Bay Area. The incumbent, S&P Corporation, predicts that a price war will result if NSG enters. If NSG stays out, S&P earns monopoly profits valued at \$10 million (net present value of profits) while NSG earns zero. If NSG enters, it must incur irreversible entry costs of \$2 million. If there is a price war, each firm earns \$1 million. S&P always has the option of accommodating entry (i.e., not starting a price war). In such a case both firms earn \$4 million (net present value). Suppose that the timing is such that NSG first has to choose whether or not to enter the market. Then S&P decides whether to "accommodate entry" or "engage in a price war." What is the subgame-perfect equilibrium outcome to this sequential game? Set up a game tree.
@@ -93,6 +95,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 
 <!-- id: Gibbons 2.12 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, §2.3 Problems, Problem 2.12, p. 135 [PDF 142]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#2. Gibbons 2.12|theory map]] · [[Listas/theory/concepts/C17-infinitely-repeated#Histories and strategies|histories and strategies]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C14-multistage-carrot-stick#Multistage games with observed actions|multistage games with observed actions]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|subgames]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C16-finitely-repeated#Unraveling with a unique stage equilibrium|unraveling with a unique stage equilibrium]] <!-- theory -->
 
 **Moved here from:** old Lecture 5 list, item 1.
 
@@ -104,6 +108,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 <!-- id: Gibbons 2.6 -->
 **Source.** Gibbons (1992), *Game Theory for Applied Economists*, Ch. 2 Problems (Section 2.2), Problem 2.6, p. 133 [PDF 140]. Reproduced verbatim. Answer in the source: none (Gibbons prints no answers).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#3. Gibbons 2.6|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C06-continuous-games#Symmetric equilibria and n players|symmetric equilibria]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|Cournot duopoly]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Stackelberg leadership|Stackelberg leadership]] · [[Listas/theory/concepts/C07-cournot#n firms and the competitive limit|n-firm Cournot benchmark]] <!-- theory -->
+
 **Moved here from:** old Lecture 4 list, item 4.
 
 > 2.6. Three oligopolists operate in a market with inverse demand given by $P(Q) = a - Q$, where $Q = q_1 + q_2 + q_3$ and $q_i$ is the quantity produced by firm $i$. Each firm has a constant marginal cost of production, $c$, and no fixed cost. The firms choose their quantities as follows: (1) firm 1 chooses $q_1 \ge 0$; (2) firms 2 and 3 observe $q_1$ and then simultaneously choose $q_2$ and $q_3$, respectively. What is the subgame-perfect outcome?
@@ -113,6 +119,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 
 <!-- id: Muñoz-Garcia Ch. 4 Ex. 11 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 4, Exercise 11 "Stackelberg with Two Firms", p. 180 [PDF 192]. Reproduced verbatim (statement only; the book's worked answer follows it).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#4. Muñoz-Garcia Ex. 11|theory map]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Stackelberg leadership|Stackelberg leadership]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C07-cournot#Asymmetric costs|asymmetric costs]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Limit pricing|limit pricing]] · [[Listas/theory/concepts/C07-cournot#Cournot against monopoly and competition|Cournot against monopoly and competition]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|Bertrand with homogeneous goods]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 8.
 
@@ -147,6 +155,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 <!-- id: Tadelis 8.13 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.13 "Junk Mail Advertising", pp. 173–174 [PDF 192–193]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#5. Tadelis 8.13|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Existence of an optimum and tie-breaking|existence of an optimum and tie-breaking]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|Pareto efficiency]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Hold-up and specific investment|hold-up]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|credible commitment]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 15.
 
 > **Junk Mail Advertising:** Suppose a single good is owned by a single seller who values it at $c > 0$ (he can consume the good and get a payoff of $c$). There is a single buyer who has a small transportation cost $k > 0$ to get to and back from the seller's store, and he values the good at $v > c + k$. The buyer first decides whether to make the commute or stay at home, not buy the good, and receive a payoff of 0. If the buyer commutes to the store, the seller can then make the buyer a take-it-or-leave-it price offer $p \geq 0$. The buyer can then accept the offer, pay $p$, and get the good, or he can walk out and not buy the good. Assume that $c$, $v$, and $k$ are common knowledge.
@@ -165,6 +175,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 <!-- id: Tadelis 8.6 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.6 "Investment in the Future", pp. 170–171 [PDF 189–190]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#6. Tadelis 8.6|theory map]] · [[Listas/theory/concepts/C14-multistage-carrot-stick#Multistage games with observed actions|multistage games with observed actions]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C06-continuous-games#Solving for the equilibrium|solving for the equilibrium]] · [[Listas/theory/concepts/C07-cournot#Asymmetric costs|asymmetric costs]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|strategic investment as commitment]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 16.
 
 > **Investment in the Future:** Consider two firms that play a Cournot competition game with demand $p = 100 - q$ and costs for each firm given by $c_i(q_i) = 10q_i$. Imagine that before the two firms play the Cournot game firm 1 can invest in cost reduction. If it invests the costs of firm 1 will drop to $c_1(q_1) = 5q_1$. The cost of investment is $F > 0$. Firm 2 does not have this investment opportunity.
@@ -178,6 +190,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 
 <!-- id: Tadelis 8.4 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.4 "Industry Leader", p. 170 [PDF 189]. Reproduced verbatim. (Gibbons Problem 2.6, p. 133, poses the same game and asks only for the subgame-perfect outcome.) Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#7. Tadelis 8.4|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|subgames]] · [[Listas/theory/concepts/C11-extensive-form#Perfect and imperfect information|perfect and imperfect information]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|Cournot duopoly]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Stackelberg leadership|Stackelberg leadership]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 23.
 
@@ -197,6 +211,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 <!-- id: Muñoz-Garcia Ch. 4 Ex. 12 -->
 **Source.** Muñoz-Garcia & Toro-Gonzalez (2019), *Strategy and Game Theory: Practice Exercises with Answers*, Ch. 4, Exercise 12 "Stackelberg Competition with 2, or 3 Firms", pp. 185–186 [PDF 197–198]. Reproduced verbatim (statement only; the book's worked answer follows it).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#8. Muñoz-Garcia Ex. 12|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Stackelberg leadership|Stackelberg leadership]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 17.
 
 > Consider a Stackelberg model of output competition where firm 1 is the industry leader and firm 2 is the follower. Firms face a linear inverse demand curve $p(Q) = 10 - Q$, where $Q = q_1 + q_2$ denotes the aggregate output sold by both firms. In addition, consider that firms are cost symmetric, facing a common marginal cost of $MC_i = 2$ for every firm $i = \{1, 2\}$ and no fixed costs.
@@ -210,6 +226,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 
 <!-- id: Tadelis 8.15 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.15 "Time Inconsistency", p. 174 [PDF 193]. Reproduced verbatim. *Note (not in the book):* the example of Section 8.3.4 is on pp. 166–169; its printed first-period choice $x_1 = \frac{2}{3}K$ (p. 169) does not follow from the objective printed there (the maximum is at $\frac{K}{2}$); see `Notas/L03/L03-08-time-inconsistency.md` §2.2. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#9. Tadelis 8.15|theory map]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Time inconsistency and tying hands|time inconsistency]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 18.
 
@@ -252,6 +270,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 <!-- id: Tadelis 8.7 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.7 "Debt and Repayment", p. 171 [PDF 190]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#10. Tadelis 8.7|theory map]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] · [[Listas/theory/concepts/C12-backward-induction-spe#Existence of an optimum and tie-breaking|existence of an optimum and tie-breaking]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Entry deterrence and credible commitment|credible commitment]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|Pareto efficiency]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 21.
 
 > **Debt and Repayment:** A project costing \$100 yields a gross return of \$110. A lender (player 1) is approached by a debtor (player 2) requesting a standard loan contract to complete the project. If the lender chooses *not to offer* a loan, then both parties earn nothing. If the lender chooses to *offer* a loan of \$100, the debtor can realize the project's gains and is obliged by contract to repay \$105. For simplicity assume that money is continuous and that the debtor can choose to return any amount of money $x \leq 110$. Ignore the time value of money. Assume first that no legal system is in place that can compel the debtor to repay, so that default on the loan (less than full repayment) carries no repercussions for the debtor.
@@ -276,6 +296,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 <!-- id: Tadelis 8.12 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.12 "Agenda Setting", p. 173 [PDF 192]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
 
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#11. Tadelis 8.12|theory map]] · [[Listas/theory/concepts/C11-extensive-form#Strategies as complete contingent plans|strategies as complete plans]] · [[Listas/theory/concepts/C11-extensive-form#From tree to normal form|tree to normal form]] · [[Listas/theory/concepts/C11-extensive-form#Perfect and imperfect information|perfect information]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Existence of an optimum and tie-breaking|existence of an optimum and tie-breaking]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|non-credible threats]] <!-- theory -->
+
 **Moved here from:** old Lecture 3 list, item 22.
 
 > **Agenda Setting:** An agenda-setting game is described as follows. The "issue space" (set of possible policies) is an interval $X = [0, 5]$. An agenda setter (player 1) proposes an alternative $x \in X$ against the status quo $q = 4$. After player 1 proposes $x$, the legislator (player 2) observes the proposal and selects between the proposal $x$ and the status quo $q$. Player 1's most-preferred policy is 1, and for any final policy $y \in X$ his payoff is given by
@@ -299,6 +321,8 @@ slides; they stay in this list as reading, as the plan assigns them.
 
 <!-- id: Tadelis 8.16 -->
 **Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 8.16 "The Value of Commitment", p. 174 [PDF 193]. Reproduced verbatim. *Note (not in the book):* "We solved the optimal consumption plan" refers to pp. 168–169, whose printed $x_1 = \frac{2}{3}K$ is a slip; with the objective as printed the sophisticated plan is $(\frac{1}{2}, \frac{1}{3}, \frac{1}{6})K$ (`Notas/L03/L03-08-time-inconsistency.md` §2.2). Use the corrected plan as the no-commitment benchmark in (b). Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+
+**Theory used.** [[Listas/theory/maps/pratica-lecture-04#12. Tadelis 8.16|theory map]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Time inconsistency and tying hands|time inconsistency and tying hands]] · [[Listas/theory/concepts/C12-backward-induction-spe#Continuous actions in sequential games|continuous actions in sequential games]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] <!-- theory -->
 
 **Moved here from:** old Lecture 3 list, item 25.
 
