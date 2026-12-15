@@ -421,6 +421,33 @@ Then, in the project:
 > searching is over prose. Report the count to the user and let them decide, rather than
 > wiring the hook by default.
 
+### Step 6.7: Quiz sync hook (git pre-push: copy, commit and push the quizzes into the Quiz repo)
+
+The shared quiz repo lives at **`../Quiz`** relative to every study project
+(`D:/Documents/Git/Github/Quiz`, remote `alvesouza/Quiz`). This path is hard-coded; do not
+make it configurable. One folder per course there holds that course's quiz `.md` files.
+
+Git has no client-side post-push hook, so this runs as a **pre-push** hook:
+
+1. Copy `~/.claude/commands/templates/sync_quizzes.py` to `.claude/hooks/sync_quizzes.py` and
+   `~/.claude/commands/templates/pre-push` to `.githooks/pre-push` (both committed).
+2. Enable it in the clone: `git config core.hooksPath .githooks` (local config; repeat after a
+   fresh clone).
+3. Append to `.env.example` (committed, no secrets):
+   ```
+   # Copy new/changed quizzes (Simulados/*.md) into ../Quiz/<QUIZ_SYNC_DIR> on each push,
+   # then commit that folder in the Quiz repo and push it
+   QUIZ_SYNC=1
+   # QUIZ_SYNC_DIR=<folder name in the Quiz repo; defaults to this project's folder name>
+   ```
+   and, if the user wants it on, set `QUIZ_SYNC=1` in the project's `.env` (append; never read
+   `.env` into context). `QUIZ_SYNC_DIR` unset means the folder is named after the project.
+4. On every `git push` the script creates the target folder if missing, copies new or changed
+   quiz files (files that open with frontmatter; never deletes), commits **only that folder** in
+   the Quiz repo (pathspec commit, so unrelated pending changes there are left alone) as
+   "Sync quizzes from <project>", and pushes the Quiz repo. It always exits 0: a failure is
+   printed and never blocks the project's push.
+
 ### Step 7: Generate README.md
 
 Include:

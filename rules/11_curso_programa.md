@@ -1,5 +1,7 @@
 # Course programme — Economia das Organizações e dos Incentivos (tier 2, load on demand)
 
+**Foundational classes** (deep narration, /speechify Step 4b): 01, 02, 03.
+
 Moved out of `CLAUDE.md` to keep the always-on file under its 900-token budget.
 
 ## Identity
