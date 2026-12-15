@@ -625,11 +625,13 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Bertrand collusion
 
+- **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 10|Question 10]] · [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 12|Question 12]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#2. Cabral 9.1|2. Cabral 9.1]] · [[Listas/theory/maps/pratica-lecture-06#9. Tadelis 10.8|9. Tadelis 10.8]] · [[Listas/theory/maps/pratica-lecture-06#20. Muñoz-Garcia Ch. 6 Ex. 5|20. Muñoz-Garcia Ch. 6 Ex. 5]] · [[Listas/theory/maps/pratica-lecture-06#21. Cabral 9.15|21. Cabral 9.15]] · [[Listas/theory/maps/pratica-lecture-06#22. Muñoz-Garcia Ch. 6 Ex. 10|22. Muñoz-Garcia Ch. 6 Ex. 10]] · [[Listas/theory/maps/pratica-lecture-06#23. Gibbons 2.14|23. Gibbons 2.14]] · [[Listas/theory/maps/pratica-lecture-06#25. Cabral 9.19|25. Cabral 9.19]]
 - **PS 3:** [[Listas/theory/maps/ps-3#Question 7|Question 7]]
 
 ### Cournot collusion and punishments
 
+- **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 9|Question 9]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#9. Tadelis 10.8|9. Tadelis 10.8]] · [[Listas/theory/maps/pratica-lecture-06#13. Muñoz-Garcia Ch. 6 Ex. 3|13. Muñoz-Garcia Ch. 6 Ex. 3]] · [[Listas/theory/maps/pratica-lecture-06#14. Gibbons 2.15|14. Gibbons 2.15]] · [[Listas/theory/maps/pratica-lecture-06#22. Muñoz-Garcia Ch. 6 Ex. 10|22. Muñoz-Garcia Ch. 6 Ex. 10]]
 - **PS 2:** [[Listas/theory/maps/ps-2#Question 7|Question 7]]
 - **PS 3:** [[Listas/theory/maps/ps-3#Question 4|Question 4]] · [[Listas/theory/maps/ps-3#Question 5|Question 5]] · [[Listas/theory/maps/ps-3#Question 6|Question 6]]
@@ -640,6 +642,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Imperfect monitoring and price wars
 
+- **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 10|Question 10]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#25. Cabral 9.19|25. Cabral 9.19]]
 
 ### Multimarket contact

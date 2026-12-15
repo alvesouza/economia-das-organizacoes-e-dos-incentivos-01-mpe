@@ -38,7 +38,10 @@ LIST_01_04 = ["tadelis-4-5", "gibbons-1-2", "tadelis-4-6", "tadelis-4-7", "munoz
               "tadelis-9-4", "tadelis-11-2", "tadelis-11-5", "munoz-garcia-6-8"]
 MAP_LABEL = {"lista-lecture-01": "Exam-style list, Lecture 1",
              "lista-aulas-01-02": "Exam-style list, Aulas 1-2",
-             "extra-real-lists": "Real lists only"}
+             "extra-real-lists": "Real lists only",
+             "mock-exam-G1-lectures-1-3": "Mock exam G1 (L1-3)",
+             "mock-exam-G2-lectures-4-6": "Mock exam G2 (L4-6)",
+             "mock-exam-G3-lectures-7-8": "Mock exam G3 (L7-8)"}
 
 
 def map_label(name: str) -> str:

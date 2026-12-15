@@ -737,6 +737,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 ### Building payoff functions from a story
 
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 1|Question 1]] · [[Listas/theory/maps/lista-lecture-01#Question 5|Question 5]] · [[Listas/theory/maps/lista-lecture-01#Question 6|Question 6]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 3|Question 3]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#1. Tadelis 3.2|1. Tadelis 3.2]] · [[Listas/theory/maps/pratica-lecture-01#2. Tadelis 3.4|2. Tadelis 3.4]] · [[Listas/theory/maps/pratica-lecture-01#9. Tadelis 3.6|9. Tadelis 3.6]] · [[Listas/theory/maps/pratica-lecture-01#10. Tadelis 3.7|10. Tadelis 3.7]] · [[Listas/theory/maps/pratica-lecture-01#16. Tadelis 4.7|16. Tadelis 4.7]] · [[Listas/theory/maps/pratica-lecture-01#17. Tadelis 4.3|17. Tadelis 4.3]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#2. Tadelis 5.6|2. Tadelis 5.6]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#1. Tadelis 6.5|1. Tadelis 6.5]] · [[Listas/theory/maps/pratica-lecture-03#6. Tadelis 7.6|6. Tadelis 7.6]] · [[Listas/theory/maps/pratica-lecture-03#13. Tadelis 8.11|13. Tadelis 8.11]]
@@ -771,6 +772,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Zero-sum games and minimax
 
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 7|Question 7]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#1. Tadelis 3.2|1. Tadelis 3.2]] · [[Listas/theory/maps/pratica-lecture-01#16. Tadelis 4.7|16. Tadelis 4.7]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#16. MWG 9.B.4|16. MWG 9.B.4]]
 

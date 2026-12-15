@@ -619,6 +619,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Type-contingent strategies
 
+- **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 8|Question 8]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#1. Gibbons 3.1|1. Gibbons 3.1]] · [[Listas/theory/maps/pratica-lecture-07#2. Muñoz-Garcia Ch. 7 Ex. 1|2. Muñoz-Garcia Ch. 7 Ex. 1]] · [[Listas/theory/maps/pratica-lecture-07#3. Gibbons 3.4|3. Gibbons 3.4]] · [[Listas/theory/maps/pratica-lecture-07#4. Tadelis 12.1|4. Tadelis 12.1]] · [[Listas/theory/maps/pratica-lecture-07#9. Tadelis 12.2|9. Tadelis 12.2]] · [[Listas/theory/maps/pratica-lecture-07#10. Gibbons 3.3|10. Gibbons 3.3]] · [[Listas/theory/maps/pratica-lecture-07#11. Tadelis 12.3|11. Tadelis 12.3]] · [[Listas/theory/maps/pratica-lecture-07#14. Tadelis 12.6|14. Tadelis 12.6]] · [[Listas/theory/maps/pratica-lecture-07#18. Tadelis 12.8|18. Tadelis 12.8]] · [[Listas/theory/maps/pratica-lecture-07#25. Tadelis 13.8|25. Tadelis 13.8]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#3. Tadelis 15.3|3. Tadelis 15.3]] · [[Listas/theory/maps/pratica-lecture-08#10. Tadelis 15.5|10. Tadelis 15.5]] · [[Listas/theory/maps/pratica-lecture-08#12. Tadelis 16.4|12. Tadelis 16.4]] · [[Listas/theory/maps/pratica-lecture-08#16. Tadelis 16.8|16. Tadelis 16.8]]
 - **PS 3:** [[Listas/theory/maps/ps-3#Question 9|Question 9]] · [[Listas/theory/maps/ps-3#Question 11|Question 11]] · [[Listas/theory/maps/ps-3#Question 12|Question 12]]
@@ -634,6 +635,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Continuous types and threshold strategies
 
+- **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 1|Question 1]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#7. Muñoz-Garcia Ch. 8 Ex. 1|7. Muñoz-Garcia Ch. 8 Ex. 1]] · [[Listas/theory/maps/pratica-lecture-07#12. Tadelis 12.9|12. Tadelis 12.9]] · [[Listas/theory/maps/pratica-lecture-07#13. Tadelis 12.5|13. Tadelis 12.5]] · [[Listas/theory/maps/pratica-lecture-07#21. Tadelis 12.7|21. Tadelis 12.7]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#25. MWG 13.C.4|25. MWG 13.C.4]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#10. MWG 23.B.4|10. MWG 23.B.4]]

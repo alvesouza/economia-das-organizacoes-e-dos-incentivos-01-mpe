@@ -1,0 +1,601 @@
+% =============================================================================
+% MOCK EXAM G3 --- MPE final-exam style, hard / graduate level (rules/00_estilo_avaliacao.md §1-§8)
+% Lectures 7-8: Bayesian games, adverse selection and auctions;
+% signaling and perfect Bayesian equilibrium (Tadelis 2013, Ch. 12-13, 15-16).
+%
+% TWO MODES (one source file):
+%   \solucoesfalse  -> blank EXAM (space to solve)
+%   \solucoestrue   -> ANSWER KEY + RUBRIC
+%
+% Compile (copyable PDF, global lmodern+cmap rule):
+%   pdflatex mock-exam-G3-lectures-7-8.tex (2x) ; pdffonts ... (all Type 1, uni yes)
+% Every number and sign is verified by mock-exam-G3-lectures-7-8-check.py.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{comment}
+\def\DefaultCutFileName{\def\CommentCutFile{\jobname.cut}}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{needspace}
+\usepackage{tikz}
+
+% ====================== CONFIGURATION ======================
+\newif\ifsolucoes
+\solucoesfalse                 % <<<< \solucoestrue for the ANSWER KEY; \solucoesfalse for the EXAM
+
+\newcommand{\disciplina}{Economia das Organizações e dos Incentivos --- MPE Insper}
+\newcommand{\listatema}{Mock Exam G3 --- Lectures 7--8 (hard)}
+\newcommand{\espacoresol}{5cm}
+
+% ====================== MACHINERY ======================
+\ifsolucoes\includecomment{sol}\else\excludecomment{sol}\fi
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\disciplina}
+\rhead{\footnotesize Mock exam G3\ifsolucoes{} --- Answer Key and Rubric\fi}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\setlist{topsep=2pt,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\newcounter{questao}
+
+\newcommand{\bloco}[3]{\bigskip\noindent
+  {\large\bfseries\color{blue!55!black}Block #1 --- #2}\hfill\textit{(#3)}\par
+  \noindent\rule{\linewidth}{0.3pt}\smallskip}
+\newcommand{\questao}[1]{\refstepcounter{questao}\needspace{5\baselineskip}\medskip\noindent
+  \textbf{Question \thequestao.}~#1\par}
+\newcommand{\origem}[1]{{\footnotesize\color{black!65}\noindent\textit{Origin:} #1\par}\smallskip}
+\newenvironment{alternativas}{\begin{enumerate}[label=\Alph*.,leftmargin=2.2em,topsep=1pt]}{\end{enumerate}}
+\newenvironment{notacao}{\par\smallskip\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em,topsep=1pt,itemsep=0pt]\small}{\end{itemize}}
+\newcommand{\gabarito}[1]{\ifsolucoes\par\noindent\textbf{Answer:}~#1\fi}
+\newcommand{\resolespaco}{\ifsolucoes\else\par\textit{Resolution:}\vspace{\espacoresol}\par\fi}
+\newcommand{\passo}[2]{\par\smallskip\noindent\textbf{Step --- #1.}~#2}
+\newcommand{\intuicao}[1]{\par\smallskip\noindent\textit{Economic intuition.}~#1}
+\newcommand{\refbib}[1]{\par\smallskip\noindent{\footnotesize\color{black!60}\textbf{Ref:} #1}}
+\newcommand{\rubrica}[1]{\par\needspace{4\baselineskip}\smallskip\noindent\textbf{Grading rubric.}\begin{itemize}[leftmargin=1.4em,topsep=1pt]#1\end{itemize}}
+\newenvironment{enunciado}{\par\smallskip\begin{center}\begin{minipage}{0.96\linewidth}\small\color{black!75}\textit{Statement.}~}{\end{minipage}\end{center}}
+\allowdisplaybreaks
+
+% =============================================================================
+\begin{document}
+\begin{center}
+  {\Large\bfseries \disciplina}\\[2pt]
+  {\large \listatema}\ifsolucoes\\[2pt]\textit{Answer Key and Rubric}\fi
+\end{center}
+\vspace{2pt}
+
+{\footnotesize\noindent\textbf{Instructions.} Two blocks, one per lecture, each with four
+questions: a multiple-choice question (two items, 3 points each, no penalty for errors), a
+True/False question (two items, 2 points each; score $=\max\{0,\text{correct}-\text{wrong}/2\}\times$
+item value, blank items do not count), and two discursive questions (15 points each, items a--d
+worth 3, 4, 4, 4). Total: 80 points; grade $=$ points$/8$. Discursive questions: show every step;
+a result an item asks you to derive may not be quoted. State the admissible range of every
+parameter you use. Players are risk neutral unless stated otherwise; ``PBE'' is a perfect Bayesian
+equilibrium as defined in Tadelis (2013) Ch.~15. Every question is an original exercise built on
+the lecture and the readings named in its \emph{Origin} line; no book exercise is reproduced.\par}
+
+% =============================================================================
+\bloco{1}{Bayesian games, adverse selection and auctions}{Lecture 7 \,\textbullet\, 40 points}
+
+\questao{(6 points) Multiple choice.}
+\origem{original exercise built on Lecture 7 (Bayesian Nash equilibrium with continuous types;
+adverse selection, appendix model) and Tadelis (2013) \S12.1--12.3 (pp.~246--261).}
+
+\textbf{a)} (3 points) \emph{Volunteering with private costs.} Three municipalities share a river; if
+at least one of them pays for a flood study, each gets a benefit of $1$. Municipality $i$'s cost of
+paying, $c_i$, is private and drawn independently from the uniform distribution on $[0,1]$; they
+decide simultaneously. In the symmetric Bayesian Nash equilibrium, $i$ pays iff $c_i\le c^*$, where
+$c^*$ equals:
+\begin{alternativas}
+\item $1/3$
+\item $1/2$
+\item $(\sqrt5-1)/2$
+\item $(3-\sqrt5)/2$
+\item $1/4$
+\end{alternativas}
+\gabarito{D}
+\begin{sol}
+\begin{enunciado}Three players, private costs $U[0,1]$, benefit $1$ if anyone pays: the threshold $c^*$.\end{enunciado}
+\passo{best response}{If the others pay iff their cost is below $c^*$, nobody else pays with probability $(1-c^*)^2$. Paying gives $1-c_i$; not paying gives $1-(1-c^*)^2$. So $i$ pays iff $c_i\le(1-c^*)^2$.}
+\passo{fixed point}{Consistency: $c^*=(1-c^*)^2$, i.e.\ $c^{*2}-3c^*+1=0$, whose root in $[0,1]$ is $c^*=\tfrac{3-\sqrt5}{2}=0.382$.}
+\passo{distractors}{B is the two-player answer ($c^*=1-c^*$); C is the other root's complement; A assumes each pays with equal probability $1/3$.}
+\refbib{Lecture 7 slides, ``Expected payoff: continuous case'' and ``Bayesian Nash equilibrium'' (PDF pp.~20--22); Tadelis (2013) \S12.2.2 ``Study Groups'' (pp.~255--258).}
+\end{sol}
+
+\medskip
+\textbf{b)} (3 points) \emph{Lemons with an additive gain.} Quality $q$ of a used machine is uniform
+on $[0,1]$ and known only to its owner, who values it at $q$; every buyer values it at $q+\Delta$, with
+$0<\Delta<1/2$. Buyers are competitive, so the price equals the expected value of the machines offered
+at that price. The equilibrium price $p^*$ and the set of qualities traded are:
+\begin{alternativas}
+\item $p^*=2\Delta$; qualities in $[0,2\Delta]$ trade
+\item $p^*=\Delta$; qualities in $[0,\Delta]$ trade
+\item $p^*=1/2+\Delta$; all qualities trade, since every quality has gains from trade
+\item no positive price is an equilibrium: the market unravels completely and nothing trades
+\item $p^*=2\Delta$; all qualities trade, since the buyers' gain $\Delta$ is common to every quality
+\end{alternativas}
+\gabarito{A}
+\begin{sol}
+\begin{enunciado}Equilibrium price and traded qualities with buyer value $q+\Delta$, $0<\Delta<1/2$.\end{enunciado}
+\passo{supply}{At price $p$, owners with $q\le p$ sell.}
+\passo{price}{Competitive buyers pay $E[q+\Delta\mid q\le p]=p/2+\Delta$. Equilibrium: $p=p/2+\Delta$, so $p^*=2\Delta<1$.}
+\passo{reading}{Qualities above $2\Delta$ are withheld although every trade is efficient: partial unravelling. C would need $1/2+\Delta\ge1$; D holds only in the multiplicative model with weak gains.}
+\refbib{Lecture 7 slides, appendix ``Adverse selection'' (PDF pp.~97--112); Tadelis (2013) \S12.3 (pp.~258--261).}
+\end{sol}
+
+\questao{(4 points) True or False.}
+\origem{original exercise built on Lecture 8 (second-price and first-price auctions, revenue
+equivalence) and Tadelis (2013) \S13.1 (pp.~272--282).}
+
+\textbf{a)} (2 points) In a second-price sealed-bid auction with independent private values, bidding
+one's value is a weakly dominant strategy even if bidders are risk averse.
+\gabarito{True}
+\begin{sol}
+\passo{argument}{The bid only decides whether one wins; the price is the highest rival bid. Against any rival bids, bidding the value wins exactly when winning gives a non-negative surplus. The argument compares sure outcomes profile by profile, so it holds for any increasing utility.}
+\refbib{Lecture 8 slides, ``Why bidding your value is weakly dominant'' (PDF pp.~91--95); Tadelis (2013) \S13.1.1 (pp.~272--275).}
+\end{sol}
+
+\medskip
+\textbf{b)} (2 points) With $n\ge2$ risk-neutral bidders whose values are independent and uniform on
+$[0,1]$, the first-price auction yields a higher expected revenue than the second-price auction,
+because bidders shade their bids in the second-price auction but not in the first-price one.
+\gabarito{False}
+\begin{sol}
+\passo{argument}{Shading happens in the first-price auction ($b=\tfrac{n-1}{n}\theta$), not in the second-price one; and by revenue equivalence both raise $\tfrac{n-1}{n+1}$ in expectation.}
+\refbib{Lecture 8 slides, ``Revenue equivalence'' (PDF pp.~110--119); Tadelis (2013) \S13.1.4 (pp.~279--282).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Procurement auctions as Bayesian games $\times$ revenue equivalence
+$\times$ empirics.} A state agency buys a service by electronic reverse auction (\emph{pregão
+eletrônico}). $n\ge2$ firms have private costs $c_i$, independent and uniform on $[0,1]$; each submits
+a sealed price, the lowest price wins, and ties are broken at random.}
+\origem{original exercise built on Lectures 7--8 (Bayesian games, first- and second-price auctions,
+revenue equivalence) and Tadelis (2013) \S12.1 (pp.~246--252), \S13.1 (pp.~272--282).}
+
+\textbf{a)} (3 points) Write the auction as a Bayesian game. If the winner were paid the
+\emph{second-lowest} price, show that bidding one's cost is weakly dominant and compute the
+agency's expected payment.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) Bayesian game; second-price procurement: truthful bidding and the expected payment.\end{enunciado}
+\begin{notacao}
+\item $c_i\in[0,1]$: firm $i$'s cost (type); $n$: number of firms; $b_i$: price bid; $\beta(\cdot)$: symmetric bid function.
+\item $c_{(1)}$, $c_{(2)}$: lowest and second-lowest costs; $G$, $g$: distribution and density of a rival's bid (item d).
+\end{notacao}
+\passo{Bayesian game}{Players $1,\dots,n$; types $c_i\sim U[0,1]$ i.i.d.\ (common prior); actions $b_i\ge0$; payoff $(b_i-c_i)$ if $i$ wins (first-price) and $0$ otherwise; a strategy is a function $\beta_i:[0,1]\to\mathbb{R}_+$.}
+\passo{second-price}{The winner is paid the lowest rival bid $m$, which her own bid does not affect. Bidding $c_i$ wins exactly when $m>c_i$, i.e.\ when winning pays $m-c_i>0$; any $b<c_i$ adds only losing wins ($m\in(b,c_i)$), any $b>c_i$ loses only profitable wins ($m\in(c_i,b)$). So $b_i=c_i$ is weakly dominant.}
+\passo{expected payment}{The agency pays $c_{(2)}$. For $n$ i.i.d.\ uniforms, $E[c_{(2)}]=\tfrac{2}{n+1}$.}
+\rubrica{\item Bayesian game: 1 pt. Weak dominance by cases: 1.5 pts. $E[c_{(2)}]$: 0.5 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) In the first-price format, derive the symmetric strictly increasing Bayesian
+Nash equilibrium $\beta(c)$ from the first-order condition and the boundary condition at $c=1$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) First-price procurement: derive the symmetric increasing BNE.\end{enunciado}
+\passo{deviation payoff}{A firm with cost $c$ that bids $\beta(x)$ wins iff all $n-1$ rivals have cost above $x$:
+\begin{equation}\label{q3:U}
+U(x;c)=\bigl(\beta(x)-c\bigr)(1-x)^{n-1}.
+\end{equation}}
+\passo{first-order condition}{Optimality at $x=c$:
+\begin{align}
+\beta'(c)(1-c)^{n-1}-\bigl(\beta(c)-c\bigr)(n-1)(1-c)^{n-2}&=0\nonumber\\
+\frac{d}{dc}\Bigl[\beta(c)(1-c)^{n-1}\Bigr]&=-(n-1)\,c\,(1-c)^{n-2}.\label{q3:ode}
+\end{align}}
+\passo{integration}{The highest-cost firm never wins with a bid above its cost, so $\beta(1)=1$ and the bracket in \eqref{q3:ode} vanishes at $c=1$. Integrating \eqref{q3:ode} from $c$ to $1$:
+\begin{align}
+\beta(c)(1-c)^{n-1}&=\int_c^1(n-1)x(1-x)^{n-2}\,dx\nonumber\\
+&=\Bigl[-x(1-x)^{n-1}\Bigr]_c^1+\int_c^1(1-x)^{n-1}dx\nonumber\\
+&=c(1-c)^{n-1}+\frac{(1-c)^n}{n},\nonumber
+\end{align}
+so
+\begin{equation}\label{q3:beta}
+\beta(c)=c+\frac{1-c}{n}.
+\end{equation}}
+\passo{check}{$\beta'=\tfrac{n-1}{n}>0$ and $\beta'(1-c)=\tfrac{(n-1)(1-c)}{n}=(n-1)(\beta-c)$: \eqref{q3:beta} satisfies \eqref{q3:ode}. (The check script also verifies, on a grid, that no deviation pays for $n=4$.)}
+\rubrica{\item \eqref{q3:U}: 1 pt. \eqref{q3:ode}: 1 pt. Boundary condition and integration: 1.5 pts. \eqref{q3:beta} verified: 0.5 pt. Guessing a linear rule without verifying optimality: max.\ 2 pts.}
+\end{sol}
+
+\textbf{c)} (4 points) Let $n=4$. Give $\beta$, the bid of a firm with cost $0.4$, and the agency's
+expected payment in both formats. Draw $\beta(c)$ for $n=2$ and $n=4$ together with the line
+$b=c$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) $n=4$: bid function, the bid at $c=0.4$, expected payments, graph.\end{enunciado}
+\passo{numbers}{By \eqref{q3:beta}: $\beta(c)=c+\tfrac{1-c}{4}=\tfrac{1+3c}{4}$; $\beta(0.4)=\tfrac{1+3(0.4)}{4}=\tfrac{2.2}{4}=0.55$.}
+\passo{expected payment}{First-price: $E[\beta(c_{(1)})]=E[c_{(1)}]+\tfrac{1-E[c_{(1)}]}{n}$ with $E[c_{(1)}]=\tfrac1{n+1}$: $\tfrac15+\tfrac{4/5}{4}=\tfrac25$. Second-price: $E[c_{(2)}]=\tfrac{2}{5}$. Equal: revenue (here, payment) equivalence.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[scale=4.5,>=stealth]
+\draw[->] (0,0) -- (1.1,0) node[right] {$c$};
+\draw[->] (0,0) -- (0,1.1) node[above] {$b$};
+\draw[dashed] (0,0) -- (1,1) node[right] {\small $b=c$};
+\draw[thick,blue!70!black] (0,0.5) -- (1,1); \node[blue!70!black,left] at (0,0.5) {\small $n=2$: $\frac{1+c}{2}$};
+\draw[thick,red!70!black] (0,0.25) -- (1,1); \node[red!70!black,left] at (0,0.25) {\small $n=4$: $\frac{1+3c}{4}$};
+\fill (0.4,0.55) circle (0.012) node[below right] {\small $(0.4,\,0.55)$};
+\draw (1,0) -- (1,-0.02) node[below] {\small 1};
+\end{tikzpicture}
+\end{center}
+Both lines end at $(1,1)$; the markup $\beta(c)-c=(1-c)/n$ is the vertical gap to $b=c$.}
+\rubrica{\item $\beta$ and the bid: 1 pt. Both expected payments: 1.5 pts. Graph: axes 0.5, two bid functions and the $45^\circ$ line 1 pt.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis and empirics. Prove the signs of the markup $\beta(c)-c$
+and of the expected payment with respect to $n$ and $c$; give the limit $n\to\infty$. Then show how
+a researcher who observes bids but not costs can recover each firm's cost, $c=b-\dfrac{1-G(b)}{(n-1)g(b)}$,
+check it for the uniform case, and name two threats to this identification.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Signs of the markup and the expected payment, limit $n\to\infty$, cost recovery from bids, threats.\end{enunciado}
+\passo{signs}{Markup $m(c,n)=\tfrac{1-c}{n}$: $\partial m/\partial c=-\tfrac1n<0$, $\partial m/\partial n=-\tfrac{1-c}{n^2}<0$. Expected payment $\tfrac{2}{n+1}$: falls with $n$. As $n\to\infty$, $m\to0$ and the payment $\to0$, the lowest possible cost: competition removes the information rent.}
+\passo{inversion}{Let $G$ be the distribution of a rival's bid. A firm with cost $c$ bidding $b$ wins with probability $(1-G(b))^{n-1}$; the first-order condition of $(b-c)(1-G(b))^{n-1}$ is
+\begin{align}
+(1-G(b))^{n-1}-(b-c)(n-1)(1-G(b))^{n-2}g(b)&=0\nonumber\\
+c&=b-\frac{1-G(b)}{(n-1)g(b)},\label{q3:gpv}
+\end{align}
+and $G$, $g$ can be estimated from the bids.}
+\passo{uniform check}{With \eqref{q3:beta}, bids lie in $[1/n,1]$ and $G(b)=\Pr\{\beta(c_j)\le b\}=\tfrac{nb-1}{n-1}$, $g=\tfrac{n}{n-1}$. Then $\tfrac{1-G(b)}{(n-1)g(b)}=\tfrac{n(1-b)/(n-1)}{n}=\tfrac{1-b}{n-1}$, and \eqref{q3:gpv} gives $c=b-\tfrac{1-b}{n-1}=\tfrac{nb-1}{n-1}$, the inverse of \eqref{q3:beta}.}
+\passo{threats}{Collusion among bidders (a recurrent finding in procurement cartels) breaks the competitive first-order condition; unobserved heterogeneity across tenders correlates bids; common-value cost components; endogenous entry, so $n$ is not exogenous.}
+\rubrica{\item Signs and limit: 1.5 pts. \eqref{q3:gpv}: 1 pt. Uniform check: 0.5 pt. Two threats: 1 pt.}
+\refbib{Lecture 8 slides, ``First-price auction: the equilibrium'', ``Revenue equivalence'', ``When revenue equivalence fails'' (PDF pp.~104--123); Tadelis (2013) \S13.1.3--13.1.4 (pp.~276--282).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Integrative: adverse selection (Lecture 7) $\times$ signaling and PBE
+(Lecture 8) $\times$ Pareto optimality (Lecture 1).} In a used-car market, a share $\lambda$ of cars is
+good: the seller values it at $s_G$ and buyers at $b_G$; the rest are lemons, valued $s_L$ and $b_L$.
+Sellers know their car's quality; buyers do not and are competitive and risk neutral. Assume
+$s_L<b_L<s_G<b_G$ and $\lambda b_G+(1-\lambda)b_L<s_G$. A seller may attach a warranty of length
+$x\ge0$, whose expected cost to the seller is $\rho_Gx$ for a good car and $\rho_Lx$ for a lemon, with
+$\rho_L>\rho_G>0$; buyers value cars by their expected quality only (the warranty is a pure
+signal). Numbers: $s_G=8$, $b_G=10$, $s_L=2$, $b_L=4$, $\lambda=1/2$, $\rho_G=1$, $\rho_L=4$.}
+\origem{original exercise built on Lectures 7--8 (adverse selection, signaling, PBE) and Tadelis
+(2013) \S12.3 (pp.~258--261), Ch.~16 (pp.~318--335); Milgrom \& Roberts (1992) Ch.~5, ``Signalling,
+Screening and Self-Selection'' (pp.~154--156).}
+
+\textbf{a)} (3 points) Without warranties, show that only lemons trade, at which price, and that the
+outcome is Pareto inefficient.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) Without warranties: only lemons trade; price; Pareto inefficiency.\end{enunciado}
+\begin{notacao}
+\item $s_\theta$, $b_\theta$: seller's and buyers' values of quality $\theta\in\{G,L\}$; $\lambda$: share of good cars; $\rho_\theta$: warranty cost per unit of length; $x$: warranty length.
+\item $\mu(x)$: buyers' belief that a car with warranty $x$ is good; $p(x)=\mu(x)b_G+(1-\mu(x))b_L$: price.
+\end{notacao}
+\passo{both qualities offered?}{If both are offered, the price is $\lambda b_G+(1-\lambda)b_L<s_G$ (numbers: $7<8$): good-car sellers withdraw.}
+\passo{only lemons}{Then buyers know the car is a lemon and pay $b_L=4>s_L=2$: lemons trade at $4$.}
+\passo{inefficiency}{Each good car is worth $b_G-s_G=2>0$ more to a buyer than to its owner. Trading it at a price in $[8,10]$ would make its seller and a buyer weakly better off, one strictly, leaving everyone else unchanged: the outcome is Pareto dominated.}
+\rubrica{\item Withdrawal of good cars: 1 pt. Price $b_L$: 1 pt. Pareto argument: 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Characterise the separating PBE in which lemons carry no warranty and good
+cars carry warranty $x_G$: beliefs (on and off the path), the two incentive constraints, the set of
+$x_G$, and the condition for it to be non-empty. Show that no pooling PBE has good cars traded.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) Separating PBE: beliefs, constraints, set of $x_G$, existence; no pooling with good cars traded.\end{enunciado}
+\passo{beliefs}{On the path, Bayes' rule: $\mu(x_G)=1$, $\mu(0)=0$, so $p(x_G)=b_G$, $p(0)=b_L$. Off the path ($x\notin\{0,x_G\}$): $\mu(x)=0$, $p(x)=b_L$.}
+\passo{lemon's constraint}{A lemon seller must not mimic: $b_L\ge b_G-\rho_Lx_G$, i.e.
+\begin{equation}\label{q4:lo}
+x_G\ge\underline x=\frac{b_G-b_L}{\rho_L}.
+\end{equation}}
+\passo{good seller's constraint}{A good seller's best alternative is to keep the car ($s_G>b_L$, and any other $x$ fetches only $b_L$): $b_G-\rho_Gx_G\ge s_G$, i.e.
+\begin{equation}\label{q4:hi}
+x_G\le\bar x=\frac{b_G-s_G}{\rho_G}.
+\end{equation}}
+\passo{existence}{\eqref{q4:lo}--\eqref{q4:hi} hold together iff $\dfrac{b_G-b_L}{\rho_L}\le\dfrac{b_G-s_G}{\rho_G}$, i.e.\ $\dfrac{\rho_G}{\rho_L}\le\dfrac{b_G-s_G}{b_G-b_L}$: the cost advantage of good sellers must be large relative to the lemon's gain from mimicking.}
+\passo{no pooling}{If both qualities carried the same $x$, the price would be $\lambda b_G+(1-\lambda)b_L<s_G$, and good sellers would keep their cars; with $x>0$ even more so.}
+\rubrica{\item Beliefs on and off the path: 1 pt. \eqref{q4:lo}: 1 pt. \eqref{q4:hi} with the right outside option: 1 pt. Existence and no pooling: 1 pt.}
+\end{sol}
+
+\textbf{c)} (4 points) With the numbers, find the interval of separating warranties, the least-cost
+one, each type's payoff, and the gain in total surplus per car relative to item (a). Draw, as
+functions of $x$, the payoff of a lemon seller who mimics, the good seller's payoff, and the two
+outside options.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Interval, least-cost warranty, payoffs, surplus gain, graph.\end{enunciado}
+\passo{interval}{By \eqref{q4:lo}--\eqref{q4:hi}: $\underline x=\tfrac{(10)-(4)}{(4)}=1.5$, $\bar x=\tfrac{(10)-(8)}{(1)}=2$: $x_G\in[1.5,2]$; existence: $\tfrac14\le\tfrac{2}{6}$.}
+\passo{least-cost}{$x_G=1.5$: good seller nets $10-1.5=8.5>8$; lemon seller $4$ (indifferent with mimicking: $10-4(1.5)=4$); buyers $0$.}
+\passo{surplus}{Per good car: $b_G-s_G-\rho_Gx_G=2-1.5=0.5$ instead of $0$; per car in the market: $\lambda(0.5)=0.25$. Signaling dissipates $1.5$ of the potential $2$.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=0.45cm,>=stealth]
+\draw[->] (0,0) -- (2.8,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,11) node[above] {payoff};
+\draw[thick,blue!70!black] (0,10) -- (2.5,7.5) node[below right] {\small good: $10-x$};
+\draw[thick,red!70!black] (0,10) -- (2.25,1) node[right] {\small lemon mimics: $10-4x$};
+\draw[dashed,blue!70!black] (0,8) -- (2.5,8); \node[left,blue!70!black] at (0,8) {\small $s_G=8$};
+\draw[dashed,red!70!black] (0,4) -- (2.5,4); \node[left,red!70!black] at (0,4) {\small $b_L=4$};
+\fill[green!25,opacity=0.6] (1.5,0) rectangle (2,0.6);
+\draw (1.5,0) -- (1.5,-0.3) node[below] {\small 1.5}; \draw (2,0) -- (2,-0.3) node[below] {\small 2};
+\fill (1.5,4) circle (1.2pt); \fill (2,8) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+Separating warranties: where the lemon's mimicking payoff is below $4$ and the good seller's payoff is above $8$ (shaded on the axis).}
+\rubrica{\item Interval and least-cost: 1.5 pts. Payoffs and surplus: 1 pt. Graph: axes 0.5, the four lines 0.5, interval 0.5.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Prove the signs of $\underline x$ and $\bar x$ with respect to
+$b_G$, $b_L$, $s_G$, $\rho_G$, $\rho_L$ (table); find the limit $\rho_L\to\rho_G$; show that the
+least-cost separating equilibrium weakly Pareto dominates the outcome of item (a); and explain which
+separating equilibrium the intuitive criterion selects and why.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Signs, limit $\rho_L\to\rho_G$, Pareto comparison, intuitive criterion.\end{enunciado}
+\passo{signs}{From \eqref{q4:lo}--\eqref{q4:hi}:
+\begin{center}\begin{tabular}{lccccc}\toprule & $b_G\uparrow$ & $b_L\uparrow$ & $s_G\uparrow$ & $\rho_G\uparrow$ & $\rho_L\uparrow$\\\midrule $\underline x$ & $+$ & $-$ & $0$ & $0$ & $-$\\ $\bar x$ & $+$ & $0$ & $-$ & $-$ & $0$\\\bottomrule\end{tabular}\end{center}
+e.g.\ $\partial\underline x/\partial\rho_L=-(b_G-b_L)/\rho_L^2<0$ and $\partial\bar x/\partial\rho_G=-(b_G-s_G)/\rho_G^2<0$.}
+\passo{limit}{As $\rho_L\to\rho_G$, the existence condition becomes $b_G-b_L\le b_G-s_G$, i.e.\ $s_G\le b_L$, false by assumption: without a cost difference (single crossing) the warranty cannot separate.}
+\passo{Pareto}{Relative to (a): good sellers go from $s_G$ (keeping) to $b_G-\rho_G\underline x\ge s_G$ (strictly in the numbers); lemon sellers get $b_L$ in both; buyers get zero surplus in both. So the least-cost equilibrium weakly Pareto dominates (a), strictly when $\underline x<\bar x$.}
+\passo{intuitive criterion}{In a separating PBE with $x_G>\underline x$, a warranty $x\in(\underline x,x_G)$ is equilibrium-dominated for lemons ($b_G-\rho_Lx<b_L$) but not for good sellers; buyers should then believe it comes from a good car, and good sellers deviate. Only $x_G=\underline x$ survives: the least-cost (Riley) outcome.}
+\rubrica{\item Signs and table: 1.5 pts. Limit with the single-crossing reading: 0.5 pt. Pareto comparison: 1 pt. Intuitive criterion: 1 pt.}
+\refbib{Lecture 7 slides, ``Akerlof and Spence'' (PDF pp.~91--92); Tadelis (2013) \S12.3 (pp.~258--261), \S16.3 (pp.~332--335); Gibbons (1992) \S4.4.A (pp.~233--238).}
+\end{sol}
+
+% =============================================================================
+\bloco{2}{Signaling and perfect Bayesian equilibrium}{Lecture 8 \,\textbullet\, 40 points}
+
+\questao{(6 points) Multiple choice.}
+\origem{original exercise built on Lectures 7--8 (Spence's model in the slides' binary form and in
+continuous form; PBE) and Tadelis (2013) \S15.2 (pp.~307--312), \S16.1 (pp.~319--323).}
+
+\textbf{a)} (3 points) \emph{The slides' Spence game.} A worker is $H$ with probability $p=0.7$ or $L$;
+she chooses education $E$ (cost $c_H=2$ or $c_L=5$) or not ($NE$); the firm sees only that choice and
+hires ($J$) at wage $w=6$ or not; it earns $\pi=10$ from an $H$ worker and $0$ from an $L$ worker.
+Which pure-strategy PBE exist?
+\begin{alternativas}
+\item Only a separating PBE ($H$ studies, $L$ does not), since $c_H<w$
+\item A separating PBE and a pooling PBE on $E$, but no pooling on $NE$
+\item A pooling PBE on $E$ (with $\Pr(H\mid NE)\le0.6$) and a pooling PBE on $NE$, but no separating PBE
+\item Only a pooling PBE on $NE$, since $p\ge w/\pi$ makes education useless to the firm
+\item No pure-strategy PBE, so the equilibrium must be semi-separating
+\end{alternativas}
+\gabarito{C}
+\begin{sol}
+\begin{enunciado}Binary Spence game with $p=0.7$, $c_H=2$, $c_L=5$, $w=6$, $\pi=10$: pure PBE.\end{enunciado}
+\passo{separating}{Needs $c_H\le w\le c_L$: $6\le5$ fails, so $L$ would mimic. The reverse profile fails as in the slides.}
+\passo{pooling on $E$}{Firm hires after $E$ iff $p\pi\ge w$: $7\ge6$. Off the path after $NE$ it must not hire: $\Pr(H\mid NE)\le w/\pi=0.6$. Types: $w-c_L=1\ge0$ and $w-c_H=4\ge0$. Exists.}
+\passo{pooling on $NE$}{The firm hires after $NE$ ($7\ge6$); any deviation to $E$ earns at most $w-c$, below $w$: exists for every off-path belief.}
+\passo{other profiles}{If $H$ studies and $L$ sometimes does, $\Pr(H\mid E)\ge p>w/\pi$, so the firm strictly hires after $E$ and $L$ strictly prefers $E$ ($w-c_L=1>0$): only full pooling on $E$ remains. The check script enumerates all pure profiles and supporting beliefs.}
+\refbib{Lecture 7 slides, ``Separating equilibrium'' to ``Summary'' (PDF pp.~74--90).}
+\end{sol}
+
+\medskip
+\textbf{b)} (3 points) \emph{Pooling in continuous Spence.} Productivity is $\theta_H$ with probability
+$p$ and $\theta_L<\theta_H$ otherwise; education $e\ge0$ is unproductive and costs $c_He$ or $c_Le$,
+$c_H<c_L$; competitive employers pay expected productivity given beliefs, and off-path beliefs
+put probability one on $\theta_L$. The education levels $e_P$ at which a pooling PBE exists form:
+\begin{alternativas}
+\item $[0,\ (\theta_H-\theta_L)/c_L]$
+\item $[p(\theta_H-\theta_L)/c_L,\ (\theta_H-\theta_L)/c_H]$
+\item $[0,\ p(\theta_H-\theta_L)/c_H]$
+\item $\{0\}$ only, since any positive pooled education is wasted and violates Bayes' rule
+\item $[0,\ p(\theta_H-\theta_L)/c_L]$
+\end{alternativas}
+\gabarito{E}
+\begin{sol}
+\begin{enunciado}Pooling education levels in continuous Spence with pessimistic off-path beliefs.\end{enunciado}
+\passo{wages}{At $e_P$: $\bar W=p\theta_H+(1-p)\theta_L$; elsewhere $\theta_L$, so the best deviation is $e=0$.}
+\passo{constraints}{$L$: $\bar W-c_Le_P\ge\theta_L\iff e_P\le p(\theta_H-\theta_L)/c_L$. $H$: $e_P\le p(\theta_H-\theta_L)/c_H$, weaker since $c_H<c_L$.}
+\passo{distractors}{A forgets that pooling pays the average, not $\theta_H$; C uses the wrong type's constraint; B mixes in the separating range; D is wrong because Bayes' rule on the path only gives the prior.}
+\refbib{Gibbons (1992) \S4.2.B (pp.~190--210); Tadelis (2013) \S16.1 (pp.~319--323).}
+\end{sol}
+
+\questao{(4 points) True or False.}
+\origem{original exercise built on Lectures 7--8 (PBE definition, separating equilibria) and
+Tadelis (2013) \S15.2 (pp.~307--312), \S16.1.}
+
+\textbf{a)} (2 points) In Spence's model with a continuum of education levels, a separating PBE needs
+no assumption about the employers' beliefs at education levels that no type chooses.
+\gabarito{False}
+\begin{sol}
+\passo{argument}{With two types only two education levels are used; every other level is off the path, where Bayes' rule is silent. The separating profile is a PBE only if those beliefs (e.g.\ $\mu=0$, low type) make every other level unattractive; optimistic beliefs at slightly lower levels would make the high type deviate.}
+\refbib{Gibbons (1992) \S4.2.B; Tadelis (2013) \S16.3 (pp.~332--335).}
+\end{sol}
+
+\medskip
+\textbf{b)} (2 points) If a Bayesian Nash equilibrium reaches every information set with positive
+probability, it is, together with the beliefs that Bayes' rule derives from it, a perfect Bayesian
+equilibrium.
+\gabarito{True}
+\begin{sol}
+\passo{argument}{Every information set is on the path, so Bayes' rule pins down all beliefs, and a BNE is optimal at every set reached with positive probability: sequential rationality holds everywhere. This is the slides' definition.}
+\refbib{Lecture 7 slides, ``Perfect Bayesian equilibrium: definition'' (PDF p.~63); Tadelis (2013) \S15.2.}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Signaling with productive education $\times$ the first-best benchmark.}
+A worker's productivity is $\theta+\gamma e$, where $\theta\in\{\theta_L,\theta_H\}$, $\theta_H>\theta_L$,
+is her private type (probability $p$ on $\theta_H$), $e\ge0$ is education and $\gamma\ge0$. Education
+costs type $i$ the amount $c_ie^2/2$, with $0<c_H<c_L$. Competitive employers observe $e$ and pay the
+expected productivity given their beliefs. Let $\Delta\equiv\theta_H-\theta_L$.}
+\origem{original exercise built on Lecture 8 (Spence's model, separating PBE, refinements) and
+Tadelis (2013) Ch.~16 (pp.~318--335); Gibbons (1992) \S4.2.B (pp.~190--210); MWG \S13.C
+(pp.~450--459).}
+
+\textbf{a)} (3 points) Describe the signaling game and find the complete-information education
+levels $e_i^{\text{FB}}$. State the single-crossing property and what it buys.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) The game, complete-information levels, single crossing.\end{enunciado}
+\begin{notacao}
+\item $\theta_i$: type; $\Delta=\theta_H-\theta_L$; $\gamma$: marginal product of education; $c_i$: cost parameter; $p$: share of $H$.
+\item $U_i(e,w)=w-c_ie^2/2$: utility; $e_i^{\text{FB}}$: complete-information education; $\hat e$: education at which $L$ is indifferent to mimicking.
+\end{notacao}
+\passo{game}{Nature draws the type; the worker chooses $e$; employers form beliefs $\mu(e)$ and pay $w(e)=\mu(e)\theta_H+(1-\mu(e))\theta_L+\gamma e$.}
+\passo{first best}{With the type known, $w=\theta_i+\gamma e$ and the worker maximises $\theta_i+\gamma e-c_ie^2/2$: $e_i^{\text{FB}}=\gamma/c_i$, so $e_H^{\text{FB}}>e_L^{\text{FB}}$.}
+\passo{single crossing}{The marginal rate of substitution $dw/de|_{U}=c_ie$ is lower for $H$ at every $e$: $H$'s indifference curves are flatter, so an education increase can compensate $H$ without compensating $L$; this is what makes separation possible.}
+\rubrica{\item Game: 1 pt. $e_i^{\text{FB}}$: 1 pt. Single crossing and its role: 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Characterise the least-cost separating PBE: prove that $e_L=\gamma/c_L$, find
+the level $\hat e$ at which $L$ is indifferent to mimicking, and show that $e_H=\max\{\gamma/c_H,\hat e\}$,
+with beliefs that support it. Verify that $H$ does not want to be taken for $L$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) Least-cost separating PBE: $e_L$, $\hat e$, $e_H$, beliefs, $H$'s constraint.\end{enunciado}
+\passo{low type}{In any separating PBE, $L$ is recognised, so her wage is $\theta_L+\gamma e$ at her own choice; and at any off-path $e$ the most pessimistic wage is also $\theta_L+\gamma e$. So she chooses $e_L=\gamma/c_L$ and gets
+\begin{equation}\label{q7:UL}
+U_L^*=\theta_L+\frac{\gamma^2}{2c_L}.
+\end{equation}}
+\passo{mimicking}{$L$ mimics $e_H$ iff $\theta_H+\gamma e_H-c_Le_H^2/2>U_L^*$. Setting equality and using \eqref{q7:UL}:
+\begin{align}
+\theta_H+\gamma e-\frac{c_L}{2}e^2&=\theta_L+\frac{\gamma^2}{2c_L}\nonumber\\
+\Bigl(e-\frac{\gamma}{c_L}\Bigr)^2&=\frac{2\Delta}{c_L}\nonumber\\
+\hat e&=\frac{\gamma}{c_L}+\sqrt{\frac{2\Delta}{c_L}} .\label{q7:ehat}
+\end{align}
+$L$ does not mimic iff $e_H\ge\hat e$ (or $e_H$ below the smaller root, which lies below $\gamma/c_L$ and is dominated for $H$).}
+\passo{high type}{Among $e\ge\hat e$, $H$ maximises $\theta_H+\gamma e-c_He^2/2$, concave with peak $\gamma/c_H$: $e_H=\max\{\gamma/c_H,\hat e\}$. Beliefs: $\mu(e)=1$ for $e=e_H$, $\mu(e)=0$ otherwise.}
+\passo{$H$'s constraint}{If $e_H=\gamma/c_H$, $H$ gets $\theta_H+\gamma^2/(2c_H)>\theta_L+\gamma^2/(2c_H)$, her best payoff when taken for $L$. If $e_H=\hat e>\gamma/c_H$, her loss from distortion is $\tfrac{c_H}{2}(\hat e-\gamma/c_H)^2\le\tfrac{c_H}{2}\cdot\tfrac{2\Delta}{c_L}=\Delta\tfrac{c_H}{c_L}<\Delta$, using $\hat e-\gamma/c_H\le\hat e-\gamma/c_L$: separating beats being taken for $L$.}
+\rubrica{\item $e_L$ with argument: 1 pt. \eqref{q7:ehat}: 1 pt. $e_H$ and beliefs: 1 pt. $H$'s constraint: 1 pt.}
+\end{sol}
+
+\textbf{c)} (4 points) Let $\theta_L=1$, $\theta_H=2$, $\gamma=1$, $c_L=2$, $c_H=1$. Compute $e_L$, $\hat e$,
+$e_H$, both types' payoffs and the high type's loss relative to the first best. Draw, in the
+$(e,w)$ plane, the wage lines $\theta_i+\gamma e$, $L$'s indifference curve through her choice, and
+mark $e_H$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Numbers; graph in the $(e,w)$ plane.\end{enunciado}
+\passo{numbers}{$e_L=\tfrac12$; $U_L^*=1+\tfrac{1}{4}=1.25$; by \eqref{q7:ehat}, $\hat e=\tfrac12+\sqrt{\tfrac{2(1)}{2}}=1.5$; $\gamma/c_H=1<1.5$, so $e_H=1.5$ (distorted upward). $H$ gets $2+1.5-\tfrac{(1)(1.5)^2}{2}=3.5-1.125=2.375$; first best $2+\tfrac12=2.5$: loss $0.125$. $L$ at $e_H$: $3.5-\tfrac{2(2.25)}{2}=1.25$, indifferent.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=3cm,y=1.1cm,>=stealth]
+\draw[->] (0,0.8) -- (2.1,0.8) node[right] {$e$};
+\draw[->] (0,0.8) -- (0,4.4) node[above] {$w$};
+\draw[thick,gray] (0,1) -- (2,3) node[right] {\small $w=\theta_L+\gamma e$};
+\draw[thick,gray] (0,2) -- (2,4) node[right] {\small $w=\theta_H+\gamma e$};
+\draw[thick,red!70!black,domain=0:1.75,samples=40] plot (\x,{1.25+\x*\x}) node[above left] {\small $U_L=1.25$};
+\fill (0.5,1.5) circle (1.5pt) node[below right] {\small $e_L$};
+\fill (1.5,3.5) circle (1.5pt) node[left] {\small $e_H=\hat e$};
+\draw[dashed] (1.5,0.8) -- (1.5,3.5); \node[below] at (1.5,0.8) {\small 1.5};
+\draw[dashed] (0.5,0.8) -- (0.5,1.5); \node[below] at (0.5,0.8) {\small 0.5};
+\end{tikzpicture}
+\end{center}
+$L$'s indifference curve $w=1.25+e^2$ meets the high wage line at $e=1.5$.}
+\rubrica{\item Numbers: 2 pts. Graph: axes 0.5, wage lines 0.5, indifference curve and $e_H$ 1 pt.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Find the condition under which $e_H$ is distorted above
+$e_H^{\text{FB}}$; prove the signs of $\hat e$ with respect to $\Delta$, $c_L$, $\gamma$; give the limits
+$\gamma\to0$ and $\Delta\to0$; and say why the intuitive criterion selects this equilibrium and how its
+welfare compares with the first best.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Distortion condition, signs of $\hat e$, limits, intuitive criterion, welfare.\end{enunciado}
+\passo{distortion}{$e_H>\gamma/c_H$ iff $\hat e>\gamma/c_H$, i.e.\ by \eqref{q7:ehat} $\sqrt{2\Delta/c_L}>\gamma\bigl(\tfrac1{c_H}-\tfrac1{c_L}\bigr)$: large productivity gaps or small productive returns force over-education.}
+\passo{signs}{From \eqref{q7:ehat}: $\partial\hat e/\partial\Delta=\tfrac{1}{c_L\sqrt{2\Delta/c_L}}>0$; $\partial\hat e/\partial\gamma=\tfrac1{c_L}>0$; $\partial\hat e/\partial c_L=-\tfrac{\gamma}{c_L^2}-\tfrac{1}{2}\sqrt{\tfrac{2\Delta}{c_L^3}}<0$.
+\begin{center}\begin{tabular}{lccc}\toprule & $\Delta\uparrow$ & $\gamma\uparrow$ & $c_L\uparrow$\\\midrule $\hat e$ & $+$ & $+$ & $-$\\\bottomrule\end{tabular}\end{center}}
+\passo{limits}{$\gamma\to0$: $\hat e\to\sqrt{2\Delta/c_L}$ and $e_L\to0$, pure signaling (education wasted). $\Delta\to0$: $\hat e\to\gamma/c_L<\gamma/c_H$, so $e_H\to e_H^{\text{FB}}$: no distortion.}
+\passo{selection and welfare}{Any separating PBE with $e_H>\max\{\gamma/c_H,\hat e\}$ fails the intuitive criterion: levels just above $\hat e$ are equilibrium-dominated for $L$ but not for $H$. The least-cost one survives. Its welfare loss relative to the first best is $H$'s distortion cost $\tfrac{c_H}{2}(e_H-\gamma/c_H)^2$ times $p$; $L$ is undistorted (no distortion at the bottom).}
+\rubrica{\item Distortion condition: 1 pt. Signs and table: 1 pt. Limits: 1 pt. Selection and welfare: 1 pt.}
+\refbib{Lecture 7 slides, ``Summary: separating vs.\ pooling'' (PDF p.~90); Tadelis (2013) \S16.3 (pp.~332--335); MWG \S13.C (pp.~450--459).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Integrative: Bayesian games (Lecture 7) $\times$ PBE and the intuitive
+criterion (Lecture 8) $\times$ credible threats and subgame perfection (Lecture 3).} A potential
+entrant into the Brazilian market for regional flights is competitive ($C$, probability $p$) or weak
+($W$), and knows its type; it stays out ($O$), giving payoffs (entrant, incumbent) $=(0,2)$, or enters
+($E$). After entry the incumbent, who does not see the type, fights ($F$) or accommodates ($A$).
+Payoffs after entry: against $C$, $F$ gives $(-1,-1)$ and $A$ gives $(1,1)$; against $W$, $F$ gives
+$(-2,2)$ and $A$ gives $(-1,1)$.}
+\origem{original exercise built on Lectures 3, 7 and 8 (credibility, the entry game with incomplete
+information, PBE, refinements) and Tadelis (2013) Ch.~15 (pp.~303--312), \S16.3 (pp.~332--335).
+Payoffs adapted from the slides' entry game (fighting a weak entrant now pays).}
+
+\textbf{a)} (3 points) Write the Bayesian game in matrix form for general $p$ (entrant strategies
+$OO$, $OE$, $EO$, $EE$: action of $C$, then of $W$) and find the complete-information SPE outcome for
+each type.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) Matrix form for general $p$; complete-information SPE per type.\end{enunciado}
+\begin{notacao}
+\item $p$: probability of $C$; $\mu$: incumbent's belief that an entrant is $C$; $\bar\mu$: belief at which the incumbent is indifferent.
+\end{notacao}
+\passo{matrix}{Expected payoffs (entrant, incumbent):
+\begin{center}\begin{tabular}{c|cc} & $F$ & $A$\\\hline
+$OO$ & $(0,\ 2)$ & $(0,\ 2)$\\
+$OE$ & $(-2(1-p),\ 2)$ & $(-(1-p),\ 2p+(1-p))$\\
+$EO$ & $(-p,\ -p+2(1-p))$ & $(p,\ p+2(1-p))$\\
+$EE$ & $(-p-2(1-p),\ -p+2(1-p))$ & $(p-(1-p),\ 1)$
+\end{tabular}\end{center}}
+\passo{complete information}{Against $C$, $A$ ($1>-1$), so $C$ enters. Against $W$, $F$ ($2>1$), so $W$ stays out. Outcome: $C$ enters and is accommodated; $W$ stays out.}
+\rubrica{\item Matrix: 2 pts. Complete-information outcomes: 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Find all pure-strategy PBE for every $p\in(0,1)$, with the beliefs that
+support them.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) All pure PBE and their beliefs.\end{enunciado}
+\passo{incumbent's reply}{With belief $\mu$ after entry, $F$ gives $-\mu+2(1-\mu)=2-3\mu$ and $A$ gives $1$: $F$ is optimal iff
+\begin{equation}\label{q8:mu}
+\mu\le\bar\mu=\frac13 .
+\end{equation}}
+\passo{$(EO,A)$}{On the path $\mu=1$, so $A$. Types: $C$ enters ($1>0$); $W$ stays out ($-1<0$). A PBE for every $p$.}
+\passo{$(OO,F)$}{Entry is off the path; $F$ is optimal for any belief $\mu\le1/3$ by \eqref{q8:mu}. Types: entering against $F$ gives $-1$ or $-2<0$. A PBE for every $p$, supported by $\mu\le1/3$.}
+\passo{others}{$EE$: $\mu=p$; if $p\le1/3$ the incumbent fights and $C$ deviates; if $p\ge1/3$ it accommodates and $W$ deviates ($-1<0$). $OE$: $\mu=0$, fight, $W$ deviates. So the pure PBE are exactly $(EO,A)$ and $(OO,F)$ with $\mu\le1/3$.}
+\rubrica{\item \eqref{q8:mu}: 1 pt. $(EO,A)$: 1 pt. $(OO,F)$ with its beliefs: 1 pt. Ruling out the others: 1 pt.}
+\end{sol}
+
+\textbf{c)} (4 points) Apply the intuitive criterion to both PBE. Compare the surviving outcome with
+the complete-information outcome, and draw the incumbent's expected payoff from $F$ and from $A$ as
+functions of $\mu$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Intuitive criterion; comparison with complete information; graph.\end{enunciado}
+\passo{$(OO,F)$}{$W$'s equilibrium payoff is $0$; the most it can get by entering is $-1<0$: entry is equilibrium-dominated for $W$. For $C$, entering can give $1>0$. So beliefs after entry should put $\mu=1$, the incumbent then accommodates, and $C$ gains by entering: $(OO,F)$ fails the criterion.}
+\passo{$(EO,A)$}{No message is off the path, so the criterion has no bite: it survives.}
+\passo{comparison}{The surviving outcome coincides with the complete-information SPE outcome: entry happens exactly when it would under full information. The bad PBE rests on the belief that weak firms are the ones who enter, a threat (fighting) that is credible only under that unreasonable belief.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=5cm,y=0.9cm,>=stealth]
+\draw[->] (0,0) -- (1.1,0) node[right] {$\mu$};
+\draw[->] (0,-1.3) -- (0,2.6) node[above] {payoff};
+\draw[thick,red!70!black] (0,2) -- (1,-1) node[right] {\small $F$: $2-3\mu$};
+\draw[thick,blue!70!black] (0,1) -- (1,1) node[right] {\small $A$: $1$};
+\draw[dashed] (1/3,0) -- (1/3,1); \node[below] at (1/3,0) {\small $1/3$};
+\fill (1/3,1) circle (1.5pt);
+\node[below] at (1,0) {\small 1};
+\node[left] at (0,2) {\small 2}; \node[left] at (0,1) {\small 1}; \node[left] at (0,-1) {\small $-1$};
+\draw (0,-1) -- (-0.02,-1);
+\end{tikzpicture}
+\end{center}
+$F$ is the best reply only for beliefs to the left of $1/3$.}
+\rubrica{\item Criterion on $(OO,F)$: 1.5 pts. On $(EO,A)$: 0.5 pt. Comparison: 1 pt. Graph: 1 pt.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Let the incumbent's payoffs after entry be $\varphi_C<a_C$
+against $C$ (fight, accommodate) and $\varphi_W$, $a_W$ against $W$. Derive $\bar\mu$ in general and prove
+its signs with respect to $\varphi_W$ and $a_C$; say when $(OO,F)$ stops being a PBE; and compare both
+equilibria by Pareto dominance.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) General $\bar\mu$, signs, when $(OO,F)$ disappears, Pareto comparison.\end{enunciado}
+\passo{threshold}{$F$ is optimal iff $\mu\varphi_C+(1-\mu)\varphi_W\ge\mu a_C+(1-\mu)a_W$, i.e.
+\begin{equation}\label{q8:mubar}
+\mu\le\bar\mu=\frac{\varphi_W-a_W}{(\varphi_W-a_W)+(a_C-\varphi_C)}
+\end{equation}
+when $\varphi_W>a_W$. Numbers: $\tfrac{2-1}{(2-1)+(1+1)}=\tfrac13$.}
+\passo{signs}{With $K\equiv(\varphi_W-a_W)+(a_C-\varphi_C)$:
+\[
+\frac{\partial\bar\mu}{\partial\varphi_W}=\frac{a_C-\varphi_C}{K^2}>0,\qquad \frac{\partial\bar\mu}{\partial a_C}=-\frac{\varphi_W-a_W}{K^2}<0.
+\]}
+\passo{disappearance}{If $\varphi_W\le a_W$ (fighting never pays, as in the slides' original game), $F$ is never optimal after entry for any belief, and $(OO,F)$ is not a PBE: only $(EO,A)$ remains, as subgame-perfection logic would suggest.}
+\passo{Pareto}{Incumbent: $2$ under $(OO,F)$ vs.\ $p+2(1-p)=2-p$ under $(EO,A)$; type $C$: $0$ vs.\ $1$; type $W$: $0$ vs.\ $0$. Neither equilibrium Pareto dominates the other: the incumbent prefers deterrence, the competitive entrant prefers entry.}
+\rubrica{\item \eqref{q8:mubar}: 1 pt. Signs: 1 pt. Disappearance: 1 pt. Pareto: 1 pt.}
+\refbib{Lecture 7 slides, ``Entry game with incomplete information'' to ``Perfect Bayesian equilibrium: definition'' (PDF pp.~45--64); Tadelis (2013) \S15.1--15.2 (pp.~303--312), \S16.3 (pp.~332--335).}
+\end{sol}
+
+\end{document}

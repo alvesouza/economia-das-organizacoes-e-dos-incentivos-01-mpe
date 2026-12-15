@@ -491,6 +491,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Separable differential equations
 
+- **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 3|Question 3]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#25. MWG 13.C.4|25. MWG 13.C.4]]
 - **PS 3:** [[Listas/theory/maps/ps-3#Question 11|Question 11]]
 <!-- used-in:end -->

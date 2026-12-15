@@ -309,6 +309,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Homogeneous goods and undercutting
 
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 6|Question 6]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#9. Tadelis 3.6|9. Tadelis 3.6]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#15. Gibbons 1.7|15. Gibbons 1.7]] · [[Listas/theory/maps/pratica-lecture-02#20. Tadelis 5.12|20. Tadelis 5.12]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#4. Muñoz-Garcia Ex. 11|4. Muñoz-Garcia Ex. 11]]
@@ -317,6 +318,8 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Asymmetric costs and discrete prices
 
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 5|Question 5]]
+- **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 12|Question 12]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#19. MWG 8.D.3|19. MWG 8.D.3]] · [[Listas/theory/maps/pratica-lecture-02#20. Tadelis 5.12|20. Tadelis 5.12]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#21. Cabral 9.15|21. Cabral 9.15]]
 

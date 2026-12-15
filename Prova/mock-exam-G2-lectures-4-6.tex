@@ -1,0 +1,861 @@
+% =============================================================================
+% MOCK EXAM G2 --- MPE final-exam style, hard / graduate level (rules/00_estilo_avaliacao.md §1-§8)
+% Lectures 4-6: multistage games and bargaining; repeated games I;
+% repeated games II: collusion and relational contracts (Tadelis 2013, Ch. 9-11).
+%
+% TWO MODES (one source file):
+%   \solucoesfalse  -> blank EXAM (space to solve)
+%   \solucoestrue   -> ANSWER KEY + RUBRIC
+%
+% Compile (copyable PDF, global lmodern+cmap rule):
+%   pdflatex mock-exam-G2-lectures-4-6.tex (2x) ; pdffonts ... (all Type 1, uni yes)
+% Every number and sign is verified by mock-exam-G2-lectures-4-6-check.py.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{comment}
+\def\DefaultCutFileName{\def\CommentCutFile{\jobname.cut}}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{needspace}
+\usepackage{tikz}
+
+% ====================== CONFIGURATION ======================
+\newif\ifsolucoes
+\solucoesfalse                 % <<<< \solucoestrue for the ANSWER KEY; \solucoesfalse for the EXAM
+
+\newcommand{\disciplina}{Economia das Organizações e dos Incentivos --- MPE Insper}
+\newcommand{\listatema}{Mock Exam G2 --- Lectures 4--6 (hard)}
+\newcommand{\espacoresol}{5cm}
+
+% ====================== MACHINERY ======================
+\ifsolucoes\includecomment{sol}\else\excludecomment{sol}\fi
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\disciplina}
+\rhead{\footnotesize Mock exam G2\ifsolucoes{} --- Answer Key and Rubric\fi}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\setlist{topsep=2pt,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\newcounter{questao}
+
+\newcommand{\bloco}[3]{\bigskip\noindent
+  {\large\bfseries\color{blue!55!black}Block #1 --- #2}\hfill\textit{(#3)}\par
+  \noindent\rule{\linewidth}{0.3pt}\smallskip}
+\newcommand{\questao}[1]{\refstepcounter{questao}\needspace{5\baselineskip}\medskip\noindent
+  \textbf{Question \thequestao.}~#1\par}
+\newcommand{\origem}[1]{{\footnotesize\color{black!65}\noindent\textit{Origin:} #1\par}\smallskip}
+\newenvironment{alternativas}{\begin{enumerate}[label=\Alph*.,leftmargin=2.2em,topsep=1pt]}{\end{enumerate}}
+\newenvironment{notacao}{\par\smallskip\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em,topsep=1pt,itemsep=0pt]\small}{\end{itemize}}
+\newcommand{\gabarito}[1]{\ifsolucoes\par\noindent\textbf{Answer:}~#1\fi}
+\newcommand{\resolespaco}{\ifsolucoes\else\par\textit{Resolution:}\vspace{\espacoresol}\par\fi}
+\newcommand{\passo}[2]{\par\smallskip\noindent\textbf{Step --- #1.}~#2}
+\newcommand{\intuicao}[1]{\par\smallskip\noindent\textit{Economic intuition.}~#1}
+\newcommand{\refbib}[1]{\par\smallskip\noindent{\footnotesize\color{black!60}\textbf{Ref:} #1}}
+\newcommand{\rubrica}[1]{\par\needspace{4\baselineskip}\smallskip\noindent\textbf{Grading rubric.}\begin{itemize}[leftmargin=1.4em,topsep=1pt]#1\end{itemize}}
+\newenvironment{enunciado}{\par\smallskip\begin{center}\begin{minipage}{0.96\linewidth}\small\color{black!75}\textit{Statement.}~}{\end{minipage}\end{center}}
+\allowdisplaybreaks
+
+% =============================================================================
+\begin{document}
+\begin{center}
+  {\Large\bfseries \disciplina}\\[2pt]
+  {\large \listatema}\ifsolucoes\\[2pt]\textit{Answer Key and Rubric}\fi
+\end{center}
+\vspace{2pt}
+
+{\footnotesize\noindent\textbf{Instructions.} Three blocks, one per lecture, each with four
+questions: a multiple-choice question (two items, 3 points each, no penalty for errors), a
+True/False question (two items, 2 points each; score $=\max\{0,\text{correct}-\text{wrong}/2\}\times$
+item value, blank items do not count), and two discursive questions (15 points each, items a--d
+worth 3, 4, 4, 4). Total: 120 points; grade $=$ points$/12$. Discursive questions: show every step;
+a result an item asks you to derive may not be quoted. State the admissible range of every
+parameter you use. Unless stated otherwise, players are risk neutral, discount future periods (or
+rounds) by the factors given, observe all past actions, and accept an offer when indifferent. Every
+question is an original exercise built on the lecture and the readings named in its \emph{Origin}
+line; no book exercise is reproduced.\par}
+
+% =============================================================================
+\bloco{1}{Multistage games and bargaining}{Lecture 4 \,\textbullet\, 40 points}
+
+\questao{(6 points) Multiple choice.}
+\origem{original exercise built on Lecture 4 (finite alternating offers; multistage games, carrot
+and stick) and Tadelis (2013) \S11.2 (pp.~224--228), \S9.4 (pp.~180--184).}
+
+\textbf{a)} (3 points) \emph{Four rounds of offers.} A franchisor (player 1) and a franchisee
+(player 2) split a surplus of 1 in at most four rounds: player 1 proposes in rounds 1 and 3, player 2
+in rounds 2 and 4; after a rejection in round 4 both get $0$. Player $i$ discounts each round by
+$\delta_i\in(0,1)$. In the subgame-perfect equilibrium, player 1's round-1 share is:
+\begin{alternativas}
+\item $1-\delta_2+\delta_1\delta_2$
+\item $(1-\delta_2)/(1-\delta_1\delta_2)$
+\item $1-\delta_2+\delta_1\delta_2-\delta_1\delta_2^2$
+\item $\delta_1(1-\delta_2)$
+\item $1-\delta_1+\delta_1\delta_2-\delta_1^2\delta_2$
+\end{alternativas}
+\gabarito{C}
+\begin{sol}
+\begin{enunciado}Four-round alternating offers, player 1 first: player 1's share in round 1.\end{enunciado}
+\begin{notacao}\item $x_t$: player 1's share proposed in round $t$; $\delta_i$: player $i$'s per-round discount factor.\end{notacao}
+\passo{round 4}{Player 2 proposes and player 1 accepts anything: $x_4=0$.}
+\passo{round 3}{Player 2 accepts iff $1-x_3\ge\delta_2(1-x_4)=\delta_2$: $x_3=1-\delta_2$.}
+\passo{round 2}{Player 1 accepts iff $x_2\ge\delta_1x_3$: $x_2=\delta_1(1-\delta_2)$.}
+\passo{round 1}{Player 2 accepts iff $1-x_1\ge\delta_2(1-x_2)$: $x_1=1-\delta_2\bigl(1-\delta_1(1-\delta_2)\bigr)=1-\delta_2+\delta_1\delta_2-\delta_1\delta_2^2$.}
+\passo{distractors}{A is the three-round answer; B the infinite-horizon limit; D is round 2's share; E swaps the roles of $\delta_1$ and $\delta_2$.}
+\refbib{Lecture 6 slides, ``Alternating offers: T periods, backward induction'' (PDF pp.~32--37); Tadelis (2013) \S11.2 (pp.~224--228).}
+\end{sol}
+
+\medskip
+\textbf{b)} (3 points) \emph{A carrot and a mixed stick.} Two business units play a two-stage game
+with payoffs summed across stages, stage 2 weighted by $\delta\in(0,1]$, and the stage-1 outcome
+observed. Stage 1 is a prisoner's dilemma: $(C,C)$ pays $4$ each, a defector against a cooperator gets
+$6$ (the cooperator $0$), $(D,D)$ pays $1$ each. Stage 2 is a coordination game: $(h,h)$ pays $5$ each,
+$(l,l)$ pays $1$ each, and mismatches pay $0$. The smallest $\delta$ for which some subgame-perfect
+equilibrium plays $(C,C)$ in stage 1 is:
+\begin{alternativas}
+\item $1/2$
+\item $12/25$
+\item $2/5$
+\item $2/3$
+\item no $\delta\le1$, since stage 1 has a unique Nash equilibrium and so unravels
+\end{alternativas}
+\gabarito{B}
+\begin{sol}
+\begin{enunciado}Smallest $\delta$ for $(C,C)$ in stage 1 of the PD $+$ coordination two-stage game.\end{enunciado}
+\passo{stage-2 equilibria}{Pure: $(h,h)$ worth $5$, $(l,l)$ worth $1$. Mixed: each plays $h$ with $p$ such that $5p=1\cdot(1-p)$, so $p=1/6$, worth $5p=5/6<1$.}
+\passo{harshest stick}{Reward $(h,h)$ after $(C,C)$; after a deviation, play the worst stage-2 equilibrium for the deviator: the mixed one, $5/6$.}
+\passo{condition}{Gain from deviating $6-4=2$; loss $\delta(5-5/6)=\tfrac{25}{6}\delta$. So $\delta\ge\dfrac{2}{25/6}=\dfrac{12}{25}$.}
+\passo{distractors}{A uses the pure stick $(l,l)$: $2/(5-1)$. E applies unravelling, which needs a \emph{unique} equilibrium in every stage.}
+\refbib{Lecture 5 slides, ``Stage games with multiple equilibria'' (PDF pp.~23--29); Tadelis (2013) \S9.4 (pp.~180--184).}
+\end{sol}
+
+\questao{(4 points) True or False.}
+\origem{original exercise built on Lecture 4 (ultimatum game, multistage games) and Tadelis
+(2013) \S11.1 (pp.~222--224), \S9.4 (pp.~180--184).}
+
+\textbf{a)} (2 points) In the ultimatum game over a surplus of 1 in which offers must lie on the grid
+$\{0,\varepsilon,2\varepsilon,\dots,1\}$, every subgame-perfect equilibrium gives the proposer at least
+$1-\varepsilon$.
+\gabarito{True}
+\begin{sol}
+\passo{responder}{Sequential rationality: accept every positive offer; at offer $0$ the responder is indifferent, so either reply is optimal.}
+\passo{proposer}{If $0$ is accepted, the proposer offers $0$ and keeps $1$; if not, she offers $\varepsilon$ and keeps $1-\varepsilon$. These are the two SPE; both give at least $1-\varepsilon$. (With a continuum, only the first survives.)}
+\refbib{Lecture 6 slides, ``The ultimatum game: strategies and equilibrium'' (PDF pp.~25--27); Tadelis (2013) \S11.1 (pp.~222--224).}
+\end{sol}
+
+\medskip
+\textbf{b)} (2 points) In a finite multistage game with observed actions, a strategy profile that
+prescribes a Nash equilibrium of the stage game in every stage after every history is subgame
+perfect only if the same stage equilibrium is played after every history.
+\gabarito{False}
+\begin{sol}
+\passo{argument}{Any rule that assigns a stage Nash equilibrium to each history is an SPE: at every history, a one-stage deviation cannot gain today (stage Nash) and does not change the continuation in a way the deviator can exploit, since the continuation is an SPE whatever the history. History dependence is exactly what carrot-and-stick strategies exploit.}
+\refbib{Tadelis (2013) \S9.4 (pp.~180--184), \S9.5 (pp.~184--186).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Bargaining $\times$ specific investment (hold-up) $\times$ efficiency.} A
+parts supplier (player 2) for an assembler in São Bernardo do Campo (player 1) first chooses a
+relationship-specific investment $I\ge0$ at cost $I^2/2$, observed by both but not contractible. The
+investment creates a surplus $\theta I$ ($\theta>0$) that only this pair can realise. The two then
+split it by Rubinstein alternating offers with no deadline, player 1 proposing first, with discount
+factors $\delta_1,\delta_2\in(0,1)$ per round.}
+\origem{original exercise built on Lecture 4 (multistage games, Rubinstein bargaining) and
+Tadelis (2013) Ch.~9 (pp.~175--186), \S11.3 (pp.~228--229); Milgrom \& Roberts (1992) Ch.~5,
+``Investments and specific assets'' (p.~134).}
+
+\textbf{a)} (3 points) Describe the game's stages and a strategy of the supplier. In the bargaining
+subgame, derive the stationary subgame-perfect shares by writing each responder's indifference
+condition (uniqueness need not be proved).
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) Stages and a supplier strategy; stationary SPE shares from the indifference conditions.\end{enunciado}
+\begin{notacao}
+\item $I\ge0$: investment; $\theta>0$: surplus per unit of $I$; $\delta_1,\delta_2$: discount factors.
+\item $x$: player 1's share when player 1 proposes; $z$: player 1's share when player 2 proposes; $s=1-x$: the supplier's equilibrium share.
+\end{notacao}
+\passo{stages}{Stage 1: the supplier chooses $I$. Stage 2: alternating offers over $\theta I$ (rounds $1,2,\dots$). A strategy of the supplier: an $I$, and, for every $I$ and every bargaining history, a reply (odd rounds) or a proposal (even rounds).}
+\passo{indifference}{In a stationary SPE, each responder is offered exactly her value of proposing next round:
+\begin{align}
+1-x&=\delta_2(1-z),\label{q3:r2}\\
+z&=\delta_1x.\label{q3:r1}
+\end{align}}
+\passo{solution}{Substituting \eqref{q3:r1} into \eqref{q3:r2}: $1-x=\delta_2(1-\delta_1x)$, so $x(1-\delta_1\delta_2)=1-\delta_2$ and
+\begin{equation}\label{q3:s}
+x=\frac{1-\delta_2}{1-\delta_1\delta_2},\qquad s=1-x=\frac{\delta_2(1-\delta_1)}{1-\delta_1\delta_2}.
+\end{equation}
+Agreement is immediate, so the supplier receives $s\,\theta I$.}
+\rubrica{\item Stages and strategy: 1 pt. \eqref{q3:r2}--\eqref{q3:r1}: 1 pt. \eqref{q3:s}: 1 pt. Quoting the formula without the indifference conditions: max.\ 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Find the subgame-perfect investment $I^{\text{SPE}}$ and the efficient
+investment $I^*$, prove that $I^{\text{SPE}}<I^*$, and express the welfare loss in closed form.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) $I^{\text{SPE}}$, $I^*$, proof of underinvestment, welfare loss.\end{enunciado}
+\passo{supplier's choice}{By \eqref{q3:s}, the supplier maximises $s\theta I-I^2/2$; the first-order condition $s\theta-I=0$ gives (concave objective)
+\begin{equation}\label{q3:Ispe}
+I^{\text{SPE}}=s\,\theta .
+\end{equation}}
+\passo{efficient choice}{Total surplus $W(I)=\theta I-I^2/2$ is maximised at $I^*=\theta$, with $W^*=\theta^2/2$.}
+\passo{underinvestment}{From \eqref{q3:s}, $s<1$ because $\delta_2(1-\delta_1)<1-\delta_1\delta_2\iff\delta_2<1$. So $I^{\text{SPE}}=s\theta<\theta=I^*$: the supplier bears the whole cost but gets only the share $s$ of the return.}
+\passo{loss}{Substituting \eqref{q3:Ispe} into $W$:
+\begin{align}
+W^*-W(s\theta)&=\frac{\theta^2}{2}-\Bigl(\theta(s\theta)-\frac{(s\theta)^2}{2}\Bigr)\nonumber\\
+&=\frac{\theta^2}{2}\bigl(1-2s+s^2\bigr)=\frac{\theta^2(1-s)^2}{2}.\label{q3:loss}
+\end{align}}
+\rubrica{\item \eqref{q3:Ispe}: 1 pt. $I^*$: 0.5 pt. Proof $s<1$: 1 pt. \eqref{q3:loss}: 1.5 pts. Treating $I$ as contractible: max.\ 1 pt.}
+\end{sol}
+
+\textbf{c)} (4 points) Let $\theta=10$, $\delta_1=0.9$, $\delta_2=0.8$. Compute $s$, $I^{\text{SPE}}$,
+$W(I^{\text{SPE}})$ and the loss; redo the computation if the \emph{supplier} proposes first. Draw
+the total surplus $W(I)$ and the supplier's payoff $s\theta I-I^2/2$ and mark both investments.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Numbers with $\theta=10$, $\delta_1=0.9$, $\delta_2=0.8$; supplier proposing first; graph.\end{enunciado}
+\passo{numbers}{By \eqref{q3:s}: $s=\dfrac{(0.8)(1-0.9)}{1-(0.9)(0.8)}=\dfrac{0.08}{0.28}=\dfrac27=0.2857$. By \eqref{q3:Ispe}: $I^{\text{SPE}}=\tfrac27(10)=\tfrac{20}{7}=2.857$. $W(\tfrac{20}{7})=10(\tfrac{20}{7})-\tfrac12(\tfrac{20}{7})^2=\tfrac{1400}{49}-\tfrac{200}{49}=\tfrac{1200}{49}=24.49$; $W^*=50$; loss $=\tfrac{1250}{49}=25.51$, matching \eqref{q3:loss}: $\tfrac{100(5/7)^2}{2}=25.51$.}
+\passo{supplier proposes}{Now the supplier's share is $\tfrac{1-\delta_1}{1-\delta_1\delta_2}=\tfrac{0.1}{0.28}=\tfrac{5}{14}=0.357$; $I=\tfrac{25}{7}=3.571$; $W=\tfrac{2875}{98}=29.34$; loss $20.66$. Moving the first offer to the investor raises investment and welfare.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.075cm,>=stealth]
+\draw[->] (0,0) -- (12.8,0) node[right] {$I$};
+\draw[->] (0,-3) -- (0,56) node[above] {payoff};
+\draw[thick,blue!70!black,domain=0:12,samples=60] plot (\x,{10*\x-\x*\x/2}) node[right] {$W(I)$};
+\draw[thick,red!70!black,domain=0:6,samples=40] plot (\x,{(20/7)*\x-\x*\x/2}) node[right] {\small $s\theta I-I^2/2$};
+\draw[dashed] (2.857,0) -- (2.857,24.49); \draw[dashed] (10,0) -- (10,50);
+\node[below] at (2.857,0) {\small $I^{\text{SPE}}=2.86$}; \node[below] at (10,0) {\small $I^*=10$};
+\fill (10,50) circle (2pt); \fill (2.857,24.49) circle (2pt); \fill (2.857,4.08) circle (2pt);
+\node[left] at (0,50) {\small 50}; \node[left] at (0,24.49) {\small 24.49};
+\end{tikzpicture}
+\end{center}
+The vertical gap between $W(I^*)$ and $W(I^{\text{SPE}})$ is the loss $25.51$.}
+\rubrica{\item $s$, $I^{\text{SPE}}$, $W$, loss: 1.5 pts. Supplier-first case: 1 pt. Graph: axes 0.5, both curves 0.5, both investments marked 0.5. Arithmetic slip with right method: $-1$ pt.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Prove the signs of $\partial s/\partial\delta_1$ and
+$\partial s/\partial\delta_2$, give the signs of $I^{\text{SPE}}$ and of the loss with respect to
+$\theta$, $\delta_1$, $\delta_2$ in a table, find the limit of $s$ and of the loss when
+$\delta_1=\delta_2=\delta\to1$, and explain what institutional change would restore $I^*$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Signs, table, limit $\delta_1=\delta_2\to1$, institutional remedy.\end{enunciado}
+\passo{derivatives}{From \eqref{q3:s}, by the quotient rule:
+\begin{align*}
+\frac{\partial s}{\partial\delta_2}&=\frac{(1-\delta_1)(1-\delta_1\delta_2)+\delta_2(1-\delta_1)\delta_1}{(1-\delta_1\delta_2)^2}=\frac{1-\delta_1}{(1-\delta_1\delta_2)^2}>0,\\
+\frac{\partial s}{\partial\delta_1}&=\frac{-\delta_2(1-\delta_1\delta_2)+\delta_2(1-\delta_1)\delta_2}{(1-\delta_1\delta_2)^2}=\frac{\delta_2(\delta_2-1)}{(1-\delta_1\delta_2)^2}<0.
+\end{align*}}
+\passo{table}{Since $I^{\text{SPE}}=s\theta$ and the loss is $\theta^2(1-s)^2/2$:
+\begin{center}\begin{tabular}{lccc}\toprule & $\theta\uparrow$ & $\delta_1\uparrow$ & $\delta_2\uparrow$\\\midrule $s$ & $0$ & $-$ & $+$\\ $I^{\text{SPE}}$ & $+$ & $-$ & $+$\\ loss & $+$ & $+$ & $-$\\\bottomrule\end{tabular}\end{center}}
+\passo{limit}{With $\delta_1=\delta_2=\delta$, $s=\delta(1-\delta)/(1-\delta^2)=\delta/(1+\delta)\to1/2$, so $I^{\text{SPE}}\to\theta/2$ and the loss $\to\theta^2/8$: even with equal, extreme patience half the return is expropriated.}
+\passo{remedy}{Hold-up comes from investing before a split that ignores the sunk cost. Remedies: make $I$ contractible (an ex-ante contract with a transfer; with $I$ verifiable, value maximisation gives $I^*$ and transfers share the gain), give the investor the bargaining power (first offer, as in item c, or ownership, M\&R Ch.~5), or integrate the two units.}
+\rubrica{\item Two derivatives with proof: 1.5 pts. Table: 1 pt. Limit: 0.5 pt. Remedy with the reason (non-contractibility): 1 pt.}
+\refbib{Lecture 6 slides, ``Alternating offers: t periods and infinite horizon'' (PDF pp.~38--40); Tadelis (2013) \S11.3 (pp.~228--229), Exercise 11.2's setting (p.~236); Milgrom \& Roberts (1992) Ch.~5 (pp.~134--139).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Integrative: dominance and social dilemmas (Lecture 1) $\times$
+alternating-offers bargaining (Lecture 4) $\times$ multistage games (Lecture 4).} Two partners of a
+law firm in Porto Alegre first play a prisoner's dilemma in stage 1: each cooperates ($C$) or defects
+($D$); $(C,C)$ pays $R$ each, $(D,D)$ pays $P$ each, and a defector facing a cooperator gets $T$ while
+the cooperator gets $S$, with $T>R>P>S$. In stage 2 they split a year-end bonus pool $B>0$ by two
+rounds of alternating offers: the first proposer offers a split; if it is rejected, the other partner
+proposes, and a split agreed in round 2 is worth $\delta\in(0,1)$ times its face value; after a second
+rejection both get $0$. The board chooses the first proposer: if exactly one partner defected in stage
+1, the cooperator proposes first; otherwise a fair coin decides. Payoffs are summed across stages.}
+\origem{original exercise built on Lectures 1 and 4 (dominance, social dilemmas, multistage games,
+alternating offers) and Tadelis (2013) \S4.1 (pp.~59--63), Ch.~9 (pp.~175--186), \S11.2
+(pp.~224--228).}
+
+\textbf{a)} (3 points) Describe the multistage game (players, stages, information, payoffs) and solve
+the bargaining stage for a given first proposer.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) The multistage game; the bargaining stage for a given first proposer.\end{enunciado}
+\begin{notacao}
+\item $T>R>P>S$: stage-1 payoffs; $B>0$: bonus pool; $\delta\in(0,1)$: value of a round-2 agreement.
+\item $\rho$: first proposer's payoff in stage 2; $\underline B$: smallest pool that makes $C$ strictly dominant.
+\end{notacao}
+\passo{game}{Players: the two partners; stage 1: simultaneous $C/D$, observed; Nature (the coin) picks the first proposer when the stage-1 profile is symmetric; stage 2: two-round alternating offers. Payoffs: stage-1 payoff plus the bargaining share.}
+\passo{bargaining}{Round 2: the second proposer offers $0$ and the other accepts. Round 1: the responder accepts iff offered at least the round-2 value of proposing, $\delta B$. So
+\begin{equation}\label{q4:barg}
+\rho=(1-\delta)B\ \ \text{(first proposer)},\qquad \delta B\ \ \text{(responder)}.
+\end{equation}
+With the coin, each expects $B/2$.}
+\rubrica{\item Game description: 1 pt. \eqref{q4:barg} by backward induction: 1.5 pts. Coin expectation: 0.5 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Write the reduced stage-1 game and prove that $C$ is strictly dominant iff
+$B\,(1/2-\delta)>\max\{T-R,\ P-S\}$. Describe all subgame-perfect equilibria in that case.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) Reduced stage-1 game; $C$ strictly dominant iff $B(1/2-\delta)>\max\{T-R,P-S\}$; all SPE.\end{enunciado}
+\passo{reduced game}{Replacing stage 2 by \eqref{q4:barg}:
+\begin{center}\begin{tabular}{c|cc} & $C$ & $D$\\\hline $C$ & $(R+\tfrac B2,\ R+\tfrac B2)$ & $(S+(1-\delta)B,\ T+\delta B)$\\ $D$ & $(T+\delta B,\ S+(1-\delta)B)$ & $(P+\tfrac B2,\ P+\tfrac B2)$\end{tabular}\end{center}}
+\passo{against $C$}{$C$ beats $D$ iff $R+\tfrac B2>T+\delta B$, i.e.\ $B(\tfrac12-\delta)>T-R$.}
+\passo{against $D$}{$C$ beats $D$ iff $S+(1-\delta)B>P+\tfrac B2$, i.e.\ $B(\tfrac12-\delta)>P-S$.}
+\passo{equivalence}{Both hold iff $B(\tfrac12-\delta)>\max\{T-R,P-S\}$, which requires $\delta<1/2$ and
+\begin{equation}\label{q4:Bmin}
+B>\underline B=\frac{\max\{T-R,\,P-S\}}{1/2-\delta}.
+\end{equation}}
+\passo{SPE}{Stage-2 play is unique after every history (every bargaining subgame has the SPE of \eqref{q4:barg}); in stage 1, $C$ is strictly dominant, so the unique SPE has $(C,C)$, a coin, and immediate agreement $(1-\delta)B$ vs.\ $\delta B$.}
+\rubrica{\item Reduced game: 1 pt. Each inequality: 1 pt. \eqref{q4:Bmin} and the SPE: 1 pt. Dominance checked only against $C$: max.\ 2 pts.}
+\end{sol}
+
+\textbf{c)} (4 points) Let $T=5$, $R=3$, $P=1$, $S=0$, $\delta=0.2$, $B=10$. Write the reduced game in
+numbers, verify dominance and compute $\underline B$. Draw, in the $(\delta,B)$ plane, the region in
+which $C$ is strictly dominant.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Numbers, dominance check, $\underline B$, graph of the region.\end{enunciado}
+\passo{reduced game}{$\rho=(1-0.2)10=8$, responder $0.2(10)=2$, coin $5$: $(C,C)=(3+5,3+5)=(8,8)$; $(D,C)=(5+2,\ 0+8)=(7,8)$; $(D,D)=(1+5,1+5)=(6,6)$.}
+\passo{dominance}{Against $C$: $8>7$. Against $D$: $8>6$. $C$ is strictly dominant.}
+\passo{threshold}{By \eqref{q4:Bmin}: $\underline B=\dfrac{\max\{2,1\}}{0.5-0.2}=\dfrac{2}{0.3}=\dfrac{20}{3}=6.67<10$.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=9cm,y=0.09cm,>=stealth]
+\draw[->] (0,0) -- (0.56,0) node[right] {$\delta$};
+\draw[->] (0,0) -- (0,44) node[above] {$B$};
+\fill[green!15] plot[domain=0:0.45,samples=50] (\x,{2/(0.5-\x)}) -- (0.45,40) -- (0,40) -- cycle;
+\draw[thick,blue!70!black,domain=0:0.45,samples=50] plot (\x,{2/(0.5-\x)});
+\draw[dashed] (0.5,0) -- (0.5,42); \node[below] at (0.5,0) {\small $1/2$};
+\fill (0.2,10) circle (0.25pt) node[right] {\small $(0.2,10)$};
+\draw (0.2,0) -- (0.2,-1) node[below] {\small 0.2};
+\node at (0.17,28) {\small $C$ strictly dominant};
+\node[blue!70!black] at (0.43,6) {\small $B=\underline B(\delta)$};
+\node[left] at (0,4) {\small 4};
+\end{tikzpicture}
+\end{center}
+The region lies above $B=\max\{T-R,P-S\}/(1/2-\delta)$, which starts at $4$ for $\delta=0$ and diverges as $\delta\to1/2$.}
+\rubrica{\item Reduced game: 1.5 pts. Dominance: 0.5 pt. $\underline B$: 0.5 pt. Graph: axes 0.5, curve and asymptote 0.5, region and point 0.5.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Give the signs of $\underline B$ with respect to $\delta$,
+$T$, $R$, $P$, $S$ (proved), its limits as $\delta\to0$ and $\delta\to1/2$, and recompute the
+threshold when stage 2 is instead Rubinstein's infinite-horizon game with common discount factor
+$\delta$ (the first proposer gets $B/(1+\delta)$). Compare and interpret, including the Pareto
+comparison with the game without the board's rule.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Signs of $\underline B$, limits, the Rubinstein variant, interpretation and Pareto comparison.\end{enunciado}
+\passo{signs}{From \eqref{q4:Bmin}, on the region where $T-R$ is the maximum: $\partial\underline B/\partial T=1/(1/2-\delta)>0$, $\partial\underline B/\partial R<0$; where $P-S$ is the maximum: $\partial/\partial P>0$, $\partial/\partial S<0$; always $\partial\underline B/\partial\delta=\max\{\cdot\}/(1/2-\delta)^2>0$.}
+\passo{limits}{$\delta\to0$: $\underline B\to2\max\{T-R,P-S\}$ (the proposer takes everything). $\delta\to1/2^-$: $\underline B\to\infty$; for $\delta\ge1/2$ the responder's position is worth at least the coin, and the rule rewards defection.}
+\passo{Rubinstein variant}{The reward from proposing is $\tfrac{B}{1+\delta}-\tfrac B2=\tfrac{B(1-\delta)}{2(1+\delta)}$, and the penalty from responding is the same amount. So $C$ is strictly dominant iff
+\begin{equation}\label{q4:Binf}
+B>\underline B_\infty=\frac{2(1+\delta)\max\{T-R,\,P-S\}}{1-\delta},
+\end{equation}
+finite for every $\delta<1$. With the numbers of item c: $\underline B_\infty=\tfrac{2(1.2)(2)}{0.8}=6<\tfrac{20}{3}$.}
+\passo{reading}{Proposal rights are a reward only when delay is costly; the rule works through bargaining power, at no efficiency cost, since the pool is always fully split. Without the rule (coin always) stage 1 is the original dilemma and $(D,D)$ is the dominant-strategy equilibrium, Pareto dominated by $(C,C)$; with the rule, $(C,C)$ is reached and every partner is better off ex ante: a Pareto improvement created by institutional design.}
+\rubrica{\item Signs: 1 pt. Limits: 0.5 pt. \eqref{q4:Binf} derived: 1.5 pts. Reading and Pareto comparison: 1 pt.}
+\refbib{Lecture 1 slides, ``Dominance and social dilemmas'' (PDF pp.~45--46); Lecture 6 slides, ``Alternating offers'' (PDF pp.~28--43); Tadelis (2013) \S9.4 (pp.~180--184), \S11.2--11.3 (pp.~224--229).}
+\end{sol}
+
+% =============================================================================
+\bloco{2}{Repeated games I: cooperation}{Lecture 5 \,\textbullet\, 40 points}
+
+\questao{(6 points) Multiple choice.}
+\origem{original exercise built on Lecture 5 (payoffs in repeated games, finitely repeated games with
+several stage equilibria) and Tadelis (2013) \S10.1--10.2 (pp.~190--196).}
+
+\textbf{a)} (3 points) \emph{Average payoff of a cycle.} In an infinitely repeated prisoner's dilemma
+with discount factor $\delta\in(0,1)$, players follow the cycle $(C,C),(C,C),(D,D),(C,C),(C,C),(D,D),\dots$
+starting in period 1, where $(C,C)$ pays $R$ and $(D,D)$ pays $P$. A player's average discounted
+payoff $(1-\delta)\sum_{t\ge1}\delta^{t-1}u_t$ is:
+\begin{alternativas}
+\item $\dfrac{R(1+\delta^2)+P\delta}{1+\delta+\delta^2}$
+\item $\dfrac{2R+P}{3}$
+\item $(1-\delta)\bigl(R+\delta R+\delta^2P\bigr)$
+\item $\dfrac{R(1+\delta)+P\delta^2}{1+\delta+\delta^2}$
+\item $\dfrac{R(1+\delta)+P\delta^2}{1-\delta^3}$
+\end{alternativas}
+\gabarito{D}
+\begin{sol}
+\begin{enunciado}Average discounted payoff of the cycle $(C,C),(C,C),(D,D)$.\end{enunciado}
+\passo{present value}{One cycle is worth $R+\delta R+\delta^2P$; cycles repeat every three periods, so the total is $\dfrac{R+\delta R+\delta^2P}{1-\delta^3}$.}
+\passo{average}{Multiplying by $1-\delta$ and using $1-\delta^3=(1-\delta)(1+\delta+\delta^2)$: $\dfrac{R(1+\delta)+P\delta^2}{1+\delta+\delta^2}$.}
+\passo{distractors}{A puts $(D,D)$ in the second period; B is the undiscounted limit $\delta\to1$; C counts one cycle only; E forgets the factor $1-\delta$.}
+\refbib{Lecture 5 slides, ``Payoffs in infinitely repeated games'' (PDF pp.~47--49); Tadelis (2013) \S10.2.1 (pp.~193--195).}
+\end{sol}
+
+\medskip
+\textbf{b)} (3 points) \emph{Cooperation with a finite horizon.} A stage game has two Nash
+equilibria, paying $(3,3)$ and $(1,1)$, and a profile $a^*$ that is not an equilibrium and pays
+$(4,4)$; each player's best one-shot deviation from $a^*$ pays him $9$. The game is repeated $T\ge4$
+times without discounting. The largest number of periods in which $a^*$ is played in some
+subgame-perfect equilibrium is:
+\begin{alternativas}
+\item $T-3$
+\item $T-2$
+\item $T-5$
+\item $0$, since the last period must be a stage equilibrium and cooperation unravels backwards
+\item $T-1$
+\end{alternativas}
+\gabarito{A}
+\begin{sol}
+\begin{enunciado}Largest number of periods with $a^*$ in an SPE.\end{enunciado}
+\passo{structure}{Play $a^*$ in periods $1,\dots,T-k$ and the good equilibrium in the last $k$; after any deviation, play the bad equilibrium to the end. Final periods are stage equilibria, so no deviation pays there.}
+\passo{binding period}{At period $T-k$, deviating gains $9-4=5$ and loses $3-1=2$ in each of the $k$ remaining periods: need $2k\ge5$, i.e.\ $k\ge3$. Earlier periods have more periods at stake.}
+\passo{answer}{$k=3$: $a^*$ in $T-3$ periods. B rounds $5/2$ down; C forgets the factor $2$; D applies unravelling, which needs a unique stage equilibrium.}
+\refbib{Lecture 5 slides, ``Stage games with multiple equilibria'' (PDF pp.~23--29); Tadelis (2013) \S10.1 (pp.~190--192).}
+\end{sol}
+
+\questao{(4 points) True or False.}
+\origem{original exercise built on Lectures 5--6 (tit-for-tat, unravelling, infinite repetition) and
+Tadelis (2013) \S10.1--10.3 (pp.~190--201).}
+
+\textbf{a)} (2 points) In the infinitely repeated prisoner's dilemma with stage payoffs $(C,C)=(4,4)$,
+$(D,C)=(5,-1)$, $(D,D)=(1,1)$, tit-for-tat is a subgame-perfect equilibrium for every $\delta$ at
+least as large as the grim-trigger bound $(T-R)/(T-P)=1/4$.
+\gabarito{False}
+\begin{sol}
+\passo{one-stage checks}{Tit-for-tat's state is last period's profile. The four one-stage conditions are: at $(C,C)$, cooperate: $\delta\ge\frac{T-R}{R-S}=\frac15$; at $(C,D)$, punish rather than forgive: $\delta\le\frac{T-R}{R-S}=\frac15$; at $(D,C)$, accept the punishment: $\delta\ge\frac{P-S}{T-P}=\frac12$; at $(D,D)$, keep defecting: $\delta\le\frac{P-S}{T-P}=\frac12$. No $\delta$ satisfies all four, so tit-for-tat is an SPE for no $\delta$, whatever the grim-trigger bound says (the check script tests every state for $\delta=0.01,\dots,0.99$).}
+\refbib{Lecture 6 slides, ``Tit-for-tat: is it an SPE?'' (PDF pp.~10--13).}
+\end{sol}
+
+\medskip
+\textbf{b)} (2 points) If a stage game has a unique Nash equilibrium, every finite repetition has a
+unique subgame-perfect equilibrium, while the infinite repetition with discounting may have
+subgame-perfect equilibria in which a non-equilibrium stage profile is played in every period.
+\gabarito{True}
+\begin{sol}
+\passo{argument}{Finite: the last period must be the stage equilibrium after every history, and backward induction repeats the argument (unravelling). Infinite: there is no last period, and grim trigger supports $(C,C)$ for $\delta$ large in the prisoner's dilemma.}
+\refbib{Lecture 5 slides, ``Unraveling'' and ``Grim trigger'' (PDF pp.~16--20, 66--71); Tadelis (2013) \S10.1, \S10.3.}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Repeated partnership $\times$ dominance $\times$ organisational design.} Two
+partners of a consultancy on Faria Lima repeat forever, with discount factors $\delta_1,\delta_2\in(0,1)$,
+a stage game in which each exerts effort ($E$, private cost $c>0$) or shirks ($S$). Each effort adds
+$y>0$ to output, and partner 1 receives the share $\alpha$ of output, partner 2 the share $1-\alpha$.
+Consider shares with $\alpha y<c$ and $(1-\alpha)y<c$, and assume $c<y$.}
+\origem{original exercise built on Lecture 5 (infinitely repeated games, grim trigger, one-stage
+deviation principle) and Lecture 1's partnership example; Tadelis (2013) \S10.2--10.3
+(pp.~192--201), \S4.1 (pp.~59--63).}
+
+\textbf{a)} (3 points) Write the stage game, show that it is a prisoner's dilemma for each partner,
+and define the repeated game (histories, strategies, average payoffs).
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) Stage game as a PD; the repeated game.\end{enunciado}
+\begin{notacao}
+\item $y$: output per effort; $c$: effort cost; $\alpha$, $1-\alpha$: output shares; $\delta_i$: partner $i$'s discount factor.
+\item $T_i,R_i,P_i,S_i$: partner $i$'s temptation, reward, punishment and sucker payoffs.
+\end{notacao}
+\passo{stage payoffs}{For partner 1 (partner 2 with $1-\alpha$): $(E,E)$: $R_1=2\alpha y-c$; $(S,E)$: $T_1=\alpha y$; $(S,S)$: $P_1=0$; $(E,S)$: $S_1=\alpha y-c$.}
+\passo{dilemma}{$T_1-R_1=c-\alpha y>0$ and $P_1-S_1=c-\alpha y>0$: shirking strictly dominates. $(E,E)$ Pareto dominates $(S,S)$: $R_1=2\alpha y-c$ and $R_2=2(1-\alpha)y-c$ sum to $2(y-c)>0$; both positive on the range found in item b.}
+\passo{repeated game}{Histories $h^t$: past effort profiles (observed); a strategy maps each history into $\{E,S\}$; payoffs $(1-\delta_i)\sum_t\delta_i^{t-1}u_{i,t}$.}
+\rubrica{\item Payoffs: 1 pt. Dominance (both inequalities): 1 pt. Repeated game: 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Prove that grim trigger (effort until someone shirks, shirk forever after) is
+a subgame-perfect equilibrium iff $\alpha\ge c/\bigl(y(1+\delta_1)\bigr)$ and
+$1-\alpha\ge c/\bigl(y(1+\delta_2)\bigr)$, checking every kind of history.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) Grim trigger is an SPE iff $\alpha\ge c/(y(1+\delta_1))$ and $1-\alpha\ge c/(y(1+\delta_2))$.\end{enunciado}
+\passo{punishment histories}{After a shirk, $(S,S)$ forever is a stage Nash equilibrium repeated, so no one-stage deviation gains ($S$ is dominant).}
+\passo{cooperative histories}{By the one-stage deviation principle, partner 1 must not gain by shirking once:
+\begin{align}
+\frac{R_1}{1-\delta_1}&\ge T_1+\frac{\delta_1P_1}{1-\delta_1}\nonumber\\
+\frac{2\alpha y-c}{1-\delta_1}&\ge\alpha y\nonumber\\
+2\alpha y-c&\ge(1-\delta_1)\alpha y\nonumber\\
+\alpha y(1+\delta_1)&\ge c .\label{q7:ic1}
+\end{align}
+So $\alpha\ge c/\bigl(y(1+\delta_1)\bigr)$; symmetrically $1-\alpha\ge c/\bigl(y(1+\delta_2)\bigr)$.}
+\passo{equivalence}{Both conditions together are necessary (each is a one-stage check) and sufficient (all histories checked).}
+\rubrica{\item Punishment histories: 1 pt. Derivation \eqref{q7:ic1}: 2 pts. Second partner and the iff: 1 pt. Checking only the path: max.\ 2 pts.}
+\end{sol}
+
+\textbf{c)} (4 points) Let $y=10$, $c=7$, $\delta_1=0.9$. Find the set of shares $\alpha$ that sustain
+grim-trigger cooperation for $\delta_2=0.5$ and for $\delta_2=0.3$; say whether the equal split works in
+each case. Draw the set of sustainable $\alpha$ as a function of $\delta_2\in[0,1]$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Sustainable shares for $\delta_2=0.5$ and $0.3$; equal split; graph.\end{enunciado}
+\passo{bounds}{Lower: $\alpha\ge\tfrac{7}{10(1.9)}=\tfrac{7}{19}=0.3684$. Upper with $\delta_2=0.5$: $\alpha\le1-\tfrac{7}{10(1.5)}=\tfrac{8}{15}=0.5333$; with $\delta_2=0.3$: $\alpha\le1-\tfrac{7}{13}=\tfrac{6}{13}=0.4615$. Both intervals lie inside $(0.3,0.7)$, where the stage game is a dilemma for both.}
+\passo{equal split}{$\alpha=0.5\in[0.3684,0.5333]$: works for $\delta_2=0.5$. For $\delta_2=0.3$, $0.5>0.4615$: the impatient partner 2 would shirk; cooperation needs $\alpha\in[0.3684,0.4615]$, i.e.\ a larger share for partner 2.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=6cm,y=6cm,>=stealth]
+\draw[->] (0,0.3) -- (1.08,0.3) node[right] {$\delta_2$};
+\draw[->] (0,0.3) -- (0,0.72) node[above] {$\alpha$};
+\fill[green!15] (0.1053,0.3684) -- plot[domain=0.1053:1,samples=40] (\x,{1-0.7/(1+\x)}) -- (1,0.3684) -- cycle;
+\draw[thick,blue!70!black] (0,0.3684) -- (1,0.3684) node[right] {\small $7/19$};
+\draw[thick,red!70!black,domain=0:1,samples=40] plot (\x,{1-0.7/(1+\x)}) node[right] {\small $1-\frac{7}{10(1+\delta_2)}$};
+\draw[dashed] (0,0.5) -- (1,0.5) node[right] {\small equal split};
+\foreach \d/\l in {0.3/0.3,0.5/0.5} {\draw (\d,0.3) -- (\d,0.29) node[below] {\small \l};}
+\draw (1,0.3) -- (1,0.29) node[below] {\small 1};
+\node[left] at (0,0.3) {\small 0.3}; \node[left] at (0,0.7) {\small 0.7};
+\draw (0,0.7) -- (-0.01,0.7);
+\end{tikzpicture}
+\end{center}
+The shaded set is non-empty for $\delta_2\ge2/19=0.105$ (where $1-\tfrac{7}{10(1+\delta_2)}=\tfrac{7}{19}$); the equal split needs $\delta_2\ge0.4$.}
+\rubrica{\item Bounds: 1.5 pts. Equal split verdicts: 1 pt. Graph: axes 0.5, the two bounds 0.5, region 0.5.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Find the condition on $(\delta_1,\delta_2,c/y)$ under which
+some share sustains cooperation, prove the signs of both bounds on $\alpha$ with respect to $\delta_1$,
+$\delta_2$, $c$, $y$, and discuss the limits $\delta_i\to1$ and $\delta_i\to0$. What does the result say
+about designing profit-sharing rules?
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Existence condition, signs, limits, design reading.\end{enunciado}
+\passo{existence}{Some $\alpha$ satisfies both bounds iff
+\begin{equation}\label{q7:exist}
+\frac{c}{y(1+\delta_1)}+\frac{c}{y(1+\delta_2)}\le1\iff\frac{1}{1+\delta_1}+\frac{1}{1+\delta_2}\le\frac{y}{c}.
+\end{equation}
+Numbers: $\tfrac1{1.9}+\tfrac1{1.3}=1.296\le\tfrac{10}{7}=1.429$.}
+\passo{signs}{Lower bound $\underline\alpha=c/(y(1+\delta_1))$: $\partial/\partial\delta_1=-c/(y(1+\delta_1)^2)<0$, rises in $c$, falls in $y$, independent of $\delta_2$. Upper bound $\bar\alpha=1-c/(y(1+\delta_2))$: rises in $\delta_2$ and $y$, falls in $c$.
+\begin{center}\begin{tabular}{lcccc}\toprule & $\delta_1\uparrow$ & $\delta_2\uparrow$ & $c\uparrow$ & $y\uparrow$\\\midrule $\underline\alpha$ & $-$ & $0$ & $+$ & $-$\\ $\bar\alpha$ & $0$ & $+$ & $-$ & $+$\\\bottomrule\end{tabular}\end{center}}
+\passo{limits}{$\delta_i\to1$: \eqref{q7:exist} becomes $c\le y$, true: patient partners sustain cooperation (a folk-theorem flavour). $\delta_1,\delta_2\to0$: it becomes $2\le y/c$, i.e.\ $c\le y/2$, which contradicts the dilemma ($\alpha y<c$ and $(1-\alpha)y<c$ imply $c>y/2$): myopic partners never cooperate.}
+\passo{design}{Profit shares are an incentive instrument even when effort is unobservable to courts: the less patient partner must get the larger share, and equal splits are optimal only for equally patient partners.}
+\rubrica{\item \eqref{q7:exist}: 1 pt. Signs with proofs and table: 1.5 pts. Limits: 1 pt. Reading: 0.5 pt.}
+\refbib{Lecture 5 slides, ``Grim trigger: is it an SPE?'' (PDF pp.~68--71); Lecture 1 slides, ``Examples'' (partnership, PDF p.~10); Tadelis (2013) \S10.3 (pp.~196--201).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Integrative: mixed strategies (Lecture 2) $\times$ repeated games and the
+folk theorem (Lectures 5--6) $\times$ Pareto optimality (Lecture 1).} Two delivery platforms in
+Recife repeatedly choose, each week, whether to cut prices aggressively in a contested neighbourhood
+(\emph{Straight}, $St$) or not (\emph{Swerve}, $Sw$). Stage payoffs: $(Sw,Sw)$ pays $a$ each; a platform
+that plays $St$ against $Sw$ gets $w$ and the other $\ell$; $(St,St)$ pays $0$ each; with
+$w>a>\ell>0$. Discount factor $\delta\in(0,1)$; numbers: $a=4$, $w=5$, $\ell=1$.}
+\origem{original exercise built on Lectures 2, 5 and 6 (mixed equilibria, grim trigger, folk theorem)
+and Tadelis (2013) \S6.2 (pp.~107--114), \S10.3 (pp.~196--201), \S10.6 (pp.~209--212).}
+
+\textbf{a)} (3 points) Find all Nash equilibria of the stage game (symbolically and with the numbers),
+the minmax payoff, and draw the set of feasible payoffs with the equilibrium payoffs marked.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) Stage equilibria, minmax, feasible set.\end{enunciado}
+\begin{notacao}
+\item $a,w,\ell$: stage payoffs; $\delta$: discount factor; $p$: probability of $Sw$ in the mixed equilibrium; $v_m$: its payoff; $\delta_P,\delta_M$: critical discount factors.
+\end{notacao}
+\passo{pure}{$(St,Sw)$ and $(Sw,St)$: against $St$, $Sw$ gives $\ell>0$; against $Sw$, $St$ gives $w>a$. $(Sw,Sw)$ and $(St,St)$ are not equilibria.}
+\passo{mixed}{Indifference: $ap+\ell(1-p)=wp$, so $p=\dfrac{\ell}{w-a+\ell}$ and $v_m=wp=\dfrac{w\ell}{w-a+\ell}$. Numbers: $p=\tfrac12$, $v_m=\tfrac52$.}
+\passo{minmax}{Against $St$, a player's best reply $Sw$ gives $\ell$; against $Sw$ with probability $q$ her best is $\max\{\ell+(a-\ell)q,\ wq\}\ge\ell$. So the minmax is $\ell=1$, attained by the rival playing $St$.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[scale=0.75,>=stealth]
+\draw[->] (0,0) -- (5.8,0) node[right] {$u_1$};
+\draw[->] (0,0) -- (0,5.8) node[above] {$u_2$};
+\fill[blue!10] (0,0) -- (5,1) -- (4,4) -- (1,5) -- cycle;
+\draw[thick] (0,0) -- (5,1) -- (4,4) -- (1,5) -- cycle;
+\fill (5,1) circle (2pt) node[right] {\small $(5,1)$ NE};
+\fill (1,5) circle (2pt) node[above] {\small $(1,5)$ NE};
+\fill (2.5,2.5) circle (2pt) node[below right] {\small $(2.5,2.5)$ mixed};
+\fill (4,4) circle (2pt) node[above right] {\small $(4,4)$};
+\draw[dashed] (1,0) -- (1,5.5); \draw[dashed] (0,1) -- (5.5,1);
+\node[below] at (1,0) {\small minmax 1};
+\end{tikzpicture}
+\end{center}
+The Pareto frontier is the pair of segments $(1,5)$--$(4,4)$--$(5,1)$.}
+\rubrica{\item Pure and mixed equilibria: 1.5 pts. Minmax: 0.5 pt. Feasible set with points: 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Consider two ways of sustaining $(Sw,Sw)$ forever. (i) After any deviation,
+play the mixed equilibrium forever. (ii) After a deviation by platform $i$, play forever the pure
+equilibrium in which $i$ gets $\ell$ (a simultaneous deviation by both triggers (i)). Derive the
+critical $\delta$ of each and prove which is lower.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) Critical discount factors of the mixed reversion and of the deviator-punishing reversion; comparison.\end{enunciado}
+\passo{punishment phases}{In both, play after a deviation is a stage equilibrium repeated, so no one-stage deviation gains there.}
+\passo{(i) mixed reversion}{On the path, $\dfrac{a}{1-\delta}\ge w+\dfrac{\delta v_m}{1-\delta}$, i.e.\ $a\ge(1-\delta)w+\delta v_m$, so
+\begin{equation}\label{q8:dM}
+\delta\ge\delta_M=\frac{w-a}{w-v_m}.
+\end{equation}}
+\passo{(ii) deviator-punishing reversion}{Replacing $v_m$ by $\ell$:
+\begin{equation}\label{q8:dP}
+\delta\ge\delta_P=\frac{w-a}{w-\ell}.
+\end{equation}}
+\passo{comparison}{$v_m-\ell=\dfrac{w\ell}{w-a+\ell}-\ell=\dfrac{\ell(a-\ell)}{w-a+\ell}>0$, so $w-\ell>w-v_m$ and $\delta_P<\delta_M$: punishing the deviator with her minmax is the harshest stage-equilibrium punishment. Numbers: $\delta_P=\tfrac{5-4}{5-1}=\tfrac14$, $\delta_M=\tfrac{1}{5-2.5}=\tfrac25$.}
+\rubrica{\item Punishment phases: 0.5 pt. \eqref{q8:dM}: 1 pt. \eqref{q8:dP}: 1 pt. Proof $\delta_P<\delta_M$ and numbers: 1.5 pts.}
+\end{sol}
+
+\textbf{c)} (4 points) Let $\delta=0.3$. Which of the following are subgame-perfect equilibria:
+(i) and (ii) of item b, and (iii) alternating forever between $(St,Sw)$ and $(Sw,St)$, starting with
+$(St,Sw)$, whatever happens? Compute each platform's average payoff in each equilibrium and compare
+them by Pareto dominance.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) With $\delta=0.3$: which profiles are SPE, average payoffs, Pareto comparison.\end{enunciado}
+\passo{(i) and (ii)}{$0.3<\delta_M=0.4$: (i) is not an SPE. $0.3\ge\delta_P=0.25$: (ii) is an SPE, with average payoffs $(4,4)$.}
+\passo{(iii)}{Each period's profile is a stage equilibrium and play does not depend on history, so no one-stage deviation gains: an SPE for every $\delta$. Averages: platform 1, $\dfrac{5+0.3(1)}{1+0.3}=\dfrac{5.3}{1.3}=4.077$; platform 2, $\dfrac{1+0.3(5)}{1.3}=\dfrac{2.5}{1.3}=1.923$.}
+\passo{Pareto}{$(4,4)$ vs.\ $(4.077,1.923)$: neither dominates (platform 1 prefers alternation when $\delta<1/3$, platform 2 prefers cooperation); total payoff is $8$ against $6$. $(4,4)$ Pareto dominates the mixed equilibrium $(2.5,2.5)$, but not the pure equilibria $(5,1)$ and $(1,5)$.}
+\rubrica{\item Verdicts on (i)--(iii) with reasons: 2 pts. Averages: 1 pt. Pareto comparison: 1 pt.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Prove the signs of $\delta_P$ with respect to $a$, $w$,
+$\ell$; give the limits $a\to w$ and $\ell\to0$; prove that platform 1 prefers the alternation (iii)
+to $(4,4)$ iff $\delta<1/3$ in the numerical case; and explain what the folk theorem adds.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Signs of $\delta_P$, limits, the $1/3$ threshold, folk theorem.\end{enunciado}
+\passo{signs}{From \eqref{q8:dP}: $\partial\delta_P/\partial a=-1/(w-\ell)<0$; $\partial\delta_P/\partial\ell=(w-a)/(w-\ell)^2>0$; $\partial\delta_P/\partial w=\dfrac{(w-\ell)-(w-a)}{(w-\ell)^2}=\dfrac{a-\ell}{(w-\ell)^2}>0$.
+\begin{center}\begin{tabular}{lccc}\toprule & $a\uparrow$ & $w\uparrow$ & $\ell\uparrow$\\\midrule $\delta_P$ & $-$ & $+$ & $+$\\\bottomrule\end{tabular}\end{center}}
+\passo{limits}{$a\to w$: $\delta_P\to0$ (no temptation). $\ell\to0$: $\delta_P\to(w-a)/w$, the bound with the harshest conceivable punishment.}
+\passo{threshold}{Platform 1's average from (iii) is $(5+\delta)/(1+\delta)$, above $4$ iff $5+\delta>4+4\delta$, i.e.\ $\delta<1/3$.}
+\passo{folk theorem}{Every feasible payoff vector above the stage-equilibrium payoffs used as punishments can be sustained for $\delta$ close to $1$; here, with deviator-specific punishments down to the minmax $\ell$, every feasible point with both coordinates above $1$ is sustainable for patient platforms. The theory then predicts possibility, not which point: selection needs other arguments (focal points, bargaining, Pareto).}
+\rubrica{\item Signs with proofs and table: 1.5 pts. Limits: 0.5 pt. Threshold: 1 pt. Folk theorem: 1 pt.}
+\refbib{Lecture 6 slides, ``The folk theorem'' and ``The folk theorem in the prisoner's dilemma'' (PDF pp.~14--21); Lecture 2 slides, ``Mixed-strategy Nash equilibrium'' (PDF pp.~96--101); Tadelis (2013) \S10.6 (pp.~209--212).}
+\end{sol}
+
+% =============================================================================
+\bloco{3}{Repeated games II: collusion and relational contracts}{Lecture 6 \,\textbullet\, 40 points}
+
+\questao{(6 points) Multiple choice.}
+\origem{original exercise built on Lecture 6 (tacit collusion homework, Cournot collusion) and
+Tadelis (2013) \S10.4 (pp.~201--204), Cabral (2017) \S9.1 (pp.~218--222).}
+
+\textbf{a)} (3 points) \emph{Cournot cartel with three firms.} Three cement plants face $P=a-bQ$ and
+unit cost $c<a$, and repeat the Cournot game forever. With grim trigger (back to the Cournot
+equilibrium forever after any deviation), equal shares of the monopoly output are sustainable iff
+$\delta\ge$:
+\begin{alternativas}
+\item $9/17$
+\item $4/7$
+\item $2/3$
+\item $16/25$
+\item $1/2$
+\end{alternativas}
+\gabarito{B}
+\begin{sol}
+\begin{enunciado}Critical $\delta$ for the three-firm Cournot cartel.\end{enunciado}
+\passo{profits}{Normalise $a-c=1$, $b=1$. Cartel: each produces $1/6$, earning $\tfrac16(1-\tfrac12)=\tfrac1{12}$. Deviation: best reply to $\tfrac13$ total by the others is $\tfrac{1-1/3}{2}=\tfrac13$, earning $\tfrac19$. Cournot: $\tfrac1{16}$.}
+\passo{condition}{$\delta\ge\dfrac{\pi^d-\pi^c}{\pi^d-\pi^N}=\dfrac{1/9-1/12}{1/9-1/16}=\dfrac{1/36}{7/144}=\dfrac47$. In general $(n+1)^2/(n^2+6n+1)$; A is $n=2$, C is Bertrand with $n=3$.}
+\refbib{Lecture 5 slides, ``Homework: tacit collusion in oligopoly'' (PDF pp.~80--81); Tadelis (2013) \S10.4 (pp.~201--204).}
+\end{sol}
+
+\medskip
+\textbf{b)} (3 points) \emph{Partial collusion.} Two firms face $P=a-Q$, unit cost $c<a$, and normalise
+$a-c=1$; they repeat the Cournot game forever with $\delta<9/17$ and grim trigger. The lowest symmetric
+output per firm that grim trigger sustains is:
+\begin{alternativas}
+\item $1/4$, half the monopoly output, for every $\delta$
+\item $1/3$, the Cournot output, since no output below it can be sustained when $\delta<9/17$
+\item $(9-\delta)/\bigl(3(9-5\delta)\bigr)$
+\item $(3-\delta)/9$
+\item $(9-5\delta)/\bigl(3(9-\delta)\bigr)$
+\end{alternativas}
+\gabarito{E}
+\begin{sol}
+\begin{enunciado}Lowest sustainable symmetric output for $\delta<9/17$.\end{enunciado}
+\passo{constraint}{With output $q$ each, profit $(1-2q)q$; best deviation $(1-q)/2$, profit $(1-q)^2/4$; Cournot $1/9$. Grim trigger needs $(1-2q)q\ge(1-\delta)\tfrac{(1-q)^2}{4}+\tfrac{\delta}{9}$.}
+\passo{roots}{Multiplying by $36$: $(81-9\delta)q^2-(54-18\delta)q+(9-5\delta)\le0$. The discriminant is $144\delta^2$, so the roots are $q=\tfrac{54-18\delta\pm12\delta}{18(9-\delta)}$: $\tfrac13$ and $\tfrac{9-5\delta}{3(9-\delta)}$; the constraint holds between them.}
+\passo{check}{At $\delta=9/17$ the lower root is $1/4$; at $\delta=0$ it is $1/3$; it falls with $\delta$ (derivative $-12/(9-\delta)^2$). C inverts the fraction; A ignores $\delta<9/17$; B forgets partial collusion.}
+\refbib{Tadelis (2013) \S10.4 (pp.~201--204); Gibbons (1992) \S2.3.C (pp.~102--107).}
+\end{sol}
+
+\questao{(4 points) True or False.}
+\origem{original exercise built on Lecture 6 (collusion) and Cabral (2017) \S9.1--9.2
+(pp.~218--227), Tadelis (2013) \S10.4.}
+
+\textbf{a)} (2 points) In the infinitely repeated Bertrand game with $n$ identical firms, constant unit
+cost and grim strategies, the critical discount factor for collusion on the monopoly price does not
+depend on the demand function.
+\gabarito{True}
+\begin{sol}
+\passo{argument}{Collusion pays $\Pi^m/n$ per period; undercutting pays (almost) $\Pi^m$ once, then $0$. The condition $\tfrac{\Pi^m/n}{1-\delta}\ge\Pi^m$ gives $\delta\ge1-1/n$: $\Pi^m$, the only demand-dependent term, cancels.}
+\refbib{Cabral (2017) \S9.1 (pp.~218--222).}
+\end{sol}
+
+\medskip
+\textbf{b)} (2 points) In Green and Porter's trigger-price equilibrium, price wars happen only after
+some firm has secretly expanded its output.
+\gabarito{False}
+\begin{sol}
+\passo{argument}{On the equilibrium path no firm cheats; low prices caused by bad demand shocks trigger punishment phases, which are needed to keep incentives because cheating cannot be told apart from bad luck.}
+\refbib{Cabral (2017) \S9.2 (pp.~222--227); Gibbons (1992) \S2.3.C (pp.~106--107).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Reputation $\times$ third-party information (platform ratings) $\times$
+efficiency.} A restaurant in Belo Horizonte lives forever (discount factor $\delta$); each period a new
+customer decides whether to buy at a posted price $p$ and the restaurant then chooses high quality
+(cost $k>0$) or low quality (cost $0$). The customer values high quality at $v\ge p$ and low quality at
+$0$. If the restaurant ever serves low quality, the episode is posted on a rating platform with
+probability $\gamma\in(0,1]$, after which no customer buys again; otherwise nobody learns of it.}
+\origem{original exercise built on Lecture 6 (reputation, relational contracts) and Tadelis (2013)
+\S10.5.1--10.5.2 (pp.~204--207); Milgrom \& Roberts (1992) Ch.~8, ``Reputations as contract enforcers''
+(pp.~259--265).}
+
+\textbf{a)} (3 points) Write the stage game between the restaurant and a customer, find its subgame-
+perfect outcome and explain why it is Pareto inefficient when $v>k$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) Stage game, SPE outcome, inefficiency.\end{enunciado}
+\begin{notacao}
+\item $p$: price; $k$: cost of high quality; $v$: value of high quality; $\delta$: restaurant's discount factor; $\gamma$: probability that a low-quality episode is posted.
+\item $\underline p(\gamma)$: lowest price that sustains high quality; $p-k$: quality premium.
+\end{notacao}
+\passo{stage game}{Customer: Buy or Not. After Buy, restaurant: High (payoffs $(v-p,\ p-k)$) or Low ($(-p,\ p)$). Not: $(0,0)$.}
+\passo{SPE}{After Buy, Low gives $p>p-k$: the restaurant chooses Low; anticipating it, the customer does not buy. Outcome $(0,0)$.}
+\passo{inefficiency}{Buy--High gives $(v-p,p-k)$, both non-negative and total $v-k>0$ when $k\le p\le v$: it Pareto dominates $(0,0)$ (strictly for one side).}
+\rubrica{\item Stage game: 1 pt. Backward induction: 1 pt. Pareto argument: 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Customers buy iff no low-quality episode has been posted; the restaurant serves
+high quality as long as nothing has been posted. Derive the condition under which this is a
+subgame-perfect equilibrium, write it as a lower bound $\underline p(\gamma)$ on the price, and check
+the customers' behaviour after a posting.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) Equilibrium condition, the bound $\underline p(\gamma)$, customers' behaviour after a posting.\end{enunciado}
+\passo{honesty}{Without a posting, high quality forever is worth $\tfrac{p-k}{1-\delta}$. One-stage deviation (Low once, then back to High): $p$ today; with probability $\gamma$ no future sales, with probability $1-\gamma$ the same continuation. The restaurant serves High iff
+\begin{align}
+\frac{p-k}{1-\delta}&\ge p+\delta(1-\gamma)\frac{p-k}{1-\delta}\nonumber\\
+(p-k)\bigl(1-\delta(1-\gamma)\bigr)&\ge p(1-\delta)\nonumber\\
+\delta\gamma(p-k)&\ge(1-\delta)k .\label{q11:ic}
+\end{align}}
+\passo{bound}{Solving \eqref{q11:ic} for $p$:
+\begin{equation}\label{q11:p}
+p\ge\underline p(\gamma)=k\Bigl(1+\frac{1-\delta}{\delta\gamma}\Bigr).
+\end{equation}}
+\passo{after a posting}{No customer buys; if one did, the restaurant, with no future sales at stake, would serve Low, giving her $-p<0$: not buying is optimal, and the restaurant's choices off the path are optimal too. So the profile is an SPE iff \eqref{q11:p} holds and $p\le v$.}
+\rubrica{\item \eqref{q11:ic}: 2 pts. \eqref{q11:p}: 1 pt. Off-path check: 1 pt. Using $\gamma=1$ in the deviation payoff: max.\ 2 pts.}
+\end{sol}
+
+\textbf{c)} (4 points) Let $k=20$, $\delta=0.9$, $v=60$. Compute $\underline p$ for $\gamma=1$, $0.25$ and
+$0.05$, say when reputation can sustain high quality, find the smallest $\gamma$ that works, and draw
+$\underline p(\gamma)$ with the line $p=v$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Numbers for $\gamma\in\{1,0.25,0.05\}$; smallest $\gamma$; graph.\end{enunciado}
+\passo{numbers}{By \eqref{q11:p}: $\gamma=1$: $20\bigl(1+\tfrac{0.1}{0.9}\bigr)=22.22$; $\gamma=0.25$: $20\bigl(1+\tfrac{0.1}{0.225}\bigr)=28.89$; $\gamma=0.05$: $20\bigl(1+\tfrac{0.1}{0.045}\bigr)=64.44>60=v$: no price customers accept sustains high quality.}
+\passo{smallest $\gamma$}{$\underline p(\gamma)\le v$ iff $\tfrac{1-\delta}{\delta\gamma}\le\tfrac vk-1=2$, i.e.\ $\gamma\ge\tfrac{0.1}{0.9(2)}=\tfrac1{18}=0.0556$.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=7cm,y=0.06cm,>=stealth]
+\draw[->] (0,0) -- (1.08,0) node[right] {$\gamma$};
+\draw[->] (0,0) -- (0,78) node[above] {$p$};
+\draw[thick,blue!70!black,domain=0.04:1,samples=80] plot (\x,{20*(1+0.1/(0.9*\x))});
+\draw[thick,red!70!black] (0,60) -- (1,60) node[right] {\small $v=60$};
+\draw[dashed] (0,20) -- (1,20) node[right] {\small $k=20$};
+\draw[dashed] (0.0556,0) -- (0.0556,60); \node[below] at (0.0556,0) {\small $1/18$};
+\fill (1,22.22) circle (0.8pt) node[above right] {\small $22.2$};
+\fill (0.25,28.89) circle (0.8pt) node[above right] {\small $28.9$};
+\node[blue!70!black] at (0.45,40) {\small $\underline p(\gamma)$};
+\draw (1,0) -- (1,-1.5) node[below] {\small 1};
+\end{tikzpicture}
+\end{center}
+High quality is sustainable for prices between $\underline p(\gamma)$ and $v$, a non-empty band for $\gamma\ge1/18$.}
+\rubrica{\item Three numbers: 1.5 pts. Smallest $\gamma$: 1 pt. Graph: axes 0.5, curve and line 0.5, threshold 0.5.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Prove the signs of the quality premium $\underline p-k$ with
+respect to $k$, $\delta$, $\gamma$; give the limits $\gamma\to0$ and $\delta\to1$; and interpret: why must
+quality carry a price premium, and what do rating platforms substitute for?
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Signs of the premium, limits, interpretation.\end{enunciado}
+\passo{signs}{From \eqref{q11:p}, the premium is $\dfrac{(1-\delta)k}{\delta\gamma}$: $\partial/\partial k=\dfrac{1-\delta}{\delta\gamma}>0$; $\partial/\partial\delta=-\dfrac{k}{\delta^2\gamma}<0$; $\partial/\partial\gamma=-\dfrac{(1-\delta)k}{\delta\gamma^2}<0$.
+\begin{center}\begin{tabular}{lccc}\toprule & $k\uparrow$ & $\delta\uparrow$ & $\gamma\uparrow$\\\midrule premium & $+$ & $-$ & $-$\\\bottomrule\end{tabular}\end{center}}
+\passo{limits}{$\gamma\to0$: premium $\to\infty$ (cheating is never punished). $\delta\to1$: premium $\to0$.}
+\passo{reading}{A price above cost is the rent the restaurant would lose by cheating; it must exceed the one-shot gain $k$ in present value, weighted by the chance of being caught (the efficiency-wage logic applied to firms). A single customer never returns, so the restaurant's future customers must learn about past behaviour; ratings supply that information, as the law merchant and other third-party institutions do in Tadelis \S10.5.2 and as M\&R stress (reputations need observers).}
+\rubrica{\item Signs: 1.5 pts. Limits: 1 pt. Reading: 1.5 pts.}
+\refbib{Tadelis (2013) \S10.5 (pp.~204--209); Milgrom \& Roberts (1992) Ch.~8 (pp.~259--266).}
+\end{sol}
+
+% ---------------------------------------------------------------------------
+\questao{(15 points) \emph{Integrative: Bertrand with asymmetric costs (Lecture 2) $\times$ collusion in
+repeated games (Lecture 6) $\times$ Rubinstein bargaining (Lecture 4).} Two lubricant distributors in
+Manaus sell a homogeneous good with demand $Q(p)=A-p$; unit costs are $c_1<c_2$, with $c_2$ below
+firm 1's monopoly price $p^m=(A+c_1)/2$. If they compete, they play the stage equilibrium in which both
+price at $c_2$ and firm 1 serves the market. They consider a cartel: firm 1 charges $p^m$ and serves
+the whole market, and pays firm 2 a transfer $t$ each period; firm 2 prices above $p^m$. After any
+deviation (an undercut or a missing transfer) they compete forever. Common discount factor $\delta$;
+numbers: $A=100$, $c_1=10$, $c_2=30$.}
+\origem{original exercise built on Lectures 2, 4 and 6 (Bertrand with asymmetric costs, alternating
+offers, tacit collusion) and Tadelis (2013) \S5.2.4 (pp.~88--93), \S10.4 (pp.~201--204), \S11.3
+(pp.~228--229); Cabral (2017) \S9.3 (pp.~227--231).}
+
+\textbf{a)} (3 points) Compute the competition payoffs $(\pi_1^N,\pi_2^N)$, the monopoly profit $\Pi^m$,
+firm 2's best deviation profit $D_2$ against the cartel, and the gain $G=\Pi^m-\pi_1^N$ (symbolically
+and with the numbers).
+\resolespaco
+\begin{sol}
+\begin{enunciado}(a) $\pi_1^N$, $\pi_2^N$, $\Pi^m$, $D_2$, $G$.\end{enunciado}
+\begin{notacao}
+\item $A$: demand intercept; $c_1<c_2$: unit costs; $u=A-c_1$, $d=c_2-c_1$; $p^m=(A+c_1)/2$.
+\item $t$: per-period transfer to firm 2; $\delta$: discount factor; $\underline\delta$: critical $\delta$ for some $t$; $\delta_R$: critical $\delta$ with the bargained $t$.
+\end{notacao}
+\passo{competition}{At $p=c_2$: $\pi_1^N=(c_2-c_1)(A-c_2)=d(u-d)$, $\pi_2^N=0$. Numbers: $20\cdot70=1400$.}
+\passo{monopoly}{$\Pi^m=(p^m-c_1)Q(p^m)=\tfrac u2\cdot\tfrac u2=\tfrac{u^2}{4}$; numbers: $45\cdot45=2025$.}
+\passo{deviation}{Firm 2 undercuts $p^m$ marginally and serves the market: $D_2=(p^m-c_2)Q(p^m)=\bigl(\tfrac u2-d\bigr)\tfrac u2$; numbers: $25\cdot45=1125$.}
+\passo{gain}{$G=\tfrac{u^2}{4}-d(u-d)=\bigl(\tfrac u2-d\bigr)^2$; numbers: $2025-1400=625=25^2$.}
+\rubrica{\item Each of the four objects: 0.75 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Derive the two incentive constraints and show that some transfer sustains the
+cartel iff $\delta\ge\underline\delta=D_2/(D_2+G)$. Express $\underline\delta$ in terms of $A$, $c_1$,
+$c_2$.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(b) The two incentive constraints; feasibility iff $\delta\ge D_2/(D_2+G)$; closed form.\end{enunciado}
+\passo{firm 2}{Staying gives $t$ per period; undercutting gives $D_2$ once, then $0$:
+\begin{equation}\label{q12:ic2}
+\frac{t}{1-\delta}\ge D_2\iff t\ge(1-\delta)D_2 .
+\end{equation}}
+\passo{firm 1}{Paying gives $\Pi^m-t$ per period; withholding gives $\Pi^m$ once, then $\pi_1^N$:
+\begin{align}
+\frac{\Pi^m-t}{1-\delta}&\ge\Pi^m+\frac{\delta\pi_1^N}{1-\delta}\nonumber\\
+\Pi^m-t&\ge(1-\delta)\Pi^m+\delta\pi_1^N\nonumber\\
+t&\le\delta G .\label{q12:ic1}
+\end{align}}
+\passo{feasibility}{\eqref{q12:ic2} and \eqref{q12:ic1} are compatible iff $(1-\delta)D_2\le\delta G$, i.e.\ $\delta\ge\underline\delta=\dfrac{D_2}{D_2+G}$.}
+\passo{closed form}{Substituting the expressions of item a: $\underline\delta=\dfrac{(u/2-d)\,u/2}{(u/2-d)\,u/2+(u/2-d)^2}=\dfrac{u/2}{u-d}=\dfrac{A-c_1}{2(A-c_2)}$. Numbers: $\tfrac{90}{140}=\tfrac9{14}=0.643$.}
+\rubrica{\item \eqref{q12:ic2}: 1 pt. \eqref{q12:ic1}: 1.5 pts. Feasibility: 0.5 pt. Closed form: 1 pt.}
+\end{sol}
+
+\textbf{c)} (4 points) The transfer is set by Rubinstein bargaining with common discount factor $\delta$,
+firm 1 proposing first, over the gain $G$ with disagreement at competition payoffs, so firm 2 gets
+$t=\delta G/(1+\delta)$. Find the critical $\delta_R$ at which this transfer sustains the cartel, compute
+it, and draw both incentive constraints and the bargained transfer in the $(\delta,t)$ plane.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(c) Critical $\delta_R$ with $t=\delta G/(1+\delta)$; numbers; graph.\end{enunciado}
+\passo{firm 1}{$\delta G/(1+\delta)\le\delta G$ always: \eqref{q12:ic1} holds.}
+\passo{firm 2}{\eqref{q12:ic2} needs $\tfrac{\delta G}{1+\delta}\ge(1-\delta)D_2$, i.e.\ $(1-\delta^2)D_2\le\delta G$, i.e.\ $D_2\delta^2+G\delta-D_2\ge0$, so
+\begin{equation}\label{q12:dR}
+\delta\ge\delta_R=\frac{-G+\sqrt{G^2+4D_2^2}}{2D_2}.
+\end{equation}}
+\passo{numbers}{Substituting $G=625$, $D_2=1125$: $1125\delta^2+625\delta-1125\ge0$, i.e.\ $9\delta^2+5\delta-9\ge0$, so $\delta_R=\tfrac{-5+\sqrt{349}}{18}=0.760$, where $t=1125(1-0.760)=269.9$. For $\delta\in[0.643,0.760)$ some transfer works but the bargained one is too small for firm 2.}
+\passo{graph}{\begin{center}
+\begin{tikzpicture}[x=12cm,y=0.007cm,>=stealth]
+\draw[->] (0.5,0) -- (1.04,0) node[right] {$\delta$};
+\draw[->] (0.5,0) -- (0.5,700) node[above] {$t$};
+\draw[thick,red!70!black] (0.5,562.5) -- (1,0) node[below] {\small $t=(1-\delta)D_2$};
+\draw[thick,blue!70!black] (0.5,312.5) -- (1,625) node[right] {\small $t=\delta G$};
+\draw[thick,green!45!black,domain=0.5:1,samples=40] plot (\x,{625*\x/(1+\x)}) node[right] {\small $\frac{\delta G}{1+\delta}$};
+\draw[dashed] (0.643,0) -- (0.643,401.8); \node[below] at (0.643,0) {\small $0.643$};
+\draw[dashed] (0.760,0) -- (0.760,269.9); \node[below] at (0.775,0) {\small $0.760$};
+\node[below] at (0.5,0) {\small $0.5$};
+\fill (0.643,401.8) circle (1.2pt); \fill (0.760,269.9) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+Sustainable transfers lie above the red line and below the blue one.}
+\rubrica{\item \eqref{q12:dR}: 1.5 pts. Numbers: 1 pt. Graph: axes 0.5, three lines 0.5, the two thresholds 0.5.}
+\end{sol}
+
+\textbf{d)} (4 points) Parameter analysis. Prove the signs of $\underline\delta$ with respect to $A$,
+$c_1$, $c_2$; give its value at $c_2=c_1$ and its limit as $c_2\to p^m$; and explain why the division of
+the cartel's gain matters for its stability and what this implies for competition policy.
+\resolespaco
+\begin{sol}
+\begin{enunciado}(d) Signs of $\underline\delta$, the symmetric case, the limit $c_2\to p^m$, reading.\end{enunciado}
+\passo{signs}{From $\underline\delta=\dfrac{A-c_1}{2(A-c_2)}$: $\partial/\partial c_2=\dfrac{A-c_1}{2(A-c_2)^2}>0$; $\partial/\partial c_1=-\dfrac{1}{2(A-c_2)}<0$; $\partial/\partial A=\dfrac{(A-c_2)-(A-c_1)}{2(A-c_2)^2}=\dfrac{c_1-c_2}{2(A-c_2)^2}<0$.
+\begin{center}\begin{tabular}{lccc}\toprule & $A\uparrow$ & $c_1\uparrow$ & $c_2\uparrow$\\\midrule $\underline\delta$ & $-$ & $-$ & $+$\\\bottomrule\end{tabular}\end{center}}
+\passo{limits}{$c_2=c_1$: $\underline\delta=1/2$, the symmetric Bertrand duopoly. $c_2\to p^m$: $u-d\to u/2$, so $\underline\delta\to1$: both the gain and firm 2's temptation vanish, but the gain (quadratic in $u/2-d$) vanishes faster.}
+\passo{reading}{Cost asymmetry makes collusion harder: the efficient firm gains less from colluding and the weak firm must be bought off. The cartel survives only if its gains are split so that each member's constraint holds; a bargained split that ignores those constraints can break a cartel that some split would sustain ($\delta\in[0.643,0.760)$). For policy: side payments and market-sharing schemes are the visible footprint of asymmetric cartels, and cost asymmetries are a factor against collusion (Cabral \S9.3).}
+\rubrica{\item Signs and table: 1.5 pts. Limits: 1 pt. Reading: 1.5 pts.}
+\refbib{Lecture 2 slides, ``Bertrand duopoly'' (PDF pp.~64--89); Lecture 5 slides, ``Homework: tacit collusion'' (PDF pp.~80--81); Lecture 6 slides, ``Alternating offers: t periods and infinite horizon'' (PDF pp.~38--40); Cabral (2017) \S9.3 (pp.~227--231).}
+\end{sol}
+
+\end{document}
