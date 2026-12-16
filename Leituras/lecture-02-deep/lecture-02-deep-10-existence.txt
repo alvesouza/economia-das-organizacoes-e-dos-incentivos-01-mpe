@@ -1,0 +1,106 @@
+Lecture 2, deep narration. Part ten: Nash's existence theorem. An equilibrium is a fixed point, and fixed points exist.
+
+This part covers slide 51 of Lecture 2, which states the theorem, and Tadelis section 6.4, printed pages 117 to 123, with Gibbons section 1.3.B, printed pages 41 to 48. The statement is examinable. The proof, from section ten point three on, was not covered in class: it is reading, examinable only if a problem set brings it. It is included because understanding why the theorem holds tells you exactly when it can fail, and that is examinable.
+
+The claim of this part. A profile is a Nash equilibrium if and only if it is a fixed point of the joint best-response correspondence. In a finite game, mixed strategies make the strategy space a compact convex set and the payoffs linear in one's own mix, which is what a fixed-point theorem needs. So every finite game has at least one Nash equilibrium, possibly mixed. When those conditions fail, as in Bertrand with unequal costs and continuous prices, existence can fail too.
+
+Ten point one. The theorem.
+
+Slide 51. Theorem, Nash, 1950: every finite normal-form game has a Nash equilibrium in mixed strategies.
+
+Tadelis's wording, printed page 117: any n-player normal-form game with finite strategy sets S i for all players has a Nash equilibrium in mixed strategies. Gibbons's, printed page 45: if n is finite and each S i is finite, there exists at least one Nash equilibrium, possibly involving mixed strategies.
+
+Three things to hear in the statement.
+
+"Finite." Finitely many players, each with finitely many pure strategies. Cournot and Bertrand, with continuous choices, are not covered by this theorem.
+
+"In mixed strategies." The theorem does not promise a pure equilibrium. Matching Pennies and rock-paper-scissors have none.
+
+"At least one." The theorem says nothing about uniqueness.
+
+And one thing not to hear: the theorem is sufficient, not necessary. Cournot has infinite strategy sets and a pure equilibrium, found by hand. The theorem guarantees existence where we cannot construct the equilibrium; where we can, we do not need it.
+
+Ten point two. Equilibrium as a fixed point.
+
+Tadelis Definition 6.9, printed page 119. Collect all players' best-response correspondences into one: B R equals B R 1 times B R 2 and so on up to B R n. It takes a mixed profile sigma and returns the set of profiles in which each player i plays a best response to sigma minus i. It maps the set of mixed profiles into subsets of itself.
+
+Tadelis's Fact, printed page 120: sigma star is a Nash equilibrium if and only if sigma star belongs to B R of sigma star.
+
+Why. Sigma star belonging to B R of sigma star says, component by component, that sigma i star is a best response to sigma minus i star for every player i. That is Definition 6.6 word for word.
+
+Worked check, Tadelis's two-by-two game from part seven, Figure 6.6. Points are written as q, then p, where q is player 2's probability of C and p is player 1's probability of M.
+
+The point q equals 0, p equals 1. Player 1's best response to q equals 0, which is below three sevenths, is p equals 1. Player 2's best response to p equals 1, which is above one sixth, is q equals 0. So B R maps the point to itself: a fixed point. It is the equilibrium M with R.
+
+The point q equals 1, p equals 0. Player 1's best response to q above three sevenths is p equals 0; player 2's best response to p below one sixth is q equals 1. A fixed point: D with C.
+
+The point q equals three sevenths, p equals one sixth. Both players are indifferent, so each best-response set is the whole interval from 0 to 1, and the image is the whole square, which contains the point. A fixed point: the mixed equilibrium.
+
+A point that is not an equilibrium, q equals 0.8 and p equals 0.5. Player 1's best response to 0.8 is p equals 0; player 2's best response to 0.5 is q equals 0. B R sends the point to the corner 0, 0, which is a different point. Not a fixed point.
+
+Ten point three. Reading from here on. Brouwer's theorem in one dimension.
+
+Tadelis, printed page 117, Figure 6.5. Brouwer's fixed-point theorem, in its simplest form: if f is a continuous function from the interval 0 to 1 into itself, then there is some x star with f of x star equal to x star.
+
+Why, in words. If f of 0 equals 0, or f of 1 equals 1, we are done. Otherwise f of 0 is above 0, so the graph starts above the 45-degree line, and f of 1 is below 1, so it ends below it. A continuous graph that starts above a line and ends below it must cross it. Formally, the function g of x equals f of x minus x is positive at 0 and negative at 1, and by the intermediate value theorem it has a zero.
+
+Each hypothesis matters. Tadelis's footnote 10, printed page 121, gives the counterexamples. If the interval is not closed, say the open interval from 0 to 1, the function square root of x stays above the diagonal and has no fixed point inside it. If the set is not convex, say the union of the interval 0 to one third and the interval two thirds to 1, a function equal to three quarters on the first piece and one quarter on the second jumps over the gap and never meets the diagonal. And if the function jumps, it can leap across the diagonal without touching it.
+
+Ten point four. Kakutani's theorem, for correspondences.
+
+Best responses are correspondences, not functions, so Nash used a generalisation. Tadelis Theorem 6.1, Kakutani's fixed-point theorem, printed page 120: a correspondence C from a set X into subsets of X has a fixed point, an x belonging to C of x, if four conditions hold.
+
+Condition one: X is a non-empty, compact and convex subset of n-dimensional space.
+Condition two: C of x is non-empty for every x.
+Condition three: C of x is convex for every x.
+Condition four: C has a closed graph.
+
+The definitions, from printed page 120. Convex: the straight segment between any two points of the set stays in the set. Closed: limits of sequences in the set stay in the set; the half-open interval from 0 to 1 including 1 but not 0 is not closed, because the sequence 1 over n tends to 0, which is outside. Compact: closed and bounded. Closed graph: if a sequence of points x n tends to x, and points y n chosen in C of x n tend to y, then y is in C of x. Informally, the correspondence does not suddenly drop a value at the limit.
+
+Ten point five. Why mixed strategies satisfy the four conditions, for a two-by-two game.
+
+Tadelis, printed pages 121 to 122. The set X is the unit square of pairs of mixing probabilities.
+
+Condition one. The square is non-empty, convex and compact.
+
+Condition two, non-empty best responses. A player's expected payoff is linear, hence continuous, in the player's own mixing probability, and the probability lives on the closed interval from 0 to 1. A continuous function on a closed and bounded interval attains its maximum, by the extreme value theorem. So a best response always exists.
+
+Condition three, convex best responses. If two mixes are both best responses, then by the principle of indifference the player is indifferent between the pure strategies they use, so every mix in between is also a best response. In a two-by-two game, a player's best-response set is always either the single point 0, or the single point 1, or the whole interval from 0 to 1. All three are convex.
+
+Condition four, closed graph. If q n is a best response to p n for every n, meaning its payoff against p n is at least the payoff of any other q, and q n and p n converge to some limits, then, because payoffs are continuous, the inequality passes to the limit, and the limit of q n is a best response to the limit of p n.
+
+So the best-response correspondence has a fixed point, and every two-by-two game has a Nash equilibrium. With more pure strategies, each player's set of mixes is a simplex, still non-empty, compact and convex, and the same four arguments go through, printed pages 122 to 123.
+
+The discussion point, and the reason this matters. Mixed strategies are what make existence work. A finite set of pure strategies is not convex: you cannot be "halfway between opera and football" in pure strategies. So condition three fails for pure best responses, and Matching Pennies has no pure fixed point. Allowing mixtures fills in the gaps between pure strategies, makes the strategy space convex, and turns indifference into a convex set of best replies. M W G make the same point, footnote 5, printed page 253.
+
+Ten point six. When existence fails: back to Bertrand.
+
+Part five showed that Bertrand with unequal costs and continuous prices has no pure equilibrium. Now we can say exactly why. The strategy sets are infinite, so Nash's theorem does not apply. And the payoff jumps at the rival's price, so firm 1's best-response set to a rival price of 2 is empty: condition two fails. No theorem can rescue a game where a player has no best response.
+
+What do we do then? Tadelis's choice, printed page 93: avoid such discontinuities, or restore discreteness by pricing in cents, rather than abandon Nash equilibrium. The one-cent grid gives a finite game, Nash's theorem applies, and in that case there is even a pure equilibrium.
+
+The formal side, named only, not examinable unless the lecture states it. M W G Proposition 8.D.2, printed page 252: every game with finite strategy sets has a mixed equilibrium. M W G Proposition 8.D.3, printed page 253: a pure equilibrium exists if each strategy set is a non-empty, convex, compact subset of some n-dimensional space, and each payoff is continuous in all strategies and quasiconcave in the player's own strategy. Cournot satisfies this; homogeneous Bertrand violates continuity. That is the precise version of "Cournot has a pure equilibrium because its best responses are nice, and Bertrand may not because its payoff jumps".
+
+Ten point seven. Where this is used later.
+
+The same fixed-point logic underlies existence of equilibrium in every later model of the course. A subgame-perfect equilibrium of a finite game with perfect information exists because backward induction constructs one, Lecture 3. Bayesian Nash equilibria of finite Bayesian games exist because a Bayesian game can be written as a big normal-form game, Lectures 6 and 7. In auctions with continuous bids, Lecture 8, existence is shown by construction, by solving the first-order condition, just like Cournot.
+
+Recap of part ten. Nash's theorem: every finite game has a mixed-strategy equilibrium; not necessarily pure, not necessarily unique, and not necessary for existence in infinite games. An equilibrium is a fixed point of the joint best-response correspondence. Kakutani's theorem gives a fixed point when the space is compact and convex and the best responses are non-empty, convex and have a closed graph. Mixed strategies supply convexity; linear expected payoffs supply the rest. When payoffs jump, as in Bertrand, best responses can be empty and existence can fail.
+
+Spoken checklist. You should be able to: state Nash's theorem exactly; say why a pure equilibrium is one of the equilibria it counts; explain why equilibrium is a fixed point of the best-response correspondence; name Kakutani's four conditions and say, for each, where it comes from in a finite game; explain why mixing is needed for convexity; explain why Bertrand with unequal costs is not a counterexample to Nash's theorem.
+
+Think-aloud checks.
+
+Question one. A classmate says: "Bertrand with unequal costs and continuous prices has no equilibrium, so Nash's theorem is false." Respond. Pause here.
+
+Answer. Nash's theorem is about finite games. Continuous prices give each firm infinitely many strategies, so the theorem does not apply. Moreover, the reason for non-existence is a specific failure: the payoff jumps at the rival's price, so the best-response set can be empty, which violates the non-emptiness condition used in the proof. No contradiction.
+
+Question two. Can a finite game have exactly one Nash equilibrium, and that equilibrium be in pure strategies, while Nash's theorem is still "needed"? Pause here.
+
+Answer. The theorem is never needed for a game whose equilibrium you have found; it guarantees existence in advance. For the prisoner's dilemma, you find the pure equilibrium directly. The theorem's value is for games too large to solve by hand, and as a guarantee that the search in part seven's five-step procedure will always end with at least one equilibrium.
+
+Question three. In the fixed-point check, why does the mixed point of the two-by-two game count as a fixed point, even though B R sends it to the whole square, not to a single point? Pause here.
+
+Answer. For a correspondence, a fixed point is a point that belongs to its own image set, not one that equals it. At the mixed point both players are indifferent, so each best-response set is the whole interval, and the image is the whole square. The point is in the square, so it is a fixed point. That is exactly the case Kakutani's theorem handles and Brouwer's does not.
+
+End of part ten.

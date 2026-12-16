@@ -1,0 +1,136 @@
+Lecture 2, deep narration. Part five: the Bertrand model. Competing in prices, and why two firms can be enough for competitive pricing.
+
+This part covers slides 29 to 40 of Lecture 2 and Tadelis section 5.2.4, printed pages 88 to 93. The slides' material, the best-response correspondence, the unique equilibrium at marginal cost, the paradox and the Cournot-or-Bertrand question, is examinable. The one-cent price grid, unequal costs and differentiated products were not covered in class and are reading.
+
+The claim of this part. Change the strategic variable from quantity to price, and the same market behaves competitively: with identical costs and continuous prices, the unique equilibrium has both firms pricing at marginal cost. The proof is a hunt for profitable undercuts. And this game shows two new things about best responses: they can be a whole interval, and they can be empty.
+
+Five point one. The game.
+
+Slide 29. In many markets firms compete in prices rather than quantities. Two firms produce a homogeneous good and choose prices p i, at least zero, simultaneously; marginal cost is c, at least zero, for both. Consumers always buy from the cheapest firm. Market demand at the lowest price p is Q of p equals a over b minus p over b, when p is below a, and zero otherwise. That is just the inverse of the Cournot demand P equals a minus b Q.
+
+Firm i's payoff has three cases. If p i is below p j, firm i takes the whole market and earns, p i minus c, times Q of p i. If the prices are equal, the firms split the market and each earns one half of, p i minus c, times Q of p i. If p i is above p j, firm i sells nothing and earns zero.
+
+Hear the structure. The payoff jumps at p i equal to p j. Just below the rival's price you get the whole market; at the rival's price you get half; just above it you get nothing. That discontinuity drives everything in this part.
+
+Five point two. The monopoly price.
+
+Slide 30. A firm that is alone in the market maximises, p minus c, times Q of p, which is, p minus c, times, a minus p, over b. The derivative with respect to p is, a minus p, minus, p minus c, all over b. Setting it to zero gives a minus p equals p minus c, so p m equals a plus c, over 2. With Tadelis's numbers, a equal to 100 and c equal to 10, p m is 55, the same price as the Cournot monopoly in part one: 45 units at 55, profit 2,025.
+
+Five point three. Firm i's best response, case by case.
+
+Slides 31 to 34 walk through firm i's payoff as a function of its own price, for four ranges of the rival's price. Picture a graph with firm i's price on the horizontal axis and its profit on the vertical axis.
+
+Case one: the rival prices below cost, p j below c. Any price at or below p j sells, but at a loss. Any price above p j sells nothing and earns zero. So the best response is any price strictly above p j. The best-response set is an interval.
+
+Case two: the rival prices at cost, p j equal to c. A price below c loses money. A price equal to c sells half the market at zero margin, so earns zero. A price above c sells nothing, also zero. So every price at or above c is a best response. Again an interval.
+
+Case three: the rival prices between cost and the monopoly price, c less than p j, at most p m. Firm i wants to price below p j, to take the whole market, but as close as possible to p j, to keep the margin high. And here is the existence problem, slide 32: for any price below p j, there is a higher price still below p j that raises the firm's profit. If you charge p j minus one cent, charge p j minus half a cent; if that, then p j minus a quarter of a cent. There is no best price. The supremum, the least upper bound of attainable profits, is approached but never reached, because at p j itself the profit halves. So the best-response set is empty.
+
+Case four: the rival prices above the monopoly price, p j greater than p m. Firm i can take the whole market with any price below p j, and the best of those is the monopoly price itself, which is below p j. So the best response is unique: p m.
+
+Slide 34 collects the four cases. The best response of firm i to p j is: all prices above p j, if p j is below c; all prices at or above p j, if p j equals c; the empty set, if p j is above c and at most p m; and the single price p m, if p j is above p m.
+
+Discussion. In part two we saw that best responses can be sets with several elements because of ties. Here we see a set with infinitely many elements, an interval, and, for the first time, an empty set. An empty best-response set is not a mistake in the analysis; it is a property of a payoff that jumps. Part ten connects this to existence: Nash's theorem assumes away exactly this kind of jump.
+
+Five point four. Marginal-cost pricing is an equilibrium.
+
+Slide 35. Check the profile p 1 equals c, p 2 equals c. Suppose p 2 equals c. By case two, any p 1 at or above c is a best response; in particular, c is one. The same argument holds for firm 2. So c, c is a Nash equilibrium. Each firm earns zero.
+
+Slide 36 asks: note that p i equal to c is a weakly dominated strategy. Why? Because any higher price at which demand is positive weakly dominates it. Take a price above c and below a. When it is undercut, it earns zero, which is what c earns in every situation; when it is the lowest or tied, it earns a strictly positive profit, while c always earns exactly zero. So the higher price is never worse and sometimes better. This is slide 16's caveat in action: a Nash equilibrium can use weakly dominated strategies, and Proposition 1 of part three only protects us against strictly dominated ones.
+
+Five point five. Marginal-cost pricing is the only equilibrium.
+
+Slide 36 asks: are there others? Slides 37 and 38 prove there are none, in two steps. Follow them carefully; the method, eliminate every other candidate by exhibiting a profitable deviation, is the standard way to prove uniqueness.
+
+Step one. In any Nash equilibrium the two prices are equal. Suppose instead that p 1 is greater than p 2. Three sub-cases.
+If p 2 is below c, firm 2 has the market and makes a loss; it could earn zero by choosing any price above p 1. Profitable deviation.
+If p 2 equals c, firm 2 has the market and earns zero; it could earn a positive profit by raising its price to p 1, sharing the market at a positive margin, p 1 minus c. Profitable deviation.
+If p 2 is above c, firm 1 sells nothing and earns zero; it could earn a positive profit by choosing any price between c and p 2. Profitable deviation.
+An analogous argument rules out p 1 below p 2. So the prices are equal.
+
+Step two. In any Nash equilibrium both prices equal c.
+If both equal some price above c, each earns half the market. Firm 1 could charge slightly less than p 2, still above c, and serve the whole market instead of sharing it, almost doubling its profit. Profitable deviation.
+If both equal some price below c, both make losses, and each would rather raise its price and sell nothing. Profitable deviation.
+So the only remaining candidate is c, c, which section five point four showed is an equilibrium.
+
+Slide 38's conclusion: according to the model, a duopoly in Nash equilibrium works like a competitive market.
+
+Tadelis states the same result as Proposition 5.2, printed page 91: with continuous prices, constant marginal cost c for both firms and demand p equals a minus b q with a greater than c, the unique Nash equilibrium is p 1 equals p 2 equals c. His proof runs through the same cases, numbered one to five.
+
+Five point six. The Bertrand paradox.
+
+Slide 39. A duopoly behaves as if it were in perfect competition: price equals marginal cost and profits are zero. Tadelis, printed page 90: one firm may have monopoly power, but when we let one more firm compete, and they compete on prices, the market behaves competitively.
+
+Why call it a paradox? Because it contradicts what we observe: industries with two or three firms usually earn positive margins. Slide 39 lists the assumptions behind the result, and each is a door out of the paradox.
+
+Assumption one: homogeneous products. If the goods are differentiated, a small undercut no longer captures the whole market, the payoff stops jumping, and prices settle above cost. Section five point nine below works this out.
+
+Assumption two: simultaneous choices, made once. If the firms interact repeatedly, undercutting today can be punished tomorrow, and prices above cost can be sustained. That is Lecture 5.
+
+Assumption three: unlimited production capacity. If a firm cannot serve the whole market, undercutting the rival does not capture all demand, and the rival can price above cost and still sell to the customers the undercutter cannot serve. Lecture 3's slides return to this, in an appendix on price competition with capacity constraints.
+
+Five point seven. Cournot or Bertrand?
+
+Slide 40. Which model should we use? It depends on what is harder to adjust.
+
+Cournot fits when quantity, or capacity, is harder to adjust than price. Then the strategic decision is how much to produce, and prices adjust to clear the market. Examples on the slide: cars, cement, steel, commodities.
+
+Bertrand fits when price is harder to adjust than quantity, or when quantity can be expanded at almost no cost. Then the strategic decision is the price. The slide's example: software and other digital goods.
+
+In both models the Nash equilibrium predicts more output than a cartel, but the Bertrand prediction is much more extreme: total output equals the competitive output, against Cournot's four thirds of the monopoly output.
+
+One sentence from Gibbons, printed page 21, worth memorising: "Cournot equilibrium" and "Bertrand equilibrium" are not two solution concepts. They are the same concept, Nash equilibrium, applied to two different games, one with quantities as strategies and one with prices.
+
+Five point eight. Reading, not covered in class: prices on a one-cent grid.
+
+Tadelis, printed pages 89 to 90, takes demand 100 minus q, cost 10 per unit, and prices in whole cents. The best response now exists in every case. If the rival prices above 55, respond with 55. If the rival prices between 10.02 and 55, undercut by one cent. If the rival prices at 10.01, match it at 10.01, because undercutting to 10 earns zero while tying earns half of 89.99 times 0.01, which is positive. If the rival prices at 10, any price at or above 10 earns exactly zero, so all are best responses.
+
+Why is undercutting by a cent better than tying? Tadelis computes the gain. The direct comparison at a rival price of 10.02: undercutting to 10.01 earns 89.99 times 0.01, which is 0.8999; tying at 10.02 earns one half of 89.98 times 0.02, which is 0.8998. The undercut wins by a hair, and the gain grows as the rival's price rises.
+
+The equilibria are the profiles where both are best-responding: 10, 10 and 10.01, 10.01. Exactly two.
+
+Tadelis's warning, printed page 90, and it is the single most useful sentence in this part. When p 2 is 10, every p 1 at or above 10 is a best reply for firm 1. It does not follow that, say, 12 for firm 1 and 10 for firm 2 is an equilibrium. If firm 1 charges 12, firm 2's price of 10 is no longer a best reply: firm 2 would rather charge 11.99 and earn a positive profit. An equilibrium needs both players best-responding, not one.
+
+Five point nine. Reading, not covered in class: unequal costs, and an equilibrium that does not exist.
+
+Tadelis, printed pages 91 to 93. Let firm 1's cost be 1 and firm 2's be 2, with demand 100 minus q and continuous prices. Is 2, 2 an equilibrium? Firm 1 earns half of 98 times 1, which is 49. If it prices a hair below 2, it takes the whole market at a margin just under 1, earning almost 98. So 2, 2 is not an equilibrium. But what is firm 1's best price below 2? There is none: 1.99 earns less than 1.999, which earns less than 1.9999, and at 2 exactly the profit drops to 49. The supremum, 98, is not attained. Firm 1 has no best response to p 2 equal to 2.
+
+Tadelis then rules out every other candidate and concludes that this game has no Nash equilibrium in pure strategies. With prices in cents, 1.99 for firm 1 and 2.00 for firm 2 is an equilibrium: firm 1 takes the market at a margin of 0.99, and firm 2 would lose money by pricing below its cost.
+
+The discussion point. The culprit is a discontinuous payoff combined with a continuum of prices, not the solution concept. Tadelis's pragmatic line, printed page 93: continuous prices are a convenience, to be dropped when they create such anomalies.
+
+Five point ten. Reading, not covered in class: differentiated products and strategic complements.
+
+Gibbons section 1.2.B, printed pages 21 to 22. Let firm i's demand be q i equals a minus p i plus b p j, with b between 0 and 2: your sales fall with your own price and rise with the rival's. Profit is, a minus p i plus b p j, times, p i minus c.
+
+Derivative with respect to p i: a minus p i plus b p j, minus, p i minus c. Set to zero: p i equals a plus b p j plus c, over 2. The best response now slopes up, with slope b over 2: when the rival raises its price, you raise yours. Tadelis's Remark, printed page 93, names this: strategic complements, the opposite of Cournot's strategic substitutes.
+
+Symmetric equilibrium: p star equals a plus b p star plus c, over 2, so, 2 minus b, times p star, equals a plus c, and p star equals a plus c, over 2 minus b. That is why the model needs b below 2.
+
+An illustration, not from the book. Take a equal to 10, b equal to 1, c equal to 2. Then p star is 12 over 1, which is 12. Each firm sells 10 minus 12 plus 12, which is 10 units, at a margin of 10, earning 100. Prices are well above cost: differentiation softens price competition.
+
+A side note from the notes, worth knowing: Tadelis's Remark on printed page 93 calls the monopoly price "45". In his leading example the monopoly price is 55; 45 is the monopoly quantity. The slip does not change any conclusion.
+
+Five point eleven. Where this is used later.
+
+Bertrand's undercutting logic reappears three times. In Lecture 5, repeated Bertrand competition shows how the threat of a price war sustains prices above cost. In Lecture 8, the second-price auction has the same flavour of "beat the best rival bid by the smallest amount", and the first-price auction's bid shading is the auction version of pricing just below a rival. And in the short paper and the course's applications, the capacity and differentiation exits from the paradox are the standard way to model real oligopolies.
+
+Recap of part five. In Bertrand, payoffs jump at the rival's price, so best responses can be intervals or empty. Pricing at marginal cost is an equilibrium, built on weakly dominated strategies. It is the only equilibrium: any unequal prices or common price above cost has a profitable undercut or raise. Two firms reproduce perfect competition; that is the paradox, and it rests on homogeneous goods, a single simultaneous move and unlimited capacity. Use Cournot when capacity is the hard-to-change choice, Bertrand when price is.
+
+Spoken checklist. You should be able to: write the Bertrand payoff with its three cases; derive p m; describe the best response in the four ranges of the rival's price, including the empty case; show that c, c is an equilibrium and that c is weakly dominated; prove uniqueness in the slides' two steps; state the paradox and its three assumptions; decide between Cournot and Bertrand for a given industry.
+
+Think-aloud checks.
+
+Question one. With continuous prices and equal costs of 10, a student claims that 10 for firm 1 and 15 for firm 2 is an equilibrium, "because firm 1 cannot do better than serve the market at cost". Check it. Pause here.
+
+Answer. Firm 1 has the market and earns zero. If it raised its price to 14, still below 15, it would keep the whole market at a margin of 4: positive profit. So firm 1 has a profitable deviation, and the profile is not an equilibrium. This is step one of the uniqueness proof, the sub-case where the lower price equals cost.
+
+Question two. The rival prices at 30, between cost, 10, and the monopoly price, 55. What is firm i's best response? Pause here.
+
+Answer. There is none. Any price below 30 takes the whole market, and the closer to 30, the higher the profit, but at exactly 30 the market is split and profit roughly halves. For every candidate price below 30 there is a better one still below 30. The best-response set is empty. With a one-cent grid it would be 29.99.
+
+Question three. A cement industry has two plants that each take two years to build and run near capacity; a software market has two firms that can serve any number of extra customers at almost no cost. Which model do you use for each, and what do you predict? Pause here.
+
+Answer. Cement: capacity is the hard-to-change choice, so Cournot; predict prices above marginal cost and positive margins, with output around four thirds of the monopoly output in the linear case. Software: quantity can be expanded at almost no cost, so Bertrand; if the products were homogeneous, predict prices driven to marginal cost. In practice software products are differentiated, which, as section five point ten shows, keeps prices above cost. That is slide 40's logic.
+
+End of part five.

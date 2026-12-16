@@ -1,0 +1,105 @@
+Lecture 1, deep narration. Part 17 of 18: glossary.
+
+One sentence per term, in roughly the order the terms appear in the lecture.
+
+Game theory. The study of mathematical models of how rational agents decide when the outcome of each one's choice depends on the actions of the others.
+
+Strategic reasoning. Reasoning about the others' reasoning: my best choice depends on what I expect you to do, and yours on what you expect me to do.
+
+Player. A decision-maker in the game whose payoff depends on the profile of choices; customers who follow a fixed rule, or an auctioneer, are not players.
+
+Pure strategy. A deterministic plan of action for a player; in a static game, simply an action.
+
+Strategy set. The set of pure strategies available to a player, written S i.
+
+Strategy profile. A list with one strategy for each player.
+
+s minus i. The list of strategies of every player except player i.
+
+Payoff function. A function u i that assigns to every strategy profile a real number representing player i's preferences over profiles.
+
+Normal form, or strategic form. The description of a game by its players, strategy sets and payoff functions.
+
+Bimatrix. The table of a finite two-player game, with player 1's payoff first in each cell.
+
+Finite game. A game with finitely many players, each with finitely many strategies.
+
+Static game. A game in which each player chooses without observing the others' choices, whatever the timing.
+
+Dynamic game. A game in which some player observes some earlier move before choosing.
+
+Complete information. The game being played, including all payoffs, is common knowledge.
+
+Common knowledge. Everyone knows an event, everyone knows that everyone knows it, and so on without end.
+
+Mutual knowledge. Everyone knows an event, without any claim about knowledge of others' knowledge; the first level of common knowledge only.
+
+Contingent plan. A strategy that specifies an action for every contingency the player might face.
+
+Ordinal. Depending only on the ranking of payoffs, and so unchanged by strictly increasing transformations.
+
+Solution concept. A rule that selects, for each game, a set of strategy profiles judged most reasonable.
+
+Equilibrium. A strategy profile selected by a solution concept; the prediction; never a list of payoffs.
+
+Existence. The property that a solution concept gives at least one equilibrium in a wide class of games.
+
+Uniqueness. The property that a solution concept narrows the prediction to a single profile, or a small set.
+
+Invariance. The property that the prediction does not change when payoffs change by a sufficiently small amount.
+
+Self-enforcement. The requirement that each player be willing to follow the predicted strategy on her own, without outside enforcement.
+
+Strictly dominated strategy. A strategy for which some single alternative pays strictly more against every profile of the others.
+
+Weakly dominated strategy. A strategy for which some single alternative pays at least as much against every profile of the others and strictly more against at least one.
+
+Strictly dominant strategy. A strategy that strictly dominates every other strategy of the same player.
+
+Weakly dominant strategy. A strategy that weakly dominates every other strategy of the same player.
+
+Strict dominant-strategy equilibrium. A profile in which every player plays a strictly dominant strategy; unique if it exists.
+
+Lesson 1. A rational player never plays a strictly dominated strategy.
+
+Prisoner's dilemma. A two-player game with temptation greater than reward greater than punishment greater than sucker, in which defecting is strictly dominant and mutual defection is Pareto dominated.
+
+Pareto dominance. One profile Pareto dominates another if every player gets at least as much and someone strictly more.
+
+Pareto optimal. Not Pareto dominated by any other profile.
+
+Lesson 2. Individually rational choices can lead to socially undesirable outcomes.
+
+Social dilemma. A game whose dominant-strategy outcome is Pareto dominated.
+
+Free-rider problem. The gap between private and social returns to effort in team production, here y over n against y.
+
+Dilemma band. The range of effort costs, from y over n to y, in which the partnership is a social dilemma.
+
+Hold-up. Under-investment caused by the anticipation that a partner will grab the returns of a relationship-specific investment.
+
+Iterated elimination of strictly dominated strategies. The procedure that removes strictly dominated strategies round by round, judging each round against the opponents' surviving strategies.
+
+Iterated-elimination equilibrium. A profile that survives iterated elimination of strictly dominated strategies.
+
+Order independence. The property, true for strict and false for weak elimination, that the final surviving set does not depend on the order of removal.
+
+Best response. The strategy, or strategies, that maximise a player's payoff against a given profile of the others.
+
+Cournot duopoly. Two firms choosing quantities simultaneously, facing a common downward-sloping demand.
+
+Monopoly output. The quantity a single firm facing the whole demand would choose; in the duopoly, the round-1 upper bound.
+
+Strategic substitutes. Choices for which a player's best response falls when the rival's choice rises, as with Cournot quantities.
+
+Second-price auction. A sealed-bid auction in which the highest bidder wins and pays the second-highest bid.
+
+Constant-sum game. A game in which the players' payoffs add up to the same number in every profile.
+
+Median. The location with half the customers, or voters, on each side; where iterated elimination ends in the location game.
+
+Hotelling model. A model of differentiated competition on a line, with transport cost t, in which the equilibrium price is marginal cost plus t.
+
+Direct effect and strategic effect. In location with prices, the gain in demand from moving toward the rival, and the loss from the rival's price response.
+
+End of part seventeen.

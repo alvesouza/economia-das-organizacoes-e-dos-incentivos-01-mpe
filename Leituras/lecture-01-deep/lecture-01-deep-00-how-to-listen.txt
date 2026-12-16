@@ -1,0 +1,55 @@
+Lecture 1, deep narration. Part 0 of 18: how to listen, and the claim of the lecture.
+
+What this is.
+
+This is a deep listening version of Lecture 1 of Economia das Organizações e dos Incentivos, the game theory course of the MPE at Insper. Lecture 1 is called "Static games of complete information, part one: dominance and iterated elimination". It was taught on Tuesday, October 13, 2026, from the slide file Lecture01, slides 1 to 34.
+
+Lecture 1 is one of the course's three foundational classes. For a foundational class this script deliberately goes further than the slides. It does five things the slides do not have time for. First, it rebuilds, before anything else, every piece of mathematics the slides assume you already know: sets, products of sets, functions, the logic of "for all" and "there exists", maximisation with a first derivative, and what a utility function is. Second, after every definition and every result, it adds at least one extra worked example, built step by step from small numbers. When an example comes from a book, the script names the book and the page. When an example was constructed for this script, the script says so out loud, with the words "an illustration, not from the book". Third, after each result it stops to discuss it: why each assumption is needed, what breaks without it, a counterexample when one exists, a "what if we change" variation, and where the result is used later in the course. Fourth, it states the five foundations of the lecture's models explicitly: the formal definition of the problem, the equilibrium or solution conditions, the assumptions and what each one buys, how results are stated formally, and how results are measured and tested with data. Fifth, at the end of each part there are think-aloud checks: a question, a pause cue, and then the answer with the reasoning, not just the result.
+
+There is a separate, shorter listening version of the written notes for this lecture, in the file lecture-01-notes-narrated. This deep version does not replace it. It covers the same ground more slowly, adds examples and discussion, and spends more time on how to actually solve a game.
+
+How the script is organised.
+
+There are nineteen parts, numbered zero to eighteen.
+
+Part zero is this introduction.
+
+Part one is "what you need": the prerequisites, rebuilt in words.
+
+Parts two and three are about representing a game. Part two is the normal form, with the grade game, the partnership, the Cournot duopoly and the second-price auction written out. Part three is static against dynamic games, complete information, common knowledge, what a strategy is, and why only the ranking of payoffs matters for this lecture.
+
+Part four is about what a solution concept is supposed to deliver: existence, uniqueness and invariance, and the four maintained assumptions.
+
+Parts five and six are about dominance. Part five is strict dominance, the dominant-strategy equilibrium, its uniqueness proof, the prisoner's dilemma, the partnership, and the three by three example of slide 27. Part six is weak dominance, with the second-price auction as the main example.
+
+Part seven is Pareto optimality and social dilemmas: why rational play can waste value, and how changing the game changes the answer.
+
+Parts eight, nine and ten are about iterated elimination of strictly dominated strategies. Part eight is the procedure itself, with every round spelled out and the knowledge each round uses. Part nine is the Cournot duopoly solved by iterated elimination. Part ten is the pharmacy mini case on a seven-block avenue.
+
+Part eleven states the five foundations for the lecture's models in one place, including how these ideas are tested with data.
+
+Then come the support parts. Part twelve is pitfalls. Part thirteen is the spoken formula sheet, built for active recall. Part fourteen describes the computations as sequences of steps. Part fifteen is the reading route and exercises, by address only. Part sixteen is a self-test with pause cues. Part seventeen is a glossary. Part eighteen is the whole lecture in five lines, the piece worth replaying.
+
+Conventions.
+
+First, the books. "Tadelis" means Steven Tadelis, Game Theory: An Introduction, 2013. It is the book the slides follow, and its definition numbers are the ones the script cites. "Gibbons" means Robert Gibbons, Game Theory for Applied Economists, 1992. "M W G" means Mas-Colell, Whinston and Green, Microeconomic Theory, 1995. "Cabral" means Luís Cabral, Introduction to Industrial Organization, second edition, 2017. "M and R" means Milgrom and Roberts, Economics, Organization and Management, 1992. Page numbers are always the printed page numbers of the books.
+
+Second, the mathematics is spoken. A player's payoff function is "u i", said "u sub i". The strategies of everyone except player i are "s minus i". A strategy profile is read as a list in round brackets, for example "the profile F, F". When the script says "strictly greater than", it means the inequality is strict. When it says "at least as large as", it means greater than or equal to.
+
+Third, the scope. The course is game theory along Tadelis, chapters 3 to 13, 15 and 16, with Milgrom and Roberts for applications and M W G for the formal side. In this lecture, three kinds of material appear. Material from the slides at the level of Tadelis chapter 3 and sections 4.1 and 4.2 is examinable. Material from M W G sections 7 D, 8 A and 8 B, on the order of elimination, weak iterated elimination and Cournot with three firms, is named or sketched and is not examinable; the script says so each time. And some things belong to the next lecture: best responses, rationalizability, Nash equilibrium, and dominance by mixed strategies. The script points to them but does not teach them here. Mechanism design appears in the course only in Lecture 9; in this lecture the second-price auction is used purely as an example of weak dominance.
+
+Fourth, the pause cues. When you hear "pause and think", stop the player, answer out loud, then resume.
+
+The claim of the lecture.
+
+Here is the whole lecture in one paragraph, to keep in mind while you listen.
+
+A game is a decision problem in which each person's payoff depends on everyone's choices. To analyse it, write it down as a normal-form game: a set of players, a set of strategies for each player, and a payoff function for each player that assigns a number to every combination of strategies. Rationality alone already tells you something: a rational player never uses a strategy that does worse than some other strategy against everything the others might do. Such a strategy is called strictly dominated. When every player has a strategy that beats all his other strategies in this way, the profile of those strategies is the strict dominant-strategy equilibrium. It is unique, it is robust to small changes in payoffs, and it can still be bad for everyone, as the prisoner's dilemma shows. When there is no dominant strategy, a stronger assumption helps: if rationality is common knowledge, every player can delete the others' dominated strategies, look at the smaller game that remains, delete what has become dominated there, and repeat. This is iterated elimination of strictly dominated strategies. It solves the three by three game of slide 27, the Cournot duopoly, and the pharmacy location game, and it says nothing at all in games such as the Battle of the Sexes where nothing is ever dominated. Each round of elimination uses one more level of "I know that you know".
+
+The one chain of results to hold is this. If every player has a strictly dominant strategy, then by Proposition 4.1 the dominant-strategy equilibrium is unique. By Proposition 4.2 it is also the unique profile that survives iterated elimination, and it survives after a single round. But neither result says that the outcome is Pareto optimal: Lesson 2 of the slides is that individually rational choices can lead to socially undesirable outcomes. Each step of that chain adds nothing that the step before did not assume, and each reverse step fails. Iterated elimination can select a unique profile in a game with no dominant strategy anywhere, and a unique dominant-strategy equilibrium can waste value.
+
+Where this lecture sits in the course.
+
+Lecture 1 builds the language and the first two solution concepts. Lecture 2 adds best responses, rationalizability, Nash equilibrium and mixed strategies, and revisits iterated elimination with mixed strategies. Lecture 3 turns to dynamic games, where the idea that a strategy is a complete contingent plan, introduced today, becomes essential. Lecture 4 is about credibility and subgame perfection. Lecture 5 repeats the prisoner's dilemma of today and shows how cooperation can be sustained when the game is played again and again. Lectures 6, 7 and 8 drop complete information and bring in Bayesian games, adverse selection, signaling and auctions; the second-price auction of today comes back there. Lecture 9 is mechanism design. Everything later stands on the vocabulary of today: players, strategies, payoffs, profiles, dominance, and the habit of checking every inequality against every possible choice of the others.
+
+End of part zero.

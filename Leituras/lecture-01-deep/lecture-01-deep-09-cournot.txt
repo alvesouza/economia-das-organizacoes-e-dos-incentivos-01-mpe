@@ -1,0 +1,145 @@
+Lecture 1, deep narration. Part 9 of 18: the Cournot duopoly solved by iterated elimination.
+
+This part covers Tadelis section 4.2.2, printed pages 65 to 67, with equation 4.2, Figure 4.1 and footnote 3, and section 4.2.3, page 68. The Cournot duopoly is on slide 4 as a normal-form game; the slides do not solve it, and the book does. The claim: with linear demand and constant marginal cost, a quantity above the monopoly output is strictly dominated. Once rivals are known to stay below it, quantities that are too low become dominated. And so on. The surviving interval halves every round, alternately from above and from below, and shrinks to the single point where each firm produces 30 in Tadelis's example. A sharp prediction from dominance alone, in a game with a continuum of strategies and no dominant strategy. And the prediction is not Pareto optimal for the firms.
+
+Nine point one. The game.
+
+Tadelis, page 65. Two firms. Each has cost 10 times its quantity, so marginal cost is 10. Inverse demand is p equals 100 minus q, where q is total output, q 1 plus q 2.
+
+Firm 1's payoff, revenue minus cost: 100 minus q 1 minus q 2, times q 1, minus 10 q 1. Multiply out: 100 q 1, minus q 1 squared, minus q 1 q 2, minus 10 q 1. Collect: 90 q 1, minus q 1 squared, minus q 1 q 2. Firm 2's is symmetric.
+
+Before solving, the five foundations of the model, said explicitly.
+
+The formal definition. Players: two firms. Actions: quantities, non-negative real numbers, chosen simultaneously, without observing the rival's choice. Information: complete; demand and both costs are common knowledge. Payoffs: profits as above.
+
+The solution condition used today: a quantity survives if it is not strictly dominated in any round of iterated elimination. In Lecture 2 the solution condition becomes: each firm's quantity is a best response to the other's.
+
+The assumptions and what each buys. Linear demand and constant marginal cost buy a linear best response, which is what makes the intervals halve neatly. Homogeneous goods buy a single market price. Simultaneous choice buys a static game; Lecture 3 shows that a leader who moves first, the Stackelberg model, produces more. Common knowledge of rationality buys the iterated rounds; with only rationality, round 1 is all you get.
+
+How the result is stated formally: "the unique profile surviving iterated elimination is q 1 equals q 2 equals 30", or, in general, with the closed form of section nine point six.
+
+How it is tested empirically: part eleven.
+
+Nine point two. The best response.
+
+For a given q 2, firm 1's profit is a downward-opening parabola in q 1. Concave, as part one explained. The first-order condition: the derivative, 90 minus 2 q 1 minus q 2, equals zero. Solving: q 1 equals 90 minus q 2, over 2. This is Tadelis's equation 4.2. If q 2 is 90 or more, the formula gives zero or less, and the best response is 0.
+
+Read the best response as a sentence: firm 1's best quantity falls by one half unit for each unit the rival adds. Quantities are strategic substitutes: the more the rival produces, the less I want to produce.
+
+Nine point three. Round 1: everything above 45 is strictly dominated.
+
+Since q 2 is never negative, the best response never exceeds 90 over 2, which is 45. That suggests quantities above 45 are never sensible. Tadelis, page 66, shows that they are strictly dominated by 45, and the notes do the algebra he calls "easy to check" in his footnote 3.
+
+Firm 1's profit at 45: 100 minus 45 minus q 2, times 45, minus 450. That is 2475 minus 45 q 2 minus 450, which is 2025 minus 45 q 2.
+
+The difference between profit at 45 and profit at any q 1: 2025 minus 45 q 2, minus 90 q 1, plus q 1 squared, plus q 1 q 2.
+
+Group the terms in two pieces. The first piece is q 1 squared minus 90 q 1 plus 2025, which is q 1 minus 45, all squared. The second piece is q 1 q 2 minus 45 q 2, which is q 2 times q 1 minus 45. Factor out q 1 minus 45: the difference equals q 1 minus 45, times q 1 minus 45 plus q 2.
+
+Now read the signs. For q 1 above 45 and any q 2 at least zero, the first factor, q 1 minus 45, is positive, and the second factor, q 1 minus 45 plus q 2, is positive. So the difference is positive: 45 earns strictly more than any q 1 above 45, whatever the rival does. Every quantity above 45 is strictly dominated by 45. Same for firm 2. After round 1, each firm's surviving set is the interval from 0 to 45.
+
+A numeric check, an illustration not from the book. Take q 1 equal to 50 and q 2 equal to 20. Profit at 50: price 100 minus 70 is 30, revenue 1500, cost 500, profit 1000. Profit at 45: price 35, revenue 1575, cost 450, profit 1125. The difference is 125. The formula: 50 minus 45 is 5, times 50 minus 45 plus 20, which is 25: 5 times 25 is 125. It matches.
+
+Note what 45 is: the monopoly output. A monopolist with demand 100 minus q and cost 10 maximises 90 q minus q squared, at q equal to 45. No duopolist should produce more than a monopolist would, because the rival's output only lowers the price further.
+
+Nine point four. The general step, and round 2.
+
+The notes prove a lemma that every round uses. Compare two quantities of firm i, call them x and z, against a rival quantity q j. The difference in profit is 90 times x minus z, minus x squared minus z squared, minus q j times x minus z. Since x squared minus z squared is x minus z times x plus z, factor out x minus z: the difference is x minus z, times 90 minus x minus z minus q j.
+
+Two consequences.
+
+First. Suppose the rival is known to produce at most U, an upper bound. Let x be the best response to U, which is 90 minus U over 2. Take any z below x, and any q j at most U. Then 90 minus x minus z minus q j is greater than 90 minus 2 x minus U, which equals zero by the definition of x. And x minus z is positive. So the product is positive: x strictly beats z. Quantities below the best response to the upper bound are dominated.
+
+Second. Suppose the rival is known to produce at least L, a lower bound. Let x be the best response to L, which is 90 minus L over 2. Take any z above x, and any q j at least L. Then 90 minus x minus z minus q j is less than 90 minus 2 x minus L, which is zero. And x minus z is negative. A negative times a negative is positive: x strictly beats z. Quantities above the best response to the lower bound are dominated.
+
+In words: if I know you produce at most U, I should produce at least my best reply to U; if I know you produce at least L, I should produce at most my best reply to L.
+
+Round 2. The rival's surviving interval is 0 to 45, so L is 0 and U is 45. The new lower bound is the best response to 45, which is 90 minus 45 over 2, that is 22.5. The new upper bound is the best response to 0, which is 45; it does not move. After round 2: the interval from 22.5 to 45.
+
+The knowledge used in round 2: each firm is rational and knows that the other is rational, so knows the other will not exceed 45.
+
+Round 3. The rival is in the interval from 22.5 to 45. The lower bound is the best response to 45, still 22.5. The upper bound is the best response to 22.5: 90 minus 22.5 is 67.5, over 2 is 33.75. After round 3: the interval from 22.5 to 33.75. Tadelis, page 66.
+
+Nine point five. The whole sequence, and its limit.
+
+The recursion: the new lower bound is the best response to the old upper bound; the new upper bound is the best response to the old lower bound. Here are the first six rounds, with the width of the interval and which end moved.
+
+Round 1: from 0 to 45. Width 45. The upper end moved, from no bound to 45.
+
+Round 2: from 22.5 to 45. Width 22.5. The lower end moved.
+
+Round 3: from 22.5 to 33.75. Width 11.25. The upper end moved.
+
+Round 4: from 28.125 to 33.75. Width 5.625. The lower end moved: the best response to 33.75 is 90 minus 33.75, which is 56.25, over 2, which is 28.125.
+
+Round 5: from 28.125 to 30.9375. Width 2.8125. The upper end moved: the best response to 28.125 is 61.875 over 2, which is 30.9375.
+
+Round 6: from 29.53125 to 30.9375. Width 1.40625. The lower end moved.
+
+Why the width halves. Measure everything from 30. The best response to q, minus 30, is 90 minus q over 2, minus 30, which simplifies to minus one half of q minus 30. Each application of the best response halves the distance to 30 and flips its side. So the endpoint updated at round k is 30 plus 15 times minus one half to the power k minus 1: 45, 22.5, 33.75, 28.125, and so on. The width at round k is 45 divided by 2 to the power k minus 1.
+
+The limit. Tadelis, page 67, argues as follows. If the process stopped at an interval from q min to q max, then by symmetry q min would be the best response to q max, and q max the best response to q min. Subtract the two equations: q max minus q min equals one half of q max minus q min. A number equal to half of itself is zero, so q max equals q min; call it q. Then q equals 90 minus q, over 2. Solve: 2 q equals 90 minus q, so 3 q equals 90, q equals 30.
+
+The width is positive after every finite round. The prediction is the intersection of all the intervals, which is the single number 30. A classic exam trap: "iterated elimination selects 30 after finitely many rounds" is false. It selects 30 in the limit.
+
+The notes' figure L01-cournot-iesds, described in words. The left panel draws the two best-response lines in the plane of q 1 and q 2, with nested squares for rounds 1 to 6 closing in on the point 30, 30; it is Tadelis's Figure 4.1 drawn for both firms at once. The right panel shows the surviving interval at each round as a vertical bar around a dashed line at 30, labelled 45, 22.5, 33.75, 28.125. After six rounds both firms are within 1.5 units of 30.
+
+Nine point six. Profits, and why the prediction is not Pareto optimal for the firms.
+
+Tadelis, page 68. At 30 each, total output is 60, price is 40, and each firm earns 40 minus 10, which is 30, times 30: 900.
+
+If both produced 20, total output 40, price 60, each earns 50 times 20: 1000. Both firms would be better off.
+
+The joint optimum maximises total profit, 90 q minus q squared, at q equal to 45 in total, 22.5 each; price 55; each firm earns 45 times 22.5, which is 1012.5.
+
+So the iterated-elimination outcome is Pareto dominated, for the firms, by lower outputs. Each firm, by producing more, lowers the price for both, and ignores the harm to its rival. That is the prisoner's-dilemma logic of part seven in a continuous game. Consumers, who are not players, gain from the higher output. Collusion and its enforcement are the subject of Lecture 5's homework on tacit collusion, solved in the project with a critical discount factor of 9 over 17.
+
+Nine point seven. The general linear model, with asymmetric costs.
+
+Demand p equals a minus b q; costs c 1 and c 2, both below a. Firm i's best response is the larger of zero and a minus c i minus b q j, over 2 b. Round 1 removes every quantity above a minus c i over 2 b, the monopoly output. The intervals converge to the intersection of the best responses.
+
+Solving the two best responses: 2 b q 1 equals a minus c 1 minus b q 2, and 2 b q 2 equals a minus c 2 minus b q 1. Double the first: 4 b q 1 equals 2 a minus 2 c 1 minus 2 b q 2. Substitute 2 b q 2 from the second: 4 b q 1 equals 2 a minus 2 c 1 minus a plus c 2 plus b q 1. Collect: 3 b q 1 equals a minus 2 c 1 plus c 2.
+
+The result: q i star equals a minus 2 c i plus c j, all over 3 b. The price is a plus c 1 plus c 2, over 3. Firm i's profit is a minus 2 c i plus c j, squared, over 9 b.
+
+Check with Tadelis's numbers, a equal to 100, b equal to 1, both costs 10: q star is 100 minus 20 plus 10, over 3, which is 30. Price 120 over 3, which is 40. Profit 90 squared over 9, which is 900. All match.
+
+Comparative statics, read off the formula. A bigger market, a up, raises each firm's output by 1 over 3 b per unit. A higher own cost lowers own output by 2 over 3 b per unit: own cost has twice the weight. A higher rival cost raises own output by 1 over 3 b per unit: a weaker rival produces less, and my best response to less is more. A steeper demand, b up, shrinks both outputs in proportion.
+
+Exit. If a minus 2 c 1 plus c 2 is zero or negative, that is if c 1 is at least a plus c 2, over 2, firm 1's interval collapses to zero, and firm 2 produces its monopoly output, a minus c 2 over 2 b. With strict inequality, firm 1 is eliminated after finitely many rounds; the exam-style list's checker, Listas, lista-lecture-01-check, question 4, verifies this.
+
+An illustration, not from the book. Let a equal 100, b equal 1, c 1 equal 10 and c 2 equal 40. Then q 1 star is 100 minus 20 plus 40, over 3, which is 40; q 2 star is 100 minus 80 plus 10, over 3, which is 10. Price is 150 over 3, which is 50. Firm 1 earns 50 minus 10 times 40, which is 1600; firm 2 earns 50 minus 40 times 10, which is 100. The formula: firm 1's profit is 120 squared over 9, which is 1600. Check exit for firm 2: it stays as long as c 2 is below a plus c 1 over 2, which is 55. At c 2 equal to 55, firm 2 produces zero.
+
+The notes' companion "The Cournot Squeeze", in the folder Notas, L01, companions, lets you set a, b, c 1, c 2 and step through the rounds, watching the rectangles close in, and push c 1 past a plus c 2 over 2 to squeeze firm 1 out.
+
+Nine point eight. G layer, not examinable: three or more firms.
+
+Gibbons warns, page 7, that with three or more Cournot firms iterated elimination removes almost nothing; M W G exercise 8.B.5, page 262, asks for the argument. A sketch with identical firms. Round 1 leaves each firm's quantity in the interval from 0 to m, where m is the monopoly output, a minus c over 2 b. Firm i now faces the total of the other two, which can be anywhere from 0 to 2 m. Its best response, m minus half of that total, sweeps the whole interval from 0 to m as the total ranges from 0 to 2 m. A quantity that is the unique best response to some surviving profile cannot be strictly dominated, so nothing more is removed. The prediction is the whole cube of quantities from 0 to m for each firm. With two firms the rival alone can never push the total to 2 m, which is what makes the interval shrink. The sharper tool for n firms is Nash equilibrium, in Lecture 2, Gibbons section 1.2.A.
+
+Nine point nine. Discussion: what if we change the model, and where it is used later.
+
+What if costs were quadratic, as in Tadelis's page-49 version? The best response would still be linear, with a different slope, and the same peeling works. What if the firms chose prices instead of quantities, with identical goods? Then each firm's best response is to undercut slightly, and the analysis becomes the Bertrand model of Lecture 2, where the Nash equilibrium is price equal to marginal cost. What if one firm moved first and the other observed? The leader would produce more, the Stackelberg model of Lecture 3 and Lecture 4, solved by backward induction.
+
+Where it is used later: Lecture 2 finds the same point, 30 and 30, as the Nash equilibrium, by intersecting best responses directly, which is quicker and extends to n firms. Lecture 5's homework, tacit collusion, asks when firms can sustain the joint-optimum output in a repeated Cournot game. Lecture 6's homework, Cournot with private costs, adds incomplete information: each firm knows only its own cost, and the best response becomes a function of the rival's expected quantity.
+
+Recap of part nine.
+
+Profit is 90 q 1 minus q 1 squared minus q 1 q 2; the best response is 90 minus q 2, over 2. Round 1 removes quantities above 45 by the factorisation q 1 minus 45 times q 1 minus 45 plus q 2. Each later round replaces one bound by the best response to the other. The intervals halve and converge to 30, which is reached only in the limit. Profits are 900 each, against 1000 at 20 each and 1012.5 at the joint optimum. In the general model, q i star is a minus 2 c i plus c j, over 3 b.
+
+Spoken checklist. You should be able to: derive the best response by the first-order condition; prove that quantities above 45 are dominated, using the factorisation; state and use the lemma on bounds; list the first four intervals; derive the limit 30 by Tadelis's argument; compute the profits 900, 1000 and 1012.5; and derive the asymmetric closed form and the exit condition.
+
+Think-aloud checks.
+
+Check one. After round 4 the interval is from 28.125 to 33.75. What is the interval after round 5? Pause and think.
+
+Answer. The new lower bound is the best response to the upper bound 33.75, which is 28.125: unchanged. The new upper bound is the best response to the lower bound 28.125, which is 90 minus 28.125, that is 61.875, over 2, which is 30.9375. So from 28.125 to 30.9375.
+
+Check two. With a equal to 120, b equal to 1 and both costs 30, what does iterated elimination predict? Pause and think.
+
+Answer. q star is 120 minus 60 plus 30, over 3, which is 30. Price is 120 plus 60, over 3, which is 60. Profit is 90 squared over 9, which is 900. Round 1 would remove quantities above the monopoly output, 120 minus 30 over 2, which is 45.
+
+Check three. Why does the argument fail with three firms? Pause and think.
+
+Answer. Because after round 1 the total output of the two rivals can range from 0 to twice the monopoly output, and firm i's best response sweeps its whole surviving interval as that total varies. Every surviving quantity is the best response to something still possible, so nothing more is dominated.
+
+End of part nine.

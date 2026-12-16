@@ -1,0 +1,125 @@
+Lecture 1, deep narration. Part 13 of 18: the spoken formula sheet.
+
+This is built for active recall. Each item is announced with its number and name. Pause after the name, say the formula or the statement out loud, then resume and hear the answer.
+
+Item one. The normal form. Pause.
+
+A normal-form game is a triple: the set of players I, the strategy sets S i for each player, and the payoff functions u i, each defined on the product of all strategy sets and taking real values. Slide 13; Tadelis Definition 3.3, page 47.
+
+Item two. The notation for everyone else. Pause.
+
+S is the product of S 1 to S n. A profile s is a list with one strategy per player. s minus i is the list without player i's entry, and S minus i is the product of all strategy sets except player i's. The full profile is written s i, s minus i. Slide 14; Tadelis page 59.
+
+Item three. Common knowledge. Pause.
+
+An event is common knowledge if everyone knows it, everyone knows that everyone knows it, and so on, ad infinitum. Tadelis Definition 3.1, page 45.
+
+Item four. Counting contingent plans. Pause.
+
+With m contingencies and a actions at each, a player has a to the power m pure strategies.
+
+Item five. Ordinal invariance. Pause.
+
+Dominance, the dominant-strategy equilibrium and iterated elimination are unchanged when each u i is replaced by a strictly increasing function of u i.
+
+Item six. Strict dominance. Pause.
+
+s i is strictly dominated by s i prime if, for all s minus i, u i of s i, s minus i is strictly less than u i of s i prime, s minus i. Slide 23; Tadelis Definition 4.1, page 60.
+
+Item seven. Weak dominance. Pause.
+
+s i is weakly dominated by s i prime if, for all s minus i, u i of s i, s minus i is at most u i of s i prime, s minus i, with strict inequality for at least one s minus i. Slide 23; M W G Definition 8.B.3.
+
+Item eight. Dominant strategy. Pause.
+
+A strategy is strictly, or weakly, dominant if it strictly, or weakly, dominates every other strategy of that player. Tadelis Definition 4.2, page 61.
+
+Item nine. Claim 4.1, Lesson 1. Pause.
+
+A rational player never plays a strictly dominated strategy. Tadelis page 60; slide 25.
+
+Item ten. Dominant-strategy equilibrium and Proposition 4.1. Pause.
+
+s D is a strict dominant-strategy equilibrium if every s i D is strictly dominant. If it exists, it is the unique dominant-strategy equilibrium. Tadelis Definition 4.3 and Proposition 4.1, page 61.
+
+Item eleven. Pareto dominance and Lesson 2. Pause.
+
+s Pareto dominates s prime if u i of s is at least u i of s prime for every player, and strictly greater for at least one. A profile is Pareto optimal if no profile Pareto dominates it. Lesson 2: individually rational choices can lead to socially undesirable outcomes. Tadelis Definition 3.5, page 57; slide 26.
+
+Item twelve. The iterated-elimination recursion. Pause.
+
+S i zero equals S i. For each round k, S i k is the set of strategies in S i k minus 1 that are not strictly dominated by any strategy in S i k minus 1 against every profile in S minus i k minus 1. S i infinity is the intersection over all k. Slide 29.
+
+Item thirteen. Iterated-elimination equilibrium and Proposition 4.2. Pause.
+
+Any profile surviving iterated elimination is an iterated-elimination equilibrium, Tadelis Definition 4.4, page 65. If s star is a strict dominant-strategy equilibrium, it is the unique profile that survives, Tadelis Proposition 4.2, page 68.
+
+Item fourteen. Knowledge per round. Pause.
+
+Round 1 uses rationality. Round k uses knowledge of rationality to order k minus 1.
+
+Item fifteen. Strict invariance margin. Pause.
+
+If g is the smallest strict margin in a dominance argument, any perturbation of all payoffs by less than g over 2 in size keeps every strict inequality.
+
+Item sixteen. The prisoner's dilemma ordering. Pause.
+
+Temptation greater than reward, greater than punishment, greater than sucker. In the slides: minus 1, minus 2, minus 4, minus 5.
+
+Item seventeen. The partnership. Pause.
+
+Each partner's payoff is y times the number of workers over n, minus c if she works. The gain from effort is y over n minus c, against every profile of the others. Effort is strictly dominant if and only if c is less than y over n.
+
+Item eighteen. The dilemma band. Pause.
+
+Shirking is dominant and all-work Pareto dominates all-shirk if and only if y over n is less than c, which is less than y.
+
+Item nineteen. The mafia threshold. Pause.
+
+With a sanction z on finking, mum is strictly dominant if and only if z is greater than 1. Tadelis pages 62 and 63.
+
+Item twenty. The second-price auction. Pause.
+
+Bidder i's payoff is v i minus the highest rival bid if she wins, zero if she loses, and that difference divided by the number tied if she ties. Bidding v i is weakly dominant.
+
+Item twenty-one. The Cournot best response, Tadelis's example. Pause.
+
+With p equal to 100 minus q and unit cost 10, profit is 90 q 1 minus q 1 squared minus q 1 q 2, and the best response is 90 minus q 2, over 2, Tadelis equation 4.2.
+
+Item twenty-two. The Cournot round-1 factorisation. Pause.
+
+Profit at 45 minus profit at q 1 equals q 1 minus 45, times q 1 minus 45 plus q 2. Positive for every q 1 above 45.
+
+Item twenty-three. The general dominance step in linear Cournot. Pause.
+
+Profit at x minus profit at z equals x minus z, times a minus c i minus b times x plus z plus q j. In Tadelis's numbers, a minus c i is 90 and b is 1.
+
+Item twenty-four. The Cournot intervals. Pause.
+
+0 to 45; 22.5 to 45; 22.5 to 33.75; 28.125 to 33.75. Width at round k: 45 over 2 to the power k minus 1. Limit: 30.
+
+Item twenty-five. Cournot profits. Pause.
+
+At 30 each: price 40, profit 900. At 20 each: 1000. Joint optimum 22.5 each: price 55, profit 1012.5.
+
+Item twenty-six. The general Cournot point. Pause.
+
+q i star equals a minus 2 c i plus c j, over 3 b. Price equals a plus c 1 plus c 2, over 3. Profit equals a minus 2 c i plus c j, squared, over 9 b. Firm i exits if c i is at least a plus c j, over 2.
+
+Item twenty-seven. The location payoff. Pause.
+
+On 7 blocks: s A plus s B minus 1, over 2 when s A is less than s B; 3.5 when equal; 7 minus s A plus s B minus 1, over 2 when s A is greater than s B.
+
+Item twenty-eight. The location solution. Pause.
+
+Remove 1 and 7, then 2 and 6, then 3 and 5. Survivor: 4, 4, with 3.5 customers each. Walking 12, against a minimum of 6 at 2 and 5, 2 and 6, or 3 and 6.
+
+Item twenty-nine. Hotelling with prices, Cabral. Pause.
+
+Demand: one half plus p j minus p i, over 2 t. Best response: p i equals c plus t plus p j, over 2. Equilibrium: p equals c plus t. Cabral equations 14.3 to 14.5.
+
+Item thirty. The chain of results. Pause.
+
+Strictly dominant for all implies a unique dominant-strategy equilibrium, by Proposition 4.1, implies a unique survivor of iterated elimination after one round, by Proposition 4.2, and does not imply Pareto optimality, by Lesson 2.
+
+End of part thirteen.

@@ -1,0 +1,209 @@
+Lecture 2, deep narration. Part thirteen: support. Pitfalls, the spoken formula sheet, the routines, the reading route, a self-test, a glossary, and the whole lecture in five lines.
+
+This part is for revision. Each section can be replayed on its own.
+
+Thirteen point one. Pitfalls. Each said as "the error is", then "the correction is".
+
+Pitfall one. The error is: "One player best-responds, so the cell is an equilibrium." The correction is: equilibrium is mutual best response. In Bertrand with the rival at cost, every price at or above cost is a best reply for firm i, but a profile with one firm above cost is not an equilibrium, because the other firm would raise its price toward the first. Check every player, every time.
+
+Pitfall two. The error is: "Rationalizable, or surviving I E S D S, means Nash." The correction is: the inclusion runs one way only. Nash equilibria are rationalizable and survive I E S D S, but in the Battle of the Sexes, Alex at the opera with Chris at football survives both and is not an equilibrium, because both beliefs are wrong.
+
+Pitfall three. The error is: "A Nash equilibrium is efficient", or "the Pareto-best equilibrium will be played". The correction is: the prisoner's dilemma, the Cournot equilibrium against the cartel, 900 each against 1,012, and the commons, K over 3 against K over 4, are all inefficient equilibria. In the Stag Hunt, hare-hare is an equilibrium even though stag-stag is better for both, and nothing in the definition selects stag-stag.
+
+Pitfall four. The error is: "In a mixed equilibrium my mix makes me indifferent." The correction is: my mix makes the other player indifferent. In the Battle of the Sexes, Alex's two thirds comes from Chris's payoffs; Chris's one third comes from Alex's. Change Alex's payoff and Chris's probability moves, not Alex's.
+
+Pitfall five. The error is: "Indifferent among the strategies I use, so I am best-responding." The correction is: condition two of the principle of indifference also requires that no unused strategy pays more.
+
+Pitfall six. The error is: "Not dominated by any pure strategy, so it survives." The correction is: a pure strategy can be dominated by a mixture, like Gibbons's B paying 1, beaten by half T and half M. This is reading, but it is the reason the full definitions allow mixtures.
+
+Pitfall seven. The error is: "Never a best response to any pure belief, so never a best response." The correction is: Gibbons's B paying 2 is the unique best response for every belief between one third and two thirds. Beliefs must be allowed to be mixed.
+
+Pitfall eight. The error is: "A best response always exists." The correction is: in Bertrand with the rival priced between cost and the monopoly price, and continuous prices, the best-response set is empty. Correspondences can be multi-valued or empty.
+
+Pitfall nine. The error is: "Nash's theorem guarantees a pure equilibrium", or "without finiteness there is no equilibrium". The correction is: the theorem guarantees a mixed equilibrium in finite games; Matching Pennies has no pure one. And it is sufficient, not necessary: Cournot has infinite strategy sets and a pure equilibrium.
+
+Pitfall ten. The error is: "Cournot equilibrium and Bertrand equilibrium are different solution concepts." The correction is: they are the same concept, Nash equilibrium, applied to two different games, Gibbons printed page 21.
+
+Pitfall eleven. The error is: reading strategic substitutes and complements off the products. The correction is: they describe the slope of the best response. Cournot best responses slope down, strategic substitutes; differentiated Bertrand best responses slope up, strategic complements; the products are substitutes in both.
+
+Pitfall twelve. The error is: "A Nash equilibrium never uses a dominated strategy." The correction is: only strictly dominated strategies are excluded, by Proposition 1. Bertrand's price at cost is weakly dominated, and c, c is the unique equilibrium.
+
+Pitfall thirteen. The error is: "The mixed Battle of the Sexes equilibrium is fairer, so both prefer it." The correction is: each expects two thirds, less than the 1 that even the worse-off player gets in a pure equilibrium, because they miscoordinate five ninths of the time.
+
+Pitfall fourteen. The error is: reading the cartel matrix's deviate-deviate cell as "both produce 33.75". The correction is: the printed 900 is the profit at the Nash outputs, 30 each. Both at 33.75 would give each about 759.
+
+Pitfall fifteen. The error is: "In Cournot each firm produces half the monopoly output." The correction is: that is the cartel. Each produces two thirds of q m, because half of q m is not a best reply to itself.
+
+Pitfall sixteen. The error is: "Cheaper monitoring makes the manager monitor more." The correction is: in the mini case, monitoring is pinned by the employee's indifference, g over w, which does not contain the monitoring cost. Cheaper monitoring lowers shirking instead.
+
+Thirteen point two. The spoken formula sheet.
+
+Use it for active recall. Pause after each label, say the formula yourself, then listen to the answer.
+
+Formula one: best response. Pause. The strategy s i is a best response to s minus i if u i of s i comma s minus i is at least u i of s i prime comma s minus i, for every s i prime.
+
+Formula two: Nash equilibrium. Pause. For every player i and every s i, u i of s i star comma s minus i star is at least u i of s i comma s minus i star. Equivalently, s star belongs to B R of s star.
+
+Formula three: monopoly and competitive outputs. Pause. q m equals a minus c, over 2 b. q c p equals a minus c, over b, which is 2 q m. Example: 45 and 90.
+
+Formula four: Cournot best response. Pause. q i star of q j equals q m minus one half q j, for q j below q c p, and zero otherwise. Example: 90 minus q j, over 2.
+
+Formula five: Cournot duopoly equilibrium. Pause. Each firm produces two thirds q m. Example: 30 each, total 60, price 40, profit 900.
+
+Formula six: Cournot with unequal costs. Pause. q 1 star equals a minus 2 c 1 plus c 2, over 3 b. Price equals a plus c 1 plus c 2, over 3. Profit equals b times q i star squared.
+
+Formula seven: Cournot with n firms. Pause. Each produces 2 q m over n plus 1; total output 2 n over n plus 1, times q m, which tends to q c p.
+
+Formula eight: the cartel. Pause. Each produces q m over 2, 22.5 in the example, earning 1,012.5. The best reply to it is 33.75, earning about 1,139.
+
+Formula nine: Bertrand monopoly price. Pause. p m equals a plus c, over 2. Example: 55.
+
+Formula ten: Bertrand equilibrium. Pause. With homogeneous goods, equal costs and continuous prices, the unique equilibrium is p 1 equals p 2 equals c, with zero profits.
+
+Formula eleven: differentiated Bertrand, reading. Pause. Best response p i equals a plus b p j plus c, over 2; symmetric equilibrium a plus c, over 2 minus b.
+
+Formula twelve: expected payoff of a pure strategy against a mix. Pause. u i of s i comma sigma minus i equals the sum over s minus i of the product of the others' probabilities times u i of s i comma s minus i.
+
+Formula thirteen: expected payoff of a mix. Pause. u i of sigma i comma sigma minus i equals the sum over s i of sigma i of s i times u i of s i comma sigma minus i. A weighted average.
+
+Formula fourteen: principle of indifference. Pause. Sigma star is a Nash equilibrium if and only if, for every player, strategies in the support all earn u i of sigma star, and strategies outside it earn at most u i of sigma star.
+
+Formula fifteen: Battle of the Sexes, mixed. Pause. Alex plays opera with probability two thirds, Chris with probability one third; each expects two thirds; miscoordination five ninths.
+
+Formula sixteen: the mini case. Pause. The employee shirks with probability h over w, 0.1; the manager monitors with probability g over w, 0.2; both earn 8.
+
+Formula seventeen: Gibbons's two-by-two threshold. Pause. q prime equals w minus y, over, x minus z plus w minus y.
+
+Formula eighteen: Nash's theorem. Pause. Every finite normal-form game has at least one Nash equilibrium in mixed strategies.
+
+Formula nineteen: the commons, reading. Pause. Equilibrium K over 3 each; optimum K over 4 each; each gains log of nine eighths, about 0.118.
+
+Thirteen point three. The routines, described in words.
+
+The project's notes include Python routines that check every number in the lecture. Here is what each does, as a sequence of steps, never as code.
+
+Routine one, the underline method. Inputs: two payoff matrices. For each column, record the rows that maximise player 1's payoff; for each row, record the columns that maximise player 2's payoff. Output the cells recorded twice. The trap: record every maximiser, not the first one found, or ties will hide equilibria.
+
+Routine two, the Cournot best response and equilibrium. Inputs: a, b and the costs. Compute each firm's best response from the first-order condition, truncated at zero. Solve the two linear first-order conditions together. Check that both outputs are non-negative; if one is negative, set it to zero and give the other firm its monopoly output. The trap: forgetting the corner.
+
+Routine three, the rationalizability staircase. Start with the interval from zero to the largest possible best response. Repeatedly map the interval's end points through the best response, which reverses their order because the slope is negative. Stop when the width falls below a tolerance. The trap: with three or more firms, the interval does not shrink, so the loop must also stop when nothing changes.
+
+Routine four, the one-cent Bertrand grid. List every price in cents over a range. For each rival price, compute firm i's profit at every own price, using the three-case payoff, and keep the maximisers. Output pairs of prices that are best responses to each other. The trap: exact ties at equal prices must split demand in half.
+
+Routine five, support enumeration. For each pair of candidate supports of equal size, solve the indifference equations for the other player's probabilities, keep solutions with all probabilities between zero and one, and check that no strategy outside each support pays more. Output every surviving profile. The trap: degenerate games, with ties, can have continua of equilibria that enumeration reports oddly.
+
+Routine six, dominance by a mixture. A linear program: choose weights on a player's other strategies, non-negative and summing to one, to maximise the smallest margin by which the mixture beats the target strategy across opponent strategies. If the best margin is positive, the target is strictly dominated by a mixture.
+
+Routine seven, the fixed-point check. On a grid of mixing probabilities for a two-by-two game, compute both best-response sets and mark the points that belong to their own image. The marked points are the equilibria. The trap: mixed points lie exactly on the indifference lines, so the grid must contain them, or a tolerance must be used.
+
+Thirteen point four. Reading route and exercises.
+
+Addresses only; the statements are in the books and in the project's lists.
+
+Before class, the main text: Tadelis section 4.3, printed pages 69 to 76; chapter 5, printed pages 79 to 100; chapter 6, printed pages 101 to 126. Second pass: Gibbons section 1.1.C, printed page 8; section 1.2, printed pages 14 to 29; section 1.3, printed pages 29 to 48.
+
+After class, the project's material: the practice list pratica lecture 02 in the Listas folder, with its worked solutions; the real-exercise list lista reais lecture 02, with its detailed solutions; the three Lecture 2 quizzes in the Simulados folder; and the notes unit L02 in the Notas folder, with its figures and two interactive companions, the Mixing Square and the Cournot Crossing.
+
+Book exercises named in the study guide: Tadelis exercises 5.2 and 5.3, printed page 95; 5.15, printed page 99; 6.2 and 6.3, printed page 123. Gibbons problems 1.3, 1.5 and 1.8, printed pages 49 to 50. M W G exercises 8.C.1 and 8.D.3 to 8.D.5, printed page 263. Muñoz-Garcia and Toro-Gonzalez, chapter 2, printed pages 37 to 84, and chapter 3, printed pages 85 to 151, for drill with worked answers. For the mini case's family of games: Tadelis exercise 6.4, "Monitoring", printed pages 123 to 124, and exercise 6.12, "The Tax Man", printed page 126.
+
+Formal side, not examinable unless the lecture states it: M W G section 8.C, printed page 242; section 8.D, printed page 246; appendix A, printed page 260. Applications: Cabral section 7.1, printed pages 161 to 167.
+
+Thirteen point five. Self-test.
+
+Twenty statements. For each, say true or false and why, then listen. A pause cue follows each statement.
+
+One. If a game has a unique profile surviving I E S D S, that profile is the game's unique Nash equilibrium. Pause here. True. Proposition 2 makes it an equilibrium, and Proposition 1 says every equilibrium survives, so there can be no other.
+
+Two. Every Nash equilibrium survives iterated elimination of strictly dominated strategies. Pause here. True. Proposition 1, by the first-round argument.
+
+Three. A Nash equilibrium cannot involve a weakly dominated strategy. Pause here. False. Bertrand's c, c.
+
+Four. In the Battle of the Sexes, rationalizability selects a unique outcome. Pause here. False. Nothing is eliminated; anything can happen.
+
+Five. In the linear Cournot duopoly, each firm's equilibrium output is two thirds of the monopoly output. Pause here. True. Slide 24.
+
+Six. In the Cournot oligopoly with n identical firms, total output equals 2 n over n plus 1 times the monopoly output. Pause here. True. Slide 27; it tends to the competitive output.
+
+Seven. In the linear Cournot duopoly with unequal costs, a one-unit rise in firm 1's marginal cost raises the price by one third. Pause here. True. The price is a plus c 1 plus c 2, over 3.
+
+Eight. In the homogeneous Bertrand duopoly with equal costs and continuous prices, both firms earn zero profit in equilibrium. Pause here. True. The unique equilibrium is at cost.
+
+Nine. In that Bertrand game, when the rival prices between cost and the monopoly price, the best response is one cent below the rival. Pause here. False. With continuous prices the best-response set is empty; one cent below is the answer only on a one-cent grid.
+
+Ten. In a mixed Nash equilibrium, each player's probabilities are determined by that player's own payoffs. Pause here. False. They are pinned by the other player's indifference.
+
+Eleven. By the principle of indifference, every pure strategy of a player, including unused ones, yields the same expected payoff in a mixed equilibrium. Pause here. False. Only strategies in the support tie; unused ones yield no more.
+
+Twelve. In the mixed equilibrium of the Battle of the Sexes, each player is better off than in either pure equilibrium. Pause here. False. Each expects two thirds, less than in either pure one.
+
+Thirteen. Matching Pennies has a Nash equilibrium. Pause here. True. Both mix one half; it has no pure one.
+
+Fourteen. Every finite game has a pure-strategy Nash equilibrium. Pause here. False. Matching Pennies, rock-paper-scissors, and the mini case.
+
+Fifteen. If a game has two pure equilibria, it must have a mixed one. Pause here. False. Generically yes, but the game where both get 1 at first-first and 0 otherwise has only two equilibria, because of ties.
+
+Sixteen. A Nash equilibrium is a fixed point of the joint best-response correspondence. Pause here. True. Tadelis's Fact, printed page 120.
+
+Seventeen. In the mini case, cheaper monitoring raises the monitoring probability. Pause here. False. The monitoring probability, g over w, does not depend on h; shirking falls instead.
+
+Eighteen. In the mini case, raising the wage reduces both shirking and monitoring. Pause here. True. h over w and g over w both fall as w rises.
+
+Nineteen. Cournot is a game of strategic substitutes. Pause here. True. Best responses slope down, minus one half.
+
+Twenty. In the two-player tragedy of the commons, both players would be strictly better off if each consumed less than in the equilibrium. Pause here. True. Reading: at K over 4 each gains log of nine eighths over K over 3.
+
+Thirteen point six. Glossary. One sentence each.
+
+Best response: a strategy that does at least as well as any other against a given profile of the opponents' strategies.
+
+Best-response correspondence: the set of all best responses to each belief; it can have one element, many, or none.
+
+Never a best response: a strategy that is not a best response to any belief.
+
+Rationalizable strategy: a strategy that survives the iterated removal of strategies that are never best responses, under common knowledge of rationality.
+
+Nash equilibrium: a profile in which every player's strategy is a best response to the others' strategies, so no player gains from a unilateral deviation.
+
+Self-enforcing agreement: an agreement that no party wants to break on their own, which is a Nash equilibrium.
+
+Focal point: an equilibrium that stands out for reasons outside the payoffs and so coordinates beliefs.
+
+Underline method: marking each player's best replies in a matrix and reading off the cells marked for every player.
+
+Strategic substitutes: best responses that fall in the rival's choice, as in Cournot.
+
+Strategic complements: best responses that rise in the rival's choice, as in differentiated Bertrand.
+
+Cartel: firms coordinating to maximise joint profit, as a single monopolist would.
+
+Bertrand paradox: two price-setting firms with homogeneous goods, equal costs and unlimited capacity price at marginal cost and earn zero.
+
+Mixed strategy: a probability distribution over a player's pure strategies.
+
+Support: the set of pure strategies a mixed strategy plays with positive probability.
+
+Principle of indifference: in equilibrium, every strategy in a player's support earns the same, equilibrium, payoff, and no unused strategy earns more.
+
+Purification: the reading of a mixed strategy as the opponent's uncertainty about a player who actually plays a pure strategy based on private information.
+
+Fixed point: a point that a function sends to itself, or that belongs to its own image under a correspondence.
+
+Nash's theorem: every finite normal-form game has at least one Nash equilibrium in mixed strategies.
+
+Tragedy of the commons: over-use of a shared resource in equilibrium, because each user bears only part of the harm they cause.
+
+Median voter: the voter in the middle of a one-dimensional ordering, whose platform beats any other in a majority vote.
+
+Thirteen point seven. The whole lecture in five lines.
+
+One. Lecture 1 asked what a rational player would never do; Lecture 2 asks what a rational player might do: a best response to some belief, and, iterated, the rationalizable strategies.
+
+Two. Nash equilibrium adds one demand, that the beliefs be correct: every player best-responds to what the others actually play, so no one gains by deviating alone.
+
+Three. With continuous choices the equilibrium is the crossing of best-response functions: Cournot lands between monopoly and competition, two thirds of q m each, while Bertrand lands on marginal cost.
+
+Four. Players can mix, and by the principle of indifference each player's mix is pinned by the other player's indifference: the Battle of the Sexes gains a third equilibrium, and the remote worker shirks h over w of the time while the manager monitors g over w.
+
+Five. Nash's theorem closes the loop: every finite game has an equilibrium, possibly mixed, because mixing makes strategy sets convex and an equilibrium is a fixed point.
+
+End of part thirteen, and end of the deep narration of Lecture 2.

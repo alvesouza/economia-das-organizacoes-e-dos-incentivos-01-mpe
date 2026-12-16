@@ -1,0 +1,55 @@
+Lecture 1, deep narration. Part 14 of 18: the computations, described as steps.
+
+The notes' Python file, Notas, L01, L01-11-python, implements every computation of the lecture and checks each against the slides' and the books' numbers. It reuses the routines already written for the exam-style list, in Listas, lista-lecture-01-check, loading only their function definitions. No code is read aloud here. Each routine is described by its inputs, the order of its steps, and the one trap that breaks it. These are also the steps you follow by hand on an exam.
+
+Routine one. Storing a two-player game.
+
+Input: the bimatrix. Store two tables of numbers, one for each player, with rows for player 1's strategies and columns for player 2's. The trap: transposing player 2's table by mistake. Player 2's payoff in row r, column c must sit in row r, column c of her table, not in row c, column r. For a symmetric game, player 2's table is player 1's table transposed, which is the one case where transposing is right.
+
+Routine two. Does one strategy dominate another?
+
+Inputs: two strategies of the same player, and the set of opponent strategies still in play. Step one: for each opponent strategy, read the player's payoff from each of the two strategies. Step two: for strict dominance, check that the first is strictly greater at every opponent strategy. For weak dominance, check that it is at least as great everywhere and strictly greater at least once. The trap: comparing against all opponent strategies when only the surviving ones should be used, or the reverse. In round 1, use all of them; in later rounds, only the survivors.
+
+Routine three. Finding dominated and dominant strategies.
+
+For each strategy of the player, run routine two against every other strategy of the same player. A strategy is dominated if some other strategy dominates it. A strategy is dominant if it dominates every other. The trap: declaring a strategy dominant because it is never dominated. Undominated is much weaker than dominant: in matrix 4.1, L and R are both undominated, and neither is dominant.
+
+Routine four. The dominant-strategy equilibrium.
+
+Run routine three for each player. If every player has a strictly dominant strategy, the profile of those strategies is the equilibrium; if any player has none, report that no dominant-strategy equilibrium exists. The trap: reporting a profile when only one player has a dominant strategy.
+
+Routine five. The Pareto set.
+
+For each profile, check whether any other profile gives every player at least as much and some player strictly more. Keep the profiles for which none does. The trap: forgetting that unequal profiles, such as M, F in the prisoner's dilemma, can be Pareto optimal.
+
+Routine six. Iterated elimination with a log.
+
+Start with all strategies for both players. In each round, for each player, find every strategy strictly dominated by another surviving strategy against the opponent's survivors; record the dominated strategy, its dominator, and the inequalities; remove all such strategies for all players at once; increase the round counter. Stop when a round removes nothing. Report the survivors and the log. The notes' version reproduces matrix 4.1, removing C, then M and D, then R; and Gibbons's Figure 1.1.1, removing Right, then Down, then Left. The trap: removing a strategy using a dominator that was itself removed earlier in the same round. Removal within a round is simultaneous, but every dominator must be in the surviving set of the previous round.
+
+Routine seven. Weak elimination in different orders.
+
+A separate routine runs weak elimination on M W G's Figure 8.B.3 in every possible order and collects the different end results: D, R; D, L; and D with both L and R. It exists only to demonstrate order dependence. The trap: using it for strict elimination, where order never matters.
+
+Routine eight. The Cournot interval recursion.
+
+Inputs: demand intercept and slope, the two costs, and a number of rounds. Start each firm's interval at zero to the monopoly output. Each round, set the new lower bound to the best response to the rival's old upper bound, and the new upper bound to the best response to the rival's old lower bound, never below zero. The notes' version uses exact fractions so that 45, 22.5, 33.75 and 28.125 come out exactly, and checks the width formula 45 over 2 to the power k minus 1. The trap: updating both bounds from the same old bound, or using a just-updated bound in the same round, which breaks the alternation.
+
+Routine nine. The location game.
+
+Input: the number of blocks and the customers on each block. For each pair of locations, count each customer for the nearer store, and give half to each when equidistant. Then run routine six on the resulting matrix. The notes' version reproduces the seven-block table, the removals 1 and 7, 2 and 6, 3 and 5, and the survivor 4, 4. The trap: forgetting the half-customer at an equidistant block, which breaks every even-sum case.
+
+Routine ten. Walking distance.
+
+For each pair of locations, sum over blocks the distance from each customer to the nearer store, times the number of customers there. Search all pairs for the minimum. Result: 12 at 4, 4, and 6 at three pairs. The trap: summing distances to both stores instead of to the nearer one.
+
+Routine eleven. The second-price auction check.
+
+Input: a value and a grid of alternative bids and rival bids. Compute the payoff of truthful bidding and of each alternative at each rival bid, including ties. Check that truthful is never worse and sometimes strictly better. The trap: leaving out the exact ties, the rival bid equal to one's own bid, which is where the tie-sharing rule matters.
+
+Routine twelve. Partnership thresholds.
+
+Inputs: y, c and n. Report whether effort is dominant, whether all-work Pareto dominates all-shirk, and whether the game is in the dilemma band. Checked against y equal to 6, c equal to 4, n equal to 2, which is the prisoner's dilemma plus 4. The trap: using y over 2 for every n.
+
+The figures and the companions. The figure script, Notas, L01, figures, make figures, draws the seven figures described in parts two to ten and ends with checks on the plotted numbers. The two interactive companions, "Shirk or Work" and "The Cournot Squeeze", are checked by a script that runs each page's model and recomputes it in Python.
+
+End of part fourteen.

@@ -32,7 +32,9 @@ When the slides arrive, run `/notes NN --reconcile`.
 | 8 | Nov 24 | [[L08/L08-00-map\|Signaling and PBE]] | estimated | [The Education Signal](L08/companions/companion-spence-signaling.html) · [The MBA Game](L08/companions/companion-mba-game.html) |
 | 9 | Dec 1 | [[L09/L09-00-map\|Mechanism design and screening]] | taught (slides `Aula/Lecture09.pdf`; notes built 2026-12-02) | [The Screening Menu](L09/companions/companion-screening-menu.html) · [The Pivotal Tax](L09/companions/companion-pivot-mechanism.html) |
 
-**PDFs** ([L01](L01/L01-notes.pdf) [L02](L02/L02-notes.pdf) [L03](L03/L03-notes.pdf) [L04](L04/L04-notes.pdf) [L05](L05/L05-notes.pdf) [L06](L06/L06-notes.pdf) [L07](L07/L07-notes.pdf) [L08](L08/L08-notes.pdf) [L09](L09/L09-notes.pdf)). Each unit compiles to `Notas/LNN/LNN-notes.pdf` (`python -I ~/.claude/commands/templates/notes_pdf.py Notas/LNN`; rerun after any note edit). **Narrations** (TTS): `Leituras/lecture-NN-notes-narrated.txt`.
+**PDFs** ([L01](L01/L01-notes.pdf) [L02](L02/L02-notes.pdf) [L03](L03/L03-notes.pdf) [L04](L04/L04-notes.pdf) [L05](L05/L05-notes.pdf) [L06](L06/L06-notes.pdf) [L07](L07/L07-notes.pdf) [L08](L08/L08-notes.pdf) [L09](L09/L09-notes.pdf)). Each unit compiles to `Notas/LNN/LNN-notes.pdf` (`python -I ~/.claude/commands/templates/notes_pdf.py Notas/LNN`; rerun after any note edit). **Narrations** (TTS): `Leituras/lecture-NN-notes-narrated.txt`; deep narrations (foundational classes, beyond the slides) `Leituras/lecture-0{1,2}-deep-narrated.txt`, one track per part in `Leituras/lecture-0{1,2}-deep/`.
+
+**Solving guide by lecture:** [How to solve the games, Lectures 1–9](guides/solving-games-by-lecture.pdf) (per lecture: the games by name and class, the solution concepts with Tadelis references, step-by-step recipes to find the equilibrium, worked examples in exam format, traps; closing table "which concept for which game").
 
 **Cross-lecture guide:** [How to write strategies](strategies-guide/how-to-write-strategies.pdf) (complete contingent plans in trees, repeated, Bayesian and signaling games; templates, mistakes, self-check). NotebookLM audio prompt: `NotebookLM/audio/strategies-guide-audio.md`.
 

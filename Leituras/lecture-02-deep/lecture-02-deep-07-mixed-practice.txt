@@ -1,0 +1,103 @@
+Lecture 2, deep narration. Part seven: mixed equilibria from first principles. Matching Pennies, Chicken, a game with three equilibria, and rock-paper-scissors.
+
+This part is practice beyond the deck. The slides teach the method on one example, the Battle of the Sexes; this part runs the same method on four more games so that you can do it on any game the exam gives. Matching Pennies, Tadelis's two-by-two game and rock-paper-scissors come from Tadelis chapter 6, printed pages 101 to 114, and were not covered in class: they are reading, examinable only if a problem set brings them, but the method they drill is examinable. The game of Chicken is an illustration, not from the book.
+
+Seven point one. Matching Pennies: no pure equilibrium, one mixed.
+
+Tadelis, printed pages 101 and 108 to 111. Each player shows a penny, heads or tails. If the pennies match, player 1 wins: player 1 gets 1 and player 2 gets minus 1. If they do not match, player 2 wins: player 1 gets minus 1 and player 2 gets 1.
+
+First, look for pure equilibria with the underline method. Player 1 wants to match: against heads, heads; against tails, tails. Player 2 wants to mismatch: against heads, tails; against tails, heads. Check each cell. Heads-heads: player 2 would switch to tails. Heads-tails: player 1 would switch to tails. Tails-tails: player 2 would switch to heads. Tails-heads: player 1 would switch to heads. No cell is a mutual best reply. Play cycles around the matrix for ever. There is no pure equilibrium.
+
+Now the mixed one. Let p be the probability that player 1 shows heads, q the probability that player 2 shows heads.
+
+Player 1's expected payoffs, given q. Heads: q times 1 plus, 1 minus q, times minus 1, which is 2 q minus 1. Tails: q times minus 1 plus, 1 minus q, times 1, which is 1 minus 2 q. Heads is better when 2 q minus 1 exceeds 1 minus 2 q, that is, when q exceeds one half. So player 1's best response: tails if q is below one half, anything if q equals one half, heads if q is above one half.
+
+Player 2's expected payoffs, given p. Heads: p times minus 1 plus, 1 minus p, times 1, which is 1 minus 2 p. Tails: 2 p minus 1. Player 2 prefers heads when p is below one half. So player 2's best response: heads if p is below one half, anything at one half, tails above.
+
+The two correspondences cross once, at p equals one half and q equals one half. That is the unique Nash equilibrium. Each player's expected payoff is zero.
+
+Tadelis's lesson, printed page 111: player 1 is willing to mix only if q is one half, so player 1's indifference pins player 2's strategy, and vice versa. Each player mixes in a way that makes the other indifferent.
+
+Discussion: what does this game teach about existence? A finite game with no pure equilibrium has a mixed one. That is Nash's theorem at work, and Matching Pennies is the simplest game where mixing is necessary for existence.
+
+Seven point two. The game of Chicken: two pure equilibria and one mixed. An illustration, not from the book.
+
+Two drivers head toward each other. Each chooses to swerve or go straight. If both swerve, each gets 2. If one swerves and the other goes straight, the swerver gets 1 and the straight driver gets 3. If both go straight, they crash and each gets 0.
+
+Pure equilibria. Check each cell. Both swerve: either driver would switch to straight and get 3 instead of 2. Not an equilibrium. Both straight: either would switch to swerve and get 1 instead of 0. Not an equilibrium. Player 1 swerves, player 2 goes straight: player 1 gets 1, and switching to straight would give 0, so player 1 stays; player 2 gets 3, and switching to swerve would give 2, so player 2 stays. An equilibrium. By symmetry, player 1 straight and player 2 swerving is also an equilibrium. Two pure equilibria, each favouring a different player, like the Battle of the Sexes, but here the players want to do opposite things.
+
+Mixed equilibrium. Let q be the probability that player 2 swerves. Player 1's payoff from swerving: 2 q plus 1 times, 1 minus q, which is 1 plus q. From going straight: 3 q plus 0, which is 3 q. Indifference: 1 plus q equals 3 q, so 2 q equals 1, so q equals one half. By symmetry, player 1 swerves with probability one half too.
+
+Each player's expected payoff is 1 plus one half, which is 1.5. The probability of a crash is one half times one half, one quarter.
+
+What if the crash were more costly? Suppose a crash paid each driver minus 6 instead of 0, everything else unchanged. Player 1's payoff from straight becomes 3 q minus 6 times, 1 minus q, which is 9 q minus 6. Indifference: 1 plus q equals 9 q minus 6, so 8 q equals 7, so q equals seven eighths. Each driver now swerves with probability seven eighths, and the crash probability falls to one eighth times one eighth, one sixty-fourth. A harsher punishment for mutual aggression makes it rarer, because each player's indifference requires the other to be more cautious. This is the same logic as the mini case of part eight, where a cheaper monitoring technology changes the employee's, not the manager's, behaviour.
+
+Seven point three. Tadelis's two-by-two game: pure and mixed together.
+
+Tadelis section 6.2.3, printed pages 113 to 114. Player 1 chooses M or D; player 2 chooses C or R. Payoffs, player 1 first. M against C: 0 and 0. M against R: 3 and 5. D against C: 4 and 4. D against R: 0 and 3.
+
+Pure equilibria by the underline method. Player 1: against C, D is better, 4 against 0; against R, M is better, 3 against 0. Player 2: against M, R is better, 5 against 0; against D, C is better, 4 against 3. Mutual best replies: M with R, and D with C. Two pure equilibria.
+
+Mixed equilibrium. Let p be the probability of M, q the probability of C.
+
+Player 1's indifference, which pins q. M pays 0 times q plus 3 times, 1 minus q, which is 3 minus 3 q. D pays 4 times q plus 0, which is 4 q. Setting them equal: 3 minus 3 q equals 4 q, so 3 equals 7 q, so q equals three sevenths.
+
+Player 2's indifference, which pins p. C pays 0 times p plus 4 times, 1 minus p, which is 4 minus 4 p. R pays 5 p plus 3 times, 1 minus p, which is 3 plus 2 p. Setting them equal: 4 minus 4 p equals 3 plus 2 p, so 1 equals 6 p, so p equals one sixth.
+
+The mixed equilibrium is: player 1 plays M with probability one sixth and D with five sixths; player 2 plays C with probability three sevenths and R with four sevenths. Player 1 expects 4 q, which is twelve sevenths; player 2 expects 3 plus 2 p, which is ten thirds.
+
+Draw the best responses in the square with q across and p up. Player 1's best response: p equals 1, meaning M, when q is below three sevenths; any p at three sevenths; p equals 0, meaning D, above. Player 2's: q equals 1, meaning C, when p is below one sixth; any q at one sixth; q equals 0 above. They cross three times: at q equals 0 and p equals 1, which is M with R; at q equals 1 and p equals 0, which is D with C; and at the mixed point.
+
+Footnote 6, printed page 113: a two-by-two game with two pure equilibria generically has a third, mixed one; generic finite games have an odd number of equilibria. "Generically" matters: section seven point five gives a game where it fails.
+
+Seven point four. Rock-paper-scissors: why the only equilibrium uses all three strategies.
+
+Tadelis section 6.2.2, printed pages 111 to 113. Rock beats scissors, scissors beats paper, paper beats rock. A win pays 1, a loss minus 1, a tie 0.
+
+Claim 6.1: no equilibrium has one player playing a pure strategy. Against a pure strategy, the other player's three payoffs are 1, 0 and minus 1 in some order, so the other player has a unique best response and plays it purely; but then no pure profile is an equilibrium, as the cycling argument shows.
+
+Claim 6.2: no equilibrium has a player mixing over exactly two strategies. Suppose player i mixes rock and paper. Then for player j, paper beats rock against both of those: against rock, paper gives 1 against rock's 0; against paper, paper gives 0 against rock's minus 1. So j never plays rock. But if j never plays rock, then for i, scissors beats paper against both of j's remaining strategies: against paper, scissors gives 1 against 0; against scissors, scissors gives 0 against minus 1. So i would never play paper, contradicting the mix. The same holds for every pair.
+
+So both players mix over all three. Let player i play rock with probability sigma R, paper with sigma P, scissors with the rest, 1 minus sigma R minus sigma P. Player j's payoffs: rock gives minus sigma P plus, 1 minus sigma R minus sigma P, which is 1 minus sigma R minus 2 sigma P. Paper gives sigma R minus the scissors probability, which is 2 sigma R plus sigma P minus 1. Scissors gives minus sigma R plus sigma P. Setting rock equal to scissors: 1 minus sigma R minus 2 sigma P equals minus sigma R plus sigma P, so 1 equals 3 sigma P, sigma P equals one third. Setting paper equal to scissors: 2 sigma R plus sigma P minus 1 equals minus sigma R plus sigma P, so 3 sigma R equals 1, sigma R equals one third. So scissors is also one third. The unique equilibrium is one third each, for both players, and each player's payoff is zero.
+
+The method lesson: with more than two strategies, rule out supports first, using dominance within the candidate support, then solve the indifference equations on the support that remains. That is support enumeration, described as a routine in part thirteen.
+
+Seven point five. Every two-by-two game, by cases, and an exception to "odd".
+
+Gibbons section 1.3.B, printed pages 41 to 44, classifies player 1's best response in any two-by-two game. Write player 1's payoffs as x for up against left, y for up against right, z for down against left, w for down against right, and let q be the probability of left. Four cases. If x exceeds z and y exceeds w, up is strictly dominant. If x is below z and y is below w, down is strictly dominant. If x exceeds z but y is below w, player 1 plays up when q is above a threshold q prime, down below it, and anything at it. If x is below z but y exceeds w, the reverse. The threshold is q prime equals, w minus y, over, x minus z plus w minus y.
+
+Check the formula on the Battle of the Sexes, with up and left meaning opera. For Alex, x is 2, y is 0, z is 0, w is 1. q prime is 1 minus 0, over 2 minus 0 plus 1 minus 0, which is one third. That is Alex's threshold from part six.
+
+Pairing any of player 1's shapes with any of player 2's always produces at least one crossing. The generic outcomes are: one pure equilibrium, as in the prisoner's dilemma; one mixed equilibrium, as in Matching Pennies; or two pure and one mixed, as in the Battle of the Sexes, Chicken and Tadelis's game. That is the graphical existence proof for two-by-two games.
+
+The exception, from the notes' self-test. Let both players get 1 if both play their first strategy and 0 otherwise. First-first and second-second are both pure equilibria. Second-second works because a lone deviator still gets 0: a tie, not a gain. Is there a mixed equilibrium? Player 1 is indifferent only if player 2 plays the first strategy with probability zero; otherwise first is strictly better. Likewise for player 2. So a mixing player needs the other to play second for sure, but then the other is not indifferent unless the mixing player also plays second for sure, which is not mixing. No mixed equilibrium exists; the game has two equilibria, an even number. What breaks the generic rule is the tie, weak dominance: first weakly dominates second for both players. Generic games have no such ties.
+
+Seven point six. A procedure for any finite matrix game.
+
+Putting parts three, six and seven together, here is the procedure to find all equilibria of a matrix game.
+
+One. Delete strictly dominated strategies, pure, and if you can see them, mixed. Every equilibrium survives, by Proposition 1, so you lose nothing.
+Two. In what remains, mark best replies and list the pure equilibria.
+Three. For a two-by-two remainder, draw both best-response correspondences in the unit square; every crossing is an equilibrium. Mixed points come from the indifference conditions.
+Four. For larger games, enumerate candidate supports. For each, solve the indifference equations, check that the probabilities lie between 0 and 1, and check that no unused strategy pays more.
+Five. Report every equilibrium as a full profile: both players' mixes, not just one, plus the payoffs if asked.
+
+Recap of part seven. Matching Pennies has only a mixed equilibrium, one half each. Chicken, like the Battle of the Sexes, has two pure equilibria and a symmetric mixed one, one half each with the illustration's numbers, and raising the cost of a crash makes each driver more cautious. Tadelis's two-by-two game has equilibria M with R, D with C, and the mix one sixth on M and three sevenths on C. Rock-paper-scissors forces full support, one third each. Generic games have an odd number of equilibria, and ties can break that rule.
+
+Spoken checklist. You should be able to: show that a game has no pure equilibrium by following the deviations around the matrix; find a mixed equilibrium by the indifference recipe; draw best-response correspondences and read off all crossings; explain how changing one player's payoff moves the other player's mix; rule out supports in a three-strategy game; run the five-step procedure on a new matrix.
+
+Think-aloud checks.
+
+Question one. In Tadelis's two-by-two game, the payoff to player 1 at D against C rises from 4 to 6. Which equilibrium probabilities change, and to what? Pause here.
+
+Answer. Player 1's payoffs appear only in player 1's indifference condition, which pins q, player 2's probability of C. The new condition: M pays 3 minus 3 q, D pays 6 q. Setting them equal gives 3 equals 9 q, so q equals one third. Player 1's own mix, p equals one sixth, is pinned by player 2's indifference, which has not changed, so p stays at one sixth. The pure equilibria are unchanged, because no best reply flips: D is still better against C, and M still better against R.
+
+Question two. Can a two-by-two game have exactly one equilibrium, and that equilibrium be pure, while one player has no dominant strategy? Pause here.
+
+Answer. Yes. If player 1 has a strictly dominant strategy, player 2 simply best-responds to it, and player 2 need not have a dominant strategy. For instance, in a game where player 1's top row is dominant and player 2 prefers left against the top row but right against the bottom row, the unique equilibrium is top-left, and player 2 has no dominant strategy. I E S D S finds it in two rounds: delete bottom, then delete right.
+
+Question three. In Matching Pennies, if player 2 for some reason shows heads 60 per cent of the time, what should player 1 do, and is that an equilibrium? Pause here.
+
+Answer. With q equal to 0.6, player 1's heads pays 2 times 0.6 minus 1, which is 0.2, and tails pays 1 minus 1.2, which is minus 0.2. Player 1 should show heads always. That is not an equilibrium: against player 1 always showing heads, player 2 would show tails always. Any departure from one half is exploited, which is the whole point of mixing.
+
+End of part seven.

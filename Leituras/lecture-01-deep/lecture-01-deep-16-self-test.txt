@@ -1,0 +1,103 @@
+Lecture 1, deep narration. Part 16 of 18: self-test.
+
+Twenty-four questions. Items 1 to 22 are the notes' original True or False items, from Notas, L01, L01-10-pitfalls, in the course's style; items 23 and 24 are added for this script. After each question you hear "pause and think". Stop, decide, say your reason, then resume. The course scores True or False lists as the number correct minus half the number wrong, with a floor of zero, so a guess has a cost.
+
+Question 1. In a static game the players must choose at the same instant. True or false? Pause and think.
+
+False. Static means without observing the others' choices; timing is irrelevant. Studying two days apart is static if neither sees the other's effort. Tadelis page 44; Gibbons page 4.
+
+Question 2. Complete information requires that the payoff functions be common knowledge, not merely known by everyone. True or false? Pause and think.
+
+True. Tadelis requires the four components, payoffs included, to be common knowledge, page 45. Mutual knowledge would not support reasoning about the others' reasoning.
+
+Question 3. If s i is strictly dominated, then s i is not a best response to any s minus i. True or false? Pause and think.
+
+True. If s i prime beats s i at every s minus i, then at any given s minus i, s i is not optimal. Tadelis Proposition 4.3, page 70, in Lecture 2.
+
+Question 4. If for every s minus i some strategy of player i pays more than s i, then s i is strictly dominated. True or false? Pause and think.
+
+False. The quantifiers are in the wrong order. Rows paying 3 and 0, 1 and 1, 0 and 3: M is beaten in each column by a different row, and by no single row.
+
+Question 5. A game can have two different strict dominant-strategy equilibria. True or false? Pause and think.
+
+False. Proposition 4.1: two strictly dominant strategies of the same player would each have to beat the other everywhere.
+
+Question 6. Replacing every payoff u i by e to the u i can change which strategies survive iterated elimination. True or false? Pause and think.
+
+False. The exponential is strictly increasing, so every comparison between two of player i's payoffs at a fixed s minus i is preserved. Dominance is ordinal.
+
+Question 7. In the prisoner's dilemma of the slides, M, F is Pareto optimal. True or false? Pause and think.
+
+True. Only M, F gives player 2 as much as minus 1, so no other profile keeps player 2 at least as well off. Nothing Pareto dominates it.
+
+Question 8. A strict dominant-strategy equilibrium is always Pareto optimal. True or false? Pause and think.
+
+False. The prisoner's dilemma's F, F is Pareto dominated by M, M. Lesson 2.
+
+Question 9. In the n-partner game, effort is strictly dominant if and only if c is less than y. True or false? Pause and think.
+
+False. Effort is dominant if and only if c is less than y over n. The condition c less than y is the one for all-work to Pareto dominate all-shirk.
+
+Question 10. Raising n at fixed y and c can turn effort from dominant into a social dilemma. True or false? Pause and think.
+
+True. The threshold y over n falls with n while y does not. With y equal to 6 and c equal to 2.5: effort dominant at n equal to 2, because 3 is more than 2.5; a dilemma at n equal to 3, because 2 is less than 2.5, which is less than 6.
+
+Question 11. Bidding one's value in a second-price auction is a strictly dominant strategy. True or false? Pause and think.
+
+False. It is weakly dominant. Against a highest rival bid below both the value and the alternative bid, the two bids pay the same.
+
+Question 12. In a finite game, the set that survives iterated elimination does not depend on the order in which strictly dominated strategies are removed. True or false? Pause and think.
+
+True. M W G pages 239 and 240, exercise 8.B.4: a strategy dominated against a set of profiles stays dominated against any subset.
+
+Question 13. In a finite game, iterated elimination can eliminate every strategy of some player. True or false? Pause and think.
+
+False. A strategy that is a best reply to some fixed surviving profile cannot be strictly dominated, so each surviving set stays non-empty. With infinite sets it can happen: strategies from 0 up to but excluding 1, with payoff equal to the strategy.
+
+Question 14. The second round of iterated elimination in matrix 4.1 requires player 1 to know that player 2 is rational. True or false? Pause and think.
+
+True. Round 2 removes M and D because column C is gone, which player 1 can use only if she knows player 2 is rational.
+
+Question 15. If iterated elimination leaves a unique profile, that profile is a strict dominant-strategy equilibrium. True or false? Pause and think.
+
+False. Matrix 4.1 has the unique survivor U, L, but neither player has a dominant strategy.
+
+Question 16. In Tadelis's Cournot game, after three rounds of iterated elimination each firm's surviving set is the interval from 22.5 to 33.75. True or false? Pause and think.
+
+True. 0 to 45, then 22.5 to 45, then 22.5 to 33.75. Tadelis page 66.
+
+Question 17. In that game, iterated elimination selects 30 for each firm after finitely many rounds. True or false? Pause and think.
+
+False. The width is 45 over 2 to the power k minus 1, positive after every finite round. 30 is the limit.
+
+Question 18. In linear Cournot with an interior solution, a higher rival cost c 2 raises firm 1's predicted quantity. True or false? Pause and think.
+
+True. q 1 star is a minus 2 c 1 plus c 2, over 3 b, which rises by 1 over 3 b per unit of c 2. A weaker rival produces less, and firm 1's best response to less is more.
+
+Question 19. On the 7-block avenue, block 4 is a strictly dominant location. True or false? Pause and think.
+
+False. Against a rival at block 1, block 2 pays 6 and block 4 only 5. No block is a best reply to every location.
+
+Question 20. The iterated-elimination outcome on the avenue minimises customers' total walking distance. True or false? Pause and think.
+
+False. 4, 4 gives total walking 12; 2 and 5 gives 6.
+
+Question 21. In the location game every profile is Pareto optimal for the two chains. True or false? Pause and think.
+
+True. The game is constant-sum, with customers adding to 7, so any gain for one chain is a loss for the other.
+
+Question 22. A mafia sanction z on finking makes M, M the strict dominant-strategy equilibrium for any z greater than zero. True or false? Pause and think.
+
+False. M beats F for each player if and only if z is greater than 1. At z equal to 1, M and F tie everywhere.
+
+Question 23. In the grade game where Pair sees your letter before writing, Pair has two strategies. True or false? Pause and think.
+
+False. Pair has two contingencies and two actions in each, so 2 squared, four strategies: always alpha, copy, opposite, always beta.
+
+Question 24. Weak dominance survives any sufficiently small perturbation of payoffs. True or false? Pause and think.
+
+False. A tie can be broken by an arbitrarily small change. With U paying 1 and 1, and D paying 1 and 0, raising D's payoff against L by any positive amount ends the weak dominance. Strict dominance, by contrast, survives any perturbation smaller than half its smallest margin.
+
+How did you do? Count the correct answers, subtract half the wrong ones. Questions 4, 9, 13, 15 and 17 are the ones most often missed; if you missed any, replay parts five, seven, eight and nine respectively.
+
+End of part sixteen.

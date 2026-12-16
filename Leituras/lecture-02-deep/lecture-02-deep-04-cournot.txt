@@ -1,0 +1,139 @@
+Lecture 2, deep narration. Part four: the Cournot model. Competing in quantities, two best-response lines and one crossing.
+
+This part covers slides 20 to 27 of Lecture 2, Tadelis section 5.2.3, printed pages 87 to 88, and Gibbons section 1.2.A, printed pages 14 to 21. It is examinable. The section on unequal costs near the end is Tadelis's general version; the slides use equal costs.
+
+The claim of this part. With continuous strategies, a Nash equilibrium is found by solving every player's first-order condition at once. Each first-order condition is a best-response function, and the equilibrium is where the functions cross. In Cournot the duopoly produces more than a monopoly and less than perfect competition, because collusion at the monopoly output is not a best reply to itself.
+
+Four point one. The game, written as a game.
+
+Slide 20 sets Example 2. Two firms produce a homogeneous good and choose outputs q i, at least zero, simultaneously. Inverse demand is P of Q equals 100 minus Q, where Q is q 1 plus q 2. Cost is C of q i equals 10 q i for both firms. Slide 20 asks four things: the normal form and payoffs; the dominant and dominated strategies; the best-response functions, plotted together; and the Nash equilibrium, compared with monopoly.
+
+Part a, the normal form, slide 21. Players: I is the set containing firm 1 and firm 2. Strategies: S i is the set of all non-negative quantities. Homogeneous good: consumers care only about price, which is the same for both firms and given by the inverse demand P of q 1 plus q 2 equals a minus b times, q 1 plus q 2. Each firm maximises its own profit. With constant marginal cost c, firm i's payoff is pi i of q i and q j equals P of q i plus q j, times q i, minus c q i, which simplifies to: a minus c minus b times, q i plus q j, all times q i.
+
+In the example, a is 100, b is 1 and c is 10, so pi i equals, 100 minus q i minus q j, times q i, minus 10 q i.
+
+Notice the structure. Firm j's output enters firm i's payoff only through the price. More output by the rival lowers the price and so lowers the value of every unit firm i sells. That is the strategic interaction.
+
+Part b, dominance. No output is dominant, because the best output depends on what the rival produces, as the best-response function below shows. But outputs above the monopoly output are strictly dominated, which is what starts the iterated elimination below.
+
+Four point two. The two benchmarks.
+
+Slide 22. Before solving the duopoly, fix the two ends of the scale.
+
+Monopoly: a single firm sets marginal revenue equal to marginal cost. Revenue is, a minus b Q, times Q, so marginal revenue is a minus 2 b Q. Setting a minus 2 b q m equal to c gives q m equals a minus c, over 2 b. In the example: 100 minus 10, over 2, which is 45.
+
+Perfect competition: many identical firms push the price down to marginal cost. P of q c p equals c means a minus b q c p equals c, so q c p equals a minus c, over b, which is twice q m. In the example: 90.
+
+Slide 22 asks the question the rest of this part answers: where does the duopoly fall between these two benchmarks?
+
+Four point three. Best responses.
+
+Slide 23. Given q j, firm i solves: maximise over q i at least zero of, a minus c minus b times, q i plus q j, times q i. Expand: a minus c, times q i, minus b q i squared, minus b q i q j. Take the derivative with respect to q i: a minus c minus 2 b q i minus b q j. Set it to zero. That is the first-order condition.
+
+Solve for q i: q i equals a minus c minus b q j, over 2 b, which is a minus c over 2 b, minus one half q j. And a minus c over 2 b is q m. So the best response is: q i star of q j equals q m minus one half q j.
+
+Check the second-order condition: the second derivative is minus 2 b, negative, so it is a maximum.
+
+Check the corner: q m minus one half q j is zero or negative exactly when q j is at least 2 q m, which is q c p. So the full best response, with the corner, is: q m minus one half q j if q j is between zero and q c p; and zero if q j is at least q c p. The economic reading: if the rival alone already produces the competitive output, the price is at marginal cost, and any further output would push it below cost.
+
+In the example: the first-order condition is 100 minus 2 q i minus q j minus 10 equals zero, so q i star equals 90 minus q j, over 2.
+
+The slope is minus one half: one more unit from the rival cuts the best reply by half a unit. Tadelis calls this strategic substitutes, printed page 93: a best reply that falls in the rival's choice. Do not confuse it with the products being substitutes. The products are perfect substitutes in both Cournot and Bertrand. Strategic substitutes and complements are about the slope of the best response.
+
+Four point four. The Nash equilibrium.
+
+Slide 24. A Nash equilibrium is a pair of mutual best responses: q 1 equals q m minus one half q 2, and q 2 equals q m minus one half q 1.
+
+Substitute the second into the first, step by step. q 1 equals q m minus one half of, q m minus one half q 1. Distribute: q 1 equals q m minus one half q m plus one quarter q 1, which is one half q m plus one quarter q 1. Move the q 1 term: three quarters q 1 equals one half q m. Divide: q 1 star equals two thirds q m. By symmetry, q 2 star is also two thirds q m.
+
+In the example: two thirds of 45 is 30. Total output Q star is 60. Price P star is 100 minus 60, which is 40. Each firm's profit is, 40 minus 10, times 30, which is 900.
+
+Now answer slide 22's question. Monopoly output is 45. Cournot total output is 60, which is four thirds of q m. Competitive output is 90. So 45 is less than 60, which is less than 90. The duopoly lands in between, and exactly two thirds of the way from zero to the competitive output.
+
+Picture the graph on slide 24: q 2 on the horizontal axis, q 1 on the vertical. Firm 1's best-response line goes from 45 on the vertical axis down to 90 on the horizontal axis. Firm 2's best-response line goes from 45 on the horizontal axis up to 90 on the vertical axis. They cross once, at 30, 30.
+
+Four point five. Iterated elimination gives the same answer.
+
+Slide 24 also notes that I E S D S, or equivalently rationalizability, gives the same answer. By the best response, the largest best reply is q m, at q j equals zero, so outputs above q m are never optimal and are eliminated. Given that the rival produces at most q m, the smallest best reply is q m minus one half q m, which is one half q m, so outputs below one half q m are eliminated. And so on. The surviving interval's end points are: one half q m, then three quarters q m, then five eighths q m, then eleven sixteenths q m, and they converge to two thirds q m. In the example: 22.5, 33.75, 28.125, 30.9375, and on to 30. This is the same staircase as part two, now said in terms of q m.
+
+Why this matters. In this game the three concepts of the lecture agree: I E S D S, rationalizability and Nash equilibrium all predict 30. That is reassuring: the Cournot prediction does not rely on the strong assumption of correct beliefs; common knowledge of rationality alone gets there.
+
+Four point six. The cartel, and why it is a prisoner's dilemma.
+
+Slide 25. A cartel is a group of competing firms that coordinate to maximise joint profit, acting as a single monopolist. With identical costs, each firm produces half the monopoly output: 22.5 in the example. Total 45, price 55, and each firm earns, 55 minus 10, times 22.5, which is 1,012.5.
+
+But is producing 22.5 a best reply to the rival producing 22.5? The best reply is 90 minus 22.5, over 2, which is 67.5 over 2, which is 33.75. So no: each firm wants to expand.
+
+Gibbons gives the general version, printed page 17. The best reply to half the monopoly output is three eighths of, a minus c, over b, which is more than one quarter of, a minus c, over b, which is half the monopoly output. The intuition, in Gibbons's words, paraphrased: the low monopoly output keeps the price high, and at a high price each firm wants to sell more, even though doing so drives the price down. In equilibrium the price has fallen just enough that the temptation to expand is exactly offset.
+
+Slide 25 restricts each firm to two choices, cartel, meaning 22.5, or deviate, meaning 33.75, and writes the payoffs, rounded.
+
+Both cartel: 1,012 each.
+One deviates against a cartel firm: total output 56.25, price 43.75, so the deviator earns, 43.75 minus 10, times 33.75, which is 33.75 times 33.75, about 1,139; and the cartel firm earns 33.75 times 22.5, about 759.
+Both deviate: the slide writes 900 each.
+
+A careful reading of that last cell, from the notes. The 900 is each firm's profit at the Nash outputs, 30 and 30, which is where mutual deviation ends up once each firm keeps best-responding. If both literally produced 33.75, total output would be 67.5, price 32.5, and each would earn 22.5 times 33.75, about 759, the same as the cartel firm earns against a deviator. With the slide's 900, deviate strictly dominates cartel, because 1,139 beats 1,012 and 900 beats 759.
+
+Slide 25 asks: which game has the same structure? The prisoner's dilemma. Each firm has a dominant strategy, deviate, and the equilibrium, 900 each, is Pareto dominated by the cartel, 1,012 each. Notice that "Pareto" here is about the firms only. Consumers are much better off in the equilibrium than in the cartel. Pareto comparisons in game theory are about the players of the game.
+
+Where this is used later. Lecture 5 asks whether repetition can sustain the cartel: if the firms meet every period, a deviation today can be punished tomorrow, and the cartel can survive when the firms are patient enough. The homework of Lecture 5, on tacit collusion, solves exactly that question.
+
+Four point seven. Cournot with n firms.
+
+Slides 26 and 27. Price is a minus b times the sum of all n outputs; firm i's payoff is q i times, price minus c.
+
+The same first-order condition as before, with the sum of all the rivals' outputs in place of q j, gives the best response: q i star equals q m minus one half the sum over j different from i of q j, if positive.
+
+In equilibrium this holds for every firm. Multiply by 2: 2 q i star equals 2 q m minus the sum of the rivals' outputs. Move q i star to the right as part of the sum: q i star equals 2 q m minus the sum over all firms of q j star, which is 2 q m minus Q star.
+
+Now sum this equation over all n firms. The left side becomes Q star. The right side becomes 2 n q m minus n Q star. So Q star equals 2 n q m minus n Q star, which gives, n plus 1, times Q star, equals 2 n q m, and Q star equals 2 n over, n plus 1, times q m.
+
+Substitute back: q i star equals 2 q m minus 2 n over, n plus 1, times q m, which simplifies to 2 q m over, n plus 1.
+
+Check the formula at familiar points. With n equal to 1, q i star is 2 q m over 2, which is q m: the monopoly. With n equal to 2, it is 2 q m over 3, two thirds q m: today's duopoly. As n grows without bound, total output 2 n over, n plus 1, times q m tends to 2 q m, which is q c p. With many identical firms, the market approaches perfect competition.
+
+An illustration computed from the slide's formula, not printed on the slides. With the example's numbers and three firms: each firm produces 2 times 45 over 4, which is 22.5; total output is 67.5; price is 32.5; each firm earns, 32.5 minus 10, times 22.5, which is 506.25. With four firms: each produces 90 over 5, which is 18; total 72; price 28; each earns 18 times 18, which is 324. The price falls from 55 with one firm, to 40 with two, 32.5 with three, 28 with four, toward 10. Each extra firm lowers the price, by less each time.
+
+Four point eight. The general case with unequal costs, Tadelis's version.
+
+Tadelis, printed page 87, lets the two firms have different marginal costs, c 1 and c 2. The best response becomes B R i of q j equals the larger of zero and, a minus b q j minus c i, over 2 b. That is Tadelis's equation 5.2.
+
+Solve the two first-order conditions together: 2 b q 1 plus b q 2 equals a minus c 1; b q 1 plus 2 b q 2 equals a minus c 2. Multiply the first by 2 and subtract the second: 3 b q 1 equals 2, a minus c 1, minus, a minus c 2, which is a minus 2 c 1 plus c 2. So q 1 star equals a minus 2 c 1 plus c 2, over 3 b, and symmetrically q 2 star equals a minus 2 c 2 plus c 1, over 3 b. The price is a plus c 1 plus c 2, over 3.
+
+A useful shortcut: from the first-order condition, price minus c i equals b q i star, so each firm's profit is b times q i star squared. In the symmetric example: 1 times 30 squared, which is 900, as before.
+
+Comparative statics, interior case: raising c 1 by one unit lowers q 1 by two thirds over b, raises q 2 by one third over b, lowers total output by one third over b, and raises the price by one third. A cost increase is passed on to the price only one third, and the rival picks up half the output the high-cost firm gives up.
+
+A worked example with unequal costs, reading, from the notes, using costs Tadelis uses elsewhere: a equals 100, b equals 1, c 1 equals 1, c 2 equals 2. Then q 1 star is 100 minus 2 plus 2, over 3, which is 100 over 3, about 33.33. q 2 star is 100 minus 4 plus 1, over 3, which is 97 over 3, about 32.33. The price is 103 over 3, about 34.33. Profits are about 1,111.11 and 1,045.44. The cheaper firm sells exactly one unit more, and both survive.
+
+The corner: if a minus 2 c 1 plus c 2 is negative, that is, if c 1 exceeds a plus c 2, over 2, firm 1 produces nothing and firm 2 is a monopolist. With a equal to 100 and c 2 equal to 10, the threshold for c 1 is 55.
+
+Four point nine. Discussion: what the assumptions buy, and what if we change them.
+
+Assumption one: the good is homogeneous, so there is one price. This is what makes the rival's output hurt you only through the price. With differentiated goods, each firm faces its own demand, and the logic carries over with different numbers.
+
+Assumption two: choices are simultaneous. What if firm 1 moved first and firm 2 saw its output? That is the Stackelberg model of Lecture 3. The leader anticipates the follower's best response, 90 minus q 1 over 2, and in the linear example produces the monopoly output, 45, while the follower produces 22.5. Moving first is valuable because the leader's output is a commitment. That only works if the output cannot be undone, which is the Cournot spirit: quantity, or capacity, is the hard-to-change variable.
+
+Assumption three: linear demand and constant marginal cost. They make the best responses straight lines, so the equilibrium is unique and found by solving two linear equations. With other functional forms the method is the same, but the lines become curves and there can be several crossings.
+
+Assumption four: firms maximise their own profit only. A cartel maximises joint profit; that is a different objective, and part of the lesson is that the cartel objective is not consistent with individual best responses.
+
+Recap of part four. Write the profit as a function of own output, treating the rival's output as given. The first-order condition gives the best-response function, q m minus one half q j, with a corner at zero. The Nash equilibrium is where the two lines cross: two thirds q m each, 30 in the example, with price 40 and profit 900. Duopoly output, 60, lies between monopoly, 45, and competition, 90. The cartel is not an equilibrium because the best reply to half the monopoly output is larger; the cartel game is a prisoner's dilemma. With n firms each produces 2 q m over, n plus 1, and the market tends to competition.
+
+Spoken checklist. You should be able to: write the Cournot game in normal form; derive q m and q c p; derive the best-response function including the corner; solve for the equilibrium symbolically and numerically; reproduce the I E S D S sequence; build the cartel-deviate matrix and explain the 900 cell; derive the n-firm formula and check it at n equal to 1 and 2; state what strategic substitutes means.
+
+Think-aloud checks.
+
+Question one. Using slide 27's formula, what share of the competitive output do five Cournot firms produce in total? Pause here.
+
+Answer. Total output is 2 n over, n plus 1, times q m, and q c p is 2 q m, so the share is n over, n plus 1. With five firms that is five sixths, about 83 per cent. With two firms it is two thirds, with one firm one half. The share approaches one as firms are added, but never reaches it.
+
+Question two. A student says: "In the Cournot equilibrium each firm produces half the monopoly output, so together they produce like a monopolist." What is wrong? Pause here.
+
+Answer. Half the monopoly output each, 22.5, is the cartel, not the equilibrium. It is not a best reply to itself: the best reply to 22.5 is 33.75. The equilibrium is two thirds of q m each, 30, and total output, 60, exceeds the monopoly output. The student has confused joint profit maximisation with mutual best responses.
+
+Question three. Firm 1's marginal cost rises from 10 to 13, with firm 2's staying at 10, demand still 100 minus Q. What happens to each output and to the price? Pause here.
+
+Answer. Use the unequal-cost formulas with a equal to 100 and b equal to 1. q 1 star is 100 minus 26 plus 10, over 3, which is 84 over 3, which is 28. q 2 star is 100 minus 20 plus 13, over 3, which is 93 over 3, which is 31. The price is 100 plus 13 plus 10, over 3, which is 123 over 3, which is 41. Compared with 30, 30 and 40: firm 1 cuts output by 2, which is two thirds of the 3-unit cost increase; firm 2 expands by 1, one third of it; and the price rises by 1, one third of it. Those are exactly the comparative statics of section four point eight. This is an illustration, not from the book.
+
+End of part four.

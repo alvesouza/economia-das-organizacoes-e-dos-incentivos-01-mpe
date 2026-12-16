@@ -1,0 +1,121 @@
+Lecture 1, deep narration. Part 2 of 18: what a game is, and how to write one down.
+
+This part covers slides 2 to 4, 10 to 14 and 19 of Lecture 1, and Tadelis chapter 3, sections 3.1 and 3.2, printed pages 43 to 52. The claim of the part: a game is a decision problem in which my payoff depends on your choice and yours on mine, so each player must reason about the others' reasoning. The normal form is the minimum bookkeeping for that: who plays, what each can do, and how every combination of choices is valued by every player. A table of outcomes, such as grades, years in prison or prices, is not yet a game. It becomes a game only when the outcomes are turned into payoffs.
+
+Two point one. Why decision theory is not enough.
+
+Slide 2 defines game theory as the study of mathematical models of how rational agents make decisions when the outcome of each agent's choice depends on the actions of others. Three words carry the definition.
+
+Model: we abstract from real behaviour to reveal the logic behind strategic decisions. This is not new relative to Microeconomics I.
+
+Rationality: choices follow from players' preferences, represented by a utility function. Also not new.
+
+Interdependence: each player's payoff depends on the actions of all players. This is the new ingredient.
+
+Tadelis opens chapter 3, pages 43 and 44, with a student's problem that makes the point. You choose how hard to study, but grades are set on a curve. Your grade depends on how hard everyone else studies. You could treat your classmates as random noise, as if they were the weather. But that would be inconsistent: they are optimising too, and they are guessing what you will do. Slide 3 puts it as "reasoning about reasoning": I must form expectations about your actions, but your actions depend on your expectations about mine. Game theory formalises the interaction between preferences and expectations.
+
+Slide 4 gives three running examples, each of which you should be able to write as a game by the end of this part. The partnership: two partners simultaneously choose to exert effort, at a cost c greater than zero, or to shirk; output equals y times the number of partners who exert effort, and it is split equally. The Cournot duopoly: two firms produce a homogeneous good, face a downward-sloping demand, and simultaneously choose quantities. The second-price auction: n buyers, at least two, compete for one object; bids are submitted simultaneously; the highest bidder wins and pays the second-highest bid.
+
+Two point two. The normal form, defined.
+
+Slide 13 defines a normal-form game, also called a strategic-form game, as a triple G made of three things.
+
+First, I, the set of players, the numbers 1 to n.
+
+Second, for each player i, the set S i of player i's pure strategies.
+
+Third, for each player i, a payoff function u i, which takes a strategy profile, one strategy for each player, and returns a real number.
+
+Tadelis, Definition 3.3 on printed page 47, says the same thing with different letters: he calls the set of players N and the payoff functions v i. Gibbons, page 4, writes the game as the list of strategy sets followed by the list of payoff functions. M W G, section 7 D on page 228, calls it capital gamma sub N. The script uses the slides' letters, I and u i, and cites Tadelis's numbering.
+
+Tadelis Definition 3.2, page 46, defines a pure strategy as a deterministic plan of action, and a profile as a list with one pure strategy for each player.
+
+Slide 14 adds the notation from part one: S is the product of all strategy sets; a profile s is an element of S; s minus i is the list of everyone's strategies except player i's; and the pair s i, s minus i is the full profile with player i's entry pulled to the front.
+
+Tadelis Definition 3.4, page 51, calls a game finite when it has finitely many players and each has finitely many strategies. A finite two-player game is a bimatrix: rows are player 1's strategies, columns are player 2's, and each cell holds two payoffs, player 1's first. The Cournot game, with a continuum of quantities, is a normal-form game that is not a matrix; so is Tadelis's three-player voting game on pages 49 and 50.
+
+Two point three. Worked example from the slides: the grade game.
+
+Slides 10 to 12. Without showing your neighbour, write down either the letter alpha or the letter beta. Your sheet will be randomly paired with another, and neither of you will ever know who your pair was. Grades are assigned as follows. If you write alpha and your pair writes beta, you get an A and your pair gets a C. If both write alpha, both get B minus. If you write beta and your pair writes alpha, you get a C and your pair gets an A. If both write beta, both get B plus.
+
+Slide 11 puts the grades in an outcome matrix. Rows are your choices, columns are your pair's. Row alpha: against alpha, B minus for both; against beta, A for you and C for your pair. Row beta: against alpha, C for you and A for your pair; against beta, B plus for both.
+
+Then the slide asks the question that is the whole point: how does each person value their own grade, and the grade of others? Until that is answered, there is no game, only a list of outcomes.
+
+Slide 12 proposes one answer, for a student who cares only about her own grade: A is worth 3, B plus is worth 1, B minus is worth 0, and C is worth minus 1. The payoff matrix becomes: row alpha, column alpha: 0 for you and 0 for your pair. Row alpha, column beta: 3 for you and minus 1 for your pair. Row beta, column alpha: minus 1 for you and 3 for your pair. Row beta, column beta: 1 and 1.
+
+Slide 19, Example 2, asks you to write this game in normal form. The answer, said in full. The set of players is You and Pair, players 1 and 2. Each player's strategy set contains alpha and beta. Player 1's payoff function: u 1 of alpha, alpha is 0; u 1 of alpha, beta is 3; u 1 of beta, alpha is minus 1; u 1 of beta, beta is 1. Player 2's payoffs mirror player 1's: the game is symmetric, so u 2 of s 1, s 2 equals u 1 of s 2, s 1. Four profiles, two payoffs each: the eight numbers in the bimatrix are the whole payoff description.
+
+Read ahead one step. In this matrix, alpha beats beta for you whatever your pair writes: against alpha, 0 is more than minus 1; against beta, 3 is more than 1. So a selfish student writes alpha, and by symmetry so does the pair. Both get B minus, although both prefer B plus. That is a prisoner's dilemma, and part five returns to it.
+
+Two point four. Discussion: the same outcomes can be a different game.
+
+Why insist on the step from outcomes to payoffs? Because the prediction depends on it.
+
+An illustration, not from the book, following the logic of Tadelis's altruistic prisoner's dilemma on page 53. Suppose a student values her own grade as before, but also feels bad when her pair gets a C: she subtracts 3 from her payoff whenever her pair gets a C, and nothing otherwise. Then row alpha, column beta, where she gets an A and her pair a C, is worth 3 minus 3, which is 0, to her. Her payoffs become: alpha against alpha, 0; alpha against beta, 0; beta against alpha, minus 1; beta against beta, 1. Now alpha no longer beats beta in every column: against beta, beta pays 1 and alpha pays 0. The same outcome matrix, a different player, a different game, and the dominance argument no longer applies. Tadelis's phrase for the lesson is "garbage in, garbage out": the prediction is only as good as the payoffs you write down.
+
+A second discussion point: who are the players? In the grade game, the instructor who sets the grading rule is not a player; she designed the rules. Customers in the pharmacy case of part ten are not players either; they follow a fixed rule, "buy from the nearest store". Choosing who is a player and who is part of the environment is a modelling decision you must make explicitly, and the slides' first learning goal, on slide 7, is to model real situations "making the assumptions explicit".
+
+Two point five. Worked example: the partnership in normal form.
+
+Slide 4. Two partners, players 1 and 2. Each chooses E, effort, or S, shirk. Output is y times the number of partners who choose E, split equally; effort costs the partner who exerts it c.
+
+Each cell is "half of the output, minus your own cost of effort".
+
+Both exert effort: output is 2 y, each gets y, minus the cost c, so each gets y minus c.
+
+Partner 1 works and partner 2 shirks: output is y, each gets y over 2; partner 1 also pays c. So partner 1 gets y over 2 minus c, and partner 2 gets y over 2.
+
+Partner 1 shirks and partner 2 works: the mirror image, y over 2 for partner 1 and y over 2 minus c for partner 2.
+
+Both shirk: output is zero, each gets zero.
+
+An illustration, not from the book: the same partnership with three partners. Take y equal to 6 and c equal to 4. With three partners, output is split three ways, so each partner receives 6 times the number of workers, divided by 3, which is 2 times the number of workers, and a worker also pays 4. Your payoff if all three work: 2 times 3 is 6, minus 4, which is 2. If you work and exactly one other works: 2 times 2 is 4, minus 4, which is 0. If you work alone: 2 minus 4, which is minus 2. If you shirk and both others work: 4. If you shirk and one other works: 2. If everyone shirks: 0. With three players the game is no longer one bimatrix: it is a pair of three-dimensional tables, or, more usefully, a formula. Your payoff is 2 times the number of workers, minus 4 if you are one of them. Notice already that working always costs you 4 and always adds 2 to your own share, whatever the others do. Part five turns that into a dominance argument.
+
+Two point six. Worked example: the Cournot duopoly in normal form, and why price-taking fails.
+
+Tadelis, section 3.1.2, page 49. Two identical firms. Firm i's cost of producing q i is q i squared. Inverse demand is p equals 100 minus q, where q is total output, q 1 plus q 2.
+
+The normal form. Players: firms 1 and 2. Strategy sets: all non-negative real numbers, quantities from zero upward. Payoff of firm i: if total output is below 100, the price is 100 minus q 1 minus q 2, so profit is that price times q i, minus q i squared. If total output is 100 or more, the price cannot fall below zero, so revenue is zero and profit is minus q i squared. A piecewise function.
+
+Tadelis then asks whether firms would behave as price-takers. The competitive benchmark, from his footnote 4: a price-taking firm sets marginal cost equal to price. Marginal cost of q i squared is 2 q i, so supply is q i equals p over 2; with two firms, market supply is p. Setting supply equal to demand, p equals 100 minus p, so p equals 50, each firm produces 25, and each earns 50 times 25, which is 1250, minus 25 squared, which is 625: profit 625.
+
+Now the strategic point. Suppose firm 1 knows that its own output moves the price, and cuts its output to 24 while firm 2 stays at 25. Total output is 49, the price is 51, and firm 1 earns 51 times 24, which is 1224, minus 24 squared, which is 576. That is 648, more than 625. So price-taking is not a rational prediction once each firm sees that it moves the price. What firm 1 should produce depends on what firm 2 produces: that dependence is the strategic problem, and part nine solves a linear-cost version by iterated elimination.
+
+Two point seven. Worked example: the second-price auction in normal form.
+
+Slide 4. There are n bidders, at least two. Bidder i values the object at v i. In this lecture, the values are part of the payoffs, so they are common knowledge; Lecture 7 and Lecture 8 relax that. Each bidder's strategy set is all non-negative bids.
+
+Bidder i's payoff depends on the highest bid among the other bidders; call it m i. If bidder i's bid is strictly above m i, she wins and pays m i, so her payoff is v i minus m i. If her bid is strictly below m i, she loses and gets zero. If her bid equals m i, there is a tie; with a fair random tie-break among the k tied bidders, her expected payoff is v i minus m i, divided by k.
+
+Notice the separation that drives the whole analysis. Bidder i's own bid decides whether she wins. It never decides what she pays, because the price is someone else's bid. Part six turns that separation into the result that bidding your value is weakly dominant.
+
+Two point eight. G layer: M W G's normal form. Named here, not examinable.
+
+M W G, section 7 D, page 228, builds the normal form from the extensive form, the game tree of Lecture 3. A strategy there is a complete contingent plan: a function that says what to do at every point where the player might be called on to move. The normal form records only what each profile of plans yields. That is why slide 15 can claim that any game, static or dynamic, can be written in normal form. Part three shows a small case.
+
+Two point nine. Where this is used later.
+
+The normal form is the starting point of every static game in the course: Nash equilibrium in Lecture 2, mixed strategies in Lectures 2 and 3. Dynamic games in Lectures 3 and 4 are first drawn as trees, then converted to the normal form to find their Nash equilibria, and then refined. Repeated games in Lecture 5 have a stage game in normal form. Bayesian games in Lectures 6 to 8 extend the normal form with types and beliefs. Mechanism design in Lecture 9 is the problem of choosing the normal form, the rules of the game, to get a desired outcome.
+
+Recap of part two.
+
+A game needs three things: players, strategy sets, payoff functions defined on whole profiles. An outcome table is not a game until outcomes become payoffs, and different payoffs over the same outcomes give different games. Finite two-player games are bimatrices; games with continuous strategies, or with more than two players, are written as formulas. You have seen four games in normal form: the grade game, the partnership, Cournot and the second-price auction.
+
+Spoken checklist. You should be able to: state the normal form and say what each of its three parts is; write the grade game as a normal-form game, all eight payoffs; build the partnership bimatrix from "half of output minus own cost"; write the Cournot payoff piecewise and redo the 625 against 648 calculation; and write the second-price auction payoff with its three cases.
+
+Think-aloud checks.
+
+Check one. In the partnership with y equal to 10 and c equal to 4, what are the four cells? Pause and think.
+
+Answer. Both work: each gets 10 minus 4, which is 6. Partner 1 works, partner 2 shirks: output 10, half is 5; partner 1 gets 5 minus 4, which is 1, partner 2 gets 5. The mirror cell: 5 for partner 1, 1 for partner 2. Both shirk: 0 and 0. The rule "half of output minus own cost" generates every cell; you never need to memorise the matrix.
+
+Check two. In Tadelis's quadratic-cost Cournot game, firm 2 produces 25. Would firm 1 do even better at 23 than at 24? Pause and think.
+
+Answer. At 23, total output is 48, price 52, revenue 52 times 23, which is 1196, cost 23 squared, which is 529, profit 667. At 24 it was 648. So yes, 23 is better still. The best response to 25 comes from the first-order condition of 100 minus q 1 minus 25 times q 1, minus q 1 squared: the derivative is 75 minus 4 q 1, which is zero at 18.75. The point of the book's example was only that 24 beats 25; the best response is further away.
+
+Check three. Is the grade game, as an outcome matrix, a normal-form game? Pause and think.
+
+Answer. No. Players and strategy sets are there, but the cells hold grades, not payoffs. Until you say how each student ranks the grade pairs, including how much she cares about her pair's grade, the payoff functions are missing, and so is the game.
+
+End of part two.

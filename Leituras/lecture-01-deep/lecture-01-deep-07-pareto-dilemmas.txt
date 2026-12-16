@@ -1,0 +1,123 @@
+Lecture 1, deep narration. Part 7 of 18: Pareto optimality, and why rational play can waste value.
+
+This part covers slide 26, with Tadelis section 3.3.3, pages 56 and 57, the altruistic prisoner's dilemma on page 53, the mafia-modified dilemma on pages 62 and 63, Gibbons section 1.1.B, Cabral section 7.1, page 161, and Milgrom and Roberts, chapter 5, Table 5.1, pages 138 and 139. The claim: Pareto optimality judges outcomes, asking whether someone could gain without anyone losing. Dominance and equilibrium predict behaviour, asking what self-interested players will do. The two can disagree: in the prisoner's dilemma every player has a strictly dominant strategy and the resulting profile is Pareto dominated. The disagreement has a precise source, each player ignoring the effect of his choice on the others, and a precise remedy: change the game, because no amount of reasoning inside the game removes it.
+
+Seven point one. The definition.
+
+Slide 26 and Tadelis Definition 3.5, page 57. A strategy profile s Pareto dominates another profile s prime if every player gets at least as much at s as at s prime, and at least one player gets strictly more. A profile is Pareto optimal if no other profile Pareto dominates it.
+
+Lesson 2, slide 26: individually rational choices can lead to socially undesirable outcomes.
+
+Two clarifications from Tadelis, page 57.
+
+First, Pareto optimal is not the same as fair or symmetric. In the prisoner's dilemma, the profile M, F, where player 1 serves 5 years and player 2 serves 1, is Pareto optimal: no other profile makes player 1 better off without making player 2 worse off than his minus 1.
+
+Second, the criterion is incomplete. It cannot rank two Pareto optimal profiles against each other. It only rules out waste. It says nothing about which Pareto optimal profile is best, which is a question of equity or of a social welfare function, outside the criterion.
+
+The Pareto comparison is ordinal: it compares each player's payoff with that same player's payoff at another profile, never one player's payoff with another's. So, like dominance, it is unchanged by strictly increasing transformations of each player's payoffs.
+
+Seven point two. Worked: the prisoner's dilemma, every profile checked.
+
+Payoffs from Tadelis page 48: M, M gives minus 2 and minus 2. M, F gives minus 5 and minus 1. F, M gives minus 1 and minus 5. F, F gives minus 4 and minus 4.
+
+F, F. Is it Pareto dominated? Compare with M, M: minus 2 is greater than minus 4 for both players. So M, M Pareto dominates F, F, and F, F is not Pareto optimal.
+
+M, M. Could any other profile make one player better off without hurting the other? M, F gives player 2 minus 1, better, but player 1 minus 5, worse than minus 2. F, M is the mirror. F, F is worse for both. So M, M is Pareto optimal.
+
+M, F. Any profile better for player 1 must give player 2 less than minus 1, because minus 1 is player 2's best payoff anywhere. So nothing Pareto dominates M, F. It is Pareto optimal. F, M is Pareto optimal by symmetry.
+
+So the Pareto set is M, M; M, F; and F, M. The unique dominant-strategy equilibrium, F, F, is the only profile that is not Pareto optimal.
+
+The notes' figure L01-pd-pareto plots the four profiles in payoff space, player 1's payoff on the horizontal axis and player 2's on the vertical. Described in words: F, F sits at minus 4, minus 4; M, M sits up and to the right of it at minus 2, minus 2; M, F and F, M sit at the extreme corners. The square of points that would make both players better off than F, F is shaded, and M, M lies inside it. The figure shows why the dilemma is structural: moving from F, F to M, M needs both players to switch, and either switch alone is a move to the sucker's payoff.
+
+The grade game of slide 12 is the same: alpha, alpha gives 0 and 0 and is the strict dominant-strategy equilibrium, and it is Pareto dominated by beta, beta, which gives 1 and 1. Cabral's Figure 7.1, page 161, reads it as pricing: two firms each choose a high or low price; both prefer high, high, which pays 5 each, to low, low, which pays 4 each; yet low is dominant for each, because 6 is more than 5 and 4 is more than 3.
+
+Seven point three. Worked: the partnership's dilemma band.
+
+From part five, the private gain from effort with n partners is y over n minus c, the same against everything the others do. Now compare the two symmetric profiles. If all partners work, each gets n y over n minus c, which is y minus c. If all shirk, each gets 0.
+
+Three conditions follow.
+
+If c is greater than y over n, shirking is strictly dominant, and all-shirk is the strict dominant-strategy equilibrium.
+
+If c is less than y, all-work gives each partner y minus c, which is positive, so all-work Pareto dominates all-shirk.
+
+Both at once, y over n less than c less than y, is the social dilemma: the dominant-strategy outcome is Pareto dominated. Call it the dilemma band.
+
+Why the band exists. Effort produces y at cost c; the partnership as a whole gains when y is more than c. But the partner who bears the whole cost receives only y over n of the product; the remaining n minus 1 n-ths go to partners who did nothing for it. The private return understates the social return by a factor of n, and the band from y over n to y is exactly where that gap flips the sign of the decision. The band widens with n. That is the free-rider problem of team production.
+
+Worked with the notes' numbers, y equal to 6. With 2 partners, the private gain y over 2 minus c is zero at c equal to 3; with 3 partners, at c equal to 2; with 6 partners, at c equal to 1. The social gain y minus c is zero at c equal to 6 whatever n is. So with 2 partners the dilemma band is c between 3 and 6; with 3 partners, between 2 and 6; with 6 partners, between 1 and 6. Adding partners at fixed y moves the private zero to the left while the social zero stays put. The notes' figure, L01-partnership-bands, draws exactly these lines.
+
+The link to the prisoner's dilemma. At y equal to 6, c equal to 4, and 2 partners, the bimatrix is: both work, 2 and 2; partner 1 works and 2 shirks, minus 1 and 3; partner 1 shirks and 2 works, 3 and minus 1; both shirk, 0 and 0. That is the slides' prisoner's dilemma with 4 added to every payoff. Check: minus 2 plus 4 is 2, minus 5 plus 4 is minus 1, minus 1 plus 4 is 3, minus 4 plus 4 is 0. So the partnership is a prisoner's dilemma whenever it is in the band.
+
+Seven point four. Discussion: the failure of Pareto optimality is not a failure of the concept.
+
+Tadelis, page 62, makes a point worth repeating. When the dominant-strategy equilibrium is Pareto dominated, the theory has not failed. It has made a correct prediction: that players, left to their own devices and unable to make binding agreements, will waste value. That prediction is useful because it points to where institutions pay. Contracts, sanctions, ownership structures, repeated relationships and norms exist because, without them, players are stuck in dilemmas. The rest of this part shows three ways to change the game.
+
+Seven point five. Worked: changing the payoffs, the altruistic prisoner's dilemma.
+
+Tadelis, page 53. Suppose each year in prison costs the prisoner 1 and also costs his partner one half, because each cares about the other. Recompute each cell as own years times 1 plus partner's years times one half, as a negative number.
+
+M, M: own 2 years, partner 2 years: minus 2 minus 1, which is minus 3 for each.
+
+M, F: player 1 serves 5, player 2 serves 1. Player 1: minus 5 minus one half, which is minus 5 and a half. Player 2: minus 1 minus 5 halves, which is minus 3 and a half.
+
+F, M: the mirror, minus 3 and a half for player 1 and minus 5 and a half for player 2.
+
+F, F: each serves 4: minus 4 minus 2, which is minus 6 for each.
+
+Now compare M with F for player 1. Against M: M gives minus 3, F gives minus 3 and a half. M is better. Against F: M gives minus 5 and a half, F gives minus 6. M is better. So M is strictly dominant, and M, M is the strict dominant-strategy equilibrium, Pareto optimal. Cooperation, because the payoffs changed. The outcome matrix, years in prison, is exactly the same; the game is different. Garbage in, garbage out.
+
+Seven point six. Worked: adding an enforcer, the mafia-modified prisoner's dilemma.
+
+Tadelis, pages 62 and 63. A mafia boss imposes a sanction z on any suspect who finks. The payoffs: M, M stays at minus 2 and minus 2. M, F: player 1 gets minus 5, player 2 gets minus 1 minus z. F, M: player 1 gets minus 1 minus z, player 2 gets minus 5. F, F: each gets minus 4 minus z.
+
+Compare M with F for player 1. Against M: M gives minus 2, F gives minus 1 minus z. M is better if and only if minus 2 is greater than minus 1 minus z, that is, if and only if z is greater than 1. Against F: M gives minus 5, F gives minus 4 minus z. M is better if and only if minus 5 is greater than minus 4 minus z, again if and only if z is greater than 1.
+
+So any sanction greater than 1 makes M strictly dominant, and M, M, the Pareto optimal profile, becomes the strict dominant-strategy equilibrium. A striking feature: if the players believe the code is enforced, it is never used. Nobody finks, so nobody is punished.
+
+Discussion: the question that remains. Will the enforcer actually punish? Punishing is costly for him too, and once the suspects have talked, punishing does not undo it. Whether the threat is credible is a question about his incentives. That is the subject of Lecture 4, credible threats, and of Lecture 5, repeated games, where an enforcer with a reputation to keep has a reason to carry out threats. Self-enforcement, the fourth assumption of part four, is why the sanction had to be written into the payoffs instead of assumed.
+
+At the boundary, z equal to 1: against M, M gives minus 2 and F gives minus 2, a tie; against F, M gives minus 5 and F gives minus 5, a tie. M and F pay the same everywhere. Neither dominates the other, even weakly.
+
+Seven point seven. Worked: the investment that never happens, Milgrom and Roberts.
+
+Milgrom and Roberts, chapter 5, Table 5.1, pages 138 and 139. Two firms in a joint venture each invest 2 in a cospecialised asset. The asset's gross return is 8. Each firm can grab, at a cost of 3, which takes everything if the other does not grab; if both grab, they split the return. M and R print firm A on the columns; the notes put A on the rows.
+
+The payoffs. Both grab: each gets half of 8, which is 4, minus the investment 2, minus the grabbing cost 3: minus 1 each. A grabs and B does not: A gets 8 minus 2 minus 3, which is 3; B gets 0 minus 2, which is minus 2. The mirror: A gets minus 2, B gets 3. Neither grabs: each gets 4 minus 2, which is 2.
+
+For A: grab against B grabbing gives minus 1, not grabbing gives minus 2; grab against B not grabbing gives 3, not grabbing gives 2. Grab is strictly dominant. Same for B. The dominant-strategy equilibrium is grab, grab, at minus 1 each, Pareto dominated by don't, don't, at 2 each.
+
+M and R's twist, page 139: the firms do not have to play at all. Anticipating minus 1 each, they compare investing, minus 1, with not investing, 0, and do not invest. That is the hold-up problem: opportunism that cannot be contracted away destroys the investment itself. Their remedies: common ownership, so there is no one to grab from; reputation, through repeated dealings; and costly commitments. This is the bridge from game theory to the economics of organisations that gives the course its name, and the project's rule file for M and R chapter 5, rules, 06 racionalidade limitada contratos, develops it.
+
+Seven point eight. Pareto and the other solution concepts.
+
+Three cases from the notes. In the prisoner's dilemma, the prediction F, F, with payoffs minus 4 and minus 4, is Pareto dominated by M, M. In matrix 4.1, iterated elimination predicts U, L with payoffs 4 and 3, which is Pareto dominated by M, C, paying 8 and 4, and by D, C, paying 9 and 6. In Tadelis's Cournot game with price 100 minus q and cost 10, iterated elimination predicts 30 units each with profit 900, while 20 units each would give each firm 1000. Parts eight and nine derive the last two.
+
+One subtlety: Pareto is about the players only. In Cournot, the firms' lower outputs would be better for the firms and worse for consumers, who are not players. In the pharmacy case of part ten, the chains are not hurt by their clustering, but customers walk twice as far. When you say "Pareto dominated", say for whom.
+
+Seven point nine. Five foundations, for the social dilemma model.
+
+The formal definition: n players, two actions each, payoffs with a private gain from the selfish action that is the same against everything, and a social loss when everyone takes it. The solution condition: the dominant strategy is selfish when c is greater than y over n. The Pareto benchmark: all-cooperate is better for everyone when c is less than y. The formal statement: "for y over n less than c less than y, the profile in which all partners shirk is the unique strict dominant-strategy equilibrium, and it is Pareto dominated by the profile in which all work". Empirically, part eleven discusses how the prediction is tested in laboratory experiments and in field settings.
+
+Recap of part seven.
+
+Pareto optimal means no waste, not fair and not best. The prisoner's dilemma's equilibrium is the only profile in its game that is not Pareto optimal. The partnership is a dilemma in the band y over n less than c less than y, which widens with n. Changing payoffs, adding an enforcer, or changing ownership changes the game and can remove the dilemma; reasoning inside the game cannot.
+
+Spoken checklist. You should be able to: define Pareto dominance and Pareto optimality; find the Pareto set of the prisoner's dilemma and explain why M, F belongs to it; derive the dilemma band; rebuild the altruistic and mafia tables and find the threshold z greater than 1; and rebuild M and R's grabbing table and explain why the investment does not happen.
+
+Think-aloud checks.
+
+Check one. With y equal to 6 and c equal to 2.5, is the partnership a dilemma with 2 partners? With 3? Pause and think.
+
+Answer. With 2 partners, y over n is 3, which is more than 2.5, so effort is dominant; no dilemma. With 3 partners, y over n is 2, which is less than 2.5, and 2.5 is less than y equal to 6, so the partnership is in the band: shirking is dominant and wasteful. Adding a partner created the dilemma.
+
+Check two. In the mafia game with z equal to 0.5, what is the dominant-strategy equilibrium, and is it Pareto optimal? Pause and think.
+
+Answer. With z less than 1, F is strictly dominant: against M, F gives minus 1.5 against minus 2; against F, F gives minus 4.5 against minus 5. So F, F is the equilibrium, with minus 4.5 each, Pareto dominated by M, M at minus 2. The sanction was too weak and only made everyone worse off.
+
+Check three. In a game, profile X gives 5 and 5 and profile Y gives 6 and 60. Does Y Pareto dominate X? Is X Pareto optimal? Pause and think.
+
+Answer. Y gives both players strictly more, so Y Pareto dominates X, and X is not Pareto optimal, however unequal Y may seem. Pareto ignores equity: someone who cares about inequality may prefer X, but that preference is a judgment outside the Pareto criterion.
+
+End of part seven.

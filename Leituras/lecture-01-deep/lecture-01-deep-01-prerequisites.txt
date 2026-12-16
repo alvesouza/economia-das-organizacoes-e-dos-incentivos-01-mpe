@@ -1,0 +1,113 @@
+Lecture 1, deep narration. Part 1 of 18: what you need before the lecture.
+
+This part rebuilds the mathematics and economics the slides assume. None of it is new to someone who has taken Microeconomics I and a first calculus course, but every later step of the lecture leans on one of these pieces, and a gap here becomes a wrong answer later. There are eight pieces: sets; products of sets and lists; functions; the two quantifiers "for all" and "there exists"; preferences and utility, ordinal against cardinal; expected utility, briefly; maximising a function of one variable; and sequences, limits and proof by contradiction. Each piece ends with a small example. The examples in this part are illustrations, not from the book, unless the script names a source.
+
+Piece one. Sets.
+
+A set is a collection of distinct objects, called its elements. The set of players in a two-player game is the set containing the numbers 1 and 2. The set of strategies of a prisoner is the set containing M, for mum, and F, for fink. Order and repetition do not matter in a set: the set containing M and F is the same as the set containing F and M.
+
+A set can be finite, like the seven blocks of an avenue, or infinite, like all non-negative real numbers, which is the set of quantities a Cournot firm can produce. The size of a finite set, written with vertical bars in the notes and said "the number of elements of", is how many elements it has.
+
+A subset is a set all of whose elements belong to a larger set. The intersection of two sets is the set of elements they share. Iterated elimination produces a sequence of shrinking subsets, and its final prediction is the intersection of all of them. Hold on to that word, intersection. In the Cournot example of part nine, the surviving sets of quantities are intervals that shrink every round, and the prediction is the single number that lies in all of them.
+
+An illustration, not from the book. Let A be the interval from 0 to 45, and B the interval from 22.5 to 50. Their intersection is the interval from 22.5 to 45: the numbers that are in both.
+
+Piece two. Products of sets, and lists.
+
+Given two sets, their Cartesian product is the set of all ordered pairs whose first entry comes from the first set and second entry from the second. If player 1 can choose M or F and player 2 can choose M or F, the product of their strategy sets has four elements: the pairs M, M; M, F; F, M; and F, F. Order matters inside a pair: M, F means player 1 stays mum and player 2 finks, which is a different situation from F, M.
+
+With n players, the product of the n strategy sets is the set of all lists of length n with one strategy per player. Each such list is called a strategy profile. The number of profiles is the product of the numbers of strategies. Two players with three strategies each give three times three, nine profiles; that is why such a game is drawn as a three by three matrix.
+
+The slides use one more piece of notation that you must be fluent in: "s minus i". Take a profile, and delete player i's entry. What remains is the list of strategies of everyone else, called s minus i. The set of all such lists is called S minus i, and it is the product of the strategy sets of all players other than i. The full profile can then be written as the pair "s i, s minus i": player i's strategy pulled out in front, everyone else's strategies behind. This is a reordering for reading, not a new object.
+
+An illustration, not from the book. Three players. Player 1 chooses from the set containing a and b; player 2 from the set containing c and d; player 3 from the set containing e, f and g. The number of profiles is two times two times three, which is 12. Fix player 2. Then S minus 2 is the product of player 1's set and player 3's set, which has two times three, six elements, such as the pair a, e or the pair b, g. If someone claims that a strategy of player 2 dominates another, they must check six inequalities, one for each element of S minus 2. That count, "how many elements does S minus i have", is the number of checks every dominance claim requires.
+
+Piece three. Functions.
+
+A function assigns to each element of one set, its domain, exactly one element of another set. A payoff function in a game, u i, has as its domain the set of all strategy profiles, and it assigns to each profile a real number: how much player i likes that profile. Notice what that means. Player i's payoff is a function of the whole profile, not only of player i's own strategy. That single fact is what makes a game different from an ordinary decision problem.
+
+When strategies come from a finite set, you can list a payoff function as a table. In a two-player game the table for both players together is a bimatrix: rows are player 1's strategies, columns are player 2's, and each cell holds two numbers, player 1's payoff first and player 2's second.
+
+When strategies come from an interval, the payoff function is a formula. In the Cournot duopoly of Tadelis, page 65, firm 1's profit is 100 minus q 1 minus q 2, the price, times q 1, minus the cost 10 times q 1. That is a function of both quantities.
+
+A function can also be defined piece by piece. The pharmacy payoff in part ten has one formula when chain A is to the left of chain B, another when they are on the same block, and a third when A is to the right. Reading a piecewise function means first finding which case you are in, then applying that case's formula.
+
+Piece four. The quantifiers: "for all" and "there exists".
+
+This is the most important piece of the whole part, because the central definition of the lecture is a statement with quantifiers, and the most common error in the lecture is to put the quantifiers in the wrong order.
+
+"For all x, property P holds" means P holds for every x without exception. To prove it, you must check every x, or give an argument that works for an arbitrary x. To disprove it, one counterexample is enough.
+
+"There exists an x such that P holds" means at least one x satisfies P. To prove it, exhibit one. To disprove it, you must show that every x fails.
+
+The order of quantifiers changes the meaning. Compare two sentences about a strategy M of player 1.
+
+Sentence one: there exists a strategy of player 1 that, for all strategies of player 2, pays more than M. That is the definition of "M is strictly dominated": one fixed alternative beats M against everything.
+
+Sentence two: for all strategies of player 2, there exists a strategy of player 1 that pays more than M. That is weaker: against each column, some alternative beats M, but it can be a different alternative in different columns.
+
+An illustration from the notes, in the spirit of Cabral, page 162. Player 1 has three rows, T, M and B, and player 2 has two columns, L and R. Player 1's payoffs are: T pays 3 against L and 0 against R; M pays 1 against L and 1 against R; B pays 0 against L and 3 against R. Sentence two is true for M: against L, row T pays 3, more than M's 1; against R, row B pays 3, more than M's 1. But sentence one is false: T fails against R, because 0 is less than 1, and B fails against L, because 0 is less than 1. So M is not strictly dominated by any single row. Keep this example; it returns in part five and in Lecture 2, where it turns out that M is beaten by a fifty-fifty coin flip between T and B, which pays 1.5 in both columns.
+
+Negating a quantified statement flips each quantifier. "Not, for all x, P" is "there exists x with not P". So to show that a strategy is not strictly dominated by a given alternative, you need one column where the alternative does not do strictly better.
+
+Piece five. Preferences and utility, ordinal against cardinal.
+
+In Microeconomics I a consumer has preferences: for any two outcomes she can say which she prefers, or that she is indifferent. A utility function represents those preferences if it assigns a higher number to the preferred outcome. The slides call this methodological individualism: choices follow from individual preferences, represented by a utility function.
+
+Two facts about representation matter today.
+
+First, if a utility function represents a preference, so does any strictly increasing transformation of it. Doubling all the numbers, adding 10 to all of them, or taking the exponential of all of them preserves every comparison "this outcome is better than that one". A representation that is meaningful only up to strictly increasing transformations is called ordinal: only the ranking matters.
+
+Second, some questions need more than the ranking. If you must compare a sure outcome with a gamble, you need to know how much better one outcome is than another, not only that it is better. A representation meaningful only up to positive affine transformations, that is multiplying by a positive number and adding a constant, is called cardinal.
+
+Why this matters for today: every concept in Lecture 1, dominance, dominant-strategy equilibrium, iterated elimination, Pareto comparisons, uses only comparisons of the form "player i prefers this profile to that profile". So every result of Lecture 1 is unchanged by any strictly increasing transformation of each player's payoffs. The numbers 3, 1, 0 and minus 1 on slide 12 are one choice among many with the same predictions. Cardinal payoffs matter from Lecture 2 on, when players randomise.
+
+An illustration, not from the book. Suppose a student ranks grades A above B plus above B minus above C. The numbers 3, 1, 0 and minus 1 represent this ranking. So do 100, 50, 49 and 0. So do 4, 3, 2 and 1. A dominance argument with one set of numbers gives exactly the same verdict with any of the others.
+
+Piece six. Expected utility, briefly.
+
+The slides say, on slide 18, that "in some lectures we will impose stronger conditions", meaning the expected-utility axioms. Here is what that means, in one paragraph, so you are ready for Lecture 2. Under the expected-utility axioms, a player's preferences over gambles can be represented by the probability-weighted average of the utilities of the possible outcomes. A gamble that gives 3 with probability one half and 0 with probability one half is worth one half times 3 plus one half times 0, which is 1.5. Comparing that with a sure 1 requires cardinal numbers: if you transformed the outcome utilities by a strictly increasing but non-linear function, the average could change rank. Today no gambles appear, so today ordinal payoffs suffice. The coin-flip that beats M in the quantifier example above is a gamble, and that is exactly why it waits for Lecture 2.
+
+Piece seven. Maximising a function of one variable.
+
+The Cournot game of part nine needs one calculus tool. Suppose a profit function of one variable q is a downward-opening parabola: minus q squared plus a linear term plus a constant. Its maximum is where its first derivative is zero.
+
+The rule: take the derivative, set it equal to zero, solve for q. This is the first-order condition. It finds the peak because a downward-opening parabola is concave: its derivative falls as q rises, so the derivative is positive to the left of the peak, zero at the peak, and negative to the right. The second derivative, the derivative of the derivative, is negative everywhere, which is the check that the zero of the derivative is a maximum and not a minimum.
+
+Worked from the Cournot example of Tadelis, page 65. Firm 1's profit, written out, is 90 times q 1, minus q 1 squared, minus q 1 times q 2. Treat q 2 as a fixed number. The derivative with respect to q 1 is 90, minus 2 times q 1, minus q 2. Setting it to zero gives q 1 equal to 90 minus q 2, all over 2. That formula, "the best quantity for firm 1 given firm 2's quantity", is called firm 1's best response, and in Tadelis it is equation 4.2. Check the second derivative: it is minus 2, negative, so this is a maximum.
+
+There is one more rule: the answer must be feasible. Quantities cannot be negative. If firm 2 produces 90 or more, the formula gives zero or a negative number, and the best feasible choice is to produce zero. So the full best response is the larger of zero and 90 minus q 2 over 2.
+
+An illustration, not from the book. If firm 2 produces 30, firm 1's best response is 90 minus 30, which is 60, over 2, which is 30. If firm 2 produces 0, firm 1's best response is 45. If firm 2 produces 45, the best response is 45 over 2, which is 22.5. You will hear exactly these three numbers again in part nine.
+
+One more algebraic tool for part nine: factorising a difference. When you compare the profit at two quantities x and z, the difference often factorises as x minus z, times something. Then the sign of the difference is the product of two signs, and you can read off which quantity does better without computing either profit.
+
+Piece eight. Sequences, limits, and proof by contradiction.
+
+A sequence is a list of numbers indexed by round: the first round's value, the second round's, and so on. A sequence converges to a limit if, eventually, all its values stay as close as you like to that limit. A sequence that halves its distance to 30 each round, such as 45, 22.5, 33.75, 28.125, and so on, converges to 30, but it never equals 30 after any finite number of rounds. That distinction, "the limit" against "a finite round", is a classic exam trap in part nine.
+
+A geometric sequence multiplies by the same factor each round. If the factor is minus one half, the distance shrinks by half and the sign flips. After k rounds the size is the starting size times one half to the power k.
+
+Proof by contradiction: to prove a statement, assume it is false and derive something impossible. The uniqueness of the dominant-strategy equilibrium, Proposition 4.1, is proved this way in part five: assume there are two, and derive that a strategy must both strictly beat and be strictly beaten by another strategy at the same profile, which cannot be.
+
+Recap of part one.
+
+Eight tools. Sets and their intersections, because iterated elimination ends in an intersection. Products and profiles, and "s minus i", because every dominance claim is a set of inequalities, one for each element of S minus i. Functions, because a payoff is a function of the whole profile. Quantifiers, because "strictly dominated" means "there is one alternative that beats it for all choices of the others", and the reversed order means something weaker. Ordinal utility, because nothing today depends on more than rankings. Expected utility, which waits for Lecture 2. First-order conditions and best responses, for Cournot. And sequences, limits and contradiction, for the proofs and the Cournot limit.
+
+Spoken checklist. You should be able to: count the profiles of a game and the elements of S minus i for any player; say, in words, the difference between "there exists an alternative that beats it against everything" and "against everything, some alternative beats it"; explain why a strictly increasing transformation of payoffs cannot change a dominance verdict; derive a best response from a concave profit with a first-order condition and impose non-negativity; and explain why a sequence can converge to 30 without ever reaching it.
+
+Think-aloud checks.
+
+Check one. A game has three players. Player 1 has 2 strategies, player 2 has 4, player 3 has 5. How many inequalities must you check to show that one strategy of player 1 strictly dominates another? Pause and think.
+
+Answer. The number of elements of S minus 1, the profiles of the other two players. That is 4 times 5, which is 20. One strict inequality for each. Notice that player 1's own number of strategies does not enter: you are comparing two fixed strategies of player 1.
+
+Check two. True or false: if for every column there is some row that pays player 1 more than row M, then row M is strictly dominated. Pause and think.
+
+Answer. False. The quantifiers are in the wrong order. Strict dominance needs one fixed row that wins in every column. The T, M, B example, with payoffs 3 and 0, 1 and 1, 0 and 3, is the counterexample: different rows beat M in different columns, and no single row beats M in both.
+
+Check three. Firm 1's profit is 90 q 1 minus q 1 squared minus q 1 q 2. What is the best response to q 2 equal to 100? Pause and think.
+
+Answer. The first-order condition gives 90 minus 100, which is minus 10, over 2, which is minus 5. That is not feasible. Since profit is concave and its derivative at q 1 equal to zero is 90 minus 100, which is negative, profit is falling from zero on; the best feasible quantity is zero. Always impose the feasibility constraint after solving the first-order condition.
+
+End of part one.

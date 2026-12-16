@@ -1,0 +1,159 @@
+Lecture 1, deep narration. Part 8 of 18: iterated elimination of strictly dominated strategies.
+
+This part covers slides 27 to 29, Tadelis section 4.2, printed pages 63 to 69, Gibbons section 1.1.B, pages 5 to 7, and M W G section 8 B, pages 238 to 240. The claim: rationality removes strictly dominated strategies. Common knowledge of rationality lets every player remove the others' dominated strategies too, look at the smaller game, and remove what has become dominated there, again and again. Each round costs one more level of "I know that you know". The procedure always gives an answer in finite games, its result does not depend on the order of removal, it contains any strict dominant-strategy equilibrium as its unique survivor, and it often leaves many profiles standing.
+
+The method, iterated elimination of strictly dominated strategies, is abbreviated I E S D S in the slides and the books. The script says "iterated elimination" or, where the abbreviation helps, I E S D S.
+
+Eight point one. The idea, in four steps.
+
+Slide 28 and Tadelis section 4.2.1, pages 63 and 64.
+
+Step one. A rational player never plays a strictly dominated strategy. That is Claim 4.1.
+
+Step two. If all players know this, each can ignore the others' strictly dominated strategies. Everyone is effectively playing a smaller game.
+
+Step three. In the smaller game, strategies that were not dominated before may be dominated now, because some of the opponent strategies against which they did well have been removed. And the others can reason the same way.
+
+Step four. This works because rationality is common knowledge, slide 28. Repeat until nothing more can be removed.
+
+Eight point two. The procedure, formally.
+
+Slide 29. Start with S i zero equal to S i, player i's full strategy set. For each round k, starting at 1, and each player i, define S i k, the strategies of player i that survive round k, as follows: S i k is the set of strategies s i in S i k minus 1 such that there is no s i prime in S i k minus 1 for which player i's payoff from s i prime is strictly greater than from s i against every s minus i in S minus i k minus 1. The set of strategies that survive every round, S i infinity, is the intersection of all the S i k.
+
+Read the quantifiers in that definition carefully, because they carry the logic.
+
+The dominator, s i prime, must itself still be available: it is taken from S i k minus 1, not from the full set.
+
+The inequality is required only against the opponents' surviving profiles, S minus i k minus 1, not against all of S minus i. That restriction is exactly where knowledge of the others' rationality enters: player i ignores opponent strategies she knows a rational opponent would not use.
+
+Every player is pruned simultaneously in each round.
+
+Tadelis, page 65, gives the same thing as an algorithm. Set k to zero and S i zero to S i. If some strategy in some S i k is strictly dominated within the current reduced game, remove every such strategy for every player, increase k by one, and repeat. Otherwise stop: the remaining strategies are the prediction.
+
+Tadelis Definition 4.4, page 65, and slide 29: any strategy profile that survives iterated elimination is an iterated-elimination equilibrium.
+
+Proposition 4.2, Tadelis page 68, and slide 29: if s star is a strict dominant-strategy equilibrium, then s star is the unique profile that survives iterated elimination.
+
+Proof, in three steps. First: for each player i, s i star strictly dominates every other strategy of player i against all of S minus i, which is S minus i zero. So in round 1, every strategy of player i other than s i star is removed. Second: s i star itself is not removed, because nothing dominates it; it strictly beats everything. So S i 1 contains only s i star, for every player. Third: a game where every player has a single strategy has nothing left to remove. So S infinity is the single profile s star.
+
+The key remark from the notes. One round needs only rationality; every later round needs one more level of knowledge. That is why Proposition 4.2's survivor is as robust as the dominant-strategy equilibrium itself, while a prediction reached after many rounds is only as credible as a long chain of mutual knowledge.
+
+Eight point three. Worked: Example 3 continued, matrix 4.1, round by round.
+
+The game of slide 27, Tadelis matrix 4.1, page 64. Repeat the payoffs. Row U: against L, 4 and 3; against C, 5 and 1; against R, 6 and 2. Row M: against L, 2 and 1; against C, 8 and 4; against R, 3 and 6. Row D: against L, 3 and 0; against C, 9 and 6; against R, 2 and 8. Part five found no dominated strategy for player 1 and one, C, for player 2.
+
+Round 1. The knowledge needed: player 2 is rational. C is strictly dominated by R for player 2: in row U, 2 against 1; in row M, 6 against 4; in row D, 8 against 6. Nothing is removed for player 1. After round 1, player 1 still has U, M and D; player 2 has L and R.
+
+The reduced game. Row U: against L, 4 and 3; against R, 6 and 2. Row M: against L, 2 and 1; against R, 3 and 6. Row D: against L, 3 and 0; against R, 2 and 8.
+
+Round 2. The knowledge needed: player 1 is rational and knows that player 2 is rational. Compare player 1's rows against L and R only. U against M: 4 against 2, and 6 against 3. U wins both. U against D: 4 against 3, and 6 against 2. U wins both. So M and D are both strictly dominated by U in the reduced game. Neither was dominated in the full game, because column C, where they paid 8 and 9, was still possible. After round 2, player 1 has only U; player 2 still has L and R.
+
+Round 3. The knowledge needed: player 2 is rational, knows that player 1 is rational, and knows that player 1 knows that player 2 is rational. Against U only: L gives player 2 3, R gives 2. So R is strictly dominated by L. After round 3, player 1 has U and player 2 has L.
+
+Round 4. Nothing left to remove.
+
+The prediction: U, L, with payoffs 4 and 3. Tadelis, page 65.
+
+The notes' figure L01-iesds-3x3 shows four copies of the matrix, described in words: round 0, the full game; round 1, column C struck through; round 2, rows M and D struck through; round 3, column R struck through, and the cell U, L outlined. Read the second panel against the third: M and D survive round 1 only because column C protects them, and they fall the moment C is gone. Elimination is cumulative: later rounds are possible only because earlier ones happened.
+
+Also note: the survivor, paying 4 and 3, is Pareto dominated by M, C, paying 8 and 4, and by D, C, paying 9 and 6.
+
+Eight point four. Worked: Gibbons's Figure 1.1.1, pages 5 to 7.
+
+A two by three game. Player 1 chooses Up or Down; player 2 chooses Left, Middle or Right. Row Up: against Left, 1 and 0; against Middle, 1 and 2; against Right, 0 and 1. Row Down: against Left, 0 and 3; against Middle, 0 and 1; against Right, 2 and 0.
+
+Round 1, using player 2's rationality. Middle beats Right for player 2: in row Up, 2 against 1; in row Down, 1 against 0. Remove Right. In the full game, Up and Down are not ranked for player 1: Up wins at Left and Middle, Down wins at Right.
+
+Round 2, using that player 1 is rational and knows player 2 is rational. Against Left and Middle only: Up gives 1 and 1, Down gives 0 and 0. Remove Down.
+
+Round 3, using that player 2 knows that player 1 knows that player 2 is rational. Against Up only: Middle gives 2, Left gives 0. Remove Left.
+
+Survivor: Up, Middle.
+
+Eight point five. An extra worked example: a game where elimination stops early.
+
+An illustration, not from the book. Player 1 chooses rows A or B; player 2 chooses columns X, Y or Z. Row A: against X, 3 and 2; against Y, 0 and 3; against Z, 1 and 0. Row B: against X, 1 and 1; against Y, 2 and 0; against Z, 1 and minus 1.
+
+Player 2 first. Compare X and Z: in row A, 2 against 0; in row B, 1 against minus 1. X strictly dominates Z. Compare X and Y: row A, 2 against 3, Y better; row B, 1 against 0, X better. No dominance. Round 1 removes Z.
+
+Player 1 in round 1: against X, A gives 3 and B gives 1; against Y, A gives 0 and B gives 2. No dominance. And after removing Z, round 2 compares A and B against X and Y only: still no dominance, by the same two columns. Player 2 in round 2 compares X and Y against A and B: still no dominance.
+
+So elimination stops after one round, with A and B for player 1 and X and Y for player 2: four surviving profiles. Iterated elimination exists here, but it is far from unique. Lecture 2's Nash equilibrium, and in this case its mixed version, is needed to say more.
+
+Eight point six. Evaluating iterated elimination.
+
+Tadelis section 4.2.3, pages 67 and 68, with the notes' additions.
+
+Existence: always, in finite games. The procedure can always be run. Each surviving set stays non-empty, because a strategy that is a best reply against some fixed surviving profile of the others cannot be strictly dominated. And the procedure stops after finitely many rounds, at most the total number of strategies minus the number of players.
+
+Uniqueness: often fails. In the Battle of the Sexes nothing is dominated, so "anything can happen", page 68. Gibbons's Figure 1.1.4, page 7, is a three by three game with no dominated strategy at all.
+
+Invariance: holds, because every removal rests on strict inequalities, which survive small perturbations as shown in part four.
+
+Pareto optimality: not guaranteed. The prisoner's dilemma, matrix 4.1, and Cournot are counterexamples.
+
+Assumptions: heavy. Common knowledge of rationality. Gibbons, page 7, lists this as the first drawback. Tadelis, page 68, says players must be "extremely intelligent".
+
+The summary sentence from the notes: iterated elimination is weaker than the dominant-strategy equilibrium in what it predicts, and stronger in where it applies. It predicts exactly the dominant-strategy equilibrium when one exists, by Proposition 4.2. It predicts something sharp in games with no dominant strategies, such as matrix 4.1 and Cournot. And it predicts nothing in games like the Battle of the Sexes.
+
+Eight point seven. G layer, not examinable: order of deletion.
+
+Named or sketched here, from M W G pages 238 to 240; not examinable.
+
+For strict dominance, order does not matter. M W G, pages 239 and 240: if at any point several strategies, of one or several players, are strictly dominated, we can eliminate them all at once or in any sequence without changing the set we end up with. The proof is M W G exercise 8.B.4, page 262. The reason, in words: if s i prime beats s i against a set of opponent profiles, it still beats it against any smaller set. So a strategy that is dominated now stays dominated after other removals, as long as some dominator survives; and in a finite game one does, because a removed dominator was itself beaten by a surviving strategy, and strict dominance is transitive.
+
+For weak dominance, order matters. M W G Figure 8.B.3, page 238. Player 1 chooses U, M or D; player 2 chooses L or R. Row U: against L, 5 and 1; against R, 4 and 0. Row M: against L, 6 and 0; against R, 3 and 1. Row D: against L, 6 and 4; against R, 4 and 4.
+
+D weakly dominates U: 6 against 5, and 4 against 4. D weakly dominates M: 6 against 6, and 4 against 3.
+
+Order one: remove U first. Rows M and D remain. For player 2, R against L: in row M, 1 against 0; in row D, 4 against 4. R weakly dominates L; remove L. Against R, D gives 4 and M gives 3; remove M. Prediction: D, R.
+
+Order two: remove M first. Rows U and D remain. For player 2, L against R: in row U, 1 against 0; in row D, 4 against 4. L weakly dominates R; remove R. Against L, D gives 6 and U gives 5; remove U. Prediction: D, L.
+
+Order three: remove both U and M before touching player 2. Only D remains. Against D, L and R both give player 2 a payoff of 4, a tie; nothing more can go. Prediction: D, together with either L or R.
+
+Three orders, three different predictions. M W G's diagnosis, page 240: weak elimination assumes a player gives positive probability to every rival strategy, but iterated deletion then assumes the deleted strategies are never played. The two assumptions conflict. The slides' iterated elimination uses strict dominance only.
+
+Infinite strategy sets, also G layer. With strategy set the half-open interval from 0 to 1, including 0 but excluding 1, and payoff equal to the strategy itself, every strategy s is strictly dominated by s plus 1, over 2, which is closer to 1 but still in the set. So nothing survives round 1. Existence needs finiteness, or, for infinite sets, compactness and continuity. Cournot, in part nine, survives because profit is continuous and quantities can be bounded.
+
+Eight point eight. Discussion: what each assumption buys, and what breaks without it.
+
+Rationality buys round 1. Without it, even dominated strategies might be played, and nothing can be removed.
+
+Knowledge of the others' rationality buys round 2. Without it, player 1 cannot rule out C in matrix 4.1, and M and D stay, because against C they are better than U.
+
+Higher-order knowledge buys round 3 and beyond. Without "player 2 knows that player 1 knows", player 2 cannot be sure that player 1 has eliminated M and D, and so cannot rule out that player 1 plays M, against which R pays 6 and L pays 1.
+
+Strictness buys order independence and invariance. Without it, M W G's example shows the order changing the answer.
+
+Finiteness buys existence. Without it, the interval example shows that nothing may survive.
+
+Eight point nine. Five foundations, for iterated elimination.
+
+The formal problem: a normal-form game with common knowledge of the game and of rationality. The solution condition: a profile survives every round of removal of strictly dominated strategies, each round judged against the opponents' surviving strategies. The assumptions: rationality, intelligence, common knowledge of both; each extra round uses one extra level of knowledge. The formal statement: "the profile s is an iterated-elimination equilibrium if and only if, for every player i, s i belongs to S i infinity, the intersection over all rounds k of S i k", and Proposition 4.2. How it is measured: in experiments, by counting how many rounds of elimination subjects actually perform; part eleven describes the beauty-contest experiments that do exactly this.
+
+Eight point ten. Where this is used later.
+
+Lecture 2 shows that every strategy surviving iterated elimination is a best response to something, Tadelis Proposition 4.4, page 70, and introduces rationalizability, which removes strategies that are never best responses; in two-player games, rationalizability and iterated elimination with mixed strategies coincide. Lecture 2 also shows that any Nash equilibrium survives iterated elimination, so iterated elimination is a first filter before searching for Nash equilibria. In Lecture 3 and Lecture 4, backward induction is the dynamic cousin of iterated elimination: remove the choices a rational player would not make at the end, then move backward one step, which is again one more level of "I know that you know". Lecture 4's Brexit case uses that chain.
+
+Recap of part eight.
+
+Iterated elimination removes strictly dominated strategies round by round, each round judged against the opponents' surviving strategies. Round 1 uses rationality; round k uses knowledge of rationality to order k minus 1. In matrix 4.1, C goes in round 1, M and D in round 2, R in round 3, leaving U, L. In Gibbons's figure, Right, Down and Left go, leaving Up, Middle. The procedure always exists in finite games, is invariant, and with strict dominance does not depend on the order; it can leave many profiles, and its survivor need not be Pareto optimal.
+
+Spoken checklist. You should be able to: state the recursion for S i k with its two restrictions; run iterated elimination on any small matrix, naming the dominator, the inequalities and the knowledge level used in each round; prove Proposition 4.2; evaluate iterated elimination on the three criteria; and, as background, explain why order matters with weak dominance.
+
+Think-aloud checks.
+
+Check one. In matrix 4.1, why can't round 2 happen in round 1? Pause and think.
+
+Answer. Because in the full game, M and D are not dominated: against C, M pays 8 and D pays 9, more than U's 5. They become dominated only after C is removed, and removing C uses player 2's rationality. Player 1 needs to know that player 2 is rational before she can treat C as impossible.
+
+Check two. If a game has a unique iterated-elimination equilibrium, must it be a dominant-strategy equilibrium? Pause and think.
+
+Answer. No. Matrix 4.1 has the unique survivor U, L, but neither player has a dominant strategy: U is not dominant in the full game, and L is not dominant either. Proposition 4.2 runs only one way: a dominant-strategy equilibrium implies a unique survivor, not the reverse.
+
+Check three. Can iterated elimination remove all of a player's strategies in a finite game? Pause and think.
+
+Answer. No. In each round, consider any fixed surviving profile of the others; some surviving strategy of player i is a best reply to it, and a best reply to a surviving profile cannot be strictly dominated within the reduced game. So at least one strategy always survives. With infinite strategy sets it can happen, as the half-open interval example shows.
+
+End of part eight.

@@ -1,0 +1,157 @@
+Lecture 1, deep narration. Part 5 of 18: strict dominance and the dominant-strategy equilibrium.
+
+This part covers slides 23 to 25 and 27, and Tadelis section 4.1, printed pages 59 to 63, with Gibbons section 1.1.B, pages 4 and 5, and M W G section 8 B, pages 236 to 238. The claim: if one strategy pays more than another against every possible choice of the others, a rational player never uses the worse one. That is Lesson 1. When every player has a strategy that beats all his others in this way, the profile of those strategies is the strict dominant-strategy equilibrium. It needs only rationality, it is unique, and it is robust. Its weakness is existence: most games have no dominant strategies.
+
+Five point one. The definitions.
+
+Slide 23. Let s i and s i prime be two strategies of player i.
+
+s i is strictly dominated by s i prime if, for all s minus i in S minus i, player i's payoff from s i against s minus i is strictly less than her payoff from s i prime against s minus i. This is Tadelis Definition 4.1, page 60, and M W G Definition 8.B.2. Tadelis writes it as "s i prime strictly dominates s i".
+
+s i is weakly dominated by s i prime if, for all s minus i, the payoff from s i is at most the payoff from s i prime, with strict inequality for at least one s minus i. This is M W G Definition 8.B.3, page 238. Part six is devoted to it.
+
+A strategy is strictly dominant, or weakly dominant, if it strictly, or weakly, dominates every other strategy of that player. Tadelis Definition 4.2, page 61.
+
+Read the quantifier aloud once more, because it is the definition. "Strictly dominated" means: there is one fixed alternative that does strictly better against every possible choice of the others. It does not mean: against each choice of the others, some alternative does better. Part one gave the counterexample with rows T, M and B; it reappears in section five point eight below.
+
+How many inequalities. To show that s i prime strictly dominates s i, you check one strict inequality for each element of S minus i. To show that a strategy is strictly dominant, you check it against every other strategy of the same player, so the count is the number of other strategies times the number of elements of S minus i. In a three by three game, a dominance claim between two rows is 3 inequalities, and a dominant-row claim is 2 times 3, which is 6.
+
+Five point two. Lesson 1: a rational player never plays a strictly dominated strategy.
+
+Tadelis Claim 4.1, page 60, and slide 25. The argument in one breath. Suppose s i is strictly dominated by s i prime. Whatever player i believes the others will do, even if she is completely unsure, s i prime gives her more than s i at every possible choice of the others, so it gives her more on average under any belief too. So s i is never the best choice under any belief, and a rational player, who maximises given her beliefs, never chooses it.
+
+Notice what is not needed. Player i does not need to know whether the others are rational. She does not need correct beliefs. She needs only her own rationality and knowledge of her own payoffs. That is why strict dominance is the most robust argument in game theory.
+
+Five point three. The strict dominant-strategy equilibrium, and its uniqueness.
+
+Tadelis Definition 4.3, page 61, and slide 25. A strategy profile s D is a strict dominant-strategy equilibrium if, for every player i, the strategy s i D is strictly dominant.
+
+Proposition 4.1, page 61, and slide 25. If a game has a strict dominant-strategy equilibrium s D, then s D is its unique dominant-strategy equilibrium.
+
+Proof, by contradiction, in four steps.
+
+Step one. Suppose there were another strict dominant-strategy equilibrium, s prime, different from s D.
+
+Step two. Since the two profiles differ, they differ for at least one player, call her i: s i prime is not equal to s i D.
+
+Step three. Since s i D is strictly dominant and s i prime is another strategy of player i, s i D strictly beats s i prime against every s minus i.
+
+Step four. But s i prime is also strictly dominant, so s i prime strictly beats s i D against every s minus i. At any single s minus i, both "a is greater than b" and "b is greater than a" would hold, which is impossible. So no such s prime exists, and s D is the unique one.
+
+Tadelis leaves this proof as his exercise 4.1, on page 76.
+
+Discussion of the proposition. Why is the strictness needed? Because with weak dominance, two strategies can tie everywhere, and then the argument in step four does not reach a contradiction: "a is at least b" and "b is at least a" can both hold, when a equals b. Part six discusses what that does to uniqueness under different definitions. What does the proposition not say? It does not say that a dominant-strategy equilibrium exists; usually none does. It does not say that it is good for the players. And it does not say anything about games where only some players have dominant strategies.
+
+Five point four. Worked: the prisoner's dilemma.
+
+Slide 24, Tadelis page 52. The police can only prove a minor crime unless one of two suspects confesses. Each is questioned separately and offered a deal: confess, called fink, F, in exchange for a reduced sentence, or stay silent, called mum, M.
+
+The payoffs, years in prison as negative numbers. Both mum: minus 2 and minus 2. Player 1 mum, player 2 fink: minus 5 for player 1, minus 1 for player 2. Player 1 fink, player 2 mum: minus 1 for player 1, minus 5 for player 2. Both fink: minus 4 and minus 4.
+
+Player 1, F against M, column by column. Tadelis calls this the lawyer's argument, page 53.
+
+If player 2 plays M: F gives minus 1, M gives minus 2. Minus 1 is greater than minus 2. F is better.
+
+If player 2 plays F: F gives minus 4, M gives minus 5. Minus 4 is greater than minus 5. F is better.
+
+So F strictly dominates M; with only two strategies, F is strictly dominant. By symmetry the same holds for player 2. So F, F is the unique strict dominant-strategy equilibrium, with payoffs minus 4 and minus 4.
+
+Gibbons's version, page 3, uses months in jail with different numbers, minus 1, minus 9, 0 and minus 6. What makes any two by two game a prisoner's dilemma is only the ordering of four payoffs. Gibbons, pages 4 and 5, names them T, for temptation, the payoff from finking against a mum partner; R, for reward, from both mum; P, for punishment, from both fink; and S, for sucker, from mum against a finking partner. The game is a prisoner's dilemma when T is greater than R, R greater than P, and P greater than S. In the slides' numbers, minus 1 is greater than minus 2, which is greater than minus 4, which is greater than minus 5. The grade game of slide 12 has the same structure: 3 is greater than 1, which is greater than 0, which is greater than minus 1. So alpha is strictly dominant for both, and the grade game is a prisoner's dilemma.
+
+Why the ordering is enough. F against M gives T, and M against M gives R: T greater than R means F wins in the first column. F against F gives P, M against F gives S: P greater than S means F wins in the second column. Those two inequalities make F dominant. The third, R greater than P, is what makes the outcome a dilemma: both would prefer R to P. Part seven develops that.
+
+Five point five. Worked: the partnership.
+
+Slide 4, with the bimatrix from part two. Compare E with S for partner 1, column by column.
+
+If partner 2 works: E gives y minus c, S gives y over 2. The difference is y over 2 minus c.
+
+If partner 2 shirks: E gives y over 2 minus c, S gives 0. The difference is y over 2 minus c.
+
+The gain from effort is the same in both columns. It does not depend on what the other partner does. Hence there are three cases.
+
+If c is less than y over 2, E is strictly dominant for both partners, and E, E is the strict dominant-strategy equilibrium.
+
+If c is greater than y over 2, S is strictly dominant, and S, S is the strict dominant-strategy equilibrium.
+
+If c equals y over 2, E and S pay the same against everything. Neither dominates the other, not even weakly, because weak dominance requires strict improvement somewhere.
+
+With n partners and output y per effort split n ways, the gain from effort is y over n minus c, for the same reason: my effort adds y to output, and I receive one n-th of it, whatever the others do. The three-partner illustration of part two, with y equal to 6 and c equal to 4, gives a gain of 6 over 3 minus 4, which is minus 2: shirking is strictly dominant. Check it against part two's numbers. If both others work, working gives 2 and shirking gives 4: shirking is better by 2. If one other works, working gives 0 and shirking 2: better by 2. If no one else works, working gives minus 2 and shirking 0: better by 2. The same gap of 2 everywhere.
+
+Whether the dominant choice is good for the partnership is a separate question, answered in part seven. The notes' interactive companion "Shirk or Work", in the folder Notas, L01, companions, lets you move y, c and n and watch the two payoff lines stay parallel; the gap between them, y over n minus c, is the whole dominance verdict.
+
+Five point six. Worked: Example 3, slide 27, which is Tadelis's matrix 4.1, page 64.
+
+The question on the slide: does any player have a dominant strategy? Are there dominated strategies?
+
+The matrix. Player 1 chooses rows U, M or D; player 2 chooses columns L, C or R. Row U: against L, 4 for player 1 and 3 for player 2; against C, 5 and 1; against R, 6 and 2. Row M: against L, 2 and 1; against C, 8 and 4; against R, 3 and 6. Row D: against L, 3 and 0; against C, 9 and 6; against R, 2 and 8.
+
+Player 1 first: compare rows column by column, using only player 1's numbers.
+
+U against M. Column L: 4 against 2, U better. Column C: 5 against 8, M better. Column R: 6 against 3, U better. Mixed results: no dominance either way.
+
+U against D. Column L: 4 against 3, U better. Column C: 5 against 9, D better. Column R: 6 against 2, U better. No dominance.
+
+M against D. Column L: 2 against 3, D better. Column C: 8 against 9, D better. Column R: 3 against 2, M better. No dominance.
+
+So player 1 has no dominated strategy and no dominant one.
+
+Player 2: compare columns row by row, using only player 2's numbers.
+
+R against C. Row U: 2 against 1, R better. Row M: 6 against 4, R better. Row D: 8 against 6, R better. So C is strictly dominated by R.
+
+L against R. Row U: 3 against 2, L better. Row M: 1 against 6, R better. Row D: 0 against 8, R better. No dominance.
+
+L against C. Row U: 3 against 1, L better. Row M: 1 against 4, C better. Row D: 0 against 6, C better. No dominance.
+
+So player 2 has one dominated strategy, C, and no dominant one, since L and R each win somewhere.
+
+The answer to the slide: no player has a dominant strategy, so there is no dominant-strategy equilibrium. Player 2 has one strictly dominated strategy, C. Player 1 has none. Removing C is where iterated elimination starts, in part eight.
+
+Five point seven. Worked: Tadelis's advertising game, page 60.
+
+Two firms each choose a level of advertising, low, medium or high. Tadelis shows that low is strictly dominated by medium for each player, with margins 8 against 6, 4 against 2, and 1 against 0 across the three columns; but neither medium nor high is dominated, because medium is the best reply to medium and high the best reply to high. Rationality alone removes low, and then stops. This is the typical situation: dominance removes something, but not enough to predict. Part eight asks whether more can be removed with more assumptions.
+
+Five point eight. Worked: never the best reply, yet not dominated.
+
+The notes' example, original numbers in the spirit of Cabral's modified Figure 7.2, page 162. Player 1 has rows T, M and B; player 2 has columns L and R. Player 1's payoffs: T pays 3 against L and 0 against R. M pays 1 and 1. B pays 0 and 3.
+
+Against L, T beats M, 3 against 1. Against R, B beats M, 3 against 1. So M is never a best reply to any column. But no single row beats M in both columns: T fails against R, 0 against 1, and B fails against L, 0 against 1. So M is not strictly dominated by any pure strategy, and the lecture's IESDS cannot remove it.
+
+Discussion. Is that a flaw? In Lecture 2 you will meet the fix. A rational player who is uncertain whether player 2 plays L or R might weigh them. If she thinks L and R are equally likely, T gives an expected 1.5, B gives 1.5, and M gives 1. More strongly: the strategy "flip a fair coin, play T on heads and B on tails" pays 1.5 against L and 1.5 against R, more than M in both columns. So M is strictly dominated by a mixed strategy. M W G, Proposition 8.B.1, page 241, and Tadelis's exercises 5.2, 5.3, 6.2 and 6.3, in Lecture 2, develop this. In Lecture 1, dominance is only by pure strategies.
+
+Five point nine. An extra worked example: a dominant strategy for one player only.
+
+An illustration, not from the book. A large incumbent, player 1, chooses a high or low price; a small entrant, player 2, chooses to enter or stay out. Player 1's payoffs: high price pays 10 if the entrant stays out and 6 if it enters; low price pays 7 if out and 4 if in. Player 2's payoffs: against a high price, entering pays 3 and staying out pays 0; against a low price, entering pays minus 1 and staying out 0.
+
+Player 1: high against low. If out, 10 against 7; if in, 6 against 4. High strictly dominates low. Player 1 has a strictly dominant strategy.
+
+Player 2: enter against out. Against high, 3 against 0, enter better. Against low, minus 1 against 0, out better. No dominance.
+
+So there is no dominant-strategy equilibrium, because player 2 has no dominant strategy. But if player 2 knows player 1 is rational, she knows player 1 will charge the high price, and then entering is better. The prediction high, enter needs one extra assumption: that player 2 knows player 1 is rational. That is exactly one round of iterated elimination after the first, previewing part eight.
+
+Five point ten. Discussion: where dominance is used later.
+
+The second-price auction's weakly dominant bid, part six, reappears in Lecture 8, where bidders' values are private. Its key property, that bidding your value is optimal whatever you believe about the others, makes it work even when you know nothing about the other bidders. In Lecture 9, mechanism design, a mechanism in which truth-telling is a dominant strategy is called dominant-strategy incentive compatible, and the second-price auction is the classic example; the lecture's argument here is the first half of that idea. The prisoner's dilemma's dominant strategy, F, is the stage game of Lecture 5's repeated games: repeated play can sustain M, M although F is dominant in each single round. In Lecture 4, dominance helps to solve the last stage of a tree: at a final decision node, the chooser picks the action that pays most, which is a one-player dominance argument.
+
+Recap of part five.
+
+Strictly dominated: one fixed alternative does strictly better against every choice of the others. A rational player never plays a strictly dominated strategy. A strict dominant-strategy equilibrium is a profile of strictly dominant strategies, and by Proposition 4.1 it is unique. The prisoner's dilemma and the grade game have one; the partnership has one whenever c differs from y over n; matrix 4.1 has none, though it has a dominated strategy. A strategy that is never a best reply may still be undominated by pure strategies.
+
+Spoken checklist. You should be able to: state strict dominance with the quantifier in the right order; prove Claim 4.1 in words and Proposition 4.1 by contradiction; solve the prisoner's dilemma column by column and state the T, R, P, S ordering; derive the partnership's dominance condition, c less than y over n; answer Example 3 inequality by inequality; and explain why M in the T, M, B example is not dominated by any pure strategy.
+
+Think-aloud checks.
+
+Check one. In matrix 4.1, does U strictly dominate M once column C is ignored? Pause and think.
+
+Answer. Against L, U pays 4 and M pays 2; against R, U pays 6 and M pays 3. So yes, against the remaining columns U is strictly better. But in the full game it is not, because against C, M pays 8 and U only 5. Whether a strategy is dominated depends on which strategies of the others are still considered possible. That observation is the engine of iterated elimination.
+
+Check two. A game in which player 1 has payoffs: row A pays 5, 2 and 7 against columns X, Y and Z; row B pays 4, 2 and 6. Is B strictly dominated by A? Weakly? Pause and think.
+
+Answer. Against Y, both pay 2, a tie, so A does not strictly dominate B. A is at least as good everywhere, 5 against 4, 2 against 2, 7 against 6, and strictly better somewhere, so A weakly dominates B. The tie in one column is the whole difference.
+
+Check three. In the n-partner game with y equal to 12, c equal to 5, for which numbers of partners is effort strictly dominant? Pause and think.
+
+Answer. When 12 over n minus 5 is positive, that is when n is less than 12 over 5, which is 2.4. So for n equal to 1 or 2. With 2 partners, the gain is 6 minus 5, which is 1, positive. With 3 partners, it is 4 minus 5, which is minus 1, so shirking is dominant.
+
+End of part five.

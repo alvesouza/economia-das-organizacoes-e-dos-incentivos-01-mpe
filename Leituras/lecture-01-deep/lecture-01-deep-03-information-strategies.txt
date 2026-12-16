@@ -1,0 +1,89 @@
+Lecture 1, deep narration. Part 3 of 18: static against dynamic, complete information, and what a strategy is.
+
+This part covers slides 15 to 18 and Tadelis chapter 3, printed pages 44 to 47. The claim: three words in the lecture title carry assumptions that every solution concept will lean on. "Static" means no one observes anyone else's choice before choosing. "Complete information" means the game itself is common knowledge: everyone knows it, everyone knows that everyone knows it, and so on without end. And a "strategy" is a complete contingent plan, which is why even long dynamic interactions can be written as one simultaneous choice of strategies.
+
+Three point one. Static against dynamic.
+
+Slide 15: in normal-form games, choices are static. Each player chooses a strategy without observing the others' choices. Many strategic situations are dynamic: someone moves after seeing what someone else did.
+
+The defining test of a static game is about information, not about the clock. Tadelis, page 44, splits a static game into two steps. Step one: each player chooses an action simultaneously and independently, which means without observing the others' choices, not necessarily at the same instant. Step two: payoffs are distributed as a function of the profile of choices. Gibbons makes the same point on page 4 about the prisoners: they need not decide at the same moment, only without knowing the other's choice.
+
+Tadelis's example on page 44. You study two days before the exam; I study the day before. If I never learn how much you studied, moving later gives me no informational advantage. The game is static.
+
+An illustration, not from the book. Two firms submit sealed bids for a government contract, one on Monday and one on Friday, and the envelopes are opened together the following week. Static: Friday's bidder has seen nothing. Now change one thing: the Monday bid is published on the ministry's website on Tuesday. Now the game is dynamic, because Friday's bidder can condition on Monday's bid. Same calendar, different information, different game.
+
+Slide 15 then states a key fact: any situation, static or dynamic, can be represented as a normal-form game by suitably defining strategies. The trick is the definition of a strategy, in section three point three below.
+
+Three point two. Complete information and common knowledge.
+
+Slide 16. In a game of complete information, the game being played is common knowledge. All players know who is playing, which actions are available to each player, and how outcomes translate into payoffs. Tadelis, page 45, lists four components that must be common knowledge: all possible actions of all players, all possible outcomes, how each combination of actions maps into an outcome, and every player's preferences over outcomes.
+
+Tadelis Definition 3.1, page 45, also on slide 16: an event E is common knowledge if, one, everyone knows E; two, everyone knows that everyone knows E; and so on, ad infinitum.
+
+The levels, written out. Let "everyone knows E" be level one. "Everyone knows that everyone knows E" is level two. "Everyone knows that everyone knows that everyone knows E" is level three. Common knowledge means every level holds, for every finite number of repetitions.
+
+Tadelis's two examples on page 45. Walking in the rain together: "it is raining" is common knowledge, because each of us sees the rain and sees the other getting wet, so each knows the other knows, and so on. A professor announces an exam, but you may have been daydreaming: I know about the exam, but I am not sure you know. Level one may hold, but level two fails, so it is not common knowledge.
+
+An illustration, not from the book, to show that level two can fail while level one holds. Two co-founders, Ana and Bruno, must each decide whether to show up at an investor meeting at 9 a.m. Showing up alone is embarrassing; both showing up is good. The investor emails each of them separately, "the meeting is at 9". Each knows the time: level one holds. But Ana does not know whether Bruno received his email, so she does not know that he knows. Level two fails. Ana's decision to go now depends on her guess about whether Bruno knows, and on Bruno's guess about whether Ana knows that he knows. If the investor had instead sent one email to both, with both addresses visible, each would know the other received it, and each would know the other knows that, and so on: the visible group email makes the time common knowledge. The lesson: mutual knowledge, everyone knowing, is not common knowledge, and the difference changes behaviour when choices depend on what others think.
+
+Why does this matter for Lecture 1? Because of iterated elimination, in part eight. The first round of elimination uses only that each player is rational. The second round uses that each player knows the others are rational. The third uses that each knows that the others know, and so on. Each round costs one more level of knowledge of rationality. Gibbons, page 7, states the same requirement in words.
+
+Discussion: is common knowledge reasonable? Tadelis, page 45, calls it "by no means innocuous". It is a strong assumption about the minds of the players. It is the right benchmark for well-understood, repeated, public situations: the rules of chess, the published rules of an auction. It is a poor assumption when players have private information about their own costs or values. Lecture 6 and Lecture 7 drop part of it: players' payoffs become private, described by "types", and only the probability distribution of types is common knowledge. That is the Bayesian game.
+
+Three point three. A strategy is a complete contingent plan.
+
+Slide 17: a strategy is a complete contingent plan of action. It prescribes what to do in every contingency that may arise. The slide's example is a chess player who decides in advance which move to make in every possible board position. In that sense, even long dynamic interactions can be encoded as a one-shot choice of strategies.
+
+Tadelis, page 46, gives the example of a candidate going to a job interview with a plan: if they ask question 1, I answer this; if they ask question 2, I answer that; and so on. M W G, section 7 D, insists that the fact that a strategy is a complete contingent plan "cannot be overemphasized".
+
+In a static game each player has one, unconditional decision, so strategies coincide with actions. Tadelis, page 47, admits that the distinction "may seem redundant" there. It pays off as soon as someone observes something.
+
+Worked example from the notes: the grade game when the pair can see your sheet. This is an original example built in the notes. Let Pair read your letter before writing. You still have one decision, alpha or beta: two strategies. Pair now has two contingencies, "you wrote alpha" and "you wrote beta", and two possible replies in each. So a strategy of Pair is a pair of replies: the reply to alpha, then the reply to beta. There are two times two, four strategies: alpha-alpha, meaning always alpha; alpha-beta, meaning copy you; beta-alpha, meaning do the opposite; and beta-beta, meaning always beta.
+
+With the slide-12 payoffs, the normal form is a two by four matrix. Row alpha: against always-alpha, you meet alpha, so 0 and 0. Against copy, you meet alpha, 0 and 0. Against opposite, you meet beta, so 3 for you and minus 1 for Pair. Against always-beta, 3 and minus 1. Row beta: against always-alpha, you meet alpha, so minus 1 and 3. Against copy, you meet beta, 1 and 1. Against opposite, you meet alpha, minus 1 and 3. Against always-beta, 1 and 1.
+
+Read one cell slowly: row beta, column copy. You write beta; Pair's plan says "reply to beta with beta"; so the outcome is beta, beta, which pays 1 and 1. The dynamic game is now a static choice of plans: exactly slide 15's key fact. Solving it properly needs backward induction, the tool of Lecture 3.
+
+The counting rule. If a player has m contingencies and a actions available at each, she has a to the power m pure strategies. One contingency with two actions: 2 strategies. Two contingencies with two actions: 4. Three contingencies with two actions: 8.
+
+An illustration, not from the book. A retailer observes whether a rival entered its market in the North, in the South, or in neither, three contingencies, and in each it can cut its price or keep it. It has 2 to the power 3, which is 8 pure strategies, such as "cut if the rival entered the North, keep if the South, keep if neither". Writing its strategy set with only two elements, "cut" and "keep", would throw away its ability to respond, and every later answer would be wrong.
+
+The most common modelling error with sequential moves is forgetting a contingency, or writing a player's strategy set as a set of actions when it should be a set of plans. Lecture 3 and Lecture 4, and the course's guide "How to write strategies", in the folder Notas, strategies-guide, return to this at length.
+
+Three point four. What a payoff is, and why only the ranking matters today.
+
+Slide 18: u i, defined on the set of profiles, is player i's utility over outcomes. It represents player i's preferences over outcomes. In some lectures stronger conditions are imposed, the expected-utility axioms.
+
+The notes prove a short result that the slides imply. Take any strictly increasing function f, and replace each payoff u i by f of u i. Then, for any two strategies of player i and any fixed s minus i, player i's payoff from the first is strictly greater than from the second if and only if f of the first is strictly greater than f of the second. Every comparison used in the definitions of dominance, in the next three parts, has exactly that form: one player, two of her own strategies, a fixed list of the others' strategies. So strict and weak dominance, the dominant-strategy equilibrium, and iterated elimination are unchanged by any strictly increasing transformation of each player's payoffs. They are ordinal concepts.
+
+An illustration, not from the book. In the grade game, replace the selfish student's numbers 3, 1, 0, minus 1 by their exponentials: e to the 3, about 20.1; e to the 1, about 2.7; e to the 0, which is 1; and e to the minus 1, about 0.37. Alpha against alpha now pays 1, beta against alpha pays 0.37: alpha still better. Alpha against beta pays 20.1, beta against beta pays 2.7: alpha still better. Same verdict, as the result says.
+
+What is not ordinal? Sums across players, which you would use to talk about total surplus, and averages across uncertain outcomes, which Lecture 2 needs for mixed strategies. Pareto comparisons, in part seven, are ordinal, because they compare each player's payoff only with that same player's payoff elsewhere.
+
+Three point five. Discussion and where it is used later.
+
+Why each assumption is needed. Static play is needed for the normal form to be the natural description; without it, you need the tree of Lecture 3, though the normal form still exists. Complete information is needed because every player must be able to check every other player's dominance relations; if I do not know your payoffs, I cannot know which of your strategies are dominated, and iterated elimination cannot start. The contingent-plan definition of a strategy is needed so that "strategy" means the same thing in every game: in Lecture 4 a threat that is never carried out is still part of a player's strategy, and that is how non-credible threats are diagnosed.
+
+What if we change things. Drop common knowledge of payoffs but keep common knowledge of the distribution of payoffs: you get Bayesian games, Lecture 6 and Lecture 7. Let one player observe another's move: you get dynamic games, Lecture 3. Let players make binding agreements before playing: you get cooperative game theory, which this course does not cover; this course is non-cooperative, and agreements must be self-enforcing, which is the fourth assumption of part four.
+
+Recap of part three.
+
+Static means unobserved, not simultaneous. Complete information means the game is common knowledge, and common knowledge is an infinite tower of "everyone knows", strictly stronger than everyone knowing. A strategy is a complete contingent plan: with m contingencies and a actions at each, there are a to the power m strategies. And all of today's concepts use only the ranking of payoffs, so any strictly increasing transformation leaves them unchanged.
+
+Spoken checklist. You should be able to: give the information-based definition of a static game and an example where moving later still leaves the game static; state Definition 3.1 of common knowledge and explain why mutual knowledge is weaker; count the strategies of a player who observes something before moving, and build the two by four grade game; and prove that dominance survives strictly increasing transformations.
+
+Think-aloud checks.
+
+Check one. In the grade game where Pair sees your letter, is Pair's strategy "copy" the same as playing alpha? Pause and think.
+
+Answer. No. "Copy" says alpha after alpha and beta after beta. It coincides with alpha only if you write alpha. Against row beta, copy produces beta, which is a different outcome from always-alpha. A strategy is the whole plan, including what it says at contingencies that may not happen.
+
+Check two. A manager observes one of four possible demand reports and, after each, chooses one of three production levels. How many pure strategies does she have? Pause and think.
+
+Answer. Three to the power four, which is 81. Each of the four contingencies needs its own choice from three options.
+
+Check three. Suppose every payoff of player 1 is replaced by its square. Can a dominance verdict change? Pause and think.
+
+Answer. Yes, it can, if some payoffs are negative, because squaring is not strictly increasing on all real numbers: minus 5 is less than minus 1, but 25 is more than 1. In the prisoner's dilemma, fink beats mum because minus 1 is more than minus 2 and minus 4 is more than minus 5; after squaring, 1 is less than 4 and 16 is less than 25, so the verdict reverses. The invariance result needs a strictly increasing transformation. Squaring is strictly increasing only on non-negative numbers.
+
+End of part three.

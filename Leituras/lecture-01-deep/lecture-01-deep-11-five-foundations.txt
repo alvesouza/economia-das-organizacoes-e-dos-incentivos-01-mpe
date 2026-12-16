@@ -1,0 +1,109 @@
+Lecture 1, deep narration. Part 11 of 18: the five foundations of the lecture, said explicitly.
+
+This part gathers, in one place, the five foundations for the lecture's models: the formal definition of the problem; the solution or equilibrium conditions, with the Pareto benchmark; the common assumptions and what each one buys; how results are stated formally; and how results are measured and tested with data. Parts two to ten stated pieces of each along the way. Here they are assembled, so that you can produce any of them on demand in an exam.
+
+Foundation one. The formal definition of the problem.
+
+Every model in Lecture 1 is a normal-form game of complete information. To define one, say four things.
+
+Who the players are. In the prisoner's dilemma, two suspects. In the partnership, n partners. In Cournot, two firms. In the auction, n bidders. In the location game, two chains. Not the police, not the customers, not the auctioneer: they are part of the environment, following fixed rules.
+
+What each player can do: the strategy set. Two actions, mum and fink. Effort or shirk. Any non-negative quantity. Any non-negative bid. Any of seven blocks. In a static game the strategy is the action; if anyone observes anything before acting, the strategy is a complete contingent plan.
+
+What each player knows. Today, everything: the game is common knowledge, and choices are made without observing the others' choices.
+
+What each player gets: a payoff function on whole profiles. Write it as a matrix for finite two-player games, and as a formula, possibly piecewise, otherwise.
+
+Foundation two. The solution conditions, and the benchmark.
+
+Three conditions appear in the lecture.
+
+Strict dominance: a strategy s i prime strictly dominates s i when, for every profile of the others, s i prime pays strictly more. The solution condition for a strict dominant-strategy equilibrium is that every player's strategy strictly dominates every other strategy of that player.
+
+Iterated elimination: a profile is an iterated-elimination equilibrium when every player's strategy survives every round, each round removing the strategies that are strictly dominated against the opponents' surviving strategies.
+
+Weak dominance: never worse, sometimes strictly better. Used for the second-price auction.
+
+The benchmark against which outcomes are judged is Pareto optimality: no other profile gives every player at least as much and someone strictly more. In the partnership, the benchmark is all-work when c is less than y. In Cournot, the firms' joint optimum is 22.5 each with profit 1012.5. In the location game, every profile is Pareto optimal for the chains, and the relevant benchmark is the customers' walking distance, minimised at 6.
+
+Foundation three. The common assumptions, and what each one buys.
+
+Rationality: each player maximises her payoff given her beliefs. It buys Claim 4.1, that strictly dominated strategies are never played, and therefore the dominant-strategy equilibrium.
+
+Intelligence: each player knows the whole game. It buys the ability to check dominance: I can only see that my strategy is dominated if I know my payoffs against every one of your strategies.
+
+Common knowledge of rationality: it buys the second and later rounds of elimination, one level per round. Without it, matrix 4.1 stops after round 1, the Cournot interval stays at 0 to 45, and the pharmacy chains stay anywhere from block 2 to block 6.
+
+Self-enforcement: a prediction must be something each player wants to follow on her own. It buys the discipline that enforcers, contracts and sanctions must be modelled inside the game, as in the mafia-modified prisoner's dilemma.
+
+Strict, not weak, inequalities: they buy invariance to small payoff changes and independence of the order of elimination.
+
+Finiteness of strategy sets: it buys existence of survivors; Cournot needs instead bounded strategies and continuous payoffs.
+
+Model-specific assumptions, and what each buys. In the partnership, equal sharing buys the private gain y over n minus c, the same against everything. In Cournot, linear demand and constant marginal cost buy a linear best response and the halving of the intervals. In the location game, fixed equal prices buy the pure location contest; drop them and the strategic effect of Cabral page 360 enters.
+
+A note on one assumption that students often misuse. In the second-price auction, the dominance argument does not need any assumption about what the other bidders believe or do. That is the force of a dominance result: it holds for every profile of the others. By contrast, iterated elimination does need assumptions about the others, namely their rationality and what they know.
+
+Foundation four. How results are stated formally.
+
+Say results in the form a game theorist would write them, with the concept named and the quantifier explicit. Here are the lecture's results in that form.
+
+Claim 4.1: if s i is strictly dominated, then s i is not played by a rational player i under any belief about s minus i.
+
+Definition 4.3 and Proposition 4.1: the profile s D is a strict dominant-strategy equilibrium if and only if, for every player i and every s i different from s i D, player i's payoff from s i D is strictly greater than from s i against every s minus i. If such a profile exists, it is unique.
+
+Definition 4.4 and Proposition 4.2: the profile s is an iterated-elimination equilibrium if and only if, for every player i, s i belongs to the intersection over all rounds k of the surviving sets S i k. If s star is a strict dominant-strategy equilibrium, then the set of iterated-elimination equilibria is exactly the single profile s star.
+
+The prisoner's dilemma: in the game with payoffs minus 2, minus 5, minus 1, minus 4 for each player, F, F is the unique strict dominant-strategy equilibrium, and it is Pareto dominated by M, M.
+
+The partnership: with n partners, effort is strictly dominant if and only if c is less than y over n; and when y over n is less than c, which is less than y, all-shirk is the unique strict dominant-strategy equilibrium and is Pareto dominated by all-work.
+
+The mafia game: M, M is the strict dominant-strategy equilibrium if and only if z is greater than 1.
+
+The second-price auction: for every bidder i and every value v i, bidding v i is a weakly dominant strategy.
+
+Cournot: in the duopoly with p equal to 100 minus q and unit cost 10, the unique profile surviving iterated elimination is q 1 equal to q 2 equal to 30. In the general linear case, the survivor is q i star equal to a minus 2 c i plus c j, over 3 b, whenever both quantities are positive.
+
+The location game: on the 7-block avenue, the unique profile surviving iterated elimination is 4, 4; no block is strictly dominant.
+
+Foundation five. How results are measured and tested empirically.
+
+The slides do not cover empirical tests in Lecture 1. What follows is a short orientation from the broader experimental and empirical literature, not from the course books, given so that you can answer the "how would you test this?" question. No numbers are quoted, because the course material does not report them; the claims are qualitative and widely documented.
+
+First, what does a test of a game-theoretic prediction need? A setting where the game is known to the researcher, so that payoffs and strategy sets are controlled; a measure of behaviour, the strategies chosen; a testable prediction, such as "subjects never choose a strictly dominated strategy" or "subjects choose the iterated-elimination survivor"; and an account of the threats, the reasons the data might disagree with the prediction for reasons other than the theory being wrong.
+
+The laboratory is the natural place, because there the researcher controls the payoffs. Subjects are paid in money according to a matrix, and the matrix is common knowledge because it is read aloud to everyone. The data are the choices. The estimator is often just a frequency: what share of choices are the dominant strategy, or the survivor of k rounds.
+
+Test one: the one-shot prisoner's dilemma and the public goods game. The prediction is that everyone defects, because defection is strictly dominant. The n-partner partnership is, in the experimental literature, the voluntary contribution game, or public goods game. The well-documented finding is that in one-shot, anonymous play, a substantial share of subjects cooperate, and in repeated play contributions tend to start positive and decline over rounds. The main threat to interpreting this as a failure of dominance is the payoff assumption: the theory says that defection is dominant in the payoffs, but the experimenter controls money, not utility. If subjects care about fairness or about the other's earnings, the game they are playing is the altruistic prisoner's dilemma of part seven, not the selfish one, and cooperation is consistent with dominance in their true payoffs. Garbage in, garbage out, in reverse: a test of dominance is also a test of the assumed payoffs. Other threats are confusion about the rules and expectations of future interaction, which is why experiments use strangers and one-shot designs.
+
+Test two: the depth of iterated reasoning. The beauty contest game, which Tadelis has as an exercise in chapter 4 and the project assigns to Lecture 2, asks each player to guess a number between 0 and 100, with the prize going to the guess closest to a fraction, say two thirds, of the average guess. Iterated elimination removes guesses above two thirds of 100 in round 1, above two thirds of that in round 2, and so on, down to 0. In experiments, the famous finding, starting with Rosemarie Nagel's work in the 1990s, is that guesses cluster at points consistent with one, two or three rounds of elimination, not at 0. The data measure, in effect, how many levels of "I know that you know" people actually use. This is exactly the fragility the notes warned about in part eight: predictions that need many rounds of common knowledge are the least reliable in practice. The threat to identification: a subject who performs many rounds herself but believes others do not will rationally guess above 0. What is measured is a mixture of one's own reasoning and beliefs about others' reasoning, and separating the two requires additional design, such as asking for beliefs.
+
+Test three: the second-price auction. The prediction is truthful bidding. Experimental studies of second-price sealed-bid auctions commonly find overbidding, bids above value, while English, ascending auctions are closer to truthful. One interpretation: the dominance argument of part six is harder to see in the sealed-bid format than in the ascending format, where dropping out at your value is obvious. The threat: if subjects are uncertain about the rules, or enjoy winning, their payoffs are not the assumed ones.
+
+Test four: Cournot. In laboratory Cournot markets, the prediction is the Cournot quantity, 30 each in Tadelis's example. Outcomes can be compared with the Cournot quantity, with the collusive quantity, and with the competitive quantity. In the field, testing Cournot requires knowing demand and costs, which the researcher usually does not observe; the threat is that observed quantities reflect unobserved cost differences or capacity limits rather than strategic behaviour.
+
+Test five: location and clustering. The prediction of the pharmacy game is that competing outlets cluster when prices are set centrally and spread out when prices are local and competition intense. The data could be store locations of competing chains, with a measure of how close each store is to its nearest rival. The threat is the main one in empirical industrial organisation: stores might cluster simply because customers are clustered, at a busy corner, or because zoning allows shops only on some streets, and not because of the strategic logic of the game. Separating the strategic motive from common demand requires a comparison: for instance, comparing chains that set prices nationally with chains that set them locally, in the same streets, which is exactly the contrast Cabral's page-360 discussion predicts.
+
+The general lesson for empirics: a test of a game-theoretic prediction is a joint test of the solution concept and of the assumed game, especially the payoffs and the information. When data disagree, the first question is whether the players are playing the game you wrote down.
+
+Recap of part eleven.
+
+The formal problem: players, strategies, information, payoffs. The conditions: strict dominance, iterated elimination, weak dominance, with Pareto as the benchmark. The assumptions: rationality, intelligence, common knowledge, self-enforcement, strictness, finiteness, plus model-specific ones. The formal statements: each concept stated with its quantifier and its proposition. The empirics: laboratory tests of dominance, of the depth of reasoning, and of truthful bidding; field tests of clustering; and in every case, the threat that the subjects' true payoffs are not the ones assumed.
+
+Spoken checklist. You should be able to: define any of the lecture's games formally in four parts; state the solution condition and the Pareto benchmark for each; list the assumptions and say what each buys; state each result formally, with "if and only if" where it applies; and design, in words, a test of one prediction, naming the data, the prediction, and the main threat.
+
+Think-aloud checks.
+
+Check one. An experiment finds that half of subjects cooperate in a one-shot prisoner's dilemma with money payoffs. Does that refute Claim 4.1? Pause and think.
+
+Answer. Not necessarily. Claim 4.1 is about payoffs, and the experiment controls money. If subjects' utilities include concern for the other's earnings, cooperation may not be dominated in their true game. The experiment tests the joint hypothesis "payoffs equal money, and players do not play dominated strategies". To separate the two, one would measure preferences, for example with a separate task, or vary the stakes.
+
+Check two. In a beauty contest with the target two thirds of the average, a subject guesses 44. How many rounds of elimination is that consistent with? Pause and think.
+
+Answer. Round 1 removes guesses above two thirds of 100, about 66.7. Round 2 removes guesses above two thirds of 66.7, about 44.4. A guess of 44 survives two rounds and would be removed in round 3, which removes guesses above about 29.6. So it is consistent with two rounds of elimination, or with a belief that others perform about one round and guess around 66.
+
+Check three. Rival pharmacies are observed side by side on a busy avenue. Name one reason this is not, by itself, evidence for the iterated-elimination prediction. Pause and think.
+
+Answer. Both chains may simply locate where customers are densest, which would put them together even if neither cared about the other's location. That is the common-demand threat. Evidence for the strategic mechanism would need, for example, clustering that is stronger where prices are set nationally than where they are set locally.
+
+End of part eleven.

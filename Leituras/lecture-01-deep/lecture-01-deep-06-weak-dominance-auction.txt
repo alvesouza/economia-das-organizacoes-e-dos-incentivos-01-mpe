@@ -1,0 +1,105 @@
+Lecture 1, deep narration. Part 6 of 18: weak dominance, and truthful bidding in the second-price auction.
+
+This part covers slide 23's second definition and the second-price auction of slide 4, with M W G section 8 B, page 238, and Tadelis's remark on page 63. The claim: weak dominance allows ties. It is useful, because it gives the most famous result about auctions, that bidding your value in a second-price auction is never worse and sometimes better than any other bid. But weak dominance is neither robust to small payoff changes nor a consequence of rationality alone, and when it is iterated, the order of removal can change the answer.
+
+Six point one. The definition again.
+
+s i is weakly dominated by s i prime if, for all s minus i, the payoff from s i is at most the payoff from s i prime, and for at least one s minus i it is strictly less. A strategy is weakly dominant if it weakly dominates every other strategy of the player. Source: slide 23 and M W G Definition 8.B.3, page 238.
+
+Two parts, both essential. "At most, everywhere": the alternative is never worse. "Strictly less, somewhere": the alternative is sometimes better. Without the second part, any strategy would "weakly dominate" an identical copy of itself.
+
+Six point two. Worked: the second-price auction, with the comparison done case by case.
+
+Recall the payoff from part two. Bidder i has value v. Let m be the highest bid among the other bidders. If her bid is above m, she wins and pays m, getting v minus m. If her bid is below m, she loses and gets 0. If her bid equals m, k bidders tie, and with a random tie-break she expects v minus m, divided by k.
+
+Compare bidding v, truthful bidding, with any other bid b. There are two kinds of other bid.
+
+First, an underbid: b less than v. Go through the possible values of the highest rival bid m, from low to high.
+
+If m is below b, both bids win and both pay m. Both give v minus m. Equal.
+
+If m equals b, the truthful bid wins outright and gets v minus m, which is positive because m equals b, which is less than v. The underbid ties and gets v minus m over k, a fraction of it. Truthful is strictly better.
+
+If m is between b and v, the truthful bid wins and gets v minus m, positive. The underbid loses and gets 0. Truthful is strictly better.
+
+If m equals v, the truthful bid ties and gets 0, because v minus m is zero. The underbid loses and gets 0. Equal.
+
+If m is above v, both lose. Equal.
+
+So against an underbid, truthful bidding is never worse, and strictly better whenever the rival's highest bid lies from b up to, but not including, v.
+
+Second, an overbid: b greater than v.
+
+If m is below v, both bids win and pay m. Equal.
+
+If m equals v, the truthful bid ties and gets 0. The overbid wins and gets v minus m, which is 0. Equal.
+
+If m is between v and b, the truthful bid loses and gets 0. The overbid wins and pays m, more than v, getting v minus m, negative. Truthful is strictly better.
+
+If m equals b, the truthful bid loses, 0. The overbid ties and gets v minus m over k, negative. Truthful is strictly better.
+
+If m is above b, both lose. Equal.
+
+So against an overbid too, truthful bidding is never worse and sometimes strictly better.
+
+Conclusion: bidding v weakly dominates every other bid. It is weakly dominant. It is not strictly dominant: against a rival bid below both v and b, the two bids give the same payoff. And no bid is strictly dominated, for the same reason: there is always a range of rival bids where any two bids tie.
+
+A worked illustration with numbers, not from the book. Your value is 10. Compare bidding 10 with bidding 8 and with bidding 12. Suppose the highest rival bid is 5: all three bids win and pay 5, and you get 5 in each case. Suppose the rival bid is 9: bidding 10 or 12 wins, paying 9, so you get 1; bidding 8 loses, so you get 0. The underbid lost an auction worth winning. Suppose the rival bid is 11: bidding 8 or 10 loses, 0; bidding 12 wins and pays 11, so you get minus 1. The overbid won an auction worth losing. Suppose the rival bid is 15: everyone loses, 0. Truthful bidding is the only one of the three that is never caught out.
+
+The notes' figure, L01-spa-weak-dominance, shows exactly this picture, described in words: two panels plot your payoff against the highest rival bid. In each, the truthful line and the alternative line coincide everywhere except in the band between your two bids, where the truthful line is strictly higher. That band is the only place your bid matters; everywhere else, the price is set by someone else.
+
+Discussion: why the second-price rule produces this. Your bid controls only whether you win, never what you pay. So the only question your bid answers is: "should I win at the price m?" You should win exactly when m is below v. Bidding v makes you win exactly when m is below v. Every other bid answers that question wrongly for some m.
+
+What if we change the rule: a first-price auction, where the winner pays her own bid. Then bidding v guarantees a payoff of zero, win or lose, because whenever you win you pay exactly your value. Bidding below v can give a positive payoff. So truthful bidding is no longer dominant, and the optimal bid depends on what you believe the others bid. That is why the first-price auction needs the Bayesian Nash equilibrium of Lecture 8, where with two bidders and values uniform between 0 and 1 the equilibrium bid is half your value, while the second-price auction is solved today, in Lecture 1, with dominance alone.
+
+Six point three. Strict against weak: four differences.
+
+The notes compare the two kinds of dominance on four questions.
+
+Does it follow from rationality alone? Strict: yes, Claim 4.1. Weak: no. M W G, page 238, gives the reason. A player who is certain that the others will play a profile where the two strategies tie can rationally use the weakly dominated one; it is a best reply to her belief. Weak dominance tells her to avoid it only if she gives some positive probability to every profile, including the ones where the dominating strategy does strictly better.
+
+Is it invariant to small payoff changes? Strict: yes, as shown in part four. Weak: no; part four's counterexample breaks a weak dominance with an arbitrarily small change.
+
+Is iterated elimination order-independent? Strict: yes. Weak: no. Part eight gives M W G's example where three orders give three different predictions.
+
+Is the dominant-strategy equilibrium unique? Strict: yes, Proposition 4.1. Weak: it depends on the definition, as follows.
+
+Six point four. A definitional trap.
+
+Tadelis, in a remark on page 63, defines "weakly dominated" with "at most, for all s minus i" and no requirement of strict inequality anywhere. With that definition, two strategies that give exactly the same payoffs everywhere weakly dominate each other, and so a weakly dominant equilibrium "need not be unique"; Tadelis asks about this in his exercise 4.2.
+
+With the slides' definition, which is M W G's and requires strict inequality somewhere, a player has at most one weakly dominant strategy. The argument: if s and s prime both weakly dominated each other, then s would be at least as good as s prime everywhere and s prime at least as good as s everywhere, so they would be equal everywhere, and neither could be strictly better anywhere, which the definition requires. Contradiction.
+
+On an exam, state which definition you use. If the question says "weakly dominant equilibria need not be unique", it is true under Tadelis's remark and false under the slides' definition.
+
+Six point five. An extra worked example: weakly dominant but rationally avoidable.
+
+An illustration, not from the book. A citizen, player 1, chooses to vote or abstain in a referendum; voting costs nothing in this simplified version. Her payoffs depend on whether her vote is pivotal, which depends on the others. If the others' votes split exactly, her vote decides, and voting for her preferred side pays 1 while abstaining pays 0. If the others' votes do not split exactly, her vote changes nothing, and both pay 0. So voting weakly dominates abstaining: equal when not pivotal, strictly better when pivotal.
+
+Now add a voting cost of epsilon, however small. When not pivotal, voting pays minus epsilon and abstaining 0: abstaining is strictly better. When pivotal, voting pays 1 minus epsilon and abstaining 0: voting is better. Now neither strategy dominates the other: the weak dominance disappeared with an arbitrarily small cost. And a citizen who is certain she is not pivotal, which in a large electorate is nearly true, will rationally abstain. Both of the weaknesses of weak dominance, lack of invariance and dependence on beliefs, appear in one example. Tadelis's voting game on pages 49 and 50 is the book's richer version of pivotal-voter reasoning.
+
+Six point six. Where weak dominance is used later.
+
+Lecture 8 returns to the second-price auction with private values and proves the same result with the same case-by-case comparison, which the slides there call the region argument. It also shows that the English, or ascending, auction and eBay's proxy bidding work like the second-price auction. Lecture 9, mechanism design, calls a mechanism in which truth-telling is weakly dominant for every type "dominant-strategy incentive compatible"; the second-price auction is the standard example, and the Vickrey-Clarke-Groves idea, with the pivotal tax of the Lecture 9 notes' companion, generalises it.
+
+Recap of part six.
+
+Weak dominance: never worse, sometimes strictly better. Bidding your value in a second-price auction is weakly, not strictly, dominant, because your bid controls only whether you win, never the price. Weak dominance does not follow from rationality alone, is not robust to small payoff changes, and its iterated version depends on the order. Under the slides' definition a player has at most one weakly dominant strategy; under Tadelis's page-63 remark, not necessarily.
+
+Spoken checklist. You should be able to: state weak dominance with both of its parts; run the case-by-case comparison of truthful bidding against an underbid and an overbid; explain in one sentence why the second-price rule makes truthful bidding weakly dominant and why the first-price rule does not; and list the four differences between strict and weak dominance.
+
+Think-aloud checks.
+
+Check one. Your value is 20 and you bid 25 in a second-price auction. Give a highest rival bid at which you regret this, and one at which it makes no difference. Pause and think.
+
+Answer. Any rival bid strictly between 20 and 25, say 22: you win and pay 22, getting minus 2, while bidding 20 would have lost and given 0. A rival bid of 10: you win and pay 10 with either bid, getting 10. A rival bid of 30: you lose with either bid.
+
+Check two. Can a rational bidder in a second-price auction bid above her value? Pause and think.
+
+Answer. Yes, if she is certain that the highest rival bid is below her value, because then overbidding and truthful bidding both win at the same price. Weak dominance does not follow from rationality alone. It follows if she puts positive probability on rival bids in the band between her value and her bid.
+
+Check three. In a game, row A pays 3 and 3 against columns L and R, and row B pays 3 and 3. Under the slides' definition, is A weakly dominant? Pause and think.
+
+Answer. No. A and B are equal everywhere, so A is never strictly better than B, and the slides' definition requires strict improvement somewhere. Under Tadelis's page-63 remark, each would weakly dominate the other, and both would count as weakly dominant.
+
+End of part six.

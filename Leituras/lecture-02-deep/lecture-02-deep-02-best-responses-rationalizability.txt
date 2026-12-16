@@ -1,0 +1,119 @@
+Lecture 2, deep narration. Part two: best responses, beliefs and rationalizability. What might a rational player do?
+
+This part covers slides 7 and 9 to 12 of Lecture 2, and Tadelis section 4.3, printed pages 69 to 76, with Gibbons section 1.2.A, printed pages 18 to 21, for the Cournot example. It is examinable, except for the p-beauty contest at the end, which is reading.
+
+The claim of this part, in one sentence. Lecture 1 removed what a rational player would never do; rationalizability asks the mirror question, what might a rational player do, and the answer is: a best response to some belief.
+
+Two point one. The example that breaks Lecture 1's tools: the Battle of the Sexes.
+
+Slide 9. Alex and Chris must choose where to meet without communicating. Both prefer to be together. Alex prefers the opera, O; Chris prefers football, F. Being apart is the worst outcome for both. Alex chooses the row, Chris the column, and payoffs are written Alex first, Chris second.
+
+If both go to the opera, Alex gets 2 and Chris gets 1. If both go to football, Alex gets 1 and Chris gets 2. If they are apart, in either combination, both get 0.
+
+Slide 9 asks three questions. Let us answer each one aloud.
+
+Is there a dominant strategy? Take Alex. Opera pays 2 if Chris goes to the opera and 0 if Chris goes to football. Football pays 0 and 1. Opera is better against opera, football is better against football. Neither beats the other against both of Chris's choices, so Alex has no dominant strategy. The mirror argument gives the same for Chris.
+
+Are there dominated strategies? No, for the same reason. Each strategy is the better one against something.
+
+What does I E S D S predict? It removes nothing, so all four cells survive. Lecture 1's tools say "anything can happen". But we have learned something: Alex's best choice flips with the belief about Chris. If Alex expects Chris at the opera, Alex should go to the opera; if Alex expects Chris at football, Alex should go to football. The right tool is therefore one that talks about choices given beliefs. That tool is the best response.
+
+Two point two. The definitions, exactly.
+
+Definition, best response, slide 10 and Tadelis Definition 4.5, printed page 70. The strategy s i in S i is a best response of player i to s minus i in S minus i if u i of s i comma s minus i is greater than or equal to u i of s i prime comma s minus i, for every s i prime in S i.
+
+Read it slowly. The opponents' strategies are held fixed at s minus i. Among all of player i's own strategies, s i does at least as well as any alternative. "At least as well" is weak inequality, which allows ties.
+
+Tadelis's Claim 4.2, printed page 70, becomes Lesson 4 of the slides, slide 12: a rational player who believes that the opponents play s minus i chooses a best response to s minus i. This is just the definition of rationality applied to a belief.
+
+Worked example from Tadelis, printed page 70. If Chris believes Alex goes to the opera, Chris compares 1 from the opera with 0 from football, so Chris's best response is the opera.
+
+Definition, best-response correspondence, slide 10 and Tadelis Definition 4.7, printed page 72. B R i of s minus i is the set of all best responses of player i to s minus i. It is a subset of S i.
+
+Why a set? Because a belief can have more than one best response. Tadelis's three-by-three game on printed page 72 shows it. Player 1 chooses up, middle or down; player 2 chooses left, centre or right. Here are player 1's payoffs, column by column, which is all we need for player 1's best responses. Against left: up gives 3, middle 4, down 4. Against centre: up 5, middle 8, down 9. Against right: up 6, middle 3, down 6.
+
+So against left, the best payoff is 4, achieved by both middle and down: B R 1 of left is the set middle and down. Against centre, the best is 9, by down alone: B R 1 of centre is down. Against right, the best is 6, by up and down: B R 1 of right is up and down. Two of the three beliefs have two best responses. That is why best responses are a correspondence, not a function.
+
+Definition, never a best response, slide 10 and Tadelis Definition 4.8, printed page 73. The strategy s i is never a best response if there is no belief s minus i for which s i belongs to B R i of s minus i. In the game just described, is middle ever a best response for player 1? Yes, to left. Is up? Yes, to right. Is down? To everything. So no strategy of player 1 is never a best response.
+
+Two point three. Dominated strategies are never best responses.
+
+Tadelis Proposition 4.3, printed page 70. If s i is strictly dominated, then it is not a best response to any s minus i.
+
+Proof, every step. Strict dominance gives some s i prime that earns strictly more than s i against every s minus i. For s i to be a best response to a particular s minus i, it would have to earn at least as much as s i prime against that s minus i. The two statements contradict each other at every s minus i, so no belief makes s i a best response. End of proof.
+
+Lesson 3, slide 12: a rational player never plays a strategy that is never a best response. That is stronger than Lesson 1, because the set of strategies that are never best responses contains all the strictly dominated ones and, once beliefs may be uncertain, it turns out to contain exactly those in two-player games. Part nine returns to that.
+
+Two point four. The proposition on slide 12, with its proof.
+
+Proposition, slide 12, which is Tadelis Proposition 4.4, printed page 70. In a finite normal-form game, if s star is a strict dominant-strategy equilibrium, or if s star uniquely survives I E S D S, then s i star is a best response to s minus i star, for every player i.
+
+Here is the proof, following Tadelis's contradiction on printed pages 70 and 71. A strict dominant-strategy equilibrium is always the unique survivor of I E S D S, because every other strategy is dominated in the first round. So it is enough to prove the claim for the unique survivor.
+
+Suppose s i star is not a best response to s minus i star. Then some strategy s i prime does strictly better against s minus i star. Because s star is the only survivor, s i prime was eliminated in some round. It was eliminated by some strategy s i double prime that beats it against every opponent profile still present in that round. And s minus i star was still present, because it is never eliminated. So s i double prime beats s i prime against s minus i star, which beats s i star against s minus i star. If s i double prime was itself eliminated later, repeat the argument: its eliminator does even better against s minus i star. The game is finite, so this chain must end, and it can only end at a strategy that is never eliminated. The only such strategy of player i is s i star itself. We have built a chain that starts above s i star and ends at s i star, with payoffs strictly increasing along the way. So s i star does strictly better than itself, which is absurd. End of proof.
+
+Why does the proof need the game to be finite? Because the chain of eliminators must stop. In an infinite game the chain could go on for ever, and the argument would not close. Keep that in mind: finiteness assumptions in this course are almost always there to make a chain or an existence argument terminate.
+
+Two point five. Rationalizability.
+
+Slide 11 builds the procedure in four sentences. What might a rational player do? A rational player only chooses strategies that are a best response to some belief. Using common knowledge of rationality, we can iterate: eliminate every strategy that is never a best response. That yields a smaller game, where we eliminate again, and again. The strategies that survive this process are the rationalizable strategies.
+
+Put the three concepts side by side, as three questions and their assumptions. Strict dominance asks: is there something always better? It needs only rationality. I E S D S asks: what would a rational player never do, iterated? It needs common knowledge of rationality. Rationalizability asks: what can a rational player justify by some belief, iterated? It also needs common knowledge of rationality.
+
+A subtle point that Tadelis flags, printed page 73 and again printed page 114. On slide 11 the beliefs are pure: a belief is one profile of opponents' strategies. That is slightly too weak. A strategy can fail to be a best response to every pure belief and still be the best response to a mixed belief, a belief that puts some probability on each opponent strategy. Part nine gives the example, from Gibbons's Figure 1.3.2. For now, remember that the full definition of rationalizability, Tadelis Definition 6.8, printed page 114, lets beliefs be probability distributions.
+
+Two point six. Worked example: rationalizability in Cournot converges to a point.
+
+This is Tadelis section 4.3.4, printed pages 73 to 74, and the same game that slides 20 to 24 solve. Two firms choose outputs q 1 and q 2, at least zero. The price is 100 minus total output, and each unit costs 10 to produce. Firm 1's profit is, 100 minus q 1 minus q 2, times q 1, minus 10 q 1.
+
+Firm 1's best response. Take the derivative with respect to q 1: 100 minus 2 q 1 minus q 2 minus 10, which is 90 minus 2 q 1 minus q 2. Set it to zero: q 1 equals 90 minus q 2, all over 2. The second derivative is minus 2, so it is a maximum. If q 2 is 90 or more, the formula gives zero or less, and the best output is the corner, zero. So the best response is: 90 minus q 2, over 2, when q 2 is below 90, and zero otherwise. It is a function here: one best reply per belief.
+
+Now iterate, round by round.
+
+Round one. Beliefs about the rival's output can be anything from zero upward. The best response is largest when the rival produces nothing: 90 over 2, which is 45. So no output above 45 is ever a best response. Every firm's rationalizable outputs lie between 0 and 45.
+
+Round two. Now each firm knows the rival produces between 0 and 45. The best response to 45 is 90 minus 45 over 2, which is 22.5. The best response to 0 is 45. So outputs below 22.5 are no longer best responses to any surviving belief. The interval shrinks to 22.5 to 45.
+
+Round three. Beliefs now lie between 22.5 and 45. The best response to 45 is 22.5 and the best response to 22.5 is 90 minus 22.5 over 2, which is 67.5 over 2, which is 33.75. The interval becomes 22.5 to 33.75.
+
+Round four. The best response to 33.75 is 90 minus 33.75 over 2, which is 56.25 over 2, which is 28.125. The interval becomes 28.125 to 33.75.
+
+Each round halves the width of the interval, because the best response has slope minus one half. The end points close in on the single number that is its own best response: q equals 90 minus q, over 2, which gives 2 q equals 90 minus q, 3 q equals 90, q equals 30. Only 30 is rationalizable. That is the Nash equilibrium of part four. Lecture 1 reached the same point by I E S D S, on Tadelis printed page 65.
+
+Discussion. Why does it converge? Because the best response has slope of size one half, less than one, so each round contracts the interval. What if the slope were steeper? Gibbons's warning, printed pages 20 to 21: with three firms the process stops after the first round. A firm facing two rivals responds to their total output, and that total can range over the whole interval from 0 to 90, so every output between 0 and 45 is the best reply to some total. Rationalizability then predicts very little, even though the three-firm game still has a unique Nash equilibrium. The lesson: rationalizability can be sharp or vague, depending on the game, and the number of players can change which.
+
+Two point seven. Reading, not covered in class: the p-beauty contest.
+
+This is Tadelis section 4.3.5, printed pages 74 to 75. The slides do not present it; it is here as practice in iterated reasoning. n players each choose an integer from 0 to 20. The winners are those closest to three quarters of the average. Tadelis's example: three players choose 1, 5 and 18; the average is 8; three quarters of 8 is 6; the player at 5 is closest and wins.
+
+Round one: 20 is never a best response. If you believe the average is below 20, a lower number is closer to three quarters of it. If you believe everyone else plays 20, choosing 20 ties with all of them, while 19 wins outright, because three quarters of an average near 20 is near 15, and 19 is closer to that than 20 is. So 20 is beaten under every belief. In the reduced game, 19 is the new top and falls by the same argument, and so on for nineteen rounds, until only 0 and 1 remain when there are more than two players.
+
+The discussion point: common knowledge of rationality is doing all the work, nineteen levels deep. Tadelis notes, footnote 7 on printed page 75, that real classes rarely produce a winning number below 4. The prediction is only as good as the assumption that everyone reasons all the way down.
+
+Two point eight. Evaluating rationalizability, Tadelis printed page 76.
+
+Existence: always; something always survives. Uniqueness: sometimes sharp, as in Cournot with two firms; sometimes empty of content, as in the Battle of the Sexes, where anything can happen. Pareto: survivors need not be Pareto optimal; the prisoner's dilemma's F, F survives.
+
+And the key weakness, which motivates the whole next part. Rationalizability lets each player hold some belief; it never asks the beliefs to be right. In the Battle of the Sexes, Alex can rationally go to the opera believing that Chris will go to the opera, while Chris rationally goes to football believing that Alex will go to football. Each choice is justified, and they end up apart, each surprised. Removing that dissonance, requiring that beliefs be correct, is Nash equilibrium.
+
+Where this is used later. Best responses are the building block of every equilibrium concept in the course. Lecture 3's backward induction is a best response at every decision node. Lecture 4's subgame-perfect equilibrium asks for a Nash equilibrium, built from best responses, in every subgame. Lectures 6 and 7 build Bayesian Nash equilibrium as a best response for each type of each player. Lecture 8's first-price auction finds the bidding function by taking a first-order condition, exactly like the Cournot best response here.
+
+Recap of part two. A best response is an optimal choice given a belief about others. It is a correspondence because of ties. Strictly dominated strategies are never best responses. A unique I E S D S survivor is a profile of mutual best responses, proved by a finite chain of eliminators. Rationalizability iterates the deletion of never-best responses under common knowledge of rationality; it converges to 30 in Cournot and says nothing in the Battle of the Sexes, because it never requires beliefs to be correct.
+
+Spoken checklist. You should be able to: define a best response and the best-response correspondence; read best responses off a matrix column by column; prove that a strictly dominated strategy is never a best response; prove that a unique I E S D S survivor is a profile of mutual best responses, and say where finiteness enters; describe rationalizability and run it on the Cournot duopoly to 30; explain why it says nothing in the Battle of the Sexes.
+
+Think-aloud checks.
+
+Question one. In Tadelis's three-by-three game, player 1's payoffs against right are 6 for up, 3 for middle and 6 for down. A student says: "B R 1 of right is up, because up comes first." What is wrong? Pause here.
+
+Answer. A best response is any strategy that achieves the maximum, and the maximum, 6, is achieved by both up and down. The best-response set is up and down. Picking one of them arbitrarily is the most common error in matrix games, and it matters: when you look for Nash equilibria, a cell can only be found if every best response is marked.
+
+Question two. In the Cournot rationalizability argument, why can we say after round one that no firm produces more than 45, without knowing anything about the other firm? Pause here.
+
+Answer. Because the best response, 90 minus q 2 over 2, is decreasing in the rival's output, so its largest value is at q 2 equal to 0, and that value is 45. Whatever the belief, the best reply is at most 45. Any output above 45 is never a best response, and a rational firm never chooses it. Only rationality is used in round one. Round two needs the belief that the rival is rational.
+
+Question three. Is the profile Alex at the opera, Chris at football, rationalizable in the Battle of the Sexes? Is it a sensible prediction? Pause here.
+
+Answer. Yes, it is rationalizable: opera is Alex's best response to the belief that Chris goes to the opera, and football is Chris's best response to the belief that Alex goes to football, and nothing is ever eliminated in this game. But as a prediction it is fragile: both beliefs are wrong at the profile itself. If Alex and Chris could see where the other is going, each would want to change. That is exactly the instability that Nash equilibrium rules out.
+
+End of part two.

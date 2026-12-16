@@ -1,0 +1,71 @@
+Lecture 2, deep narration. Part eleven: reading, not covered in class. Two more applications of best-response functions: the tragedy of the commons, and electoral competition.
+
+This part covers Tadelis sections 5.2.2 and 5.2.5, printed pages 84 to 87 and 93 to 95, and Gibbons section 1.2.D, printed pages 27 to 29. Neither model is on the Lecture 2 slides. Both are reading, examinable only if a problem set brings them. They are here because they train the same method as Cournot, solve first-order conditions and find the crossing, and because each illustrates a lesson of the lecture: the commons shows an equilibrium that both players would vote to leave, and the voting model is Lecture 1's pharmacy case solved with best responses.
+
+Eleven point one. The tragedy of the commons: the story.
+
+Hardin, 1968, as told by Tadelis on printed page 84. A pasture is shared by herders. Each extra animal benefits its owner, but the degradation it causes is shared by all. Each herder's incentive is to grow the herd, and everyone ends up worse off. It is the prisoner's dilemma with continuous strategies, and the modern commons are the atmosphere, the oceans, fish stocks, and, in organisations, any shared budget or shared pool of effort.
+
+Eleven point two. Tadelis's clean-air game.
+
+Two players each choose how much, k i, to consume from a common stock K of clean air. Each player gets the natural log of their own consumption, plus the natural log of what is left for everyone. So player i's payoff is: log of k i, plus log of, K minus the sum of all players' consumption. That is Tadelis's equation 5.1, printed page 85.
+
+Best response. Take the derivative with respect to k i: 1 over k i, minus 1 over, K minus the total. Set it to zero: k i equals K minus the total. Write the total as k i plus the others' sum: k i equals K minus k i minus the others' sum, so 2 k i equals K minus the others' sum, and the best response is: K minus the sum of the others' consumption, over 2. The second derivative is negative, so it is a maximum. The slope is minus one half: strategic substitutes, like Cournot.
+
+Equilibrium with two players. k 1 equals, K minus k 2, over 2, and k 2 equals, K minus k 1, over 2. Substitute: k 1 equals one half of, K minus one half of, K minus k 1, which is K over 4 plus k 1 over 4. So three quarters k 1 equals K over 4, and k 1 star equals K over 3. By symmetry, each player consumes a third of the stock.
+
+The Pareto benchmark, printed page 86. Maximise the sum of the two payoffs: log k 1 plus log k 2 plus 2 times log of, K minus k 1 minus k 2. The factor 2 appears because the remaining air is enjoyed by both players. The derivative with respect to k 1: 1 over k 1, minus 2 over, K minus k 1 minus k 2. Set to zero, and do the same for k 2; by symmetry k 1 equals k 2 equals some k, and K minus 2 k equals 2 k, so k equals K over 4.
+
+The whole difference is a single factor of 2. The private first-order condition charges the player one unit of the harm; the social first-order condition charges two, because the harm falls on both. Each player ignores the harm to the other: an externality, so the equilibrium over-consumes. K over 3 is more than K over 4.
+
+Both players gain by moving to the optimum. Each player's payoff at K over 4 minus the payoff at K over 3 is: log of K over 4 plus log of K over 2, minus twice the log of K over 3. That simplifies to log of nine eighths, about 0.118, which is positive. A note from the project's notes: Tadelis's footnote 5, printed page 87, prints 0.051; that is the same expression computed with base-10 logarithms. With the natural logarithm of equation 5.1 the gain is 0.118. The sign, which is the point, is the same.
+
+The picture to hold: plot each player's payoff at a symmetric profile, log of k plus log of, K minus 2 k. It rises to a peak at K over 4 and falls after. The equilibrium, K over 3, is on the falling side. A uniform cut in everyone's consumption raises everyone's payoff. But no single player will make that cut alone, because along their own best-response line, a unilateral cut lowers their payoff.
+
+Eleven point three. Gibbons's village green, and the general proof.
+
+Gibbons, printed pages 27 to 29. n farmers choose numbers of goats, g i. Total goats G is the sum. Each goat costs c and is worth v of G, where v falls with G, and falls faster and faster: v prime is negative and v double prime is negative. Farmer i's payoff is g i times v of G, minus c times g i.
+
+Farmer i's first-order condition, equation 1.2.5: v of G, plus g i times v prime of G, minus c, equals zero. The first term is the value of one more goat. The second is the harm that goat does to the farmer's own g i goats. Not to everyone's goats: to the farmer's own.
+
+Sum over the n farmers and divide by n, equation 1.2.6: v of G star, plus one over n times G star times v prime of G star, minus c, equals zero.
+
+The social optimum, equation 1.2.7, maximises G times v of G minus G times c: v of G double star, plus G double star times v prime of G double star, minus c, equals zero.
+
+Read the two conditions side by side. The farmer weighs the marginal harm by the farmer's own herd, on average G over n. Society weighs it by the whole herd, G. Gibbons proves in footnote 12, printed page 28, that G star exceeds G double star: too many goats graze. The proof is by contradiction: if G star were at most G double star, every term of the private condition would be larger than the corresponding term of the social one, so both could not equal zero.
+
+Discussion. What assumption makes this a tragedy? That each user bears only a share of the harm they cause. What would fix it? Anything that makes each user bear the full harm: a tax per goat equal to the harm imposed on others, a property right that assigns the pasture to one owner, a quota, or, as Lecture 5 explores, a repeated relationship in which over-use today is punished tomorrow. Tadelis closes, printed page 87, with Hardin's policy point and its counterweight: regulation could help everyone, if the regulator can be trusted, a question game theory alone cannot answer.
+
+Eleven point four. Electoral competition: Hotelling's model.
+
+Tadelis section 5.2.5, printed pages 93 to 95. Two candidates care only about winning: win is better than tie, which is better than lose. There are 101 citizens, labelled by ideology from minus 50 to plus 50. Each candidate chooses a platform, a whole number from minus 50 to plus 50. Each citizen votes for the nearer platform, and an indifferent citizen tosses a coin. Majority wins.
+
+Worked example, Tadelis's Figure 5.4, printed page 94. Candidate 1 at minus 15, candidate 2 at plus 22. Citizen 3 is 18 away from minus 15 and 19 away from plus 22, so votes for candidate 1. Citizen 4 is 19 away and 18 away, so votes for candidate 2. Candidate 1 gets everyone from minus 50 to 3: 54 votes. Candidate 2 gets everyone from 4 to 50: 47 votes. Candidate 1 wins. Being nearer the middle wins.
+
+The best response. Fix the rival at some positive platform, a j. If candidate i chooses the same platform, or its mirror image minus a j, it is a tie: identical platforms split everything, and mirror platforms split the line at zero. If candidate i goes further out than a j, or further out than minus a j, the rival is nearer to more than half the citizens, and candidate i loses. If candidate i chooses anything strictly between minus a j and a j, the midpoint between the platforms lies on the rival's side of zero, so candidate i gets every citizen at or below zero plus some more, and wins. So the best response to a rival at a positive a j is every platform from minus a j plus 1 to a j minus 1: an interval. Against a rival at zero, every other platform loses and zero ties, so the best response is zero. Against a rival at plus or minus 1, the interval collapses to zero.
+
+The equilibrium. Suppose the rival is anywhere but zero. Then candidate i's best responses lie strictly closer to zero than the rival. But by the same argument, the rival's best responses must lie strictly closer to zero than candidate i. Both cannot be closer to zero than the other. So in any equilibrium the rival is at zero, and the best response to zero is zero. The unique Nash equilibrium is both candidates at the median citizen, zero.
+
+Hotelling, 1929, quoted by Tadelis on printed page 94: each party strives to make its platform as much like the other's as possible. This is the seed of the median voter theorem of Black, 1948, and Downs, 1957: with voters ordered on one dimension and single-peaked preferences, the median voter's platform beats any other in a majority vote.
+
+Eleven point five. The link to Lecture 1's pharmacies, and slide 3's warning.
+
+Lecture 1's pharmacy case is the same model with customers instead of voters, and a payoff equal to the number of customers instead of win, tie or lose. There, I E S D S removed the outer blocks round by round until both chains stood in the middle of the avenue. Here, best responses deliver the middle directly. Both predict clustering, and from the customers' point of view clustering is excessive: total walking distance would be smaller if the two stores spread toward the middles of the two halves of the avenue.
+
+Slide 3 of Lecture 2 warned that the prediction was sharp because prices were fixed, and that if the chains also chose prices they would want to move apart. Now we can say why. If two stores sit at the same spot, they sell identical products in the customers' eyes, and by part five, Bertrand competition drives their prices to marginal cost. Moving apart differentiates the products, as in section five point ten, and lets both charge above cost. Location and price together pull in opposite directions: the fight for customers pulls the stores together, and the fight to avoid a price war pushes them apart. Tadelis exercise 5.16, printed page 99, and Cabral's linear city, chapter 14, work this out.
+
+Recap of part eleven. In the clean-air commons each of two players takes K over 3, where K over 4 would make both better off, by log of nine eighths each; the private first-order condition counts only one's own share of the harm. Gibbons's goats over-graze for the same reason. In Hotelling's voting game, best responses are intervals closer to the centre than the rival, and the unique equilibrium is both candidates at the median. The pharmacies of Lecture 1 are the same model, and price competition is what would pull them apart.
+
+Spoken checklist. You should be able to: derive the commons best response and the equilibrium K over 3; derive the Pareto optimum K over 4 and explain the factor of 2; show both players gain from the cut; explain Gibbons's own-herd versus whole-herd comparison; derive the Hotelling best-response interval and the median equilibrium; connect it to the pharmacy case and explain why prices would push the stores apart.
+
+Think-aloud checks.
+
+Question one. In the clean-air game, suppose a regulator imposes the cap K over 4 on each player and enforces it. Is any player tempted to cheat if they could? Pause here.
+
+Answer. Yes. If player 2 consumes K over 4, player 1's best response is, K minus K over 4, over 2, which is three eighths of K, more than K over 4. Each player, taking the other's compliance as given, wants to consume more. The cap is Pareto improving but not self-enforcing; it needs enforcement, exactly like the cartel in Cournot.
+
+Question two. In the Hotelling game with 101 citizens, the rival stands at plus 10. List candidate i's best responses. Pause here.
+
+Answer. Every platform strictly between minus 10 and plus 10: the whole numbers from minus 9 to plus 9. Any of them puts the midpoint between the two platforms on the rival's side of zero, so candidate i wins all citizens at or below zero, at least 51 of the 101. The best-response set has nineteen elements: it is a correspondence, not a function.
+
+End of part eleven.

@@ -1,0 +1,135 @@
+Lecture 2, deep narration. Part six: mixed strategies and the principle of indifference.
+
+This part covers slides 42 to 51 of Lecture 2, and Tadelis sections 6.1 and 6.2, printed pages 101 to 114, with Gibbons section 1.3, printed pages 29 to 44. It is examinable: the definitions, the expected-payoff formulas, the principle of indifference with its proof, the Battle of the Sexes in mixed strategies, the interpretations and the statement of Nash's theorem.
+
+The claim of this part. A mixed strategy is a probability distribution over pure strategies. A mixed-strategy Nash equilibrium is a profile of mutual best responses, and a player mixes only between strategies that pay the same. So the recipe is: find the rival's mix that makes me indifferent; that is the rival's equilibrium strategy. Each player's mix is pinned down by the other player's payoffs.
+
+Six point one. Why mix at all?
+
+Slide 42: a player randomises to avoid being predictable, to surprise, or to avoid being surprised. Think of a penalty kick. If the kicker always shoots left, the goalkeeper always dives left. If the goalkeeper always dives left, the kicker always shoots right. Any predictable rule is exploited. Games like this, where each player wants to outguess the other, have no pure equilibrium; Tadelis's examples, printed page 111, are penalty kicks, bosses monitoring employees, and police and criminals; Gibbons's, printed pages 29 to 30, are poker bluffing, pitcher against batter, and attack by land or by sea. The lecture's mini case, part eight, is the boss monitoring the employee.
+
+Six point two. The definitions, exactly.
+
+Definition, mixed strategy, slide 42 and Tadelis Definition 6.1, printed page 102. A mixed strategy of player i is a probability distribution over S i: a function sigma i from S i to the interval from 0 to 1, such that the sum over all s i in S i of sigma i of s i equals 1. The set of player i's mixed strategies is written capital sigma i, and it equals delta of S i, the set of all probability distributions over S i, called the simplex. A mixed-strategy profile is sigma equals sigma 1 through sigma n, an element of capital sigma, the product of all the players' sets.
+
+Slide 42 adds two remarks. Every pure strategy is a degenerate mixed strategy: put probability one on it. And with mixed strategies, players evaluate expected payoffs.
+
+Definition, support, Tadelis Definition 6.2, printed page 104, and slide 44. The support of sigma i is the set of pure strategies that sigma i plays with positive probability. Written supp sigma i.
+
+Definition, belief, Tadelis Definition 6.4, printed page 105. A belief of player i is a probability distribution over the opponents' strategy profiles. Beliefs live in the same kind of set as the opponents' mixed strategies, and that is the key to the beliefs interpretation below.
+
+Six point three. Expected payoffs, the three formulas of slide 43.
+
+Formula one. Player i's payoff given a mixed profile sigma: u i of sigma equals the sum over all pure profiles s of, sigma 1 of s 1, times sigma 2 of s 2, and so on up to sigma n of s n, times u i of s. Each pure profile is weighted by its probability, which is the product of the individual probabilities, because players randomise independently.
+
+Formula two. Player i's payoff from a pure strategy s i, given the others' mix sigma minus i: u i of s i comma sigma minus i equals the sum over the opponents' profiles s minus i of the product, over all j different from i, of sigma j of s j, times u i of s i comma s minus i.
+
+Formula three. Player i's payoff from a mixed strategy sigma i, given sigma minus i: u i of sigma i comma sigma minus i equals the sum over s i of sigma i of s i times u i of s i comma sigma minus i.
+
+Formula three is the one to hold in your head. A mixed strategy's payoff is a weighted average of its pure strategies' payoffs. Two consequences follow immediately, and the whole of this part rests on them. First, no mix can pay more than the best pure strategy in its support, because an average never exceeds its largest term. Second, a mix pays as much as the best pure strategy only if every pure strategy in its support pays that same best amount, because an average equals its maximum only when every term with positive weight equals the maximum.
+
+Six point four. Mixed-strategy Nash equilibrium.
+
+Slide 44 and Tadelis Definition 6.6, printed page 107. A Nash equilibrium is a profile sigma star such that u i of sigma i star comma sigma minus i star is at least u i of sigma i comma sigma minus i star, for every sigma i in capital sigma i and every player i in I.
+
+It is the same definition as part three, with pure strategies replaced by mixed ones: each player's mix is a best response to the others' mixes.
+
+Six point five. The principle of indifference.
+
+Slide 44. A profile sigma star is a Nash equilibrium if and only if, for every player i, two conditions hold.
+
+Condition one: u i of sigma star equals u i of s i comma sigma minus i star, for every s i in the support of sigma i star. Every strategy played with positive probability yields the same expected payoff, equal to the equilibrium payoff.
+
+Condition two: u i of sigma star is at least u i of s i comma sigma minus i star, for every s i outside the support of sigma i star. No strategy outside the support yields more.
+
+In words, from slide 44: every strategy played with positive probability yields the same expected payoff, and no strategy outside the support yields more. This is M W G Proposition 8.D.1, printed page 250. Tadelis's Proposition 6.1, printed page 108, states the first half of condition one.
+
+Proof that indifference implies Nash, slide 45. Suppose sigma star satisfies conditions one and two for every player. Together they say that every pure strategy s i of player i earns at most u i of sigma star against sigma minus i star. Now take any mixed strategy sigma i. By formula three, its payoff is the sum over s i of sigma i of s i times u i of s i comma sigma minus i star. Each term in that sum is at most sigma i of s i times u i of sigma i star comma sigma minus i star. So the sum is at most the sum over s i of sigma i of s i, times u i of sigma i star comma sigma minus i star. The weights sigma i of s i are non-negative and add up to one, so that last sum is just u i of sigma i star comma sigma minus i star. No mixed strategy beats sigma i star: it is a best response, for every player, so sigma star is a Nash equilibrium. End of this direction.
+
+Proof that Nash implies indifference, slide 46. Suppose sigma star is a Nash equilibrium but condition one fails for some player j. Then there are two strategies in the support of sigma j star, call them s j prime and s j double prime, with s j double prime earning strictly more than s j prime against sigma minus j star. Build a new mixed strategy, sigma hat j, by moving all the probability of s j prime onto s j double prime. That is: sigma hat j puts the same probability as sigma j star on every other strategy, puts zero on s j prime, and puts sigma j star of s j prime plus sigma j star of s j double prime on s j double prime. By formula three, the payoff changes by sigma j star of s j prime, which is positive because s j prime is in the support, times the payoff difference, which is positive. So sigma hat j earns strictly more than sigma j star, contradicting that sigma star is a Nash equilibrium. Condition two follows the same way: if some unused strategy paid more than the equilibrium payoff, shifting all the weight onto it would pay more. End of proof.
+
+How to use the principle, as a recipe.
+
+Step one. Guess the supports: which strategies each player mixes over.
+Step two. Write each player's indifference conditions: the pure strategies in that player's support must give that player equal expected payoffs. Each such equation involves the other player's probabilities.
+Step three. Solve. Player 1's indifference pins down player 2's mix, and player 2's indifference pins down player 1's mix.
+Step four. Check that the probabilities you found are between 0 and 1, and check condition two: no strategy outside the support pays more.
+A useful corollary: to verify a candidate equilibrium, it is enough to check deviations to pure strategies. You never need to check deviations to other mixes.
+
+Discussion: why is this surprising? Because it says a player's equilibrium mix does not come from that player's own optimisation. At the equilibrium, the player is indifferent among the strategies in the support, so any mix over them is a best response. What fixes the particular mix is the need to keep the other player indifferent, so that the other player is willing to mix too. Mixed equilibria are about making your opponent indifferent.
+
+Six point six. Worked example: the Battle of the Sexes in mixed strategies.
+
+Slides 47 to 50. Same game as part two. Alex gets 2 and Chris 1 at opera-opera; Alex 1 and Chris 2 at football-football; both 0 when apart. Let p be the probability that Alex plays opera, and q the probability that Chris plays opera.
+
+Alex's expected payoffs, slide 47, given Chris's q. From opera: 2 times q plus 0 times, 1 minus q, which is 2 q. From football: 0 times q plus 1 times, 1 minus q, which is 1 minus q. Alex prefers opera when 2 q exceeds 1 minus q, that is, when 3 q exceeds 1, when q exceeds one third.
+
+Alex's best response, slide 48. If q is below one third, football, p equals 0. If q equals one third, any p between 0 and 1. If q is above one third, opera, p equals 1. Picture it: Alex's two payoff lines, 2 q rising from 0 to 2 and 1 minus q falling from 1 to 0, cross at q equals one third, at height two thirds. Alex's best-response correspondence is a step: flat at zero up to one third, a vertical segment at one third, flat at one after.
+
+Chris's expected payoffs, slide 49, given Alex's p. From opera: 1 times p plus 0, which is p. From football: 0 plus 2 times, 1 minus p, which is 2 minus 2 p. Chris prefers opera when p exceeds 2 minus 2 p, that is, when 3 p exceeds 2, when p exceeds two thirds.
+
+Chris's best response. If p is below two thirds, football, q equals 0. If p equals two thirds, any q. If p is above two thirds, opera, q equals 1.
+
+All Nash equilibria, slide 50, are the intersections of the two best-response correspondences. There are three.
+
+p and q both 0: football-football. Alex gets 1, Chris gets 2.
+p and q both 1: opera-opera. Alex gets 2, Chris gets 1.
+p equals two thirds and q equals one third: the mixed equilibrium.
+
+Check the mixed one with the principle of indifference. At q equal to one third, Alex's opera pays 2 times one third, which is two thirds, and football pays 1 minus one third, also two thirds. Indifferent, so any p, including two thirds, is a best response. At p equal to two thirds, Chris's opera pays two thirds and football pays 2 minus four thirds, also two thirds. Indifferent, so q equal to one third is a best response. Both supports are full, so condition two has nothing to check.
+
+Two things to read off, both on slide 50.
+
+First, each probability is pinned down by the other player's payoffs. Alex's p of two thirds is what makes Chris indifferent. Chris's q of one third is what makes Alex indifferent. Notice what that means: Alex, who prefers the opera, goes to the opera with probability two thirds; Chris, who prefers football, goes to the opera with probability one third, so goes to football with probability two thirds. Each goes to their own favourite event with probability two thirds.
+
+Second, each player expects two thirds, less than in either pure equilibrium, where even the worse-off player gets 1. Why so low? Because they miscoordinate with probability: Alex at opera and Chris at football, two thirds times two thirds, four ninths; plus Alex at football and Chris at opera, one third times one third, one ninth; total five ninths. More than half the time they end up apart, with zero.
+
+A what-if, an illustration, not from the book. Suppose Alex loved the opera more, so that opera-opera paid Alex 3 instead of 2, with everything else unchanged. What changes in the mixed equilibrium? Alex's indifference becomes 3 q equals 1 minus q, so q equals one quarter. Chris's indifference is unchanged, so p is still two thirds. Read that carefully: Alex's payoff changed, and Alex's own mix did not move; Chris's mix moved, toward football. Alex's stronger preference for the opera makes Chris go to the opera less often in the mixed equilibrium, because Chris must keep Alex indifferent. This is counterintuitive, it is a favourite exam trap, and it is exactly the logic of the mini case's comparative statics in part eight.
+
+Also notice that this what-if changes no ranking: Alex still prefers opera-opera to football-football to being apart. In Lecture 1, only rankings mattered. Here the size of a payoff moved an equilibrium. That is the expected-utility assumption from part one at work: once players mix, payoff numbers are cardinal, not just ordinal.
+
+Six point seven. What does a mixed strategy mean?
+
+Slide 51 lists three common interpretations.
+
+Beliefs. Sigma minus i describes what player i believes the others will do. On this reading nobody flips a coin. Chris's q of one third is Alex's uncertainty about where Chris will go.
+
+Empirical frequencies. Sigma describes long-run frequencies of actions in repeated interactions. A tennis player serves left about so often, a goalkeeper dives right about so often.
+
+Population distribution. Sigma describes the share of a population of players using each action. One third of a population of Chrises goes to the opera.
+
+Gibbons, printed pages 39 to 40, following Harsanyi in 1973, develops the beliefs reading: a mixed equilibrium does not require anyone to flip a coin. Player j's mix represents player i's uncertainty about j's pure choice, which might depend on a small piece of private information. Tadelis returns to this, called purification, in section 12.5; in the course it connects to the Bayesian games of Lectures 6 and 7, where players have private types and each type plays a pure strategy, yet from the outside the play looks mixed.
+
+Discussion: why would a player bother to mix, if indifferent? This is the most common objection to mixed equilibria. The answer has three parts. On the beliefs reading, the player does not mix; the opponent is uncertain. On the population reading, nobody mixes; the population is split. And on the coin-flip reading, the player is indifferent, so mixing costs nothing, and any deviation from the specific mix would be exploited by an opponent who could detect it. Either way, the mix is an equilibrium of beliefs, not a psychological claim about dice.
+
+Six point eight. Nash's theorem, the statement.
+
+Slide 51. Theorem, Nash, 1950: every finite normal-form game has a Nash equilibrium in mixed strategies.
+
+Slide 51 asks: a profile of pure strategies is also a profile of mixed strategies; why? Because each pure strategy is the degenerate mix with probability one on it. So when a pure equilibrium exists, it is one of the equilibria the theorem counts. The Battle of the Sexes has three, two of them pure.
+
+Part ten discusses what the theorem assumes, why it is true, and what happens without its assumptions.
+
+Six point nine. Where this is used later.
+
+Lecture 3 opens by finishing mixed strategies, and its mini case and the Görges paper case on the Battle of the Sexes reuse exactly this indifference recipe. Lecture 3 also introduces behavioural strategies in game trees, which are mixed strategies applied node by node. Lectures 6 and 7 replace mixing by private types in Bayesian games. Lecture 7's signaling models have hybrid, or semi-separating, equilibria in which one type mixes, and the indifference condition pins the other side's response. In Lecture 8, the first-price auction's equilibrium is a strategy that makes each bidder's first-order condition hold, the continuous cousin of indifference.
+
+Recap of part six. A mixed strategy is a probability distribution over pure strategies; payoffs are expected values with independent mixing. A mixed strategy's payoff is an average of its pure strategies' payoffs. The principle of indifference: a profile is a Nash equilibrium if and only if every strategy in each support pays the equilibrium payoff and no strategy outside pays more. To compute: guess supports, write each player's indifference, solve for the other player's probabilities, check. The Battle of the Sexes has three equilibria: two pure, and the mixed one at p equals two thirds, q equals one third, with payoff two thirds each and miscoordination five ninths of the time.
+
+Spoken checklist. You should be able to: define a mixed strategy, its support and the three expected-payoff formulas; state the principle of indifference with both conditions; prove both directions; find all equilibria of a two-by-two game, pure and mixed, by drawing the best-response correspondences; explain why each player's mix is pinned by the other's payoffs; give the three interpretations of a mixed strategy; state Nash's theorem.
+
+Think-aloud checks.
+
+Question one. A student computes the mixed equilibrium of the Battle of the Sexes by setting Alex's own payoffs equal across Alex's two strategies and solving for p. What goes wrong? Pause here.
+
+Answer. Alex's payoffs from opera and football depend on Chris's probability q, not on Alex's own p. Setting them equal gives an equation in q, namely 2 q equals 1 minus q, which yields q equals one third, Chris's probability. If the student then reports one third as Alex's probability, the answer is wrong. The rule: my indifference determines your mix.
+
+Question two. In a mixed equilibrium of some game, player 1 mixes over strategies A and B, each paying 5, and does not use strategy C, which pays 6. Is this an equilibrium? Pause here.
+
+Answer. No. Condition two fails: a strategy outside the support pays more than the equilibrium payoff. Player 1 would switch all weight to C and earn 6 instead of 5. Indifference among the strategies in the support is necessary but not sufficient; the unused strategies must not do better.
+
+Question three. Is it possible for a player to be better off in the mixed equilibrium of the Battle of the Sexes than in their worse pure equilibrium? Pause here.
+
+Answer. Not with the slides' numbers. Alex's worse pure equilibrium, football-football, gives Alex 1; the mixed one gives two thirds. The same for Chris. The mixed equilibrium is worse for both than either pure equilibrium, because of the five-ninths chance of ending up apart. This is why coordination devices, conventions, communication, an influential player, are so valuable in coordination games: they move play away from the mixed equilibrium to a pure one.
+
+End of part six.

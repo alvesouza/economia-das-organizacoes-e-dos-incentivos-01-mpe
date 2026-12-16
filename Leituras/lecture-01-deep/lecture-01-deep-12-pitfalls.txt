@@ -1,0 +1,105 @@
+Lecture 1, deep narration. Part 12 of 18: pitfalls.
+
+This part lists the confusions this lecture produces, taken from the notes' pitfalls file, Notas, L01, L01-10-pitfalls, with a few added from the extra examples of this script. Each is said as "the error is", then "the correction is", then a counterexample or a check.
+
+Pitfall one. The quantifier.
+
+The error is: "for each choice of the others, some strategy beats s i, so s i is strictly dominated".
+
+The correction is: strict dominance needs one fixed alternative that beats s i against every choice of the others. "Against each, something" is weaker than "something, against each".
+
+The counterexample: rows T, M and B with payoffs 3 and 0, 1 and 1, 0 and 3 against columns L and R. M is beaten in each column by a different row, and by no single row. It is not strictly dominated by a pure strategy. In Lecture 2 it is dominated by a fifty-fifty mix of T and B.
+
+Pitfall two. Strict against weak.
+
+The error is: treating weak dominance as if it had the properties of strict dominance.
+
+The correction is: weak dominance allows ties. It does not follow from rationality alone, it is not robust to small payoff changes, and its iterated version depends on the order of removal. M W G's Figure 8.B.3 ends at three different predictions under three orders. Truthful bidding in a second-price auction is weakly, not strictly, dominant.
+
+Pitfall three. Equilibrium as payoffs.
+
+The error is: "the equilibrium is minus 4, minus 4".
+
+The correction is: an equilibrium is a strategy profile, F, F; its payoffs are minus 4 and minus 4. Tadelis, page 61.
+
+Pitfall four. Pareto optimal as fair or best.
+
+The error is: "M, F is unequal, so it cannot be Pareto optimal", or "the Pareto optimal outcome is the best one".
+
+The correction is: in the prisoner's dilemma, the equilibrium F, F is the only profile that is not Pareto optimal; M, F and F, M are Pareto optimal although grossly unequal. Pareto optimality means no waste. It neither ranks Pareto optimal profiles nor says anything about equity.
+
+Pitfall five. Mutual knowledge as common knowledge.
+
+The error is: "everyone knows the payoffs, so the game is common knowledge".
+
+The correction is: "everyone knows" is only level one. Common knowledge needs every level. Iterated elimination round k uses knowledge of rationality to level k minus 1. Tadelis's exam announcement heard by a daydreaming student fails at level two.
+
+Pitfall six. A strategy as an action.
+
+The error is: writing Pair's strategy set as alpha and beta when Pair sees your sheet before writing.
+
+The correction is: with two contingencies and two actions in each, Pair has 2 squared, which is 4 strategies. A strategy is a complete contingent plan. Writing only two columns throws away the plans.
+
+Pitfall seven. A dominant strategy as a good outcome.
+
+The error is: "shirking is dominant, so shirking must be efficient", or the reverse.
+
+The correction is: in the partnership, shirking is dominant whenever c is greater than y over n, and it is also efficient only when c is at least y. Between y over n and y lies the dilemma band.
+
+Pitfall eight. Checking dominance only once.
+
+The error is: checking the full matrix once, finding only C dominated in matrix 4.1, and stopping.
+
+The correction is: in matrix 4.1, M and D are not dominated in the original game; they become dominated only after C is removed. Iterated elimination must be re-run on the reduced game after every round, until a round removes nothing.
+
+Pitfall nine. The limit against a finite round in Cournot.
+
+The error is: "iterated elimination reaches 30 after some finite number of rounds".
+
+The correction is: after any finite number of rounds, the Cournot interval has positive width, 45 divided by 2 to the power k minus 1. The prediction, 30, is the intersection of all rounds, reached only in the limit. And with three firms, the interval stops shrinking after round 1.
+
+Pitfall ten. The location result without its assumption.
+
+The error is: "firms always cluster in the middle".
+
+The correction is: the middle-block prediction holds at given, equal prices. With price competition, clustering invites a price war, and firms may spread out: Cabral, page 360, direct against strategic effect.
+
+Pitfall eleven. Uniqueness of weakly dominant equilibria.
+
+The error is: answering "weakly dominant equilibria need not be unique" true or false without saying which definition is used.
+
+The correction is: true under Tadelis's remark on page 63, where weak dominance needs no strict inequality; false under the slides' definition, where it needs a strict inequality somewhere, so a player has at most one weakly dominant strategy.
+
+Pitfall twelve. Comparing payoffs across players in dominance.
+
+The error is: comparing player 1's payoff in a cell with player 2's payoff in the same cell, as in "F is better because minus 1 is better than minus 5 in cell F, M".
+
+The correction is: dominance compares one player's payoffs across her own strategies, holding the others fixed. Fix the column, compare down the rows, using only player 1's numbers; fix the row, compare across the columns, using only player 2's.
+
+Pitfall thirteen. Reading the second number as player 1's.
+
+The error is: reading the cell "minus 5, minus 1" as minus 1 for player 1.
+
+The correction is: player 1, the row player, is always first. In the prisoner's dilemma, row M against column F gives player 1 minus 5 and player 2 minus 1.
+
+Pitfall fourteen. Forgetting feasibility in a best response.
+
+The error is: reporting a negative best response quantity from the first-order condition.
+
+The correction is: impose the constraint. The best response is the larger of zero and 90 minus q 2, over 2.
+
+Pitfall fifteen. Squaring payoffs.
+
+The error is: "dominance is ordinal, so any transformation of payoffs keeps the verdict".
+
+The correction is: only strictly increasing transformations. Squaring negative payoffs reverses the prisoner's dilemma's verdict.
+
+Pitfall sixteen. Pareto for whom.
+
+The error is: "the pharmacy outcome is Pareto optimal, so it is efficient".
+
+The correction is: it is Pareto optimal for the two chains, because the game is constant-sum. Customers walk 12 instead of 6. Pareto statements must name the people being compared.
+
+Recap of part twelve. The sixteen errors cluster around four habits: get the quantifier right; keep strict and weak apart; keep strategies, profiles and payoffs apart; and remember which assumption drives each result.
+
+End of part twelve.

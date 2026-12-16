@@ -1,0 +1,121 @@
+Lecture 2, deep narration. Part eight: the mini case, work or shirk? Monitoring remote work, solved.
+
+This part covers slides 53 to 55 of Lecture 2. The same case was set again on slides 41 and 42 of Lecture 3, where it was done in pairs and handed in. It has been handed in and returned, and the course's official solution agrees with the numbers below: shirking 0.1, monitoring 0.2. The project's worked solution is the file mini case lecture 03 in the Resolucao folder, with a one-page short version. The written notes of Lecture 2 give only the method, because the case was still open when they were written; this narration solves it completely.
+
+Eight point one. The motivation.
+
+Slide 53. In September 2025, Itaú dismissed employees after finding mismatches between their clock-in records and the activity monitored on their computers while working from home. The bank workers' union estimated about 1,000 dismissals. The source on the slide is g1, 2025. Monitoring software is costly for firms, and employees know it may be in place. The question: how much should a firm monitor, and how much shirking should it expect?
+
+Eight point two. The game.
+
+Slide 54. A remote employee chooses to work, W, or shirk, S. At the same time, the manager chooses to monitor, M, or not, N. A shirker who is caught loses the wage.
+
+The parameters: w, the wage, equal to 10; g, the employee's cost of effort, equal to 2; v, the value of the employee's output to the firm, equal to 20; h, the cost of monitoring, equal to 1.
+
+The payoffs, employee first, manager second, cell by cell.
+
+Work, monitor: the employee gets the wage minus the effort cost, w minus g, which is 8. The manager gets the output minus the wage minus the monitoring cost, v minus w minus h, which is 9.
+
+Work, not monitor: the employee gets w minus g, 8. The manager gets v minus w, 10.
+
+Shirk, monitor: the employee is caught and loses the wage, getting 0; no effort cost either. The manager pays for monitoring, gets no output and pays no wage: minus h, minus 1.
+
+Shirk, not monitor: the employee gets the wage without effort, w, which is 10. The manager pays the wage and gets nothing: minus w, minus 10.
+
+The five foundations of this model, said explicitly. The formal problem: two players, employee and manager; each has two actions; they move simultaneously, with complete information about the payoffs; the payoffs are the four cells above. The solution concept: Nash equilibrium, in mixed strategies if there is no pure one, characterised by the principle of indifference. The assumptions that buy the result: simultaneous moves, so the manager cannot commit to a monitoring policy; perfect detection when monitoring; a fixed wage; one period; and no sanction beyond the lost wage. The formal statement of the result comes in section eight point four. The empirical side, in section eight point seven.
+
+Eight point three. Part a: there is no pure equilibrium.
+
+Slide 55 asks first to show that the game has no Nash equilibrium in pure strategies. Follow the deviations around the matrix, starting anywhere.
+
+At work, monitor: the employee is working, so monitoring is wasted money. The manager gains h, which is 1, by switching to not monitor. Not an equilibrium.
+
+At work, not monitor: nobody is watching, so the employee gains g, which is 2, by switching to shirk. Not an equilibrium.
+
+At shirk, not monitor: the employee is shirking unobserved, so the manager gains w minus h, which is 9, by switching to monitor. Not an equilibrium.
+
+At shirk, monitor: the employee is being caught, so the employee gains w minus g, which is 8, by switching to work. Not an equilibrium.
+
+And we are back where we started. The deviations form a cycle, exactly as in Matching Pennies. The general condition: the four gains are h, g, w minus h and w minus g, and all are positive whenever monitoring costs less than the wage and effort costs less than the wage. So there is no pure equilibrium for any parameters with h and g both between 0 and w.
+
+The economic reading. If the employee works, the manager should save the monitoring cost; if the manager does not monitor, the employee should shirk; if the employee shirks, the manager should monitor; if the manager monitors, the employee should work. Each side wants to be unpredictable. That is a game of outguessing, and the equilibrium must be mixed.
+
+Eight point four. Part b: the mixed equilibrium.
+
+Name the probabilities: p is the probability that the employee shirks, and q is the probability that the manager monitors.
+
+The employee's indifference pins q. If the employee works, the payoff is w minus g, which is 8, whether or not the manager monitors. If the employee shirks, the payoff is 0 when monitored and w when not, so the expected payoff is, 1 minus q, times w, which is 10 times, 1 minus q. Indifference: 8 equals 10 minus 10 q, so 10 q equals 2, so q equals 0.2. In symbols: w minus g equals, 1 minus q, times w, which gives q star equals g over w.
+
+The manager's indifference pins p. If the manager monitors, the expected payoff is, 1 minus p, times, v minus w minus h, plus p times minus h, which simplifies to, 1 minus p, times, v minus w, minus h. If the manager does not monitor, the expected payoff is, 1 minus p, times, v minus w, plus p times minus w. Set them equal: the term, 1 minus p, times, v minus w, appears on both sides and cancels, leaving minus h equals minus p w, so p star equals h over w. With the numbers: 1 over 10, which is 0.1.
+
+The equilibrium, stated formally. The unique Nash equilibrium of the game is the mixed profile in which the employee shirks with probability h over w, 0.1, and works with probability 0.9; and the manager monitors with probability g over w, 0.2, and does not monitor with probability 0.8. Both probabilities lie strictly between 0 and 1 under the conditions above, and both supports are full, so the principle of indifference is the whole check.
+
+Equilibrium payoffs. The employee gets w minus g, which is 8, the payoff from working, since the employee is indifferent. The manager gets, 1 minus p, times, v minus w, minus h, which is 0.9 times 10 minus 1, which is 8. In symbols, the manager's payoff is v minus w minus h v over w.
+
+Notice the familiar pattern. The employee's probability depends only on the manager's payoffs, h and w. The manager's probability depends only on the employee's payoffs, g and w. Each side's behaviour is set by the need to keep the other side indifferent. And the value of output, v, does not appear in either probability at all.
+
+Eight point five. Parts c and d: comparative statics.
+
+Part c. The firm buys cheaper monitoring software, and h falls from 1 to 0.5. What happens?
+
+Shirking: p star equals h over w, which becomes 0.5 over 10, which is 0.05. Shirking halves.
+Monitoring: q star equals g over w, which does not contain h, so it stays at 0.2.
+
+The intuition, and this is the counterintuitive part. Cheaper monitoring does not make the manager monitor more. The manager's monitoring probability is set by the employee's indifference, and nothing about the employee changed. What changes is the employee's shirking: with monitoring cheaper, the manager would be tempted to monitor more, so to keep the manager indifferent, the employee must shirk less. Shirking falls until monitoring is again only just worth its cost.
+
+The manager's payoff rises: 0.95 times 10 minus 0.5, which is 9.5 minus 0.5, which is 9.
+
+Part d. The firm raises the wage to w equal to 20.
+
+Shirking: h over w becomes 1 over 20, which is 0.05. Shirking halves.
+Monitoring: g over w becomes 2 over 20, which is 0.1. Monitoring halves.
+
+The intuition. A higher wage makes being caught more costly to the employee, so the manager needs to monitor less often to keep the employee indifferent. And a higher wage makes unmonitored shirking more costly to the manager, the wage is paid for nothing, so the employee must shirk less to keep the manager indifferent between monitoring and not.
+
+But look at the firm's payoff. It becomes, 1 minus 0.05, times, 20 minus 20, minus 1, which is minus 1. The wage now equals the full value of output, so the firm earns nothing on a working employee and still pays for monitoring and for the occasional shirker. Less shirking is not the same as a better outcome for the firm: the raise costs 10 on every unit of effort.
+
+Eight point six. Part e: general formulas, policy, and critique.
+
+The general formulas, already derived: the employee shirks with probability h over w, the manager monitors with probability g over w. Read them as policy levers.
+
+Lever one, cheaper monitoring, lower h: reduces shirking proportionally, leaves monitoring frequency unchanged, and raises the firm's payoff, which is v minus w minus h v over w and falls in h. Of the levers in the model, this is the one that helps the firm unambiguously.
+
+Lever two, a higher wage, higher w: reduces both shirking and monitoring, but raises the wage bill on every working employee. Whether it pays depends on v; at the slide's numbers, raising w from 10 to 20 lowers the firm's payoff from 8 to minus 1.
+
+Lever three, a harsher sanction, which is outside the slide's model but a natural extension: if a caught shirker paid a fine on top of losing the wage, the employee's payoff from being caught would fall below 0, and the monitoring needed to keep the employee indifferent would fall. Dismissal, as in the Itaú case, is a sanction of this kind if losing the job costs more than one period's wage.
+
+Lever four, commitment, which comes from Lecture 3. The model assumes the manager chooses at the same time as the employee. Suppose instead the firm could announce, credibly, a monitoring probability before the employee chooses. The employee works if w minus g is at least, 1 minus q, times w, that is, if q is at least g over w, 0.2. So the firm could commit to monitor with probability just at 0.2, the employee would work, and shirking would vanish. The firm would pay monitoring cost of about 0.2 times 1, and earn about 10 minus 0.2, which is 9.8, more than the 8 it earns in the simultaneous game. Commitment is valuable, and the value comes from being able to move first. That is precisely the theme of Lecture 3's dynamic games and Lecture 4's credible commitments. The catch: the commitment must be believed, and a manager who sees the employee working has every reason, after the fact, not to monitor.
+
+The critique, which assumptions would you question in the Itaú case? Five, from the notes.
+
+Simultaneous moves: real firms can install software and announce it, which is closer to commitment than to simultaneity.
+Perfect detection: real monitoring catches shirking only with some probability, and creates false positives, which matter for dismissals.
+A fixed wage: real contracts can pay for performance, which changes the employee's incentive directly. That is moral hazard, outside this course.
+One period: employment is a repeated relationship, so reputations and future wages discipline both sides, the subject of Lecture 5.
+No other sanctions, and identical employees: real employees differ in their cost of effort, which turns the game into one with private information, the subject of Lectures 6 and 7.
+
+And one empirical point about the mixed equilibrium itself. It predicts that a fraction of employees shirk in equilibrium, around 10 per cent at the slide's numbers, and that a fraction of them are caught. Mass dismissals after a monitoring sweep are consistent with that: in a mixed equilibrium, shirking and occasional detection are both part of normal play, not a breakdown of it.
+
+Eight point seven. How would one test this model with data?
+
+This goes beyond the slides. The model's sharpest prediction is the comparative static: the shirking rate depends on the monitoring cost and the wage, while the monitoring rate depends on the effort cost and the wage. A test would need, first, data on monitoring intensity and detected shirking across firms or units that differ in monitoring technology or wages; second, an estimator that compares shirking rates across those differences, for instance a difference-in-differences around the adoption of cheaper monitoring software; third, the testable prediction that cheaper monitoring lowers shirking without raising monitoring frequency; and fourth, threats to identification: firms that adopt monitoring may differ in their workforce, detection rates confound shirking with the probability of detection, and wages are chosen by the firm, not assigned at random. Inspection games of exactly this kind have also been run in laboratory experiments, where the typical finding is that play moves in the predicted direction but each side reacts somewhat to its own payoffs, which the theory says it should not. That is reported here as context from outside the course books, not as examinable material.
+
+Recap of part eight. The work-or-shirk game has no pure equilibrium: the deviations cycle. In the unique mixed equilibrium the employee shirks with probability h over w, 0.1, and the manager monitors with probability g over w, 0.2; both earn 8. Cheaper monitoring halves shirking and leaves monitoring unchanged. A higher wage halves both but can make the firm worse off. Commitment to a monitoring rate of g over w would eliminate shirking. The model's assumptions, simultaneity, perfect detection, fixed wage, one period, no other sanctions, are each a door to a later lecture.
+
+Spoken checklist. You should be able to: write the payoff matrix from the story; show the deviation cycle and state the condition for no pure equilibrium; derive p star equals h over w and q star equals g over w; compute both equilibrium payoffs; do the comparative statics for h and w and explain each through whose indifference contains the parameter; describe the value of commitment; critique the model.
+
+Think-aloud checks.
+
+Question one. The effort cost g rises from 2 to 4. What happens to shirking and to monitoring? Pause here.
+
+Answer. Monitoring, q star equals g over w, rises from 0.2 to 0.4: the employee finds work more unpleasant, so the manager must monitor more often to keep the employee indifferent. Shirking, p star equals h over w, does not contain g and stays at 0.1. The employee's own cost changes the manager's behaviour, not the employee's.
+
+Question two. The value of output v doubles from 20 to 40. What happens? Pause here.
+
+Answer. Neither probability changes, because v appears in neither formula. In the manager's indifference condition, v appears in the term, 1 minus p, times, v minus w, on both sides, and cancels. The manager's payoff rises, to 0.9 times 30 minus 1, which is 26, but behaviour does not change. This is a striking prediction of the mixed equilibrium: how valuable the job is to the firm does not affect how much it monitors.
+
+Question three. Why can the firm do better by committing to monitor with probability 0.2 than by playing the simultaneous equilibrium, where it also monitors with probability 0.2? Pause here.
+
+Answer. Because what changes is not the firm's own monitoring rate but the employee's response. In the simultaneous equilibrium, the employee shirks 10 per cent of the time; that shirking is what makes the manager willing to monitor. Under commitment, the employee knows the monitoring rate in advance and, at 0.2 or slightly above, works for sure. The firm saves the cost of shirking, which is the wage paid for nothing, and keeps roughly the same monitoring cost. The equilibrium mix of the simultaneous game was held up by the employee's shirking; commitment removes the need for it.
+
+End of part eight.

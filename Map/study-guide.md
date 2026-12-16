@@ -25,8 +25,8 @@ the organizational and IO applications. Pages are printed pages, verified on 202
 
 | L | Date | Session | Tadelis (2013) | Gibbons (1992) | Project material |
 |---|---|---|---|---|---|
-| 1 | Tue Oct 13 | Static games I: dominance, iterated elimination | Ch. 3 (43–58); §4.1–4.2 (59–69) | §1.1.A–B (2–7) | `Listas/pratica-lecture-01.md`, `Listas/lista-lecture-01.tex`, 3 quizzes, 2 audio prompts, TTS |
-| 2 | Tue Oct 20 | Static games II: Nash equilibrium, mixed strategies | §4.3 (69–76); Ch. 5 (79–100); Ch. 6 (101–126) | §1.1.C, §1.2, §1.3 (8–48) | `Listas/pratica-lecture-02.md`, 3 quizzes, 2 audio prompts, TTS |
+| 1 | Tue Oct 13 | Static games I: dominance, iterated elimination | Ch. 3 (43–58); §4.1–4.2 (59–69) | §1.1.A–B (2–7) | `Listas/pratica-lecture-01.md`, `Listas/lista-lecture-01.tex`, 3 quizzes, 2 audio prompts, TTS, deep TTS `Leituras/lecture-01-deep-narrated.txt` |
+| 2 | Tue Oct 20 | Static games II: Nash equilibrium, mixed strategies | §4.3 (69–76); Ch. 5 (79–100); Ch. 6 (101–126) | §1.1.C, §1.2, §1.3 (8–48) | `Listas/pratica-lecture-02.md`, 3 quizzes, 2 audio prompts, TTS, deep TTS `Leituras/lecture-02-deep-narrated.txt` |
 | 3 | Tue Oct 27 | Mixed strategies and dynamic games (slides) | §6.1–6.4 (101–123); Ch. 7 (129–150); §8.1–8.2 (151–159) | §1.3, §2.1.A, §2.4 | Slides `Aula/Lecture03.pdf` · mini case solved (`Resolucao/mini-case-lecture-03.pdf`, short version `-short.pdf`) · notes units L02 §07–09 + L03 · `Listas/pratica-lecture-03.md`, 3 quizzes, 2 audio prompts (from the slides), TTS |
 | 4 | Tue Nov 3 | Credible threats and subgame perfection (slides) | Ch. 8 (151–174); §10.1–10.2 (190–196) | §2.1.A–B, §2.4 (115–129) | Slides `Aula/Lecture04.pdf` · Brexit case (`Cases/Brexit/brexit-game.pdf`, short `-short.pdf`) · notes units L03 §05–06 + L05 §01, §03 · 2 audio prompts (from the slides) |
 | 5 | **Fri Nov 6** | Repeated games and bargaining (per L4 wrap-up; no slides yet) | Ch. 9 (175–189); Ch. 10 (190–219); Ch. 11 (220–237) | §2.1.D (68), §2.2, §2.3.A–B (82–102) | notes units L05 + L04 §03, §05–07 · `Listas/pratica-lecture-0{4,5}.md`, quizzes `quiz-lecture0{4,5}-*`, 2 audio prompts (estimated) · real-exercise list `Listas/lista-reais-lectures-01-05.pdf` |
@@ -61,6 +61,8 @@ groups and questions; Lecture 7 each group hands in, in class, its members, a re
 or business situation with a strategic interaction, a research question in one or two sentences
 and the course tools it expects to use; Lecture 8 three papers from the literature and the idea of
 the model; Lecture 9 presentations, 10 minutes per group plus Q&A.
+
+**Solving guide, Lectures 1–9:** `Notas/guides/solving-games-by-lecture.pdf` (games, concepts, recipes, worked examples per lecture).
 
 **Per-lecture kit** (every lecture N = 1–9): notes [[Notas/00-index|`Notas/LNN/`]] and their PDF
 `Notas/LNN/LNN-notes.pdf` · narration `Leituras/lecture-NN-notes-narrated.txt` · NotebookLM audio

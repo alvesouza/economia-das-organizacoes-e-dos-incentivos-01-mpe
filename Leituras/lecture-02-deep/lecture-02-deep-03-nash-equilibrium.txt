@@ -1,0 +1,131 @@
+Lecture 2, deep narration. Part three: Nash equilibrium. Best responses to beliefs that are correct.
+
+This part covers slides 4 to 6 and 14 to 18 of Lecture 2, and Tadelis chapter 5, sections 5.1 to 5.2.1, printed pages 79 to 84, with Gibbons section 1.1.C, printed pages 8 to 14. It is examinable, except the Stag Hunt, which is reading.
+
+The claim of this part. A Nash equilibrium is a profile in which every player best-responds to what the others actually do. It is rationality plus correct beliefs. It refines iterated elimination, it is found in a matrix by marking best replies, it can be multiple, and it need not be Pareto optimal.
+
+Three point one. The definition.
+
+Slide 14, and Tadelis Definition 5.1, printed page 80. A Nash equilibrium of the game G is a strategy profile s star, equal to s 1 star through s n star, such that for every player i in I and every strategy s i in S i, u i of s i star comma s minus i star is greater than or equal to u i of s i comma s minus i star.
+
+In the slide's words: each player's strategy is a best response to the others' strategies, so no player gains from a unilateral deviation.
+
+Three phrases in that sentence each carry weight.
+
+"For every player." The condition is checked player by player. One player best-responding is not enough. This is the most common error in exam answers, and Tadelis spends a paragraph on it in Bertrand, printed page 90, which part five revisits.
+
+"Against s minus i star." Each player's alternatives are compared holding the others at their equilibrium strategies, not at anything else.
+
+"Unilateral." Only one player deviates at a time. Nash equilibrium says nothing about what two players could gain by deviating together. In the prisoner's dilemma both players would gain by moving together from F, F to M, M, and F, F is still an equilibrium, because neither gains by moving alone.
+
+Equivalently, s i star belongs to B R i of s minus i star for every i. Collect all players' best-response correspondences into one big correspondence B R, which takes a profile and returns the set of profiles in which everyone best-responds to it. Then s star is a Nash equilibrium exactly when s star belongs to B R of s star: a fixed point. That is the bridge to existence, in part ten.
+
+Tadelis's two requirements, printed page 81. Requirement one: each player plays a best response to beliefs. That is rationality. Requirement two: the beliefs are correct. That is the demanding part, and the new part relative to rationalizability.
+
+Three point two. Why demand correct beliefs? Three interpretations.
+
+Slide 15 draws the contrast. I E S D S and rationalizability are epistemic: they follow from common knowledge of rationality. Nash equilibrium is a notion of strategic stability: beliefs are correct. Rationality and common knowledge of it do not imply that beliefs are correct; something more must be supposed. Slide 15 offers three stories for what that something is.
+
+First, self-fulfilling expectations. If everyone expects a particular profile, and the profile is a Nash equilibrium, then each player best-responds by playing their part, and the expectation comes true. If the expected profile were not an equilibrium, somebody would deviate and the expectation would be falsified. Tadelis's influential Alex in the Battle of the Sexes, printed page 81, is this story: if Alex is influential, both expect the opera, and the expectation fulfils itself.
+
+Second, self-enforcing agreements. Gibbons's argument, printed pages 8 to 9: if the players talk before the game and agree on a profile, but nothing enforces the agreement, then only a Nash equilibrium will be honoured. An agreement that is not a Nash equilibrium gives someone a reason to break it. An agreement to stay mum in the prisoner's dilemma is not self-enforcing.
+
+Third, social norms or conventions. A convention that is not an equilibrium would not be obeyed. Which side of the road to drive on is the slide's example.
+
+Discussion: what is assumed, and what breaks without it. Nash equilibrium assumes that something has coordinated beliefs: communication, history, a norm, or an influential player. Where nothing has, as with strangers playing a new game once, Nash equilibrium may be a poor prediction, and rationalizability may be the honest answer. M W G, printed pages 248 to 249, list the same reasons, adding learning: players who play the game repeatedly and adjust toward what worked may settle at an equilibrium. This is why experiments find that equilibrium predictions work better after repetition.
+
+Three point three. The slides' two propositions, with proofs.
+
+These connect Nash equilibrium to Lecture 1. Use the notation S i k for the set of player i's strategies that survive k rounds of I E S D S, with S i 0 equal to all of S i, and S minus i k for the rivals' surviving profiles.
+
+Proposition 1, slide 16. If s star is a Nash equilibrium, then s star survives I E S D S.
+
+Proof, by contradiction, in five steps.
+Step one. Suppose not, and let k be the first round in which some component s i star of the equilibrium is eliminated.
+Step two. Being eliminated in round k means s i star is strictly dominated by some s i prime in S i k minus 1 against every s minus i in S minus i k minus 1.
+Step three. No component of s star was eliminated before round k, so s minus i star is still in S minus i k minus 1.
+Step four. Apply step two at s minus i equal to s minus i star: u i of s i prime comma s minus i star is strictly greater than u i of s i star comma s minus i star.
+Step five. So s i star is not a best response to s minus i star, which contradicts s star being a Nash equilibrium. End of proof.
+
+The proof's key move is "first round". Choosing the first round guarantees that the opponents' equilibrium strategies are still around, so the dominance comparison applies to them.
+
+A note on slide 16, which matters for exams. A Nash equilibrium may involve weakly dominated strategies; such equilibria are often considered less plausible. Proposition 1 is about strict dominance only. The slides' example, in part five: in Bertrand competition, pricing at marginal cost is weakly dominated, yet the unique equilibrium has both firms pricing at marginal cost.
+
+Proposition 2, slide 17. In a finite game, if s star is the unique profile that survives I E S D S, then s star is a Nash equilibrium, and, by Proposition 1, the unique one.
+
+Proof, by contradiction, five steps.
+Step one. Suppose some player i has a strategy s i that earns strictly more than s i star against s minus i star.
+Step two. Since s i is not s i star and s star is the only survivor, s i was eliminated at some round, by some s i prime that strictly dominates it against all surviving opponent profiles, including s minus i star, which is never eliminated. So s i prime earns strictly more than s i against s minus i star.
+Step three. If s i prime is itself eliminated later, repeat the argument with s i prime in the role of s i.
+Step four. The game is finite, so the chain ends at a strategy that is never eliminated, and that can only be s i star.
+Step five. Payoffs against s minus i star rise strictly along the chain, so s i star earns strictly more than s i against s minus i star, contradicting step one. End of proof.
+
+This is the same chain argument as the proposition of slide 12 in part two. Gibbons proves both as Propositions A and B, appendix 1.1.C, printed pages 12 to 14. Tadelis combines them in Proposition 5.1, printed pages 80 to 81: if s star is a strict dominant-strategy equilibrium, or the unique survivor of I E S D S, or the unique rationalizable profile, then s star is the unique Nash equilibrium.
+
+Discussion: which direction holds, and which does not. Three statements, each with its converse.
+A strict dominant-strategy equilibrium is the unique I E S D S survivor and the unique Nash equilibrium. The converse fails: Cournot has a unique Nash equilibrium and no dominant strategy.
+The unique I E S D S survivor is the unique Nash equilibrium. The converse fails: in Tadelis's game on printed page 81, below, there is a unique pure equilibrium and nothing is eliminated.
+Every Nash equilibrium survives I E S D S and is rationalizable. The converse fails: in the Battle of the Sexes, Alex at the opera and Chris at football survives both and is not an equilibrium.
+So the sets nest: Nash equilibria inside rationalizable profiles inside I E S D S survivors.
+
+Three point four. Worked examples from slide 18: coordination and dilemmas.
+
+Which side of the road? Two drivers each choose left or right. If they choose the same side, each gets 1; if different sides, each gets 0. Best replies: to left, left, because 1 beats 0; to right, right. The mutual best replies are left, left and right, right. Nothing is dominated, so I E S D S eliminates nothing. The equilibrium concept is what selects, and which side a country drives on is a convention, interpretation three.
+
+The prisoner's dilemma with slide 18's numbers. Cooperate, C, or defect, D. Both cooperate: 2 each. One cooperates, one defects: the cooperator gets minus 1, the defector 3. Both defect: 0 each. Player 1: against C, defecting gives 3 against 2; against D, defecting gives 0 against minus 1. D strictly dominates C, and symmetrically for player 2. The unique Nash equilibrium is D, D, although C, C gives 2 to each and so Pareto dominates it.
+
+Three point five. Finding pure equilibria in a matrix: the underline method.
+
+Tadelis section 5.1.1, printed pages 81 to 82. This is the procedure you should use on every finite matrix game. Here is the book's game, in which nothing is dominated. Player 1 chooses up, middle or down; player 2 chooses left, centre or right. Payoffs, player 1 first.
+
+Row up: against left 7 and 7; against centre 4 and 2; against right 1 and 8.
+Row middle: against left 2 and 4; against centre 5 and 5; against right 2 and 3.
+Row down: against left 8 and 1; against centre 3 and 2; against right 0 and 0.
+
+Step one, player 1, column by column. In the left column, player 1's payoffs are 7, 2, 8; the maximum, 8, is at down. In the centre column: 4, 5, 3; the maximum, 5, at middle. In the right column: 1, 2, 0; the maximum, 2, at middle. Underline player 1's payoff in the cells down-left, middle-centre and middle-right.
+
+Step two, player 2, row by row. In the up row, player 2's payoffs are 7, 2, 8; the maximum, 8, at right. In the middle row: 4, 5, 3; the maximum, 5, at centre. In the down row: 1, 2, 0; the maximum, 2, at centre. Mark player 2's payoff in the cells up-right, middle-centre and down-centre.
+
+Step three. Look for a cell marked twice. Only middle-centre is. It is the unique pure-strategy Nash equilibrium, with payoffs 5 and 5.
+
+Notice what the method shows that I E S D S could not. Every row and every column is a best reply to something, so nothing is eliminated; yet only one cell is a mutual best reply.
+
+A warning, also from the notes: "unique pure-strategy equilibrium" is the exact claim. This game also has mixed equilibria, which the underline method cannot see. For example, suppose player 2 puts one sixth on left and five sixths on centre. Then up pays player 1 one sixth of 7 plus five sixths of 4, which is seven sixths plus twenty sixths, twenty-seven sixths, or 4.5. Middle pays one sixth of 2 plus five sixths of 5, which is two sixths plus twenty-five sixths, also twenty-seven sixths, 4.5. Down pays one sixth of 8 plus five sixths of 3, which is eight sixths plus fifteen sixths, twenty-three sixths, less. So player 1 is indifferent between up and middle and does not want down. The game is symmetric, so if player 1 puts one sixth on up and five sixths on middle, player 2 is indifferent between left and centre in the same way. That pair of mixes is a Nash equilibrium. The notes' support enumeration finds five equilibria in all, one pure and four mixed. Part six teaches you how to find such equilibria.
+
+Three point six. Multiple equilibria and what selects among them.
+
+The Battle of the Sexes has two pure equilibria, opera-opera and football-football. Alex at the opera with Chris at football is not one, because each would move to join the other. Which one is played? Tadelis's answer, printed page 81: if Alex is influential, the belief that both go to the opera is self-fulfilling. Note what that story does not say: it is not that Chris likes pleasing Alex, which would change Chris's payoffs; it is that beliefs coordinate.
+
+Reading, not covered in class: the Stag Hunt, Tadelis section 5.2.1, printed pages 83 to 84. Two hunters each choose stag or hare. Both stag: 5 each. A lone stag hunter gets 0 and the hare hunter 3. Both hare: 3 each. Best replies: to stag, stag, because 5 beats 3; to hare, hare, because 3 beats 0. Two pure equilibria, stag-stag and hare-hare, and stag-stag Pareto dominates hare-hare. Yet hare-hare is a reasonable prediction: a hunter who expects the other to hunt hare gets nothing from the stag alone. Hare is safe; stag pays more but needs trust. Tadelis reads this as identical societies ending up cooperative or individualist through self-fulfilling beliefs, or norms.
+
+Focal points, from Cabral, printed pages 166 to 167. Asked to meet a stranger in New York without communicating, most people pick Grand Central station at noon. The game has infinitely many equilibria, and a focal point, something outside the payoffs, selects one.
+
+The discussion point: multiplicity is not a failure of the concept. Nash equilibrium is a consistency condition. Which consistent profile is played is a question about beliefs, and the payoff matrix alone cannot answer it.
+
+Three point seven. Evaluating Nash equilibrium, Tadelis printed page 83.
+
+Existence: not always in pure strategies. Matching Pennies, in part seven, has none, and Bertrand with unequal costs and continuous prices, in part five, has none. In mixed strategies, every finite game has one, by Nash's theorem, part ten.
+Uniqueness: often fails, as in coordination games; but Nash equilibrium is sharper than I E S D S and rationalizability.
+Pareto: not guaranteed. The prisoner's dilemma, Cournot, and the commons are all equilibria that the players would collectively like to leave.
+
+What if we change the deviation that is allowed? If we allowed groups of players to deviate together, we would get a stronger concept, sometimes called a coalition-proof or strong equilibrium, and many games, including the prisoner's dilemma, would have none. The course does not use these. What it does do, in Lecture 4, is strengthen Nash equilibrium in a different direction: in dynamic games, it requires a Nash equilibrium in every subgame, which removes equilibria built on threats that would not be carried out. In Lectures 7 and 8, perfect Bayesian equilibrium adds beliefs that must be consistent with the strategies. Every one of those concepts keeps the core of today's definition: no unilateral profitable deviation.
+
+Recap of part three. A Nash equilibrium is a profile of mutual best responses: no player gains from a unilateral deviation. It adds correct beliefs to rationality, justified as self-fulfilling expectations, self-enforcing agreements or conventions. Every Nash equilibrium survives I E S D S; a unique survivor is the unique equilibrium. Find pure equilibria by marking each player's best replies and looking for doubly marked cells. Equilibria can be multiple, and selection depends on beliefs; equilibria can be Pareto inefficient.
+
+Spoken checklist. You should be able to: state the definition of Nash equilibrium precisely, with "for every player" and "unilateral"; give the three interpretations; prove Proposition 1 by the first-round argument and Proposition 2 by the chain argument; give a counterexample to each converse; apply the underline method to any matrix; explain why the Stag Hunt's Pareto-better equilibrium may not be played; say why a Nash equilibrium can use a weakly dominated strategy.
+
+Think-aloud checks.
+
+Question one. In the underline game, a classmate checks the cell down-left, where player 1 gets 8, the highest number in the left column, and says it is an equilibrium. Is it? Pause here.
+
+Answer. Check both players. Player 1, holding left fixed, gets 8 from down and cannot do better, so player 1 is fine. Player 2, holding down fixed, gets 1 from left, 2 from centre and 0 from right. Player 2 would switch to centre. Down-left is not an equilibrium. One player best-responding is not enough; both must.
+
+Question two. Can a game have a unique Nash equilibrium in which nobody has a dominant strategy and I E S D S removes nothing? Pause here.
+
+Answer. Yes. The underline game is one: nothing is dominated, nothing is removed, and middle-centre is the only pure equilibrium. The converse of "unique I E S D S survivor implies unique Nash equilibrium" fails. Nash equilibrium is a sharper tool, because it imposes correct beliefs.
+
+Question three. In the prisoner's dilemma of slide 18, the two players sign a contract to cooperate, with no enforcement. Does the contract change the prediction? What would have to change? Pause here.
+
+Answer. Without enforcement the payoffs are unchanged, so D still strictly dominates C, and the only self-enforcing agreement is D, D. The contract is cheap talk. To change the prediction, the contract must change the payoffs: a fine for defecting larger than the gain from defecting, which is 1 against a cooperator and 1 against a defector in slide 18's numbers. With a fine above 1, C becomes dominant. Lecture 5 finds a different enforcement device without a court: the threat of future punishment in a repeated relationship.
+
+End of part three.

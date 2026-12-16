@@ -1,0 +1,125 @@
+Lecture 1, deep narration. Part 10 of 18: spatial competition, where to open the pharmacy.
+
+This part covers slides 31 to 33, the in-class mini case, with Cabral section 14.2, printed pages 354 and 358 to 360. It solves the case completely; if you want to practise first, the project has an unsolved preparation sheet with different streets and the same skills, Listas, prep-mini-case-lecture-01, and Tadelis exercise 4.10, page 78, is the book's closest analogue.
+
+The claim: on a line of equally populated blocks, a store at the edge is strictly dominated by the block next to it, because moving inward keeps every customer it had and wins some of the rival's. Common knowledge of rationality peels the avenue from both ends, one layer per round, until both chains sit on the middle block. That is the clustering of rival pharmacies on the same street. The prediction doubles the customers' total walking relative to the best pair of locations, and it rests on fixed, equal prices: once prices are chosen too, being next to the rival invites a price war, and firms may spread out.
+
+Ten point one. The setup.
+
+Slide 31 motivates the case with a pharmacy rivalry in Brasília that went viral in 2023, reported by the magazine Pequenas Empresas e Grandes Negócios: why do pharmacies of competing chains open right next to each other?
+
+Slide 32. Two pharmacy chains, A and B, each open one store on a new avenue with 7 blocks. Each block has the same number of customers, normalised to 1 per block. Both chains choose a block simultaneously. Prices and products are identical. Customers buy from the nearest store and split evenly if both are equally distant. Each chain maximises its number of customers.
+
+Slide 33 asks five questions, a to e, handed in during class in pairs. The script answers each.
+
+Ten point two. Question a: the normal form and the payoff formula.
+
+Players: chains A and B. Strategy sets: the blocks 1 to 7 for each. Payoffs: the number of customers. Since every customer buys from someone, A's customers plus B's customers always equal 7. The game is constant-sum.
+
+Derive A's payoff when A is to the left of B, s A less than s B. Block j goes to A when it is closer to A, that is when j minus s A is less than s B minus j, which is when j is less than the midpoint, s A plus s B over 2.
+
+The blocks from 1 to s A are all on A's side: s A customers.
+
+If s A plus s B is odd, the midpoint is not a block. The blocks after s A and before the midpoint also go to A: there are s B minus s A minus 1, over 2 of them. Total: s A plus that, which simplifies to s A plus s B minus 1, over 2.
+
+If s A plus s B is even, the midpoint is a block, equidistant, and its customer splits. A gets the blocks after s A up to just before the midpoint, plus half the midpoint. Total: again s A plus s B minus 1, over 2. The same formula in both cases.
+
+So, in full. When s A is less than s B, A's payoff is s A plus s B minus 1, over 2. When they are on the same block, every customer is equidistant, and A gets 7 over 2, which is 3.5. When s A is greater than s B, A's payoff is 7 minus the mirror formula: 7 minus s A plus s B minus 1, over 2.
+
+An example: A at block 2, B at block 5. A's payoff is 2 plus 5 minus 1, over 2, which is 3. Check by hand: blocks 1, 2 and 3 are closer to A; block 4 is 2 away from A and 1 away from B, so it goes to B. A gets 3. It matches.
+
+The notes' figure L01-pharmacy-iesds shows a heat map of A's payoff for every pair of blocks, with rows 1 and 2 outlined, and, on the right, the elimination rounds, described below.
+
+Ten point three. Question b: block 1 is strictly dominated by block 2; no block is dominant.
+
+Compare A's payoff at block 1 and at block 2 against every location of B, from 1 to 7.
+
+Against B at 1: block 1 gives 3.5, block 2 gives 6. Difference plus 2.5.
+
+Against B at 2: block 1 gives 1, block 2 gives 3.5. Difference plus 2.5.
+
+Against B at 3: 1.5 against 2. Difference plus 0.5.
+
+Against B at 4: 2 against 2.5. Plus 0.5.
+
+Against B at 5: 2.5 against 3. Plus 0.5.
+
+Against B at 6: 3 against 3.5. Plus 0.5.
+
+Against B at 7: 3.5 against 4. Plus 0.5.
+
+Seven strict inequalities, all positive. Block 1 is strictly dominated by block 2, and by symmetry block 7 by block 6. Why the constant plus 0.5 when B is at 3 or beyond: moving from 1 to 2 keeps block 1's customer, who is still closer to A than to B, and moves the midpoint half a block toward B.
+
+Is any block strictly dominant? No. A dominant block would have to be the best reply to every location of B. Against B at 1, the unique best reply is block 2, which gives 6; block 4 gives only 5. Against B at 7, the unique best reply is block 6. No block is best against both. So no block is dominant, and the game has no dominant-strategy equilibrium.
+
+Ten point four. Question c: iterated elimination, round by round.
+
+Round 1. Before the round, all seven blocks survive. Remove blocks 1 and 7 for each chain, by the table above and its mirror. Nothing else goes in this round: block 2 is the best reply to a rival at 1, so nothing dominates block 2 yet. Knowledge needed: each chain is rational.
+
+Round 2. Surviving: blocks 2 to 6. Block 3 now strictly dominates block 2 against every surviving rival location, 2 to 6. Against B at 2: block 3 gives 5, block 2 gives 3.5. Against B at 3: 3.5 against 2. Against B at 4: 3 against 2.5. Against B at 5: 3.5 against 3. Against B at 6: 4 against 3.5. All positive. Remove 2, and by symmetry 6. Knowledge needed: each chain knows the other is rational, so knows the other will not locate at 1 or 7. Note that in the full game, block 3 does not dominate block 2, because block 2 is the unique best reply to a rival at 1. Round 2 needs round 1.
+
+Round 3. Surviving: blocks 3, 4 and 5. Block 4 strictly dominates block 3 against rival locations 3, 4 and 5: against 3, block 4 gives 4 and block 3 gives 3.5; against 4, block 4 gives 3.5 and block 3 gives 3; against 5, block 4 gives 4 and block 3 gives 3.5. Remove 3, and by symmetry 5. Knowledge needed: second-order knowledge of rationality.
+
+Round 4. Only block 4 survives for each chain. Nothing more to remove.
+
+The prediction: both chains open on the middle block, 4, 4, and split the avenue, 3.5 customers each.
+
+The median wins. Each round, a chain moves one block toward the centre, because the rival is known not to be outside it. The survivor is the block with half the customers on each side, the median. This is the logic of Hotelling's model and of the median voter, Tadelis section 5.2.5, page 93, in Lecture 2.
+
+An extra worked example: a 6-block avenue. An illustration, not from the book, computed for this script with the same rules. With an even number of blocks there is no single middle block. Round 1 removes blocks 1 and 6. Round 2 removes blocks 2 and 5. Then blocks 3 and 4 remain, and neither dominates the other: against a rival at 3, both give 3 customers, and against a rival at 4, both give 3 customers again. They tie against everything still possible, so neither is strictly dominated. So iterated elimination leaves four profiles: each chain at 3 or 4. The prediction is "near the middle", not a single profile. A 5-block avenue, by the same method, peels in two rounds to block 3.
+
+Ten point five. Question d: total walking distance.
+
+Customers dislike walking. The total distance walked, with each customer going to the nearest store, at the prediction 4, 4: the customers on blocks 1 to 7 walk 3, 2, 1, 0, 1, 2 and 3 blocks. Total 12.
+
+Splitting the avenue does better. Stores at 2 and 5: blocks 1, 2 and 3 walk 1, 0 and 1, to the store at 2, a total of 2; blocks 4 to 7 walk 1, 0, 1 and 2, to the store at 5, a total of 4. Overall 6. The minimum over all pairs of locations is 6, reached at 2 and 5, at 2 and 6, and at 3 and 6: in each, each store sits at a median of the customers it serves.
+
+So iterated elimination doubles the walking, 12 against 6. The chains do not care: the game is constant-sum, so every profile is Pareto optimal for the chains; any gain for one is a loss for the other. The inefficiency falls entirely on customers, who are not players. When you say "Pareto", say for whom.
+
+Ten point six. Question e: what drives the prediction.
+
+The notes list five assumptions and what happens when each is dropped.
+
+Prices fixed and equal. This is the main one. With price competition, clustering makes the two stores identical from the customer's point of view, which invites Bertrand price competition down to cost.
+
+Inelastic demand, everyone buys. If far customers might not buy at all, spreading out gains them, which pulls stores apart.
+
+Two firms with one store each. A third firm breaks the clean peeling; iterated elimination bites much less, as with Cournot and three firms.
+
+Discrete blocks with uniform customers. With uneven customers, the survivor is the median of the customer distribution, not the geometric middle.
+
+Simultaneous choice. A leader who chooses first would move differently, which is a dynamic game, Lecture 3.
+
+Cabral's Hotelling model, pages 358 and 359. Firms at the two ends of a line of length 1; consumers spread uniformly; each consumer pays a transport cost t per unit of distance; marginal cost c. The consumer who is indifferent between the two firms solves t times x plus p 1 equals t times 1 minus x, plus p 2. Solving gives demand for firm i equal to one half plus p j minus p i, over 2 t, Cabral's equation 14.3. Profit maximisation gives the best response p i equals c plus t plus p j, over 2, equation 14.4. With equal costs, the equilibrium price is c plus t, equation 14.5. The margin equals the differentiation parameter t: with t equal to zero, products are identical and this is Bertrand, price at cost.
+
+Location with prices, Cabral page 360. Moving toward the centre has a direct effect, more demand at given prices, which is positive, and a strategic effect, the rival cuts its price, which is negative. When price competition is weak, for example when prices are set nationally, the direct effect dominates and firms cluster near the centre; Cabral's example is European bank branches. When price competition is intense, with identical products and local prices, firms locate far apart; his example is two ice-cream vendors on a beach. The pharmacies of slide 31 fit the first case: chains price largely at the chain level, so the direct effect dominates, and they open side by side.
+
+Ten point seven. The five foundations of the location model.
+
+The formal problem: two players; strategy sets the blocks 1 to 7; simultaneous choice; complete information; payoffs the number of customers, given by the piecewise formula. The solution condition: survival of iterated elimination. The assumptions: rationality and common knowledge of rationality; fixed equal prices; inelastic demand; uniform customers. The formal statement: "the unique profile surviving iterated elimination is 4, 4; it is not a dominant-strategy equilibrium; it maximises neither customers' welfare nor anything the chains could jointly improve, since the game is constant-sum". The empirical test: the testable prediction is clustering of competing outlets when prices are set centrally, and dispersion when prices are local and competition intense. Part eleven discusses how one would test it and the threats to such a test.
+
+Ten point eight. Where this is used later.
+
+Lecture 2 revisits Hotelling's voting model, Tadelis section 5.2.5, page 93, where two candidates choose platforms and converge to the median voter's position, and finds the same answer as a Nash equilibrium. The short-paper guidance asks for an economic model of a real strategic situation; the pharmacy case is a template for that exercise: a real puzzle, a minimal game, an explicit list of assumptions, and a statement of which assumption drives the result.
+
+Recap of part ten.
+
+A's payoff is s A plus s B minus 1, over 2 when A is to the left, 3.5 when they share a block, and 7 minus the mirror when A is to the right. Block 1 is dominated by block 2 by seven strict inequalities. No block is dominant. Iterated elimination removes 1 and 7, then 2 and 6, then 3 and 5, leaving 4, 4, with 3.5 customers each. Walking is 12, against a minimum of 6. The prediction depends on fixed prices; with price competition, the direct and strategic effects compete.
+
+Spoken checklist. You should be able to: derive the payoff formula for both parities; show that 1 is dominated by 2 and that no block is dominant; run the three rounds with their inequalities and knowledge levels; compute walking distances; list the assumptions and say which one drives the result; and state Hotelling's equilibrium price c plus t.
+
+Think-aloud checks.
+
+Check one. Why can block 2 not be removed in round 1? Pause and think.
+
+Answer. Because block 2 is the unique best reply to a rival at block 1, where it earns 6. A strategy that is the unique best reply to some possible rival choice cannot be strictly dominated. Only after block 1 is removed in round 1 does block 3 dominate block 2.
+
+Check two. If customers on blocks 1 to 3 were twice as many as on the other blocks, would the survivor still be block 4? Pause and think.
+
+Answer. No. With weights 2, 2, 2, 1, 1, 1, 1, the total is 10 customers, and the median customer is on block 3, not 4. Running the elimination for this script with those weights: round 1 removes 1 and 7, round 2 removes 2 and 6, round 3 removes 5, round 4 removes 4, and block 3 survives. The peeling logic still works, but it converges to the weighted median. The exam-style list, Listas, lista-lecture-01, questions 5 and 6, has weighted towns and a ring road for practice.
+
+Check three. In Cabral's Hotelling model with t equal to 2 and c equal to 5, what is the equilibrium price? What if t falls to zero? Pause and think.
+
+Answer. Price is c plus t, which is 7. With t equal to zero, products are perfect substitutes, and the price falls to marginal cost, 5: the Bertrand outcome.
+
+End of part ten.

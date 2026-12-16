@@ -1,0 +1,99 @@
+Lecture 2, deep narration. Part one: what you need. The prerequisites, rebuilt in words.
+
+This part covers what the slides of Lecture 2 assume you already know. Slides 2 to 7 recap Lecture 1 in a few lines; here that recap is rebuilt in full, and three pieces of mathematics the lecture uses without comment are added: maximising a function, expected values, and the idea of a fixed point. If you are confident about all of this, skip to part two. If anything in the checks at the end of this part makes you hesitate, listen to it twice.
+
+One point one. What a game is, in the normal form.
+
+A static game of complete information is written as G equals the triple: I, the set of players; S i, one strategy set for each player; and u i, one payoff function for each player. This is Tadelis Definition 3.3, printed page 47, and the slides write it on slide 2.
+
+Three things to hear in that definition. First, the players. In Lecture 2 there are usually two of them, called player 1 and player 2, or by name: Alex and Chris, firm 1 and firm 2, the employee and the manager. Second, the strategy sets. A strategy set can be finite, like opera or football, or a continuum, like every non-negative quantity a firm can produce. Third, the payoff functions. Player i's payoff depends on the whole profile of strategies, written s, which is a list with one strategy per player. That dependence on everyone's choice is what makes this a game rather than a decision problem.
+
+The notation s minus i matters all lecture long. If the profile is s equals s 1, s 2, up to s n, then s minus i is that same list with player i's entry removed. So u i of s i comma s minus i means "player i's payoff when player i plays s i and everyone else plays according to s minus i". With two players, s minus 1 is just s 2.
+
+Static means the players choose simultaneously, or, equivalently, without seeing each other's choices. Complete information means the game itself, its players, strategies and payoffs, is common knowledge: everyone knows it, everyone knows that everyone knows it, and so on without end. That is Tadelis Definition 3.1, printed page 45.
+
+One point two. Dominance, strict and weak.
+
+Strategy s i prime strictly dominates strategy s i if, against every possible s minus i, player i gets strictly more from s i prime than from s i. In symbols said aloud: u i of s i prime comma s minus i is greater than u i of s i comma s minus i, for every s minus i in S minus i. Slide 2 writes exactly this.
+
+Weak dominance relaxes "strictly more" to "at least as much, against everything, and strictly more against at least one s minus i".
+
+Lesson 1 of the course, slide 2: a rational player never plays a strictly dominated strategy. The reason is simple: whatever the others do, the dominating strategy pays more, so no belief about the others could justify the dominated one.
+
+A strictly dominant strategy is one that strictly dominates every other strategy of that player. If every player has one, the profile of strictly dominant strategies is a strict dominant-strategy equilibrium, and slide 5 recalls that it is unique: two different strategies cannot both be strictly better than each other.
+
+Worked example: the slides' prisoner's dilemma, slide 4. Two suspects are questioned separately. Each can stay mum, M, or fink, F. If both stay mum, each gets minus 2, that is two years. If one finks and the other stays mum, the finker gets minus 1 and the mum one gets minus 5. If both fink, each gets minus 4.
+
+Check player 1, one column at a time. If player 2 stays mum, player 1 compares minus 2 from mum with minus 1 from fink: fink is better. If player 2 finks, player 1 compares minus 5 from mum with minus 4 from fink: fink is better again. Fink is better against both columns, so fink strictly dominates mum. The game is symmetric, so the same holds for player 2. The profile F, F is the strict dominant-strategy equilibrium.
+
+One point three. Pareto optimality.
+
+Profile s Pareto dominates profile s prime if every player gets at least as much at s as at s prime and at least one player gets strictly more. A profile is Pareto optimal if no other profile Pareto dominates it. Slide 6; Tadelis Definition 3.5, printed page 57.
+
+In the prisoner's dilemma, M, M gives minus 2 to each, and F, F gives minus 4 to each. Both are better off at M, M, so M, M Pareto dominates the equilibrium. Lesson 2, slide 6: individually rational choices can lead to socially undesirable outcomes. Keep that sentence. It returns in Cournot, where the cartel is better for both firms than the equilibrium, and in Lecture 5, where repetition tries to rescue cooperation.
+
+One point four. Iterated elimination of strictly dominated strategies.
+
+If rationality is common knowledge, we can do more than delete dominated strategies once. Delete every strictly dominated strategy of every player. In the smaller game that remains, some strategies that were not dominated before may now be dominated, because the opponents' strategies that made them look good have gone. Delete those too. Repeat until nothing more can be deleted. What survives is the outcome of iterated elimination of strictly dominated strategies. The course abbreviates it as I E S D S, said "I-E-S-D-S".
+
+Slide 7 gives the epistemic reading. The strategies that survive one round, S i 1, are those compatible with rationality. Those that survive two rounds are compatible with rationality and with the belief that the others are rational. Those that survive k rounds are compatible with rationality and k minus 1 levels of belief in rationality. What survives every round is compatible with common belief in rationality.
+
+Worked example: the pharmacy case of Lecture 1, recalled on slide 3. Two pharmacy chains each choose one of seven blocks on an avenue, with fixed prices, and customers walk to the nearest store. Blocks 1 and 7 are strictly dominated: moving one block toward the middle always captures more customers. Once blocks 1 and 7 are gone, blocks 2 and 6 become dominated in the reduced game. Then blocks 3 and 5. After three rounds only block 4 is left for each chain, so the prediction is 4, 4: both pharmacies in the middle. Each round used one more level of "I know that you know that I am rational". Slide 3 adds a warning we return to in part eleven: the prediction was sharp because prices were fixed; if the chains also chose prices, they would want to move apart.
+
+And slide 7 ends with the question that opens Lecture 2: but what if no strategy is dominated? Then I E S D S deletes nothing and predicts nothing. That gap is what best responses and Nash equilibrium fill.
+
+One point five. Maximising a function of one variable.
+
+Cournot and Bertrand ask you to find the best output or the best price given the rival's choice. That is maximising a function of one variable, so here is the method, step by step.
+
+Step one: write the objective as a function of your own choice, treating the other player's choice as a fixed number.
+
+Step two: take the derivative with respect to your own choice and set it equal to zero. That is the first-order condition. At an interior maximum of a smooth function, the slope is zero: if it were positive you would gain by increasing the choice, and if it were negative you would gain by decreasing it.
+
+Step three: check the second-order condition. If the second derivative is negative, the function is concave and the point you found is a maximum, not a minimum.
+
+Step four: check the boundary. If the choice must be non-negative, and the first-order condition gives a negative number, the best you can do is the boundary, zero. This is called a corner solution.
+
+An illustration, not from the book. Maximise f of x equals 12 x minus x squared, with x at least zero. The derivative is 12 minus 2 x. Setting it to zero gives x equals 6. The second derivative is minus 2, which is negative, so 6 is a maximum, and the maximum value is 12 times 6 minus 36, which is 72 minus 36, which is 36. Now change the problem to f of x equals minus 3 x minus x squared. The derivative is minus 3 minus 2 x, which is negative for every non-negative x, so the function falls from the start, and the best non-negative x is the corner, zero. You will meet exactly this corner in Cournot: when the rival produces a lot, your best output is zero.
+
+The economic version of the first-order condition is "marginal revenue equals marginal cost". A monopolist facing inverse demand P equals a minus b Q has revenue a Q minus b Q squared, marginal revenue a minus 2 b Q, and with constant marginal cost c sets a minus 2 b Q equal to c. Slide 22 writes this and gets the monopoly output q m equals a minus c, over 2 b.
+
+One point six. Probability and expected payoffs.
+
+Mixed strategies, in parts six to eight, need three facts from probability.
+
+Fact one. A probability distribution over a finite set puts a number between zero and one on each element, and the numbers add up to one. If a player plays opera with probability p, the player plays football with probability 1 minus p.
+
+Fact two. The expected value of a payoff is the probability-weighted average of the payoffs. An illustration, not from the book: a lottery that pays 10 with probability 0.3 and 0 with probability 0.7 has expected value 0.3 times 10 plus 0.7 times 0, which is 3.
+
+Fact three. When two players randomise independently, the probability of a pair of choices is the product of the individual probabilities. If Alex plays opera with probability two thirds and Chris plays opera with probability one third, the probability that both are at the opera is two thirds times one third, which is two ninths.
+
+One more idea goes with these facts: expected utility. The course assumes that players evaluate uncertain outcomes by the expected value of their payoff numbers. This is why the payoff numbers in a matrix are not just rankings. In Lecture 1, only the order of payoffs mattered for dominance. Once players mix, the size of the numbers matters, because averages depend on sizes. Hold that thought: it explains why the mixed equilibrium of the Battle of the Sexes changes when you change a payoff from 2 to 3, even though no ranking changes.
+
+One point seven. Functions, correspondences and fixed points.
+
+A function assigns exactly one output to each input. A correspondence assigns a set of outputs to each input, and that set can contain one element, many elements, or none at all. Best responses in Lecture 2 are correspondences. When a player is indifferent between two strategies, both are best responses, so the best-response set has two elements. In Bertrand competition you will meet a case where the best-response set is empty, because there is always a slightly better price.
+
+A fixed point of a function f is a point x with f of x equal to x: the function sends the point to itself. For a correspondence, a fixed point is an x that belongs to its own image set. Why care? Because, as part ten shows, a Nash equilibrium is exactly a fixed point of the players' joint best-response correspondence: a profile in which everyone's strategy is among their best responses to the profile itself. Nash's proof that equilibria exist is a fixed-point theorem.
+
+An illustration, not from the book. The function f of x equals one half x plus 3 has a fixed point where x equals one half x plus 3, which gives one half x equals 3, so x equals 6. Check: one half of 6 plus 3 is 6. Now picture the Cournot best response q equals 90 minus q, over 2, from part four: its fixed point solves q equals 45 minus one half q, which gives three halves q equals 45, so q equals 30. The symmetric Cournot equilibrium is a fixed point of that kind.
+
+Recap of part one. A game is players, strategy sets and payoffs. Rational players avoid strictly dominated strategies; iterated elimination needs common knowledge of rationality and can be powerful, as in the pharmacies, or powerless, when nothing is dominated. Pareto optimality is about the players' own payoffs, and equilibrium can fail it. To find a best choice in a continuous problem, set the derivative to zero, check concavity, check the corner. Mixed strategies need expected values with independent probabilities. Best responses are correspondences, and equilibria are fixed points.
+
+Spoken checklist. You should be able to: write a two-player game in the normal form; define strict and weak dominance and say why a rational player never plays a strictly dominated strategy; show that F, F is the strict dominant-strategy equilibrium of the prisoner's dilemma and that M, M Pareto dominates it; describe iterated elimination and its epistemic reading; solve a one-variable maximisation with a possible corner; compute an expected payoff with independent mixing; say what a correspondence and a fixed point are.
+
+Think-aloud checks.
+
+Question one. In the prisoner's dilemma of slide 4, suppose the payoff to a lone finker changes from minus 1 to minus 3. Is fink still dominant? Pause here.
+
+Answer. Check player 1's two comparisons again. Against mum, player 1 now compares minus 2 from mum with minus 3 from fink, so mum is better. Against fink, player 1 compares minus 5 from mum with minus 4 from fink, so fink is better. The better strategy depends on the other player's choice, so neither strategy dominates the other. The game is no longer a prisoner's dilemma: it has become a coordination game in which each player wants to match the other. Lecture 1's tools predict nothing here, which is exactly the situation that best responses and Nash equilibrium are designed for.
+
+Question two. Maximise profit pi of q equals, 100 minus q, times q, minus 10 q, for a monopolist. Pause here.
+
+Answer. Expand: 100 q minus q squared minus 10 q, which is 90 q minus q squared. The derivative is 90 minus 2 q; setting it to zero gives q equals 45. The second derivative is minus 2, so this is a maximum. Price is 100 minus 45, which is 55, and profit is 55 minus 10, times 45, which is 45 times 45, or 2,025. These are the monopoly numbers of slide 22 and Tadelis printed page 89; keep them, they are the benchmark for parts four and five.
+
+Question three. Alex plays opera with probability two thirds and Chris plays opera with probability one third, independently. What is the probability that they end up at different events? Pause here.
+
+Answer. They are apart in two cases. Alex at the opera and Chris at football: two thirds times two thirds, which is four ninths. Alex at football and Chris at the opera: one third times one third, which is one ninth. Add them: five ninths. That number reappears in part six as the probability of miscoordination in the mixed equilibrium of the Battle of the Sexes, and it explains why that equilibrium is bad for both players.
+
+End of part one.

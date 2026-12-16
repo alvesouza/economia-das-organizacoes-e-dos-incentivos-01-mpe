@@ -1,0 +1,105 @@
+Lecture 2, deep narration. Part twelve: the five foundations, said explicitly.
+
+This part steps back from the individual models and says, for the whole lecture, the five things the course calls the foundations: the formal definition of the problem; the equilibrium or solution conditions, with the Pareto benchmark; the common assumptions and what each one buys; how results are stated formally; and how results are measured and tested with data. The first four are drawn from the slides and the books and are examinable. The fifth, the empirical side, goes beyond the slides; the studies named in it come from outside the course books and are context, not examinable material.
+
+Twelve point one. Foundation one: the formal definition of the problem.
+
+Every model in Lecture 2 is a static game of complete information, so every one of them is defined by the same five items. Say them for each model as a drill.
+
+Players. Who chooses. Two people in the Battle of the Sexes; two firms in Cournot and Bertrand, or n firms; the employee and the manager in the mini case.
+
+Actions, which in a static game are the strategies. Finite sets in matrix games: opera or football; work or shirk; monitor or not. Continua in the market games: any non-negative output in Cournot, any non-negative price in Bertrand. And mixed strategies, probability distributions over the pure ones, whenever we allow randomisation.
+
+Information. Complete: every player knows the players, the strategy sets and all payoffs, and this is common knowledge. No player sees the others' choices before choosing.
+
+Timing. Simultaneous: one move each, at the same time, or equivalently without observation. Nothing happens after the moves except payoffs.
+
+Payoffs. Functions of the whole profile. In matrix games, numbers in cells. In Cournot, profit equals price times own output minus cost, where price depends on total output. In Bertrand, profit depends on whether one's price is below, equal to or above the rival's. With mixing, expected payoffs, computed with independent probabilities.
+
+Twelve point two. Foundation two: the equilibrium conditions, and the benchmark.
+
+The solution concept of the lecture is Nash equilibrium, and its condition has three working forms, one for each kind of model.
+
+In a matrix game: for every player, the equilibrium strategy gives at least as much as every alternative, holding the others at their equilibrium strategies. Check by marking best replies and finding doubly marked cells.
+
+In a game with smooth payoffs and continuous choices, like Cournot: each player's first-order condition holds at the equilibrium, with the second-order condition negative and corners checked. The equilibrium is the solution of the system of first-order conditions, the crossing of the best-response functions.
+
+In a game with mixing: the principle of indifference. Every strategy in a player's support earns the equilibrium payoff, and no strategy outside earns more.
+
+And in a game where payoffs jump, like Bertrand: no calculus. The condition is checked case by case, by showing that every candidate other than the equilibrium has a profitable deviation, and that the equilibrium has none.
+
+The benchmark the course compares equilibria with is Pareto optimality, and, in the market models, the monopoly and competitive outcomes. In the prisoner's dilemma, the Pareto-better profile is mutual silence. In Cournot, the firms' joint optimum is the cartel output, q m in total, and the social benchmark from the consumers' side is the competitive output. In the commons, the first-best is the consumption that maximises the sum of payoffs, K over 4 each. In the Battle of the Sexes, both pure equilibria are Pareto optimal, and the mixed one is Pareto dominated by both. Remember: Pareto comparisons in a game are over the players' payoffs; consumers are not players in Cournot or Bertrand.
+
+Twelve point three. Foundation three: the common assumptions, and what each one buys.
+
+Rationality. Each player maximises their own expected payoff given beliefs. It buys Lesson 1 and Lesson 3: no strictly dominated strategy, nothing that is never a best response.
+
+Common knowledge of rationality. Everyone is rational, knows that everyone is rational, and so on. It buys iteration: I E S D S and rationalizability, the staircase to 30 in Cournot, the pharmacies at block 4.
+
+Correct beliefs. Each player's belief about the others matches what they actually do. It buys Nash equilibrium, and with it sharp predictions where rationalizability says "anything can happen", as in the Battle of the Sexes. It is the assumption that needs a story: self-fulfilling expectations, self-enforcing agreements, or conventions.
+
+Expected-utility payoffs. Payoff numbers are cardinal, and players evaluate lotteries by their expected value. It buys mixed-strategy analysis, and it is why the size of a payoff, not only its rank, determines the mixed equilibrium.
+
+Independent mixing. Players randomise independently, so the probability of a profile is the product of individual probabilities. It buys the expected-payoff formulas of slide 43.
+
+Finiteness. Finitely many players and strategies. It buys Nash's existence theorem, and it is what ends the chain of eliminators in the proofs of the slides' propositions.
+
+Market assumptions. Homogeneous goods, simultaneous choices, unlimited capacity, constant marginal cost and linear demand. Homogeneity buys a single market price; in Bertrand it is what makes the payoff jump and drives the price to cost. Simultaneity rules out commitment and leadership, which Lecture 3 adds back. Unlimited capacity is what lets an undercutter take the whole market. Linearity buys straight best-response lines and closed-form answers.
+
+And the same reading applies to the mini case. Five assumptions sit under it: simultaneous moves, perfect detection, a fixed wage, one period, no other sanctions. Each, when relaxed, leads to a later lecture.
+
+Twelve point four. Foundation four: how results are stated formally.
+
+The course states results the way game theory does, as precise conditional statements. Here are the lecture's results, in that form. Practise saying them exactly.
+
+Definition. A profile s star is a Nash equilibrium if and only if, for every player i and every strategy s i, u i of s i star comma s minus i star is at least u i of s i comma s minus i star.
+
+Equivalently. s star is a Nash equilibrium if and only if s i star belongs to B R i of s minus i star for every i, if and only if s star belongs to B R of s star.
+
+Proposition 1. If s star is a Nash equilibrium, then s star survives iterated elimination of strictly dominated strategies.
+
+Proposition 2. In a finite game, if s star is the unique profile that survives iterated elimination of strictly dominated strategies, then s star is the unique Nash equilibrium.
+
+Principle of indifference. A mixed profile sigma star is a Nash equilibrium if and only if, for every player i, every pure strategy in the support of sigma i star earns u i of sigma star against sigma minus i star, and every pure strategy outside the support earns at most that.
+
+Cournot. In the linear Cournot duopoly with demand a minus b Q and common marginal cost c, the unique Nash equilibrium is q 1 star equals q 2 star equals two thirds q m, where q m equals a minus c over 2 b. With n identical firms, each produces 2 q m over n plus 1.
+
+Bertrand. In the homogeneous-good Bertrand duopoly with continuous prices and common constant marginal cost c, the profile p 1 equals p 2 equals c is the unique Nash equilibrium.
+
+The Battle of the Sexes. The game has exactly three Nash equilibria: opera-opera, football-football, and the mixed profile in which Alex plays opera with probability two thirds and Chris plays opera with probability one third.
+
+The mini case. The work-or-shirk game has no pure equilibrium and a unique mixed equilibrium in which the employee shirks with probability h over w and the manager monitors with probability g over w.
+
+Nash's theorem. Every finite normal-form game has at least one Nash equilibrium in mixed strategies.
+
+Notice the "if and only if" in the definition and in the principle of indifference, and the one-way "if, then" in Propositions 1 and 2 and in Nash's theorem. Exams test exactly which direction holds.
+
+Twelve point five. Foundation five: how results are measured and tested with data.
+
+This goes beyond the slides. Each claim below names its kind of data, its estimator, its testable prediction and its main threats. The studies named are from outside the course books and are given as context.
+
+First, coordination and equilibrium selection. Data: laboratory experiments, where the experimenter controls payoffs exactly. Estimator: the share of play at each equilibrium, over rounds. Testable prediction: play converges to some Nash equilibrium; which one depends on history and focal features, not only on payoffs. A well-known finding, Van Huyck, Battalio and Beil, 1990, in a minimum-effort coordination game, a many-player relative of the Stag Hunt: large groups tend to slide to the inefficient, safe equilibrium. Threats: external validity, since laboratory stakes are small and subjects are students; and learning, since behaviour in round one differs from behaviour in round ten.
+
+Second, mixed strategies in the field. Data: thousands of penalty kicks in professional football, or serves in professional tennis, with the direction chosen and the outcome. Estimator: compare scoring rates, or point-win rates, across directions, and test whether each player's choices are serially independent. Testable prediction, from the principle of indifference: each player's success rate should be the same in every direction they use, because the opponent mixes to make them indifferent; and choices should be unpredictable from past choices. Findings: Walker and Wooders, 2001, on tennis serves, and Chiappori, Levitt and Groseclose, 2002, and Palacios-Huerta, 2003, on penalty kicks, find success rates broadly equal across directions, as the theory predicts; tennis players switch direction somewhat too often to be truly random. Threats: players differ in skill, so pooling them can mix different games; and equal success rates have low statistical power to reject.
+
+Third, iterated reasoning. Data: guessing games like the p-beauty contest, run in classrooms and newspapers. Estimator: the distribution of chosen numbers. Testable prediction under common knowledge of rationality: everyone chooses the bottom number. Findings: Nagel, 1995, with numbers from 0 to 100 and two thirds of the mean, found a first-round average of about 35, consistent with one or two steps of reasoning, not with the equilibrium of zero; play moves toward zero with repetition. Tadelis makes the same observation about his classes, footnote 7, printed page 75. Threat: subjects may reason correctly but expect others not to, so the data test beliefs about others' rationality as much as rationality.
+
+Fourth, Cournot and market structure. Data: prices, margins and the number of firms across many similar, separated markets, for example small towns, or routes. Estimator: regress margins or prices on the number of competitors, or estimate the market size needed to support one, two, three firms. Testable prediction from slide 27: price falls toward marginal cost as the number of firms rises, quickly at first and then more slowly. An exact version: in the Cournot equilibrium, a firm's markup over price, the Lerner index, price minus marginal cost over price, equals the firm's market share divided by the elasticity of demand. Check it with the slides' numbers, an illustration, not from the book: price 40, cost 10, so the Lerner index is 30 over 40, which is 0.75. The demand elasticity at Q equal to 60 and P equal to 40 is 1 times 40 over 60, two thirds; each firm's share is one half; one half divided by two thirds is 0.75. It matches. A well-known study, Bresnahan and Reiss, 1991, on small isolated towns, finds that the market size needed per firm rises from the first to the second and third entrant and then levels off, consistent with competition intensifying with the first few entrants. Threats: the number of firms is itself an outcome of profitability, so it is endogenous; unobserved costs and demand differ across markets; and Cournot and Bertrand make different predictions, so the conduct, quantity or price competition, must be tested, not assumed.
+
+Fifth, Bertrand. Testable prediction: with homogeneous goods and no capacity limits, a second firm drives the price to cost. Field evidence from markets such as airline routes, where prices drop markedly when a second carrier enters but stay above cost, is usually read as evidence that differentiation, capacity and repeated interaction, the three exits from the paradox, matter. Threat: entry is again endogenous, and incumbents may cut prices in anticipation.
+
+Recap of part twelve. Say each model's players, actions, information, timing and payoffs. Know the three working forms of the Nash condition: marked cells, first-order conditions, indifference; and the case-by-case method for jumping payoffs. Know what each assumption buys: rationality, common knowledge, correct beliefs, expected utility, independence, finiteness, and the market assumptions. State results exactly, with the right direction of implication. And know how each prediction would be confronted with data, and what would make that confrontation misleading.
+
+Spoken checklist. You should be able to: give the five formal items for the Battle of the Sexes, Cournot, Bertrand and the mini case; state each equilibrium condition in its working form; say what each assumption buys and what breaks without it; recite each result in its formal form; describe one empirical test of a mixed-strategy prediction and one of the Cournot prediction, with their threats.
+
+Think-aloud checks.
+
+Question one. Which assumption, if dropped, turns the Bertrand duopoly into one where prices above cost survive in equilibrium, and which later lecture drops it? Pause here.
+
+Answer. Three candidates, each sufficient. Drop homogeneity, and differentiated products give interior best responses and prices above cost, section five point ten. Drop the single simultaneous move, and repetition lets firms punish undercutting, Lecture 5. Drop unlimited capacity, and undercutting no longer captures the whole market, the appendix of Lecture 3's slides. Any one breaks the paradox.
+
+Question two. A penalty-kick dataset shows that a goalkeeper concedes 80 per cent of kicks when diving left and 70 per cent when diving right. What does the theory say about that goalkeeper? Pause here.
+
+Answer. If the goalkeeper mixes between both directions in equilibrium, the principle of indifference requires equal success rates, so these numbers suggest the goalkeeper is not at equilibrium: diving right is better, and the goalkeeper should dive right more often. As the goalkeeper does so, kickers should adjust by aiming more often at the side the goalkeeper now covers less, until the rates equalise. Before concluding, check the threats: is the difference statistically significant with this sample, and are the kicks against different kickers comparable?
+
+End of part twelve.

@@ -1,0 +1,49 @@
+Lecture 1, deep narration. Part 15 of 18: reading route and exercises.
+
+Addresses only. No exercise statement is read aloud; the statements are reproduced verbatim in the project's practice list, Listas, pratica-lecture-01, and in the real-exercise list, Listas, lista-reais-lecture-01.
+
+Before the lecture.
+
+Tadelis, chapter 3, printed pages 43 to 58. Common knowledge, Definition 3.1, page 45. The normal form, Definition 3.3, page 47. The prisoner's dilemma, pages 48 and 51 to 52. Existence, uniqueness and invariance, pages 55 and 56. Pareto optimality, Definition 3.5, page 57.
+
+Tadelis, sections 4.1 and 4.2, pages 59 to 69. Dominance, Definitions 4.1 to 4.3 and Proposition 4.1, pages 60 and 61. Iterated elimination, pages 63 to 65, with matrix 4.1 on page 64. Cournot by iterated elimination, page 65 onward. Proposition 4.2, page 68.
+
+Gibbons, section 1.1, parts A and B, pages 2 to 7.
+
+After the lecture: the formal side, not examinable.
+
+M W G, section 7 D, page 228; sections 8 A and 8 B, pages 235 to 241. Order of deletion, pages 239 and 240.
+
+Applications.
+
+Cabral, section 7.1, pages 161 to 163: the prisoner's dilemma as pricing, the warning about "for each" against "one", and the robustness figure. Cabral, section 14.2, pages 354 and 358 to 360: Hotelling and location with prices.
+
+Milgrom and Roberts, Table 5.1, pages 138 and 139: grabbing in a joint venture and hold-up.
+
+Exercises, in rising order of difficulty, as the practice list orders them.
+
+Foundations. Tadelis exercises 3.2 and 3.4, page 58. Muñoz-Garcia and Toro-Gonzalez, chapter 1, exercise 2, page 4, and exercise 5, page 8. Muñoz-Garcia, chapter 1, exercise 13, page 26. Tadelis exercise 4.5, page 77. Gibbons problem 1.2, page 48. Muñoz-Garcia, chapter 1, exercise 9, page 17.
+
+Exam level. Tadelis exercises 3.6 and 3.7, page 58. Tadelis exercises 4.1 and 4.2, page 76, the first of which is the proof of Proposition 4.1. Tadelis exercise 4.6, page 77, on Cournot. Tadelis exercise 4.7, pages 77 and 78. Tadelis exercise 4.3, page 76, a discrete first-price auction. Tadelis exercise 4.10, page 78, the book's analogue of the pharmacy case. Muñoz-Garcia, chapter 1, exercise 12, page 23.
+
+Exam level also includes M W G exercise 8.B.1, page 262, on dominant strategies with n firms.
+
+Advanced. M W G exercises 8.B.3, 8.B.4, 8.B.5 and 8.B.7, page 262: 8.B.3 is truthful bidding in the second-price auction, 8.B.4 the order-independence proof, 8.B.5 Cournot with two and three firms, and 8.B.7 why a strictly dominant strategy must be pure. Tadelis exercise 4.4, pages 76 and 77, on proxy bidding. Muñoz-Garcia, chapter 1, exercise 16, page 31, on strict against weak deletion.
+
+Worked solutions: Listas, pratica-lecture-01-solutions, a PDF. Answers in the books: Muñoz-Garcia gives a worked answer after each exercise; M W G's are in its solutions manual; Tadelis gives none in the book.
+
+Project material for this lecture.
+
+The exam-style list Listas, lista-lecture-01, with answer key lista-lecture-01-gabarito and the checker lista-lecture-01-check.
+
+The real-exercise list for Lecture 1, Listas, lista-reais-lecture-01, with detailed solutions, and its three NotebookLM prompts in NotebookLM, audio, lecture-01-exercises parts 1 to 3.
+
+The mini-case preparation sheet, Listas, prep-mini-case-lecture-01, and the solved mini case, Resolucao, mini-case-lecture-01.
+
+Quizzes in Simulados: quiz-lecture01-1 on the normal form, quiz-lecture01-2 on dominance and Pareto, and quiz-lecture01-3 on iterated elimination.
+
+The notes unit, Notas, L01, with its PDF, L01-notes, and the shorter narration, Leituras, lecture-01-notes-narrated.
+
+Cross-lecture guides: Notas, guides, equilibrium-types-pareto, and Notas, strategies-guide, how-to-write-strategies.
+
+End of part fifteen.

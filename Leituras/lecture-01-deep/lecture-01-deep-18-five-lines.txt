@@ -1,0 +1,15 @@
+Lecture 1, deep narration. Part 18 of 18: the whole lecture in five lines.
+
+This is the last thing to hear, and the piece worth replaying before the exam.
+
+Line one. A game is players, strategy sets and payoff functions defined on whole profiles; an outcome table becomes a game only when outcomes are turned into payoffs, and a strategy is a complete contingent plan.
+
+Line two. A strategy is strictly dominated when one fixed alternative beats it against every choice of the others; a rational player never plays it, and if every player has a strictly dominant strategy, that profile is the unique, robust dominant-strategy equilibrium.
+
+Line three. That equilibrium can be Pareto dominated, as in the prisoner's dilemma, the grade game and the partnership in the band y over n less than c less than y; the remedy is to change the game, with payoffs, sanctions or ownership, never to reason harder inside it.
+
+Line four. With common knowledge of rationality, dominated strategies can be removed round by round, each round costing one more level of "I know that you know": matrix 4.1 ends at U, L, Cournot shrinks to 30 each in the limit, and the pharmacies end on the middle block, 4, 4.
+
+Line five. Iterated elimination always exists in finite games, is order-independent and invariant with strict dominance, contains any dominant-strategy equilibrium as its unique survivor, and says nothing in games like the Battle of the Sexes; Lecture 2's Nash equilibrium takes over there.
+
+End of the deep narration of Lecture 1.

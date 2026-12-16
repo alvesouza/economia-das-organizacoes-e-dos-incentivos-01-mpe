@@ -1,0 +1,887 @@
+%% Guide: how to solve the games of each lecture (procedures, names, worked answers).
+%% Sources: Aula/Lecture01-09.pdf (slides), Notas/L0N/*-formulas.md, Resolucao/ and Cases/ solutions.
+%% Every number comes from those files; the few computed here from the slides' parameters are flagged.
+%% Plan: .agent/plans/solving-games-guide-and-deep-tts-01-02.md.
+%% Compile: pdflatex solving-games-by-lecture.tex (twice); pdffonts ... (all Type 1, uni = yes).
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{hd}{RGB}{30,80,150}
+\definecolor{tr}{RGB}{170,40,40}
+\definecolor{pa}{RGB}{20,110,70}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Economics of Organizations and Incentives --- MPE Insper}
+\rhead{\footnotesize How to solve the games of each lecture}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{hd}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{hd}}{\thesubsection}{0.5em}{}
+
+\newtcolorbox{defbox}[1]{colback=hd!4,colframe=hd,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  title={\small\bfseries #1},fonttitle=\color{white},coltitle=white,breakable}
+\newtcolorbox{ansbox}{colback=pa!5,colframe=pa,boxrule=0.5pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+  title={\small\bfseries Answer in exam format},breakable}
+\newcommand{\trap}{\textcolor{tr}{\textbf{Trap.}}\ }
+\newcommand{\E}{\mathbb{E}}
+%% \bimat{row1 label}{row2}{col1}{col2}{c11}{c12}{c21}{c22}: a 2x2 bimatrix, row player first.
+\newcommand{\bimat}[8]{\begin{tabular}{r|c|c|}
+  \multicolumn{1}{r}{} & \multicolumn{1}{c}{#3} & \multicolumn{1}{c}{#4}\\\cline{2-3}
+  #1 & #5 & #6\\\cline{2-3}
+  #2 & #7 & #8\\\cline{2-3}\end{tabular}}
+%% games table row helper
+\newcommand{\gamerow}[3]{\textbf{#1} & #2 & #3\\}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{hd} How to solve the games of each lecture}\\[4pt]
+{\large The games by name, the solution concept each one uses,\\ the step-by-step procedure, and the answer an exam expects}\\[4pt]
+{\small Lectures 1--9 (real schedule) \quad$\cdot$\quad Tadelis (2013); slides \texttt{Aula/Lecture01--09.pdf}}
+\end{center}
+
+\tableofcontents
+
+%% =====================================================================================
+\section*{How to use this guide}
+\addcontentsline{toc}{section}{How to use this guide}
+
+This guide is organised \textbf{by lecture and by procedure}. For each lecture it lists (1) the games
+the lecture used, with their names and their class; (2) the solution concepts, with Tadelis's number and
+printed page; (3) a numbered recipe for each type of game; (4) a worked example with the lecture's own
+numbers, written the way an exam answer should be written, and the traps. Two companion guides cover
+the other angles and are not repeated here: \emph{Types of equilibrium and Pareto efficiency}
+(\texttt{Notas/guides/equilibrium-types-pareto.pdf}, organised by concept) and \emph{How to write
+strategies} (\texttt{Notas/strategies-guide/how-to-write-strategies.pdf}, complete contingent plans).
+
+\begin{defbox}{The first move on any problem: classify the game}
+Ask two questions before touching a number.
+\begin{enumerate}
+\item \textbf{When does each player move, and what has she seen?} Simultaneous (or unobserved) moves
+$\Rightarrow$ a \emph{static} game, written as a matrix or as payoff functions. Observed earlier moves
+$\Rightarrow$ a \emph{dynamic} game, written as a tree. The same stage game played again and again
+$\Rightarrow$ a \emph{repeated} game.
+\item \textbf{Does everyone know everyone's payoffs?} Yes $\Rightarrow$ \emph{complete information}.
+No (some player has a private \emph{type}) $\Rightarrow$ \emph{incomplete information}: add Nature,
+a common prior, and strategies that map types into actions.
+\end{enumerate}
+The pair of answers picks the concept: static/complete $\to$ dominance, IESDS, Nash (Lectures 1--3);
+dynamic/complete $\to$ backward induction and SPE (Lectures 3--6); static/incomplete $\to$ BNE
+(Lectures 6--8); dynamic/incomplete $\to$ PBE (Lectures 7--8); designing the game itself $\to$
+mechanism design (Lecture 9).
+\end{defbox}
+
+\textbf{Three rules that hold in every lecture.} An equilibrium is a \emph{profile of strategies},
+one per player, never a list of payoffs or an outcome. A strategy is a \emph{complete contingent
+plan}: an action at every information set (every history, every type), including those never reached.
+And every claim ``this is an equilibrium'' is proved by checking that \emph{no player gains from a
+deviation}, with the deviation set the concept allows.
+
+%% =====================================================================================
+\section{Lecture 1 --- Static games I: dominance and iterated elimination}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Grade game}{static, complete, $2\times2$}{Two students choose $\alpha$ or $\beta$; grades depend on both (slides 10--12).}
+\gamerow{Prisoner's dilemma (M/F)}{static, complete, $2\times2$}{Two suspects choose Mum or Fink (Tadelis p.~48; slide 24).}
+\gamerow{The $3\times3$ matrix (4.1)}{static, complete, $3\times3$}{No dominant strategy, but IESDS solves it (Tadelis p.~64; slide 27).}
+\gamerow{Battle of the Sexes}{static, complete, $2\times2$}{Coordination with conflicting preferences; nothing is dominated (p.~54).}
+\gamerow{Cournot duopoly}{static, complete, continuous}{Firms choose quantities; solved by IESDS on intervals (pp.~65--68).}
+\gamerow{Pharmacies on a 7-block avenue}{static, complete, $7\times7$}{Two chains choose a block; customers walk to the nearest (mini case, slides 31--33).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item \textbf{Strictly dominated strategy} (Def.~4.1, p.~60): $u_i(s_i,s_{-i})<u_i(s_i',s_{-i})$ for
+\emph{every} $s_{-i}$. \textbf{Weakly dominated} (slide 23): $\le$ for every $s_{-i}$, $<$ for at least one.
+\item \textbf{Dominant strategy} (Def.~4.2, p.~61): dominates every other strategy of the player.
+\item \textbf{Strict dominant-strategy equilibrium} (Def.~4.3, p.~61): every player plays a strictly
+dominant strategy. Prop.~4.1: if it exists, it is unique.
+\item \textbf{IESDS} (slide 29; Def.~4.4, p.~65): delete strictly dominated strategies round by round;
+the survivors form the iterated-elimination equilibrium. Prop.~4.2 (p.~68): a strict DSE is the unique
+survivor. Round $k$ needs $(k-1)$-th order knowledge of rationality.
+\item \textbf{Pareto optimality} (Def.~3.5, p.~57): a profile is Pareto optimal if no other profile makes
+someone better off and nobody worse off. It is a \emph{welfare} criterion, not an equilibrium concept.
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 1.1 --- Is there a dominant-strategy equilibrium?}
+\begin{enumerate}
+\item For player 1, compare each pair of rows column by column. Row $a$ strictly dominates row $b$ if it
+is better in \emph{every} column. Write the inequalities.
+\item A row that strictly dominates every other row is strictly dominant. Repeat for player 2 (columns,
+second payoffs).
+\item If every player has a strictly dominant strategy, that profile is the (unique) DSE. If even one
+player has none, there is no DSE --- say so and move to IESDS.
+\end{enumerate}
+
+\textbf{Recipe 1.2 --- IESDS in a matrix.}
+\begin{enumerate}
+\item Round 1: look for any strictly dominated strategy of any player, against \emph{all} the opponent's
+strategies. Delete it. Name the dominator and write the inequalities.
+\item Round $k$: repeat in the reduced matrix, quantifying only over the opponent's \emph{surviving}
+strategies (a strategy can become dominated only after the opponent's strategies are removed).
+\item Stop when nothing is strictly dominated. A single surviving cell is the iterated-elimination
+equilibrium; several cells mean IESDS has no sharp prediction.
+\item With strict dominance the order of deletion does not matter; with weak dominance it can (MWG
+pp.~239--240), so never mix the two silently.
+\end{enumerate}
+
+\textbf{Recipe 1.3 --- IESDS in a continuous game (Cournot).}
+\begin{enumerate}
+\item Write the profit and the best response, $BR_i(q_j)=\max\{0,(a-c-bq_j)/(2b)\}$.
+\item Round 1: any $q_i$ above the monopoly output $BR_i(0)$ is strictly dominated by $BR_i(0)$.
+So $S_i^1=[0,BR_i(0)]$.
+\item Round $k$: if the rival's surviving set is $[L,U]$, then $S_i^k=[BR_i(U),BR_i(L)]$ (the best
+response is decreasing, so the bounds swap).
+\item Iterate; the interval shrinks by half each two rounds and converges to the Cournot point.
+\end{enumerate}
+
+\textbf{Recipe 1.4 --- Pareto set.} List the payoff vectors; strike out every profile that another
+profile weakly improves for both players and strictly for one; what is left is the Pareto set. Then
+compare it with the equilibrium: a dilemma is an equilibrium outside the Pareto set.
+
+\subsection{Worked examples}
+\textbf{The $3\times3$ matrix (Tadelis p.~64, slide 27).} Rows U, M, D; columns L, C, R:
+\[
+\begin{array}{c|ccc}
+ & L & C & R\\\hline
+U & 4,3 & 5,1 & 6,2\\
+M & 2,1 & 8,4 & 3,6\\
+D & 3,0 & 9,6 & 2,8
+\end{array}
+\]
+No player has a dominant strategy. Round 1: C is strictly dominated by R for player 2 ($1<2$, $4<6$,
+$6<8$). Round 2: against $\{L,R\}$, U strictly dominates M ($4>2$, $6>3$) and D ($4>3$, $6>2$).
+Round 3: against U, L beats R ($3>2$).
+\begin{ansbox}
+The unique profile surviving IESDS is $(U,L)$, payoffs $(4,3)$. It is Pareto dominated by $(M,C)=(8,4)$
+and $(D,C)=(9,6)$; the Pareto set is $\{(D,C),(D,R)\}$.
+\end{ansbox}
+
+\textbf{Prisoner's dilemma (slide 24).} $(M,M)=(-2,-2)$, $(M,F)=(-5,-1)$, $(F,M)=(-1,-5)$,
+$(F,F)=(-4,-4)$. F is strictly dominant for each player ($-1>-2$ and $-4>-5$). DSE $(F,F)$, unique by
+Prop.~4.1, and Pareto dominated by $(M,M)$: individually rational choices can be socially bad (Lesson 2).
+
+\textbf{Cournot by IESDS (Tadelis pp.~65--68).} $p=100-q$, $c=10$: $BR_i(q_j)=(90-q_j)/2$. The
+surviving intervals are $[0,45]$, $[22.5,45]$, $[22.5,33.75]$, $[28.125,33.75]$, \dots, converging to
+$q_i=30$ ($p=40$, profit 900).
+
+\textbf{Pharmacies on 7 blocks (slides 31--33; \texttt{Resolucao/mini-case-lecture-01.pdf}).}
+Chain A's customers when it is at $s_A$ and B at $s_B$: $\tfrac{s_A+s_B-1}{2}$ if $s_A<s_B$,
+$\tfrac72$ if $s_A=s_B$, $7-\tfrac{s_A+s_B-1}{2}$ if $s_A>s_B$. Against B's blocks 1--7, block 1 gives
+$(3.5,1,1.5,2,2.5,3,3.5)$ and block 2 gives $(6,3.5,2,2.5,3,3.5,4)$: block 2 strictly dominates block 1
+(by symmetry 6 dominates 7). No block is dominant.
+\begin{ansbox}
+IESDS removes $\{1,7\}$ in round 1, $\{2,6\}$ in round 2, $\{3,5\}$ in round 3; the unique survivor is
+$(4,4)$, with 3.5 customers each. Total walking is 12 blocks at $(4,4)$ against a minimum of 6
+(e.g.\ at $\{2,5\}$): the equilibrium is not what a planner would choose.
+\end{ansbox}
+
+\textbf{Traps.} \trap ``Dominated'' needs the inequality against \emph{every} opponent strategy; one
+column is not enough. \trap Do not delete a weakly dominated strategy under the name IESDS. \trap
+Report the profile, not the payoffs. \trap A DSE can be Pareto dominated; equilibrium and efficiency
+are separate questions.
+
+%% =====================================================================================
+\section{Lecture 2 --- Static games II: Nash equilibrium and mixed strategies}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Road game}{static, complete, $2\times2$}{Drive on the left or on the right; pure coordination, NE $(L,L)$ and $(R,R)$, IESDS removes nothing (slide 18).}
+\gamerow{Prisoner's dilemma}{static, complete, $2\times2$}{$(2,2),(-1,3),(3,-1),(0,0)$: unique NE $(D,D)$ (slide 18).}
+\gamerow{Battle of the Sexes}{static, complete, $2\times2$}{Alex and Chris pick Opera or Football; two pure NE and one mixed (slides 9, 14, 47--50).}
+\gamerow{Cournot duopoly}{static, complete, continuous}{Quantities; $p=100-q$, $c=10$ (slides 20--27).}
+\gamerow{Bertrand duopoly}{static, complete, continuous, discontinuous payoffs}{Prices; homogeneous good, the cheaper firm takes the market (slides 29--40).}
+\gamerow{Tragedy of the commons, Hotelling voting}{static, complete, continuous}{Reading (Tadelis \S5.2.2, \S5.2.5): over-use of a common resource; candidates converge to the median.}
+\gamerow{Matching pennies, rock--paper--scissors}{static, complete, finite}{Reading (Tadelis pp.~108--113): no pure NE; the mixed NE is uniform.}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item \textbf{Best response} (Def.~4.5, p.~70) and the \textbf{best-response correspondence}
+$BR_i(s_{-i})$ (Def.~4.7, p.~72); \textbf{never a best response} (Def.~4.8, p.~73) and
+rationalizability (delete never-best-responses round by round).
+\item \textbf{Nash equilibrium} (Def.~5.1, p.~80): $u_i(s_i^*,s_{-i}^*)\ge u_i(s_i',s_{-i}^*)$ for all
+$s_i'$ and all $i$; a profile of mutual best responses. Slides' Props.~1--2: every NE survives IESDS;
+a unique IESDS survivor is the NE.
+\item \textbf{Mixed strategy} (Def.~6.1, p.~102) and \textbf{mixed NE} (Def.~6.6, p.~107).
+\item \textbf{Principle of indifference} (Prop.~6.1, p.~108; slides 44--46): $\sigma^*$ is a NE iff
+every pure strategy in the support of $\sigma_i^*$ earns the same payoff against $\sigma_{-i}^*$, and
+none outside the support earns more.
+\item \textbf{Nash's theorem} (p.~117): every finite game has a NE in mixed strategies.
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 2.1 --- Pure NE in a matrix (underline method).}
+\begin{enumerate}
+\item For each column, underline player 1's highest payoff(s) in that column (all ties).
+\item For each row, underline player 2's highest payoff(s) in that row.
+\item Every cell with both payoffs underlined is a pure NE. None $\Rightarrow$ look for a mixed NE.
+\end{enumerate}
+
+\textbf{Recipe 2.2 --- NE with continuous strategies (Cournot, commons).}
+\begin{enumerate}
+\item Write $u_i(s_i,s_{-i})$ explicitly.
+\item First-order condition $\partial u_i/\partial s_i=0$; check the second-order condition
+(concavity) and the corner ($\max\{0,\cdot\}$).
+\item Solve for the best-response function $s_i=BR_i(s_{-i})$.
+\item Intersect the best responses. Symmetry ($q_1=q_2$) may be imposed only \emph{after} the FOCs are
+written, never inside the maximisation.
+\item Report outputs, then price and profits; compare with the benchmarks (monopoly, competition, cartel).
+\end{enumerate}
+
+\textbf{Recipe 2.3 --- NE with discontinuous payoffs (Bertrand).} There is no FOC. Partition the
+candidate profiles and kill each case with a profitable deviation: a price below cost (raise it to
+$c$); unequal prices with the low one above $c$ (the low firm raises its price, or the high firm
+undercuts); equal prices above $c$ (undercut by $\varepsilon$ and double the demand); one firm at $c$
+and the other above (the firm at $c$ raises its price slightly). Only $(c,c)$ survives; then verify that
+no deviation from $(c,c)$ pays.
+
+\textbf{Recipe 2.4 --- Mixed NE in a $2\times2$ game.}
+\begin{enumerate}
+\item Let the column player mix with $q$. Write the row player's payoff from each row as a function of
+$q$; set them equal and solve for $q$. (Player 2's mix is pinned down by player 1's payoffs.)
+\item Do the same for the row player's mix $p$ using the column player's payoffs.
+\item Check $p,q\in(0,1)$. Draw the two best-response correspondences in $(q,p)$ space; every
+intersection is a NE. List \emph{all} of them, pure and mixed.
+\item Report expected payoffs. In larger games, guess the support, impose indifference on it, and check
+that no strategy outside the support pays more.
+\end{enumerate}
+
+\subsection{Worked examples}
+\textbf{Cournot (slides 20--25).} $\pi_1=(100-q_1-q_2)q_1-10q_1$. FOC: $90-2q_1-q_2=0$, so
+$q_1=BR_1(q_2)=(90-q_2)/2$, and symmetrically. With $q^m=45$ this reads $q_i^*(q_j)=q^m-\tfrac12q_j$.
+\begin{ansbox}
+The unique NE is $(q_1^*,q_2^*)=(30,30)$, with $Q^*=60$, $P^*=40$, profit 900 each ($=\tfrac23q^m$ each).
+The cartel (22.5 each, 1{,}012.5 each) is not a NE: against 22.5 the best response is 33.75, earning
+1{,}139 against the cartel firm's 759 --- the cartel is a prisoner's dilemma.
+\end{ansbox}
+
+\textbf{Bertrand (slides 29--40).} With $Q(p)=(a-p)/b$ the monopoly price is $p^m=(a+c)/2$. By
+Recipe 2.3 the unique NE is $(p_1,p_2)=(c,c)$ with zero profits (the Bertrand paradox). Note that
+$p_i=c$ is weakly dominated, yet it is the NE: a NE may use weakly dominated strategies.
+
+\textbf{Battle of the Sexes in mixed strategies (slides 47--50).} $(O,O)=(2,1)$, $(F,F)=(1,2)$,
+miscoordination $(0,0)$. Chris plays O with $q$: $u_A(O,q)=2q$, $u_A(F,q)=1-q$, so $q=\tfrac13$.
+Alex plays O with $p$: $u_C(O,p)=p$, $u_C(F,p)=2-2p$, so $p=\tfrac23$.
+\begin{ansbox}
+Three NE: $(O,O)$, $(F,F)$ and the mixed $(p,q)=(\tfrac23,\tfrac13)$, where $p$ is Alex's probability of
+O and $q$ Chris's. In the mixed NE each expects $\tfrac23$, less than in either pure NE; they
+miscoordinate with probability $\tfrac59$.
+\end{ansbox}
+
+\textbf{Traps.} \trap In the mixed NE, a player's probability is set by the \emph{other} player's
+payoffs. \trap Indifference is a condition on the opponent's mix, not ``I choose to be indifferent''.
+\trap Write $BR$ with $\max\{0,\cdot\}$; a corner can be the answer. \trap Do not impose symmetry before
+the FOC. \trap Bertrand has no FOC; argue by cases.
+
+%% =====================================================================================
+\section{Lecture 3 --- Mixed strategies (end) and dynamic games}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Bertrand with capacity constraints}{static, complete, continuous}{$Q=100-p$, capacity 60 per firm, $c=5$: no pure NE (Edgeworth paradox, slides 4--6).}
+\gamerow{Work or shirk? (mini case)}{static, complete, $2\times2$}{Remote employee works or shirks; manager monitors or not (slides 41--42; Itaú 2025).}
+\gamerow{Sequential Battle of the Sexes}{dynamic, complete, perfect information}{Alex chooses first and calls Chris, who then chooses (slide 19).}
+\gamerow{Voluntary Battle of the Sexes}{dynamic, complete, imperfect information}{Player 1 opts out (1.5 each) or into a simultaneous BoS (Tadelis Fig.~8.2).}
+\gamerow{Stackelberg}{dynamic, complete, perfect information, continuous}{Firm 1 sets $q_1$, firm 2 observes it; $P=100-Q$, $c=10$ (slide 37).}
+\gamerow{Cuban missile crisis (MAD)}{dynamic, complete, imperfect information}{Ignore or escalate, back down or go nuclear, then a simultaneous war stage (slide 38; Tadelis Fig.~8.11).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item \textbf{Game tree} (Def.~7.1, p.~133), \textbf{information sets} (Def.~7.2, p.~135),
+\textbf{perfect information} (Def.~7.3, p.~136: all information sets singletons, no Nature).
+\item \textbf{Pure strategy in a tree} (Def.~7.4, p.~139): $s_i:H_i\to A_i$, an action at every
+information set; $|S_i|$ is the product of the number of actions at each information set.
+\item \textbf{Mixed} (Def.~7.5) vs \textbf{behavioral} (Def.~7.6, p.~140) strategies; equivalent under
+\textbf{perfect recall} (Def.~7.7, p.~142; Kuhn 1953).
+\item \textbf{Sequential rationality} (Def.~8.1, p.~152): a best response at \emph{each} information set.
+\item \textbf{Backward induction}: Prop.~8.1 (Zermelo, p.~153) and Cor.~8.1: every finite game of
+perfect information has a sequentially rational pure NE, unique if no player is indifferent between
+two terminal nodes.
+\item \textbf{Proper subgame} (Def.~8.2, pp.~154--155): starts at a singleton node, contains all its
+successors, cuts no information set. \textbf{Subgame-perfect equilibrium} (Def.~8.3, p.~157): a NE in
+every proper subgame. Under perfect information, SPE $=$ backward induction (p.~158).
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 3.1 --- Show there is no pure NE.} Partition all candidate profiles into cases and
+give a profitable deviation in each, with numbers (Bertrand with capacities, below).
+
+\textbf{Recipe 3.2 --- Mixed NE with parameters (work or shirk).} As Recipe 2.4, keeping letters:
+the employee's indifference pins down the manager's monitoring probability; the manager's indifference
+pins down the shirking probability. Then do comparative statics on the closed forms.
+
+\textbf{Recipe 3.3 --- From a story to a tree, and the strategy sets.} List players, order of moves,
+actions, what each mover has seen (draw information sets around nodes she cannot tell apart), Nature's
+probabilities, payoffs at every terminal node. Then write $S_i$: one action per information set; count
+it.
+
+\textbf{Recipe 3.4 --- Backward induction (perfect information).}
+\begin{enumerate}
+\item Start at the last decision nodes; pick the mover's best action at each; mark it.
+\item Replace each such node with the payoff it leads to; move one level up and repeat to the root.
+\item Read off the \emph{full} strategies (an action at every node, including nodes not reached) and,
+separately, the equilibrium path and outcome.
+\end{enumerate}
+
+\textbf{Recipe 3.5 --- SPE in any finite tree.}
+\begin{enumerate}
+\item List the proper subgames (each singleton node whose successors do not share an information set
+with outside nodes; the whole game counts).
+\item Solve the smallest subgames first: find \emph{all} their NE (pure, and mixed if asked). If a
+subgame has several NE, branch: carry each one up separately.
+\item Replace each solved subgame with its equilibrium payoffs and solve the reduced game.
+\item Every branch that survives to the root gives one SPE. Write each as full strategies.
+\item To compare with NE: build the normal form of the tree, find all pure NE, and mark which ones are
+not subgame perfect and why (a non-credible action off the path).
+\end{enumerate}
+
+\textbf{Recipe 3.6 --- Stackelberg (leader--follower with continuous actions).} Solve the follower's
+problem for an \emph{arbitrary} $q_1$ (a function, not a number); substitute into the leader's profit;
+take the leader's FOC; report the SPE as $(q_1^*,\ q_2(\cdot))$.
+
+\subsection{Worked examples}
+\textbf{Bertrand with capacities (slides 4--6).} Case 1, $p_i=p_j=5$: raising to 6 serves the
+residual demand $94-60=34$ and earns $34>0$. Case 2, $p_i=p_j=10$: each sells 45 and earns 225;
+cutting to 9.50 sells 60 and earns $4.5\times60=270>225$. Case 3, $p_i>p_j\ge40$: $i$ sells nothing
+and can undercut. Case 4, $p_i>p_j$ with $p_j<40$: $j$ sells its full 60 and gains by raising its price
+slightly. No case survives: no pure NE.
+
+\textbf{Work or shirk (slides 41--42; \texttt{Resolucao/mini-case-lecture-03.pdf}).} $w=10$, $g=2$,
+$v=20$, $h=1$; employee W/S, manager M/N; a shirker who is caught loses the wage. With monitoring
+probability $q$: W gives $w-g=8$, S gives $(1-q)w$; indifference gives $q^*=g/w$. With shirking
+probability $p$: M gives $(1-p)(v-w)-h$, N gives $(1-p)(v-w)-pw$; indifference gives $p^*=h/w$.
+\begin{ansbox}
+No pure NE (the best responses cycle). The unique NE is mixed: the employee shirks with probability
+$p^*=h/w=0.1$ and the manager monitors with probability $q^*=g/w=0.2$. Cheaper monitoring
+($h=0.5$) lowers shirking to $0.05$ and leaves monitoring at $0.2$; a higher wage ($w=20$) lowers both,
+to $0.05$ and $0.1$.
+\end{ansbox}
+(The values for $h=0.5$ and $w=20$ are the closed forms evaluated at the slide's parameters.)
+
+\textbf{Sequential Battle of the Sexes (Tadelis Figs.~7.7, 8.6).} $S_1=\{O,F\}$;
+$S_2=\{oo,of,fo,ff\}$, where the first letter is Chris's choice after O and the second after F.
+\begin{ansbox}
+Pure NE: $(O,oo)$, $(O,of)$, $(F,ff)$. Unique SPE: $(O,of)$, outcome Opera with payoffs $(2,1)$.
+$(F,ff)$ is a NE supported by the non-credible threat ``I go to the football even if you are at the opera''.
+\end{ansbox}
+
+\textbf{Voluntary BoS (Tadelis Figs.~8.2--8.7).} Opting out gives $(1.5,1.5)$. The BoS subgame has pure
+NE $(O,o)$ (2,1) and $(F,f)$ (1,2). Branch: with $(O,o)$, player 1 enters ($2>1.5$); with $(F,f)$ she
+stays out ($1<1.5$). Pure SPE: $(YO,o)$ and $(NF,f)$; pure NE also include $(NO,f)$, which is not
+subgame perfect.
+
+\textbf{Stackelberg (slide 37; Tadelis pp.~160--163).} Follower: $q_2(q_1)=(90-q_1)/2$. Leader:
+$\max_{q_1}(100-q_1-\tfrac{90-q_1}{2}-10)q_1$, FOC gives $q_1=45$.
+\begin{ansbox}
+SPE: $q_1^*=45$ and $q_2(q_1)=(90-q_1)/2$ for every $q_1$. Outcome $q_2=22.5$, $p=32.5$, profits
+1012.5 and 506.25 (Cournot: 30, 30, 40, 900 each). The profile $(30,\ q_2\equiv30)$ is a NE but not an SPE.
+\end{ansbox}
+
+\textbf{Cuban missile crisis (Tadelis pp.~163--166).} Ignore gives $(0,0)$; back down gives $(10,-10)$;
+the war stage has NE $(R,r)$ with $(-5,-5)$ and $(D,d)$ with $(-100,-100)$. Three proper subgames.
+With $(R,r)$: the USSR goes nuclear ($-5>-10$), so the US ignores ($0>-5$). With $(D,d)$: the USSR backs
+down ($-10>-100$), so the US escalates ($10>0$). \textbf{SPE: $(IR,Nr)$ and $(ED,Bd)$}: an SPE need not
+be unique when a subgame has several NE.
+
+\textbf{Traps.} \trap A strategy must say what to do at nodes the equilibrium never reaches. \trap SPE is
+a profile of strategies, not a path; ``$(45,22.5)$'' is an outcome. \trap A node inside a non-singleton
+information set does not start a subgame. \trap Every simultaneous move is imperfect information.
+
+%% =====================================================================================
+\section{Lecture 4 --- Credible threats and subgame perfection (the Brexit case)}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Boris's Brexit dilemma}{dynamic, complete information with a move of Nature}{UK prepares for a hard Brexit (sunk £5bn) or not; EU offers favourable, neutral or unfavourable; UK accepts or rejects; Parliament approves with probability 0.8 (slides 4--11; Darden case).}
+\gamerow{Counting subgames}{trees}{Which nodes start a subgame (slides 14--16).}
+\gamerow{Voluntary BoS (again)}{dynamic, imperfect information}{NE vs SPE (slide 19).}
+\gamerow{Repeated game $G(T,\delta)$}{dynamic, complete}{Definition only: the stage game played $T$ times, payoff $\sum_t\delta^{t-1}u_i^t$ (slide 22; Tadelis Def.~10.1, p.~190).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+Nash equilibrium of the strategic form; \textbf{non-credible threat} (an action off the path that the
+player would not carry out if the node were reached); \textbf{subgame} and \textbf{SPE} (Defs.~8.2--8.3);
+backward induction. A move of Nature with known probabilities is replaced by the \textbf{expected
+payoffs} of risk-neutral players.
+
+\subsection{How to solve}
+\textbf{Recipe 4.1 --- A tree with Nature.}
+\begin{enumerate}
+\item Replace each chance node by its expected payoff: $0.8\times(\text{deal})+0.2\times(\text{hard Brexit})$.
+\item Write each player's strategies as complete plans. UK: prepare or not, and an acceptance rule
+(accept any deal at least as good as U, N or F, or reject all): $2\times4=8$ strategies. EU: an offer if
+the UK prepared and an offer if not: $3\times3=9$ strategies.
+\item Build the $8\times9$ strategic form and find the pure NE (there are 9).
+\item Test each NE's threats at the nodes it never reaches; then run backward induction (Recipe 3.4) to
+get the SPE. Count subgames to check: one for the whole game, one at each EU node (2), one at each UK
+node after an offer (6): 9.
+\end{enumerate}
+
+\subsection{Worked example}
+UK's last move (expected payoffs, accept vs reject): prepared --- F $-24.7$ vs $-27.5$, N $-27.9$ vs
+$-27.5$, U $-31.1$ vs $-27.5$; not prepared --- F $-22.2$, N $-25.4$, U $-28.6$, all vs $-35$. So a
+prepared UK accepts only F; an unprepared UK accepts anything. EU: if prepared, F ($-14$) beats a
+rejected N or U ($-18$); if not prepared, U ($-7.6>-10.8>-14$). UK at the root: prepare $-24.7$ vs not
+prepare $-28.6$.
+\begin{ansbox}
+SPE: UK --- prepare; if prepared accept only the favourable deal; if not prepared accept any deal.
+EU --- favourable if the UK prepared, unfavourable otherwise (FU). Outcome: the UK prepares and gets a
+favourable deal, payoffs $(-24.7,-14)$. The NE $(DF,FF)$ is not subgame perfect: after ``not prepared,
+unfavourable offer'' rejecting gives $-35<-28.6$.
+\end{ansbox}
+Lessons (slide 11): a sunk investment can be strategic because it makes rejection credible; it works
+only if observed; ``talk is cheap''.
+
+\textbf{Traps.} \trap In the strategic form, $(DF,FF)$ and $(DU,FF)$ give the same payoffs because U is
+never offered: the matrix cannot detect non-credible threats; the tree can. \trap Expected payoffs
+replace Nature only under risk neutrality.
+
+%% =====================================================================================
+\section{Lecture 5 --- Repeated games}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Finitely repeated PD}{repeated, finite $T$}{Stage game $(M,m)=(4,4)$, $(M,f)=(-1,5)$, $(F,m)=(5,-1)$, $(F,f)=(1,1)$ (slides 5--9).}
+\gamerow{Two-period game with two stage NE}{repeated, $T=2$}{The PD plus $R/r$ with $(R,r)=(3,3)$: stage NE $(F,f)$ and $(R,r)$ (slides 11--16).}
+\gamerow{Infinitely repeated PD: grim trigger}{repeated, infinite, discounted}{Cooperate until anyone defects, then defect forever (slides 28--29).}
+\gamerow{Infinitely repeated PD: tit-for-tat}{repeated, infinite}{Copy the opponent's last action (slides 30--32).}
+\gamerow{Tacit collusion (homework)}{repeated Cournot}{$P=100-q_1-q_2$, $c=10$, grim trigger (slide 34).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item \textbf{SPE of a repeated game}: a NE after every history (Tadelis Def.~10.5, p.~196).
+\item Stage-NE repetition: playing a stage NE every period regardless of history is an SPE; if the stage
+NE is unique, it is the unique SPE of $G(T,\delta)$ (Prop.~10.1, p.~192): \textbf{unraveling}.
+\item \textbf{Carrot and stick}: with two stage NE, the good one rewards and the bad one punishes.
+\item \textbf{One-stage deviation principle} (finite: Thm.~9.1, p.~185; infinite: Prop.~10.3, p.~198):
+$s$ is an SPE iff no player gains by deviating at a single history and conforming afterwards.
+\item \textbf{Normalised payoff} (Def.~10.3, p.~194): $U_i=(1-\delta)\sum_t\delta^{t-1}u_i^t$; a constant
+$k$ is worth $k$.
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 5.1 --- Finite horizon, unique stage NE.} In period $T$ every subgame is the stage game
+plus a constant, so the stage NE is played after every history. Then period $T-1$ is the stage game plus
+a constant, and so on: the stage NE in every period is the unique SPE.
+
+\textbf{Recipe 5.2 --- Finite horizon, several stage NE (carrot and stick).}
+\begin{enumerate}
+\item Last period: prescribe a stage NE after every history (the good one after cooperation, the bad one
+otherwise). It is automatically sequentially rational.
+\item Earlier period: one-stage deviation check: today's cooperative payoff plus $\delta\times$carrot
+$\ge$ best one-shot deviation plus $\delta\times$stick.
+\end{enumerate}
+
+\textbf{Recipe 5.3 --- Infinite horizon (grim trigger, tit-for-tat, collusion).}
+\begin{enumerate}
+\item Write the strategy as an automaton: the states (e.g.\ ``cooperate'', ``punish''), the action in
+each state and the transitions.
+\item In each state, compute the normalised payoff of following the strategy and of deviating once
+(best one-shot action) and then following it: $(1-\delta)\,u_i(a_i,s_{-i}(h))+\delta\,U_i(\text{continuation})$.
+\item Each state gives an inequality in $\delta$; the strategy is an SPE iff all hold. For grim trigger,
+the critical value is $\delta^*=(v^d-v^c)/(v^d-v^*)$ (Tadelis (10.5), p.~202): deviation gain over
+deviation-minus-punishment.
+\end{enumerate}
+
+\subsection{Worked examples}
+\textbf{Two periods, carrot and stick (slides 12--15).} Profile: $(M,m)$ in period 1; $(R,r)$ in period
+2 if period 1 was $(M,m)$, $(F,f)$ otherwise. Undiscounted check at the root: $4+3=7\ge5+1=6$. With
+discounting: $4+3\delta\ge5+\delta\iff\delta\ge\tfrac12$.
+
+\textbf{Grim trigger (slides 28--29).} Cooperative state: $4\ge(1-\delta)5+\delta\cdot1\iff\delta\ge\tfrac14$.
+Punishment state: $1\ge(1-\delta)(-1)+\delta\cdot1$, always true since $(F,f)$ is a stage NE.
+\begin{ansbox}
+Grim trigger --- each player plays $M$ ($m$) at the first period and after every history in which both
+always cooperated, and $F$ ($f$) after any other history --- is an SPE iff $\delta\ge\tfrac14$.
+\end{ansbox}
+
+\textbf{Tacit collusion (homework; \texttt{Resolucao/homework-lecture-05.pdf}).} Cournot 30 each, profit
+900; cartel 22.5 each, 1012.5; best deviation 33.75, profit 1139.06.
+$\delta^*=\frac{1139.06-1012.5}{1139.06-900}=\frac9{17}\approx0.53$, independent of $a$, $b$, $c$.
+
+\textbf{Traps.} \trap Check the punishment state too, not only the cooperative one. \trap With the
+normalised payoff, weight today's payoff by $(1-\delta)$. \trap A finite horizon with a unique stage NE
+admits no cooperation, whatever $\delta$.
+
+%% =====================================================================================
+\section{Lecture 6 --- Tit-for-tat and the folk theorem, bargaining, Bayesian games}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Tit-for-tat in two PDs}{repeated, infinite}{In the $(4,4)$ PD never an SPE; in the $(2,2),(-1,3),(3,-1),(0,0)$ PD only at $\delta=\tfrac13$ (frames 5--8).}
+\gamerow{Folk theorem}{repeated, infinite}{Which payoffs patience can sustain (frames 9--11).}
+\gamerow{Ultimatum game}{dynamic, perfect information, continuous}{Player 1 offers $(x_1,1-x_1)$; 2 accepts or rejects (frames 13--14).}
+\gamerow{Alternating offers ($2$, $T$, $\infty$ periods; Rubinstein)}{dynamic, perfect information}{Rejection leads to a counteroffer one period later, discounted by $\delta_i$ (frames 15--20).}
+\gamerow{Munich Agreement}{incomplete information}{Chamberlain concedes or not, not knowing whether Hitler is friendly (0.6) or belligerent (0.4) (frames 23--27).}
+\gamerow{Outsourcing and social responsibility}{static, incomplete information}{A multinational hires a supplier that may be responsible ($p$) or irresponsible (frames 32--36).}
+\gamerow{Homework}{Bayesian, continuous; bargaining}{Cournot with private costs; Baron--Ferejohn legislative bargaining (frame 37).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item \textbf{Folk theorem} (Thm.~10.1, p.~211): any feasible payoff giving every player more than a
+stage NE payoff can be approximated by an SPE when $\delta$ is close to 1.
+\item \textbf{Ultimatum}: unique SPE, offer $x_1=1$, accept every offer (Prop.~11.2, p.~223).
+\textbf{Alternating offers}: unique SPE, immediate agreement (Prop.~11.3, p.~226; Rubinstein (11.4)--(11.5), p.~229).
+\item \textbf{Bayesian game} (Def.~12.1, p.~246): players, type spaces $\Theta_i$, common prior $P$,
+actions, $u_i(a,\theta)$; Nature moves first (Harsanyi). \textbf{Strategy} $s_i:\Theta_i\to A_i$
+(Def.~12.3, p.~249). \textbf{Bayesian Nash equilibrium} (Def.~12.4, p.~251): every type of every player
+best-responds, using Bayes-conditional expected payoffs.
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 6.1 --- Tit-for-tat (four states).} TFT depends only on last period's profile, so the
+states are $Mm$ (or the start), $Mf$, $Fm$, $Ff$. In each, compute following vs deviating once; a
+deviation echoes as the cycle $Fm,Mf,Fm,\dots$, worth $\frac{5-\delta}{1+\delta}$ to the player who
+starts it with $F$ and $\frac{-1+5\delta}{1+\delta}$ to the other. Intersect the four conditions.
+
+\textbf{Recipe 6.2 --- Bargaining by backward induction (periods-remaining recursion).}
+\begin{enumerate}
+\item In the last period the proposer keeps everything (ultimatum; the responder accepts when
+indifferent, otherwise the proposer has no best response).
+\item Count periods \emph{remaining}, $s$. The proposer $i$ with $s$ periods left offers the responder
+exactly what she gets by rejecting: $1-x_i^s=\delta_{-i}x_{-i}^{s-1}$, with $x^0=0$.
+\item Iterate to the first period; agreement is immediate. For $t\to\infty$ (Rubinstein):
+$x_i=\frac{1-\delta_{-i}}{1-\delta_1\delta_2}$; with equal $\delta$, $\frac1{1+\delta}$; with frequent
+offers, $\frac{r_{-i}}{r_1+r_2}$.
+\item Write the SPE as strategies: each player's offer when proposing and acceptance rule when responding.
+\end{enumerate}
+
+\textbf{Recipe 6.3 --- Bayesian Nash equilibrium (frame 36 recipe).}
+\begin{enumerate}
+\item Model: Nature draws types with the common prior; each player learns only her type; list
+$A_i$ and payoffs type by type.
+\item For each type of each informed player, find the best action given the others' strategies (often
+a dominant action per type).
+\item The uninformed player maximises expected payoff with her belief, $\sum_{\theta}P(\theta)u(\cdot)$
+(conditional on her own type if she has one).
+\item A BNE is a profile in which all types of all players best-respond at once. Report the informed
+player's strategy as a list ``action of type 1, action of type 2, \dots''. Give conditions on the prior.
+\item Continuous actions (homework Cournot): FOC for each type, $q_i(\theta_i)=\frac{\theta_i-\E[q_j(\theta_j)]}{2}$;
+take expectations to solve for $\E[q_j]$, then substitute back.
+\end{enumerate}
+
+\subsection{Worked examples}
+\textbf{Tit-for-tat, $(4,4)$ PD (frame 7).} Conditions: $Mm$: $4\ge\frac{5-\delta}{1+\delta}\iff\delta\ge\tfrac15$;
+$Mf$: $\frac{5-\delta}{1+\delta}\ge4\iff\delta\le\tfrac15$; $Fm$: $\frac{-1+5\delta}{1+\delta}\ge1\iff\delta\ge\tfrac12$;
+$Ff$: $1\ge\frac{-1+5\delta}{1+\delta}\iff\delta\le\tfrac12$. No $\delta$ satisfies all four: TFT is not an
+SPE for any $\delta$ (patience helps on the path, hurts off it). In the $(2,2)$ game all four give
+$\delta=\tfrac13$: TFT is an SPE iff $\delta=\tfrac13$.
+
+\textbf{Two-period alternating offers (frames 15--16).} Period 2 is player 2's ultimatum: she keeps 1,
+worth $\delta_2$ today. So 2 accepts in period 1 iff $1-x_1\ge\delta_2$.
+\begin{ansbox}
+SPE: player 1 offers $x_1=1-\delta_2$ and accepts any counteroffer in period 2; player 2 accepts in period 1
+iff $1-x_1\ge\delta_2$ and offers $x_2=1$ in period 2. Outcome: immediate agreement on $(1-\delta_2,\delta_2)$.
+\end{ansbox}
+Infinite horizon with $\delta_1=\delta_2=0.6$: the first proposer gets $1/1.6=0.625$.
+
+\textbf{Munich (frames 25--27).} Friendly Hitler (0.6): accommodates if C ($4>3$), war if N ($2>1$).
+Belligerent (0.4): war always ($4>2$, $3>1$). Chamberlain: $U(C)=0.6\cdot3+0.4\cdot1=2.2>U(N)=0.6\cdot2+0.4\cdot2=2$.
+\begin{ansbox}
+BNE: $s_{\text{Hitler}}=$ (friendly: A if C, W if N; belligerent: W after C and after N), $s_{\text{Chamberlain}}=C$.
+\end{ansbox}
+
+\textbf{Outsourcing (frames 33--36).} Responsible type: R dominant (2 or 0 vs $-1$ or $-1$). Irresponsible:
+I dominant (2 or 1 vs $-1$ or 0). So $s_S=(R,I)$. Multinational: $U(H)=2p-2(1-p)=4p-2$, $U(N)=-p$.
+\begin{ansbox}
+BNE: $\{(R,I),H\}$ if $p\ge\tfrac25$; $\{(R,I),N\}$ if $p\le\tfrac25$.
+\end{ansbox}
+
+\textbf{Traps.} \trap A Bayesian strategy names an action for \emph{every} type, even when the answer is
+``the same action''. \trap The uninformed player's payoff is an expectation over types, not the payoff of
+the ``likely'' type. \trap In bargaining the responder accepts at indifference in equilibrium. \trap The
+folk theorem is about existence: it predicts that almost anything can happen.
+
+%% =====================================================================================
+\section{Lecture 7 --- Adverse selection, perfect Bayesian equilibrium, signaling}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Used cars (Akerlof's lemons)}{incomplete information, market}{Good car: seller 8, buyer 10; lemon: seller 2, buyer 4; half each (frames 23--25; general model frames 56--58).}
+\gamerow{Entry game with types}{dynamic, incomplete information}{Entrant of type C ($p$) or W chooses Out or Enter; the incumbent, not seeing the type, fights or accommodates (Tadelis Ch.~15; frames 27--36).}
+\gamerow{Spence's job-market signaling}{dynamic, incomplete information, signaling}{A worker of type H or L chooses education E or NE; the firm sees only the degree and offers a job or not (frames 41--48).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item \textbf{Competitive equilibrium with adverse selection}: a price at which supply (the types willing
+to sell) and demand (buyers' expected value \emph{conditional on who sells}) match.
+\item \textbf{On / off the equilibrium path} (Def.~15.1, p.~307); \textbf{system of beliefs} $\mu$
+(Def.~15.2, p.~308).
+\item \textbf{Requirements 15.1--15.4} (pp.~308--310): beliefs at every information set; Bayes' rule on the
+path; any belief off the path; sequential rationality given beliefs.
+\item \textbf{Perfect Bayesian equilibrium} (Def.~15.3, p.~310): strategies plus beliefs satisfying the
+four requirements. Prop.~15.1 (p.~311): a BNE that reaches every information set, with Bayes beliefs, is a PBE.
+\item \textbf{Separating, pooling, hybrid} equilibria of a signaling game; the \textbf{intuitive
+criterion} (Def.~16.1, p.~333) as a refinement of off-path beliefs (named in the slides).
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 7.1 --- Lemons.}
+\begin{enumerate}
+\item Compute the buyers' willingness to pay if every type sells: the prior-weighted value.
+\item Ask which sellers accept that price. If the high-quality sellers' reservation value is above it,
+they leave.
+\item Recompute buyers' value conditional on the types still selling; repeat until stable.
+\item Report the equilibrium price range and which qualities trade; compare with the full-information
+outcome (all gains from trade realised).
+\end{enumerate}
+
+\textbf{Recipe 7.2 --- PBE in a dynamic game of incomplete information.}
+\begin{enumerate}
+\item Write the type-contingent strategies and the Bayesian normal form; find the BNE.
+\item For each BNE, mark which information sets are on the path and which are off.
+\item On the path, compute beliefs by Bayes' rule from the strategies and the prior.
+\item Off the path, find whether \emph{some} belief makes the prescribed action a best response.
+\item Check sequential rationality at every information set. A BNE whose action is a best response to
+no belief is not a PBE.
+\end{enumerate}
+
+\textbf{Recipe 7.3 --- Signaling games (pooling and separating).}
+\begin{enumerate}
+\item List the candidates: two separating profiles (H: E, L: NE and the reverse) and two pooling ones
+(all E, all NE).
+\item For each, get the receiver's beliefs (Bayes on path: 1 and 0 when separating; the prior when
+pooling) and her best response to each signal.
+\item Check each sender type's incentive to switch signals given those responses.
+\item For pooling, pick off-path beliefs that support it (pessimistic beliefs usually work) and say
+which beliefs would break it.
+\item Collect the conditions on parameters; report each PBE as (sender strategy, receiver strategy, beliefs).
+\end{enumerate}
+
+\subsection{Worked examples}
+\textbf{Lemons (frames 23--25).} The buyer's expected value is $\tfrac12\cdot10+\tfrac12\cdot4=7<8$, so good
+cars leave; the buyer then knows a car on sale is a lemon worth 4.
+\begin{ansbox}
+Only lemons trade, at a price $p^*\in[2,4]$; good cars, which would create gains from trade, do not.
+General model: only low quality trades, at $v_L^s\le p^*\le v_L^b$.
+\end{ansbox}
+
+\textbf{Entry game with types (frames 27--36).} Player 1's strategies: OO, OE, EO, EE (action of type C,
+action of type W); player 2: F or A. At $p=0.5$ there are two BNE, $(OO,F)$ and $(EO,A)$. At player 2's
+information set, A beats F at both nodes ($1>-1$ at $x_3$, $1>0$ at $x_4$), so A is a best response to
+every belief.
+\begin{ansbox}
+$(EO,A)$ with $\mu(x_3)=1$ is a PBE: type C enters, type W stays out, the incumbent accommodates, and on the
+path she knows she faces C. $(OO,F)$ is a BNE but not a PBE: its information set is off the path, but F is a
+best response to no belief (Requirement 15.4 fails).
+\end{ansbox}
+
+\textbf{Spence (frames 42--48).} Revenue $\pi$ from H, 0 from L; wage $w$, $\pi>w>0$; costs $c_H<c_L$;
+education does not raise productivity.
+\begin{ansbox}
+Separating (H: E, L: NE; $\Pr(H\mid E)=1$, $\Pr(H\mid NE)=0$; firm J after E, NJ after NE) is a PBE iff
+$c_H\le w\le c_L$. The reverse separating profile is never a PBE. Pooling on E (both educate;
+$\Pr(H\mid E)=\Pr(H)$; firm J after E, NJ after NE) is a PBE iff $\Pr(H\mid NE)\le w/\pi\le\Pr(H)$ and
+$c_L\le w$. Pooling on NE exists when $\Pr(H)\ge w/\pi$, supported by the off-path belief that whoever
+deviates to E is L.
+\end{ansbox}
+
+\textbf{Traps.} \trap A PBE is strategies \emph{and} beliefs; an answer without beliefs is incomplete.
+\trap Bayes' rule says nothing at off-path sets; ``any belief'' still must make the action optimal. \trap
+Subgame perfection has no bite here: the only proper subgame is often the whole game.
+
+%% =====================================================================================
+\section{Lecture 8 --- Signaling again, and auctions}
+
+The first half repeated Lecture 7 with the same numbers (Section 7 applies unchanged).
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Second-price (Vickrey) and English auctions}{static (sealed) / dynamic (open), incomplete, IPV}{Highest bid wins, pays the second-highest bid (frames 40--43).}
+\gamerow{First-price and Dutch auctions}{static, incomplete, IPV}{Highest bid wins, pays its own bid (frames 44--46).}
+\gamerow{Revenue comparison}{IPV, $\theta_i\sim U[0,1]$}{Expected revenue of both formats (frames 47--49).}
+\gamerow{Oil field}{common values}{$v\in\{10,20,30\}$ with probabilities $\tfrac14,\tfrac12,\tfrac14$; each firm gets a signal L or H (frames 51--52).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item An auction is a \textbf{Bayesian game}: types are values $\theta_i$, strategies are bid functions
+$b_i(\theta_i)$; the solution is a \textbf{BNE} (or a weakly dominant strategy when one exists).
+\item \textbf{Second price}: bidding $\theta_i$ is weakly dominant (Prop.~13.1, p.~273; English
+auction: Prop.~13.2, p.~275).
+\item \textbf{First price}: symmetric BNE $b(\theta)=\frac{n-1}{n}\theta$ for $U[0,1]$ values ((13.8), p.~279).
+\item \textbf{Revenue equivalence} (p.~280): independent types, risk neutrality, the highest type wins,
+the lowest type gets zero $\Rightarrow$ same expected revenue and same expected payoff per type.
+\item \textbf{Winner's curse} (\S13.2, p.~284): with common values, bid conditioning on the event of winning.
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 8.1 --- Weak dominance in the second-price auction.} Fix the highest rival bid
+$B_{-i}$. Compare bidding $\theta_i$ with a lower bid and with a higher bid, region by region: when
+$B_{-i}$ is below both bids or above both, the payoff is the same; in the region between them, bidding
+$\theta_i$ is strictly better. Conclude: never worse, sometimes better, for any rival bids.
+
+\textbf{Recipe 8.2 --- BNE of the first-price auction.}
+\begin{enumerate}
+\item Guess a symmetric increasing strategy for the rivals (e.g.\ $b(\theta)=k\theta$).
+\item Write bidder $i$'s expected payoff from bid $b$: $(\theta_i-b)\times\Pr(\text{all rivals bid below }b)$.
+\item FOC in $b$; check that the solution equals the guess at $\theta_i$ (fixed point).
+\item State it as a BNE: every type bids $b(\theta_i)$; note the shading and how it falls with $n$.
+\end{enumerate}
+
+\textbf{Recipe 8.3 --- Expected revenue.} For each format compute a type's expected payment
+(probability of winning $\times$ expected price) and integrate over types; or use revenue equivalence when
+its four conditions hold.
+
+\textbf{Recipe 8.4 --- Common values.} Compute $\E[v\mid\text{own signal}]$ and then
+$\E[v\mid\text{own signal, winning}]$; a bid based on the first overpays.
+
+\subsection{Worked examples}
+\textbf{First price, two bidders, $U[0,1]$ (frame 45).} Against $b(\theta)=\theta/2$:
+$\E[u_1\mid\theta_1]=(\theta_1-b_1)\Pr(\theta_2/2<b_1)=(\theta_1-b_1)2b_1$ for $b_1\le\tfrac12$. FOC:
+$2\theta_1-4b_1=0$, so $b_1=\theta_1/2$.
+\begin{ansbox}
+The symmetric BNE is $b(\theta)=\theta/2$ (with $n$ bidders, $\frac{n-1}{n}\theta$). Expected revenue is
+$\tfrac13$ in the first-price auction and $\tfrac13$ in the second-price auction (where each bidder bids
+her value), as revenue equivalence predicts.
+\end{ansbox}
+
+\textbf{Oil field (frames 51--52).} $\E[v\mid L]=15$, $\E[v\mid H]=25$. A firm with H that naively bids
+25: against L ($v=20$) it wins and loses 5; against H ($v=30$) it ties, wins with probability $\tfrac12$
+and gains 5. Expected payoff $\tfrac12(-5)+\tfrac12(2.5)=-1.25<0$: the winner's curse.
+
+\textbf{Traps.} \trap Weak dominance in the second-price auction needs no beliefs; the first-price BNE
+does. \trap In the first-price FOC, the probability of winning is a function of \emph{your} bid through the
+rivals' strategy. \trap Revenue equivalence fails with risk aversion, collusion, reserve prices or common values.
+
+%% =====================================================================================
+\section{Lecture 9 --- Mechanism design and screening}
+
+\subsection{Games in this lecture}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Game & Class & One-line story\\\midrule
+\gamerow{Mechanism $\Gamma=\langle A_1,\dots,A_n,g\rangle$}{Bayesian game designed by a planner}{Players send messages; the outcome function $g$ picks an alternative and transfers (Tadelis Ch.~14).}
+\gamerow{Direct revelation mechanism}{Bayesian game}{Each player reports a type; the mechanism applies $f$ (Def.~14.4, p.~293).}
+\gamerow{Monopolist screening}{principal--agent, two types}{Monopolist with cost $c(q)$ offers a menu $(q_L,p_L),(q_H,p_H)$ to a buyer of type $\theta_L$ or $\theta_H$, $u=\theta q-p$ (frames 25--32).}
+\bottomrule
+\end{tabularx}
+
+\subsection{Solution concepts}
+\begin{itemize}
+\item \textbf{Choice rule} $f(\theta)=(x(\theta),m(\theta))$ with quasilinear payoffs and no outside money.
+\item \textbf{Implementation in BNE} (Def.~14.3, p.~291): some BNE of $\Gamma$ yields $f(\theta)$ for every $\theta$.
+\item \textbf{Truthful implementation / incentive compatibility (IC)} (Def.~14.5, p.~293): truth-telling is a
+BNE of the direct mechanism.
+\item \textbf{Revelation principle} (Prop.~14.1, p.~293): $f$ is implementable iff it is truthfully
+implementable, so the designer can restrict attention to direct, IC mechanisms.
+\item \textbf{Individual rationality (IR)}: each type prefers participating to its outside option.
+\item Reading only, not in the slides: VCG and the pivotal mechanism (Def.~14.7, Prop.~14.3, p.~297).
+\end{itemize}
+
+\subsection{How to solve}
+\textbf{Recipe 9.1 --- A design problem.} State the objective (profit, efficiency); invoke the revelation
+principle to choose a direct mechanism; impose IC and IR for every type; maximise the objective subject to
+them.
+
+\textbf{Recipe 9.2 --- Two-type screening (the slides' procedure).}
+\begin{enumerate}
+\item Complete-information benchmark: $p(\theta)=\theta q(\theta)$ (IR binds) and $\theta=c'(q(\theta))$
+(efficient quantity). Check whether H would take L's bundle: it would, so the benchmark is not IC.
+\item Write the four constraints: IR$_L$, IR$_H$, IC$_L$, IC$_H$.
+\item Monotonicity: IC$_H$+IC$_L$ give $q_H\ge q_L$.
+\item IR$_H$ is implied by IC$_H$ and IR$_L$; IR$_L$ and IC$_H$ bind. Hence
+$p_L=\theta_Lq_L$ and $p_H=\theta_Hq_H-(\theta_H-\theta_L)q_L$.
+\item Substitute into expected profit $\alpha_L(p_L-c(q_L))+\alpha_H(p_H-c(q_H))$ and take FOCs:
+$\theta_H=c'(q_H)$ and $\theta_L-\frac{\alpha_H}{\alpha_L}(\theta_H-\theta_L)=c'(q_L)$.
+\item Check IC$_L$ (holds since $q_H\ge q_L$) and the corner: $q_L=0$ when $\alpha_H\ge\theta_L/\theta_H$.
+\item Read the four properties: L gets zero surplus; $q_L$ is distorted downward; H earns the
+information rent $(\theta_H-\theta_L)q_L$; no distortion at the top.
+\end{enumerate}
+
+\subsection{Worked example}
+$c(q)=q^2/2$, $\theta_L=1$, $\theta_H=2$ (slides). Complete information: $q_L=1$, $q_H=2$, $p_L=1$,
+$p_H=4$. Not IC: H taking L's bundle gets $2\cdot1-1=1>0$.
+With private information and $\alpha_H=\tfrac14$ (an illustrative share used in the notes,
+\texttt{Notas/L09}): $q_H=2$, $q_L=1-\tfrac13(2-1)=\tfrac23$.
+\begin{ansbox}
+Optimal menu: $(q_L,p_L)=(\tfrac23,\tfrac23)$ and $(q_H,p_H)=(2,\tfrac{10}3)$. IR$_L$ and IC$_H$ bind; L gets
+zero surplus; H gets the rent $(\theta_H-\theta_L)q_L=\tfrac23$; $q_H$ is efficient ($c'(2)=2=\theta_H$) and
+$q_L$ is distorted downward ($c'(\tfrac23)<1$). With $\alpha_H\ge\tfrac12$ the L type is excluded.
+\end{ansbox}
+
+\textbf{Traps.} \trap Screening: the \emph{uninformed} party moves first with a menu; signaling: the
+\emph{informed} party moves first. \trap Write prices from the binding constraints before maximising. \trap
+The rent goes to the high type and depends on $q_L$; that is why $q_L$ is cut.
+
+%% =====================================================================================
+\section{Which concept for which game}
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.9cm}>{\raggedright}p{3.6cm}X>{\raggedright\arraybackslash}p{1.35cm}@{}}
+\toprule
+Game & Concept & Procedure & Lecture\\\midrule
+Static, complete, finite & dominance, DSE, IESDS & compare rows/columns; delete round by round & 1\\
+Static, complete, finite & pure NE & underline best responses & 2\\
+Static, complete, no pure NE & mixed NE & indifference; support check; BR graph & 2--3\\
+Static, complete, continuous & NE & FOC $\to$ BR functions $\to$ intersect; corners & 1--2\\
+Static, discontinuous (Bertrand) & NE & case-by-case deviations & 2--3\\
+Dynamic, perfect information & backward induction $=$ SPE & solve from the last node; full strategies & 3--4\\
+Dynamic, imperfect information & SPE & proper subgames, NE in each, branch on multiple NE & 3--4\\
+Tree with Nature, complete info & SPE & expected payoffs, then backward induction & 4\\
+Finitely repeated & SPE & unraveling, or carrot and stick & 5\\
+Infinitely repeated & SPE & one-stage deviation per state; critical $\delta$ & 5--6\\
+Alternating-offer bargaining & SPE & periods-remaining recursion; Rubinstein limit & 6\\
+Static, incomplete information & BNE & best action per type; expected payoff for the uninformed & 6--8\\
+Market with hidden quality & competitive eq.\ with adverse selection & conditional expectation; who stays & 7\\
+Dynamic, incomplete information & PBE & BNE, then beliefs (Bayes on path), sequential rationality & 7--8\\
+Signaling & PBE: separating / pooling & enumerate candidates; beliefs; type incentives; off-path beliefs & 7--8\\
+Auctions (IPV) & weak dominance; BNE & region argument; FOC with guessed linear bid & 8\\
+Auctions (common values) & BNE & condition on winning & 8\\
+Designing the game & implementation; IC, IR & revelation principle; binding constraints; FOCs & 9\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+For the definitions of every concept side by side, the nesting of the concepts and the Pareto status of
+each equilibrium, see \url{Notas/guides/equilibrium-types-pareto.pdf}. For writing strategies as
+complete contingent plans in trees, repeated, Bayesian and signaling games, see
+\url{Notas/strategies-guide/how-to-write-strategies.pdf}.
+
+\end{document}

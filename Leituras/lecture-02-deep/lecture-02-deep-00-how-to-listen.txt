@@ -1,0 +1,38 @@
+Lecture 2, deep narration. Static games of complete information, part two: best responses, Nash equilibrium and mixed strategies. Part zero: how to listen.
+
+What this is.
+
+This is a deep listening version of Lecture 2 of Economia das Organizações e dos Incentivos, the game theory course of the M P E at Insper, taught by Isabela Brandão Furtado on Tuesday, the 20th of October 2026, from the slide file Lecture02, slides 1 to 56. Lecture 2 is one of the course's three foundational classes, so this narration goes deeper than the deck. It is not a spoken copy of the slides. It rebuilds the prerequisites first, it adds worked examples from first principles, it stops after each result to ask why each assumption is there and what breaks without it, it says out loud the five foundations of every model, and it ends each part with think-aloud questions, a pause, and a reasoned answer.
+
+There is already a shorter narration of the written notes, called lecture 02 notes narrated. That one follows the notes line by line. This one is built to be understood on a walk, without a book open, by someone who wants to be able to solve any static game the exam can throw at them.
+
+The books, named once. "Tadelis" means Steven Tadelis, Game Theory: An Introduction, Princeton University Press, 2013. The slides follow it, and its definitions and page numbers are the reference. "Gibbons" means Robert Gibbons, Game Theory for Applied Economists, 1992. "M W G" means Mas-Colell, Whinston and Green, Microeconomic Theory, 1995, the formal reference. "Cabral" means Luís Cabral, Introduction to Industrial Organization. Page numbers are the books' printed page numbers. Slide numbers are the numbers printed at the bottom of the slides of Lecture 2.
+
+How the mathematics is said. Every formula is dictated in words, the way you would read it to someone writing on a board. "u i" means player i's payoff. "s minus i" means the list of strategies of everyone except player i. "sigma i" is a mixed strategy of player i. "q m" is the monopoly output, "q c p" is the perfectly competitive output, and "p m" is the monopoly price. "B R i" is player i's best response. When you hear "u i of s i comma s minus i", picture a function of two arguments: player i's own strategy, and everyone else's.
+
+Labels you will hear. Three kinds of example appear. Examples from the slides are called "the slides' example". Examples from the books are named with their book and page. Examples built for this narration are introduced with the words "an illustration, not from the book", so you never confuse a constructed number with a number you could be asked to recall from the course material.
+
+Scope, said once now and again each time it matters. The examinable material is what the slides teach: best responses and rationalizability, Nash equilibrium with the slides' two propositions and their proofs, Cournot and Bertrand competition, mixed strategies with the principle of indifference and its proof, the Battle of the Sexes in mixed strategies, and the statement of Nash's existence theorem. Some of Tadelis's sections were not taught in class: the tragedy of the commons, Hotelling's voting model, dominance by mixed strategies, and the fixed-point proof of existence. This narration covers them as reading and says, each time, that they are reading and examinable only if a problem set brings them. The course as a whole excludes mechanism design beyond Lecture 9, cheap talk and moral hazard; none of that appears here.
+
+The parts. There are fourteen parts, numbered zero to thirteen, and each one is also a separate file so that a listening app can treat it as a track.
+
+Part zero is this introduction.
+Part one is "what you need": the prerequisites rebuilt in words. The normal form, dominance and iterated elimination from Lecture 1; maximisation and first-order conditions; probability and expected payoffs; correspondences and fixed points.
+Part two is best responses, beliefs and rationalizability: what a rational player might do.
+Part three is Nash equilibrium: the definition, its interpretations, the slides' two propositions with their proofs, the underline method, multiple equilibria and Pareto.
+Part four is the Cournot model: quantities, best-response functions, the crossing, the cartel as a prisoner's dilemma, and n firms.
+Part five is the Bertrand model: prices, a best-response correspondence that can be empty, the unique equilibrium at marginal cost, the Bertrand paradox, and when to use Cournot or Bertrand.
+Part six is mixed strategies: definitions, expected payoffs, the principle of indifference and its proof, and the Battle of the Sexes with its third equilibrium.
+Part seven is more mixed-strategy practice from first principles: Matching Pennies, a game of Chicken, Tadelis's two-by-two game with three equilibria, and rock-paper-scissors.
+Part eight is the mini case, "work or shirk", about monitoring remote work, solved completely now that it has been handed in and returned, with its comparative statics and a critique.
+Part nine is reading: dominance by mixed strategies, and why in two-player games "strictly dominated" and "never a best response" are the same.
+Part ten is Nash's existence theorem: what it says, why mixed strategies make it work, and when existence fails.
+Part eleven is reading: two more applications, the tragedy of the commons and Hotelling's electoral competition.
+Part twelve is the five foundations said explicitly for the whole lecture, including how these results are measured and tested with data.
+Part thirteen is the support part: pitfalls, the spoken formula sheet, the routines described in words, the reading route, a self-test, a glossary, and the whole lecture in five lines.
+
+How to use the think-aloud checks. At the end of each part you will hear a question followed by the words "pause here". Stop the audio, answer out loud or on paper, then resume. The answer that follows always gives the reasoning, not just the result, because the exam marks the reasoning.
+
+One sentence to carry through the whole lecture. Lecture 1 asked what a rational player would never do; Lecture 2 asks what a rational player might do, then demands that everyone's beliefs be correct, and that single demand is Nash equilibrium.
+
+End of part zero.
