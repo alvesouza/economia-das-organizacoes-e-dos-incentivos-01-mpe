@@ -1,0 +1,899 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+% Deck-local settings
+\setbeamerfont{section in toc}{size=\small}
+\tcbset{advbase/.append style={fontupper=\footnotesize,top=0.5mm,bottom=0.5mm}}
+\newcommand{\sm}{s_{-i}}
+\newcommand{\Sm}{S_{-i}}
+\newcommand{\sgm}{\sigma_{-i}}
+
+\title[Lecture 2 advanced]{Lecture 2 --- Static games II, advanced companion}
+\subtitle{Best responses, rationalizability, Nash equilibrium, Cournot and Bertrand, mixed strategies and existence}
+\author{Companion to Isabela Brand\~ao Furtado's \emph{Lecture 2} (EOI, MPE Insper)}
+\date{Detail + graduate layer \quad\textbar\quad follows Tadelis (2013) \S4.3, Ch.~5--6}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1em}
+  {\scriptsize\color{advgrey} Boxes: \textcolor{advblue}{definition} \textbullet{}
+  \textcolor{advgreen}{result} \textbullet{} intuition \textbullet{} \textcolor{advred}{common confusion}
+  \textbullet{} \textcolor{advpurple}{graduate layer} \textbullet{} \textcolor{advorange}{constructed example}
+  (numbers made up for teaching) \textbullet{} real exercise (verbatim, with source line).}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \begin{columns}[T]
+  \begin{column}{0.48\linewidth}\tableofcontents[sections={1-4}]\end{column}
+  \begin{column}{0.48\linewidth}\tableofcontents[sections={5-8}]\end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Where this sits}
+
+\begin{frame}{Where this sits: map to the professor's slides}
+\footnotesize
+\begin{tabular}{@{}p{0.16\linewidth}p{0.52\linewidth}p{0.24\linewidth}@{}}
+\toprule
+Professor's slides & Topic & This deck\\
+\midrule
+2--8 & Recap: DSE, Pareto, pharmacies, epistemic IESDS & Lecture 1 deck\\
+9--12 & Battle of the sexes; best response, BR correspondence, never a best response; rationalizability; Lessons 3--4 & \S2\\
+14--18 & Nash equilibrium; interpretations; Props.~1--2 with proofs; road game, PD & \S3\\
+20--27 & Cournot: BR, NE $\tfrac23q^m$, IESDS sequence, cartel, $n$ firms & \S4\\
+29--40 & Bertrand: BR correspondence, $(c,c)$ unique, paradox, Cournot or Bertrand & \S4\\
+42--51 & Mixed strategies, expected payoffs, principle of indifference, BoS mixed, Nash's theorem & \S5, \S6\\
+53--55 & Mini case: monitoring remote work & \S5\\
+\bottomrule
+\end{tabular}
+\medskip
+
+\lect{Lecture 2, frames 1--56} \quad The graduate layer (\S6) adds: dominance by mixtures, Prop.~6.2 (IESDS = rationalizability with two players), correlated beliefs, the Kakutani proof, Debreu--Glicksberg--Fan, empirical tests of mixed play.
+\end{frame}
+
+\begin{frame}{Readings and prerequisites}
+\footnotesize
+\textbf{Readings (printed pages).}
+\begin{itemize}
+  \item Tadelis (2013) \S4.3, pp.~69--76 (Def.~4.5 and Props.~4.3--4.4 p.~70; Defs.~4.6--4.7 p.~72; Def.~4.8 p.~73); Ch.~5, pp.~79--100 (Def.~5.1 and Prop.~5.1 pp.~80--81; Cournot pp.~87--88; Bertrand pp.~88--93); Ch.~6, pp.~101--126 (Defs.~6.1--6.6 pp.~102--107; Prop.~6.1 p.~108; Defs.~6.7--6.8 p.~114; Prop.~6.2 p.~116; Nash's theorem p.~117; Kakutani Thm.~6.1 p.~120).
+  \item Gibbons (1992) \S1.1.C p.~8; \S1.2 pp.~14--29; \S1.3 pp.~29--48 (Figs.~1.3.1--1.3.2 pp.~32--33).
+  \item MWG (1995) \S8.C pp.~242--245 (Defs.~8.C.1--8.C.2 pp.~242--243); \S8.D pp.~246--253 (Def.~8.D.2 and Prop.~8.D.1 pp.~250--251; Props.~8.D.2--8.D.3 pp.~252--253); App.~A p.~260.
+\end{itemize}
+\textbf{Prerequisites.} Lecture 1 (dominance, IESDS); first-order conditions and concavity; expected value; for the graduate layer, convex sets and continuity of correspondences.
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer I: best responses and rationalizability}
+
+\begin{frame}{When nothing is dominated: best responses}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.36\linewidth}
+Battle of the sexes (slide 9):\\[3pt]
+\begin{tabular}{c|cc}
+Alex$\backslash$Chris & O & F\\\hline
+O & $2,1$ & $0,0$\\
+F & $0,0$ & $1,2$
+\end{tabular}
+\smallskip
+
+O is better for Alex against O ($2>0$), F against F ($1>0$): no strategy is dominated; IESDS removes nothing and predicts all four profiles.
+\begin{pitfallbox}
+$BR_i$ is a \emph{correspondence}: multi-valued (ties) or even empty (Bertrand, \S4).
+\end{pitfallbox}
+\end{column}
+\begin{column}{0.62\linewidth}
+\begin{defbox}[\ (slide 10; Tadelis Defs.~4.5--4.8, pp.~70--73)]
+$s_i$ is a best response to $\sm$ if $u_i(s_i,\sm)\ge u_i(s_i',\sm)$ for all $s_i'\in S_i$.
+$BR_i(\sm)\subseteq S_i$ is the set of best responses. $s_i$ is never a best response (NBR) if there is no belief $\sm$ with $s_i\in BR_i(\sm)$.
+\end{defbox}
+\textbf{Worked.} $BR_A(O)=\{O\}$, $BR_A(F)=\{F\}$; $BR_C(O)=\{O\}$, $BR_C(F)=\{F\}$. Every strategy is a best response to something: nothing is NBR either.
+\begin{resbox}[\ (slide 12, Lessons 3--4)]
+A rational player never plays a NBR strategy; a rational player who believes the others play $\sm$ chooses an element of $BR_i(\sm)$.
+\end{resbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dominated $\Rightarrow$ never a best response, and the converse}
+\footnotesize
+\begin{resbox}[\ (Tadelis Prop.~4.3, p.~70)]
+If $s_i$ is strictly dominated, it is not a best response to any $\sm\in\Sm$.
+\end{resbox}
+\emph{Proof.} Some $s_i'$ has $u_i(s_i',\sm)>u_i(s_i,\sm)$ for every $\sm$; so at every $\sm$, $s_i$ fails the inequality defining a best response (against $s_i'$).\hfill$\square$
+\begin{resbox}[\ (slide 12; Tadelis Prop.~4.4, p.~70)]
+In a finite game, if $s^*$ is a strict DSE or the unique IESDS survivor, then $s_i^*\in BR_i(s_{-i}^*)$ for all $i$.
+\end{resbox}
+\begin{columns}[T]
+\begin{column}{0.52\linewidth}
+\textbf{Converse, carefully.} Gibbons Fig.~1.3.2 (pp.~32--33): player 1's payoffs T $=(3,0)$, M $=(0,3)$, B $=(2,2)$ against $(L,R)$. B is a best reply to neither L nor R --- ``NBR to pure beliefs''. Against $q=\Pr(L)$: B beats both iff $2>3q$ and $2>3(1-q)$, i.e.\ $q\in(\tfrac13,\tfrac23)$.
+\end{column}
+\begin{column}{0.46\linewidth}
+\begin{pitfallbox}
+Eliminating strategies that are not best replies to \emph{pure} beliefs throws away B wrongly. Beliefs must be allowed to be mixed (Tadelis Def.~6.8, p.~114).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Rationalizability: what common knowledge of rationality allows}
+\footnotesize
+\textbf{Procedure} (slide 11): remove every NBR strategy; in the reduced game remove the new NBR strategies; iterate. Survivors are the \emph{rationalizable} strategies.
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Worked: Cournot} ($P=100-Q$, $c=10$). $BR(q_j)=\max\{45-q_j/2,0\}$.
+\begin{itemize}
+  \item Round 1: best replies to $q_j\ge0$ form $[0,45]$.
+  \item Round 2: best replies to $q_j\in[0,45]$ form $[22.5,45]$.
+  \item Round 3: $[22.5,33.75]$; \dots; limit $\{30\}$.
+\end{itemize}
+Same intervals as IESDS (Lecture 1): in this game every non-best reply is also dominated.
+\end{column}
+\begin{column}{0.48\linewidth}
+\textbf{Worked: battle of the sexes.} Every strategy is a best reply to something: all four profiles are rationalizable, including $(O,F)$ --- Alex expects Chris at O, Chris expects Alex at F.
+\begin{pitfallbox}
+Rationalizable $\ne$ Nash. $(O,F)$ is rationalizable but each player's belief is \emph{wrong}. Inclusion runs one way: NE $\subseteq$ rationalizable $\subseteq$ IESDS survivors.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+Rationalizability uses the same knowledge as IESDS (common knowledge of rationality) but a sharper test per round: ``is there \emph{any} belief that makes this optimal?''
+\end{intuitionbox}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer II: Nash equilibrium}
+
+\begin{frame}{Nash equilibrium: definition and what it adds}
+\footnotesize
+\begin{defbox}[\ (slide 14; Tadelis Def.~5.1, p.~80)]
+$s^*$ is a Nash equilibrium if for every $i\in I$ and every $s_i\in S_i$: $u_i(s_i^*,s_{-i}^*)\ge u_i(s_i,s_{-i}^*)$. Equivalently $s_i^*\in BR_i(s_{-i}^*)$ for all $i$.
+\end{defbox}
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Two requirements} (Tadelis p.~81): (1) each player best-responds to his belief (rationality); (2) beliefs are \emph{correct}. Requirement (2) is the leap beyond IESDS and rationalizability.
+\smallskip
+
+\textbf{Interpretations} (slide 15): self-fulfilling expectations; self-enforcing agreements; conventions.
+\end{column}
+\begin{column}{0.48\linewidth}
+\textbf{Worked: Tadelis's matrix, p.~81} (underline method).\\[2pt]
+\begin{tabular}{c|ccc}
+ & L & C & R\\\hline
+U & $7,7$ & $4,2$ & $1,8$\\
+M & $2,4$ & $5,5$ & $2,3$\\
+D & $8,1$ & $3,2$ & $0,0$
+\end{tabular}
+\smallskip
+
+$BR_1$: L$\to$D, C$\to$M, R$\to$M. $BR_2$: U$\to$R, M$\to$C, D$\to$C. Only $(M,C)$ is a mutual best response.
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``One player best-responds, so it is an equilibrium'': in $(U,R)$ player 2 best-responds but player 1 would switch to M. Equilibrium is \emph{mutual} best response.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Proposition 1: every Nash equilibrium survives IESDS}
+\footnotesize
+\begin{resbox}[\ (slide 16)]
+If $s^*$ is a Nash equilibrium, then $s^*$ survives IESDS.
+\end{resbox}
+\textbf{Proof, step by step.}
+\begin{enumerate}
+  \item Suppose not; let $k$ be the first round in which some component $s_i^*$ is eliminated.
+  \item Then some $s_i'\in S_i^{k-1}$ has $u_i(s_i',\sm)>u_i(s_i^*,\sm)$ for all $\sm\in S_{-i}^{k-1}$. \hfill (1)
+  \item No component of $s^*$ was removed before round $k$, so $s_{-i}^*\in S_{-i}^{k-1}$. Apply (1) at $\sm=s_{-i}^*$: $u_i(s_i',s_{-i}^*)>u_i(s_i^*,s_{-i}^*)$.
+  \item So $s_i^*\notin BR_i(s_{-i}^*)$, contradicting that $s^*$ is a NE.\hfill$\square$
+\end{enumerate}
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{intuitionbox}
+A NE strategy is a best reply to something that is never removed (the equilibrium itself), so it can never be dominated. Finiteness is not used.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+Only \emph{strictly} dominated strategies are excluded. A NE can use weakly dominated strategies: Bertrand's $(c,c)$; or $\begin{smallmatrix}1,1&0,0\\0,0&0,0\end{smallmatrix}$ where (bottom, right) is a NE.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Proposition 2: a unique IESDS survivor is the Nash equilibrium}
+\footnotesize
+\begin{resbox}[\ (slide 17)]
+In a finite game, if $s^*$ is the unique profile that survives IESDS, it is a NE (and by Prop.~1 the unique one).
+\end{resbox}
+\textbf{Proof.} Suppose $u_i(s_i',s_{-i}^*)>u_i(s_i^*,s_{-i}^*)$ for some $i,s_i'$. Then $s_i'\ne s_i^*$ was eliminated at some round, by some $s_i''$ beating it against all surviving $\sm$, including $s_{-i}^*$: $u_i(s_i'',s_{-i}^*)>u_i(s_i',s_{-i}^*)$. If $s_i''$ was eliminated later, repeat. Payoffs against $s_{-i}^*$ rise strictly along the chain; \textbf{finiteness} ends it at a never-eliminated strategy, i.e.\ $s_i^*$: $u_i(s_i^*,s_{-i}^*)>u_i(s_i',s_{-i}^*)$, a contradiction.\hfill$\square$
+\begin{constructedbox}[\ (constructed: why finiteness is needed)]
+Player 1: $S_1=\{a\}\cup\{1,2,3,\dots\}$; player 2: $\{L,R\}$. $u_1(a,L)=0$, $u_1(a,R)=2$, $u_1(n,\cdot)=1-\tfrac1n$; $u_2(a,L)=1$, $u_2(a,R)=0$, $u_2(n,L)=0$, $u_2(n,R)=1$.
+Round 1: each $n$ is beaten by $n+1$; $a$ survives (at R, $2>1-\tfrac1n$); player 2 removes nothing. Round 2: against $a$, L beats R. Unique survivor $(a,L)$ --- but $u_1(2,L)=\tfrac12>0$: \textbf{not a NE}. The chain $2\to3\to4\to\cdots$ never reaches $a$.
+\end{constructedbox}
+\end{frame}
+
+\begin{frame}{Coordination, dilemmas, multiplicity}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Which side of the road?} (slide 18)\\[2pt]
+\begin{tabular}{c|cc}
+ & L & R\\\hline
+L & $1,1$ & $0,0$\\
+R & $0,0$ & $1,1$
+\end{tabular}
+\quad NE: $(L,L)$, $(R,R)$; IESDS removes nothing.
+\smallskip
+
+\textbf{Prisoner's dilemma} (slide 18)\\[2pt]
+\begin{tabular}{c|cc}
+ & C & D\\\hline
+C & $2,2$ & $-1,3$\\
+D & $3,-1$ & $0,0$
+\end{tabular}
+\quad Unique NE $(D,D)$ although $(C,C)$ Pareto dominates it.
+\end{column}
+\begin{column}{0.48\linewidth}
+\textbf{Why each assumption matters.}
+\begin{itemize}
+  \item \emph{Correct beliefs}: in the road game they are what picks one of two symmetric equilibria; the theory does not say which (a convention, a focal point).
+  \item \emph{Unilateral deviations only}: $(D,D)$ is a NE because no \emph{single} player gains; a joint move to $(C,C)$ is not considered.
+\end{itemize}
+\begin{pitfallbox}
+``A NE is efficient'' / ``the Pareto-best NE will be played'': neither follows from the definition.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer III: Cournot and Bertrand}
+
+\begin{frame}{Cournot duopoly: payoffs and best response}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.54\linewidth}
+$I=\{1,2\}$, $S_i=[0,\infty)$, $P(Q)=a-bQ$, cost $cq_i$:
+\[
+\pi_i(q_i,q_j)=\bigl(a-c-b(q_i+q_j)\bigr)q_i .
+\]
+\textbf{Benchmarks} (slide 22). Monopoly: $MR=c\Rightarrow q^m=\frac{a-c}{2b}$. Competition: $P=c\Rightarrow q^{cp}=\frac{a-c}{b}=2q^m$. Example ($a=100$, $b=1$, $c=10$): $45$ and $90$.
+\smallskip
+
+\textbf{Best response.} FOC: $\partial\pi_i/\partial q_i=a-c-2bq_i-bq_j=0$, SOC $-2b<0$:
+\[
+q_i(q_j)=\begin{cases}q^m-\tfrac12q_j & 0\le q_j<q^{cp}\\ 0 & q_j\ge q^{cp}\end{cases}
+\]
+Example: $q_i=\frac{90-q_j}{2}$.
+\end{column}
+\begin{column}{0.44\linewidth}
+\begin{tikzpicture}[scale=0.033,baseline=(current bounding box.north)]
+\draw[->] (0,0) -- (100,0) node[right] {\scriptsize $q_2$};
+\draw[->] (0,0) -- (0,100) node[above] {\scriptsize $q_1$};
+\draw[thick,advblue] (0,45) -- (90,0) node[below] {\scriptsize 90};
+\draw[thick,advred] (45,0) -- (0,90) node[left] {\scriptsize 90};
+\node[advblue] at (78,16) {\scriptsize $q_1(q_2)$};
+\node[advred] at (20,82) {\scriptsize $q_2(q_1)$};
+\fill (30,30) circle (1.5);
+\draw[dashed] (30,0) -- (30,30) -- (0,30);
+\node[below] at (30,0) {\scriptsize 30};
+\node[left] at (0,30) {\scriptsize 30};
+\node[left] at (0,45) {\scriptsize 45};
+\node[below] at (45,0) {\scriptsize 45};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``Cournot equilibrium'' and ``Bertrand equilibrium'' are not different solution concepts: both are Nash equilibria, of different games (Gibbons p.~21).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Cournot: equilibrium, cartel, and the dilemma}
+\footnotesize
+\textbf{Mutual best responses.} $q_1=q^m-\tfrac12q_2$ and $q_2=q^m-\tfrac12q_1$. Substituting the second into the first: $q_1=q^m-\tfrac12\bigl(q^m-\tfrac12q_1\bigr)$, so $\tfrac34q_1=\tfrac12q^m$ and $q_1^*=q_2^*=\tfrac23q^m$.
+Example: $q^*=30$, $Q=60$, $P=40$, $\pi=(40-10)\cdot30=900$. Monopoly $45<60<90$ competition.
+\medskip
+
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Cartel} (slide 25): each $q^m/2=22.5$; $P=55$; $\pi=45\cdot22.5=1012.5$.\\
+\textbf{Deviate}: $q_i(22.5)=\frac{90-22.5}2=33.75$; $P=43.75$; deviator $33.75\cdot33.75=1139.06$; loyal firm $22.5\cdot33.75=759.375$.
+\smallskip
+
+\begin{tabular}{c|cc}
+ & Cartel & Deviate\\\hline
+Cartel & $1012.5,\,1012.5$ & $759.4,\,1139.1$\\
+Deviate & $1139.1,\,759.4$ & $900,\,900$
+\end{tabular}
+\end{column}
+\begin{column}{0.48\linewidth}
+Deviate strictly dominates Cartel ($1139.1>1012.5$, $900>759.4$): a prisoner's dilemma (Gibbons Problem 1.5 makes it exact).
+\begin{pitfallbox}
+The (Deviate, Deviate) cell is the Nash outcome $(30,30)$, not both at $33.75$: both at $33.75$ give $33.75\cdot22.5=759.375$ each.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Cournot with $n$ firms, step by step}
+\footnotesize
+$P=a-b\sum_jq_j$. Firm $i$'s FOC gives $q_i=q^m-\tfrac12\sum_{j\ne i}q_j$ (if positive). In a NE this holds for every $i$:
+\[
+q_i=q^m-\tfrac12(Q-q_i)\ \Rightarrow\ \tfrac12q_i=q^m-\tfrac12Q\ \Rightarrow\ q_i=2q^m-Q .
+\]
+The right side is the same for all $i$: equilibrium is symmetric. Summing over the $n$ firms:
+\[
+Q=n(2q^m-Q)\ \Rightarrow\ (n+1)Q=2nq^m\ \Rightarrow\ Q^*=\frac{2n}{n+1}q^m,\qquad q_i^*=\frac{2q^m}{n+1}=\frac{a-c}{(n+1)b}.
+\]
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+Price: $P^*=a-bQ^*=c+\frac{a-c}{n+1}$. As $n\to\infty$, $Q^*\to2q^m=q^{cp}$ and $P^*\to c$.\\
+Example: $n=2$: $30$ each; $n=100$: $P^*=10+\tfrac{90}{101}<11$.
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{intuitionbox}
+Each firm internalizes only its own share of the price fall it causes. With $n$ firms that share is $\approx1/n$, so the market-power wedge $\frac{a-c}{n+1}$ vanishes.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Bertrand: the model and the best-response correspondence}
+\footnotesize
+Prices $p_i\ge0$; homogeneous good; marginal cost $c$; demand $Q(p)=\frac{a-p}{b}$ at the lowest price; ties split.
+\[
+u_i(p_i,p_j)=\begin{cases}(p_i-c)Q(p_i) & p_i<p_j\\ \tfrac12(p_i-c)Q(p_i) & p_i=p_j\\ 0 & p_i>p_j\end{cases}\qquad p^m=\arg\max(p-c)Q(p)=\frac{a+c}{2}.
+\]
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Best response} (slides 31--34):
+\begin{itemize}
+  \item $p_j<c$: any $p_i>p_j$ (sell nothing, earn 0).
+  \item $p_j=c$: any $p_i\ge c$ (earn 0 either way).
+  \item $c<p_j\le p^m$: \textbf{empty} --- want $p_i<p_j$ as close as possible; for any $p_i<p_j$, $\frac{p_i+p_j}{2}$ earns more.
+  \item $p_j>p^m$: $\{p^m\}$.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{pitfallbox}
+An empty $BR_i$ is not a technicality: it is why the general existence theorem needs continuity (or a price grid). With a one-cent grid, $BR_i(p_j)=p_j-0.01$ in that range.
+\end{pitfallbox}
+\begin{intuitionbox}
+Undercutting by a tiny amount doubles the quantity at almost the same margin: the payoff jumps at $p_i=p_j$.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Bertrand: $(c,c)$ is the unique Nash equilibrium}
+\footnotesize
+\textbf{$(c,c)$ is a NE} (slides 35--36): given $p_2=c$, any $p_1\ge c$ earns $0$ and $p_1<c$ earns a loss; so $p_1=c\in BR_1(c)$. Same for firm 2.
+\medskip
+
+\textbf{Uniqueness, Step 1: $p_1^*=p_2^*$.} Suppose $p_1^*>p_2^*$:
+\begin{itemize}
+  \item $p_2^*<c$: firm 2 makes a loss; $p_2>p_1^*$ gives 0. \quad $p_2^*=c$: firm 2 earns 0; $p_2\in(c,p_1^*)$ earns $>0$.
+  \item $p_2^*>c$: firm 1 earns 0; $p_1\in(c,p_2^*)$ earns $>0$.
+\end{itemize}
+Each case has a profitable deviation; $p_1^*<p_2^*$ is symmetric.\\[3pt]
+\textbf{Step 2: $p_1^*=p_2^*=c$.} If $p^*>c$: firm 1 at $p^*-\varepsilon$ serves the whole market; for small $\varepsilon$, $(p^*-\varepsilon-c)Q(p^*-\varepsilon)>\tfrac12(p^*-c)Q(p^*)$. If $p^*<c$: both lose; raising price gives 0.\hfill$\square$
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+$p_i=c$ is weakly dominated (by any price in $(c,a)$), yet $(c,c)$ is the unique NE (slide 36).
+\end{pitfallbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{resbox}[\ (Bertrand paradox, slide 39)]
+Two firms suffice for $P=MC$, $\pi=0$, given homogeneous goods, simultaneous moves, unlimited capacity.
+\end{resbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Bertrand on a price grid}
+\footnotesize
+\begin{constructedbox}[\ (constructed: $a=100$, $b=1$, $c=10$, prices in cents)]
+With prices restricted to multiples of $\varepsilon=0.01$, check $(10.01,10.01)$: each earns $\tfrac12(0.01)(100-10.01)=0.44995$. Undercutting to $10$ earns 0; raising earns 0. So it \textbf{is} a NE.\\
+$(10.02,10.02)$ is not: each earns $\tfrac12(0.02)(89.98)=0.8998$, but undercutting to $10.01$ earns $0.01\cdot89.99=0.8999$.\\
+Brute force over the grid (\texttt{lecture-02\_check.py}): the NE are exactly $(10,10)$ and $(10.01,10.01)$.
+\end{constructedbox}
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\textbf{Why each assumption matters} (slide 40):
+\begin{itemize}
+  \item Homogeneous goods: with differentiation (Hotelling, Lecture 1), $p=c+t>c$.
+  \item Capacity: if a rival cannot serve all demand, undercutting is less valuable (Lecture 3 appendix).
+  \item Simultaneity: with repeated interaction, collusion can be sustained (Lecture 6).
+\end{itemize}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{intuitionbox}
+Cournot or Bertrand? Whatever is harder to adjust is the commitment: capacity (cement, steel) $\to$ Cournot; price, with output easy to expand (software) $\to$ Bertrand.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer IV: mixed strategies and existence}
+
+\begin{frame}{Mixed strategies and expected payoffs}
+\footnotesize
+\begin{defbox}[\ (slide 42; Tadelis Defs.~6.1--6.5, pp.~102--105)]
+A mixed strategy is $\sigma_i:S_i\to[0,1]$ with $\sum_{s_i}\sigma_i(s_i)=1$; $\Sigma_i=\Delta(S_i)$; $\sigma=(\sigma_1,\dots,\sigma_n)\in\Sigma$. $\operatorname{supp}\sigma_i=\{s_i:\sigma_i(s_i)>0\}$.
+\end{defbox}
+\textbf{Three expected payoffs} (slide 43; players randomize independently):
+\[
+u_i(\sigma)=\sum_{s\in S}\sigma_1(s_1)\cdots\sigma_n(s_n)\,u_i(s),\qquad
+u_i(s_i,\sgm)=\sum_{\sm\in\Sm}\prod_{j\ne i}\sigma_j(s_j)\,u_i(s_i,\sm),
+\]
+\[
+u_i(\sigma_i,\sgm)=\sum_{s_i\in S_i}\sigma_i(s_i)\,u_i(s_i,\sgm)\qquad\text{(linear in }\sigma_i\text{).}
+\]
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{defbox}[\ (slide 44; Tadelis Def.~6.6, p.~107)]
+$\sigma^*$ is a NE if $u_i(\sigma_i^*,\sigma_{-i}^*)\ge u_i(\sigma_i,\sigma_{-i}^*)$ for all $\sigma_i\in\Sigma_i$, all $i$.
+\end{defbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+Mixed payoffs are \emph{expected utilities}: only affine rescalings $a+bu_i$ ($b>0$) preserve mixed equilibria; ordinal dominance arguments (Lecture 1) do not carry over.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The principle of indifference, proved}
+\footnotesize
+\begin{resbox}[\ (slides 44--46; MWG Prop.~8.D.1, pp.~250--251; Tadelis Prop.~6.1, p.~108)]
+$\sigma^*$ is a NE iff for every $i$: (1) $u_i(\sigma^*)=u_i(s_i,\sigma_{-i}^*)$ for all $s_i\in\operatorname{supp}\sigma_i^*$; (2) $u_i(\sigma^*)\ge u_i(s_i,\sigma_{-i}^*)$ for all $s_i\notin\operatorname{supp}\sigma_i^*$.
+\end{resbox}
+\textbf{($\Leftarrow$)} By (1)--(2), $u_i(s_i,\sigma_{-i}^*)\le u_i(\sigma^*)$ for every pure $s_i$. For any $\sigma_i$, by linearity
+\[
+u_i(\sigma_i,\sigma_{-i}^*)=\sum_{s_i}\sigma_i(s_i)\,u_i(s_i,\sigma_{-i}^*)\le\sum_{s_i}\sigma_i(s_i)\,u_i(\sigma^*)=u_i(\sigma^*).
+\]
+\textbf{($\Rightarrow$)} Suppose (1) fails: $s_j',s_j''\in\operatorname{supp}\sigma_j^*$ with $u_j(s_j',\sigma_{-j}^*)>u_j(s_j'',\sigma_{-j}^*)$. Move the weight of $s_j''$ onto $s_j'$: $\hat\sigma_j(s_j')=\sigma_j^*(s_j')+\sigma_j^*(s_j'')$, $\hat\sigma_j(s_j'')=0$, others unchanged. Then
+$u_j(\hat\sigma_j,\sigma_{-j}^*)-u_j(\sigma_j^*,\sigma_{-j}^*)=\sigma_j^*(s_j'')\bigl[u_j(s_j',\cdot)-u_j(s_j'',\cdot)\bigr]>0$: contradiction. If (2) fails, move all weight onto the better outside strategy.\hfill$\square$
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{intuitionbox}
+A player mixes only if indifferent; so to check a mixed NE you only test pure deviations.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+Forgetting (2): indifference inside the support is not enough if an unused strategy pays more.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Battle of the sexes in mixed strategies (slides 47--50)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.56\linewidth}
+Chris plays O with prob.\ $q$; Alex O with prob.\ $p$.
+\begin{itemize}
+  \item Alex: $u_A(O,q)=2q$, $u_A(F,q)=1-q$. O better iff $2q>1-q\iff q>\tfrac13$.
+  \item Chris: $u_C(O,p)=p$, $u_C(F,p)=2-2p$. O better iff $p>\tfrac23$.
+\end{itemize}
+$BR_A(q)$: $p=0$ if $q<\tfrac13$, $p\in[0,1]$ if $q=\tfrac13$, $p=1$ if $q>\tfrac13$.\\
+$BR_C(p)$: $q=0$ if $p<\tfrac23$, $q\in[0,1]$ if $p=\tfrac23$, $q=1$ if $p>\tfrac23$.\\[2pt]
+Intersections: $(p,q)=(0,0)$, $(1,1)$, $(\tfrac23,\tfrac13)$.\\
+Mixed payoffs: Alex $2\cdot\tfrac13=\tfrac23$; Chris $\tfrac23$. Miscoordination probability $\tfrac23\cdot\tfrac23+\tfrac13\cdot\tfrac13=\tfrac59$.
+\end{column}
+\begin{column}{0.42\linewidth}
+\begin{tikzpicture}[scale=2.3,baseline=(current bounding box.north)]
+\draw[->] (0,0) -- (1.12,0) node[right] {\scriptsize $q$};
+\draw[->] (0,0) -- (0,1.12) node[above] {\scriptsize $p$};
+\draw[very thick,advblue] (0,0) -- (1/3,0) -- (1/3,1) -- (1,1);
+\draw[very thick,advred,dashed] (0,0) -- (0,2/3) -- (1,2/3) -- (1,1);
+\foreach \x/\y in {0/0,1/1,0.3333/0.6667} \fill (\x,\y) circle (0.025);
+\node[below] at (1/3,0) {\scriptsize $\tfrac13$};
+\node[below] at (1,0) {\scriptsize 1};
+\node[left] at (0,2/3) {\scriptsize $\tfrac23$};
+\node[left] at (0,1) {\scriptsize 1};
+\node[advblue,right] at (0.36,0.35) {\scriptsize $BR_A$};
+\node[advred,above] at (0.75,0.67) {\scriptsize $BR_C$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``In a mixed NE my mix makes \emph{me} indifferent.'' No: Alex's $p=\tfrac23$ comes from \emph{Chris's} payoffs. Raise Alex's $(O,O)$ payoff from 2 to $x$: $q=\frac1{x+1}$ falls, $p$ stays $\tfrac23$.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Interpretations and Nash's theorem}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Interpretations} (slide 51):
+\begin{itemize}
+  \item \emph{Beliefs}: $\sigma_{-i}$ is $i$'s uncertainty about the others (Harsanyi's purification: small private payoff shocks make pure behaviour look mixed).
+  \item \emph{Empirical frequencies} in repeated interaction.
+  \item \emph{Population shares} of each action.
+\end{itemize}
+\begin{resbox}[\ (Nash 1950; slide 51; Tadelis p.~117; MWG Prop.~8.D.2)]
+Every finite normal-form game has a Nash equilibrium in mixed strategies.
+\end{resbox}
+\end{column}
+\begin{column}{0.48\linewidth}
+\textbf{Why assumptions matter.}
+\begin{itemize}
+  \item \emph{Finite}: Bertrand with continuous prices and unequal costs has no NE (empty best replies).
+  \item \emph{Mixed}: matching pennies has no pure NE.
+  \item Sufficient, not necessary: Cournot (infinite $S_i$) has a pure NE.
+\end{itemize}
+\begin{pitfallbox}
+``Nash's theorem guarantees a pure equilibrium.'' It guarantees a possibly mixed one; a pure profile counts because it is a degenerate mixture (MWG Corollary 8.D.1).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Mini case (slides 53--55): monitoring remote work, (a)--(b)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.44\linewidth}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}c|cc@{}}
+E$\backslash$M & M & N\\\hline
+W & $w-g,\ v-w-h$ & $w-g,\ v-w$\\
+S & $0,\ -h$ & $w,\ -w$
+\end{tabular}
+\smallskip
+
+$w=10$, $g=2$, $v=20$, $h=1$.
+\smallskip
+
+\textbf{(a) No pure NE: a cycle.} (W,M): manager prefers N ($v-w>v-w-h$). (W,N): employee prefers S ($w>w-g$). (S,N): manager prefers M ($-h>-w$). (S,M): employee prefers W ($w-g>0$).
+\end{column}
+\begin{column}{0.54\linewidth}
+\textbf{(b) Indifference.} Let $s=\Pr(S)$, $m=\Pr(M)$.\\[2pt]
+Manager indifferent (pins down $s$):
+\[
+(1-s)(v-w-h)-sh=(1-s)(v-w)-sw .
+\]
+Cancel $(1-s)(v-w)$: $-(1-s)h-sh=-sw$, i.e.\ $h=sw$:
+\[
+s^*=\frac hw=\frac1{10}=0.1 .
+\]
+Employee indifferent (pins down $m$): $w-g=(1-m)w\Rightarrow m^*=\frac gw=\frac2{10}=0.2$.\\[2pt]
+Payoffs: employee $w-g=8$; manager $(0.9)(10)-(0.1)(10)=8$.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Mini case: (c)--(e) comparative statics and policy}
+\footnotesize
+\begin{tabular}{@{}lccp{0.55\linewidth}@{}}
+\toprule
+Change & $s^*=h/w$ & $m^*=g/w$ & Why\\
+\midrule
+baseline & $0.1$ & $0.2$ & \\
+(c) $h:1\to0.5$ & $0.05$ & $0.2$ & cheaper monitoring: manager would monitor more, so the employee shirks less until the manager is indifferent again\\
+(d) $w:10\to20$ & $0.05$ & $0.1$ & losing the wage hurts more (employee) and shirking costs the firm more (manager)\\
+\bottomrule
+\end{tabular}
+\medskip
+
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{(e)} $s^*=h/w$, $m^*=g/w$. Monitoring cost moves \emph{shirking}, effort cost moves \emph{monitoring}: each player's mix is set by the other's payoffs. Policy: cheaper monitoring lowers shirking without more monitoring; a higher wage lowers both but costs $w$ (with $w=20$, $v-w=0$ and the manager's payoff is $-1$).
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{pitfallbox}
+``Cheaper monitoring $\Rightarrow$ more monitoring.'' In equilibrium $m^*=g/w$ does not depend on $h$.
+\end{pitfallbox}
+Assumptions to question in the Ita\'u case: binary effort; perfect detection when monitoring; one-shot play (reputation, Lecture 6); risk-neutral employees.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{Formal statements \gradtag}
+\footnotesize
+\begin{gradbox}[\ (MWG \S8.C--8.D, pp.~242--253)]
+\begin{itemize}
+  \item \textbf{Def.~8.C.1}: $\sigma_i$ is a best response to $\sigma_{-i}$ if $u_i(\sigma_i,\sigma_{-i})\ge u_i(\sigma_i',\sigma_{-i})$ $\forall\sigma_i'\in\Delta(S_i)$; never a best response if no $\sigma_{-i}$ makes it one.
+  \item \textbf{Def.~8.C.2}: rationalizable strategies = those surviving iterated removal of NBR strategies. MWG: no larger than the IESDS survivors; order of removal irrelevant (Exercise 8.C.2).
+  \item \textbf{Def.~8.D.2}: $\sigma$ is a NE iff $u_i(\sigma_i,\sigma_{-i})\ge u_i(\sigma_i',\sigma_{-i})$ $\forall\sigma_i'$, $\forall i$.
+  \item \textbf{Prop.~8.D.1}: NE iff (i) indifference on $S_i^+$ (support), (ii) no pure strategy outside $S_i^+$ pays more.
+\end{itemize}
+\end{gradbox}
+\begin{gradbox}[\ (chain of inclusions, finite games)]
+\[
+\text{NE strategies}\subseteq\text{rationalizable}\subseteq\text{IESDS (mixed dominators)}\subseteq\text{IESDS (pure dominators)}.
+\]
+First: NE strategies are best replies to a belief that is itself rationalizable. Second: dominated $\Rightarrow$ NBR (Prop.~4.3). Third: fewer dominators remove less.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Dominance by mixtures and Prop.~6.2 \gradtag}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Gibbons Fig.~1.3.1} (pp.~32--33): T $=(3,0)$, M $=(0,3)$, B $=(1,1)$. B is beaten by neither T (at R: $1>0$) nor M (at L). But $\tfrac12T+\tfrac12M=(\tfrac32,\tfrac32)>(1,1)$: \textbf{B is dominated by a mixture} (Tadelis Def.~6.7, p.~114).
+\begin{resbox}[\ (Tadelis Prop.~6.2, p.~116)]
+In a two-player game, $\sigma_i$ is strictly dominated (by a mixture) iff it is never a best response (to a mixed belief). Hence IESDS = rationalizability.
+\end{resbox}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{gradbox}[\ (proof sketch \scopetag)]
+($\Rightarrow$) Prop.~4.3 with mixtures. ($\Leftarrow$) Suppose $s_i$ is not dominated. Consider the zero-sum game in which $i$ picks $\sigma_i$ to maximize $u_i(\sigma_i,s_{-i})-u_i(s_i,s_{-i})$ and the opponent picks $s_{-i}$ to minimize it. ``Not dominated'' says the value is $\le0$. By the minimax theorem (or a separating hyperplane), the opponent has a mixed $\sigma_{-i}$ holding every $\sigma_i$ to $\le0$: $s_i$ is a best response to $\sigma_{-i}$. (Pearce, 1984.)
+\end{gradbox}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+Tadelis says the proof ``is beyond the scope of this text'' (p.~116). The step that needs two players: the opponent's mixed $\sigma_{-i}$ found by minimax is a distribution over $S_{-i}$, which with $\ge3$ players may be \emph{correlated} (next frame).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Three players: correlated beliefs matter \gradtag\ \scopetag}
+\footnotesize
+\begin{constructedbox}[\ (constructed; grid check in \texttt{lecture-02\_check.py})]
+\begin{minipage}[t]{0.4\linewidth}
+Players 1, 2 choose A or B; player 3's payoffs (only these matter):\\[2pt]
+\begin{tabular}{@{}c|cccc@{}}
+ & $(A,A)$ & $(A,B)$ & $(B,A)$ & $(B,B)$\\\hline
+X & 8 & 0 & 0 & 0\\
+Y & 0 & 0 & 0 & 8\\
+Z & 5 & 0 & 0 & 5\\
+W & 3 & 3 & 3 & 3
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}
+\textbf{Correlated belief} $\tfrac12(A,A)+\tfrac12(B,B)$: X, Y pay 4, W pays 3, Z pays 5 --- Z is the unique best reply, so Z is \emph{not} strictly dominated.\\
+\textbf{Independent beliefs} $\Pr(1:A)=p_1$, $\Pr(2:A)=p_2$, $x=p_1p_2$, $y=(1-p_1)(1-p_2)$: Z pays $5(x+y)$; a grid over $[0,1]^2$ shows $\max\{8x,8y,3\}-5(x+y)\ge0.37$. Z is never a best reply.
+\end{minipage}
+\end{constructedbox}
+\begin{intuitionbox}
+Independence forbids putting all weight on the ``diagonal'' $(A,A),(B,B)$: if $x+y$ is large, one of $x$, $y$ is large, and X or Y wins. So with $\ge3$ players and independent beliefs, rationalizable sets can be strictly smaller than IESDS survivors (MWG's rationalizability uses independent conjectures, pp.~242--243).
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Existence via Kakutani \gradtag}
+\footnotesize
+\begin{gradbox}[\ (Tadelis Def.~6.9, Fact, Thm.~6.1, pp.~119--120; MWG App.~A, p.~260)]
+$BR(\sigma)=BR_1(\sigma_{-1})\times\dots\times BR_n(\sigma_{-n})$, $BR:\Sigma\rightrightarrows\Sigma$. \textbf{Fact}: $\sigma^*$ is a NE $\iff$ $\sigma^*\in BR(\sigma^*)$.\\
+\textbf{Kakutani}: $C:X\rightrightarrows X$ has a fixed point if (1) $X\subset\mathbb R^m$ is nonempty, compact, convex; (2) $C(x)\ne\emptyset$; (3) $C(x)$ convex; (4) $C$ has a closed graph.
+\end{gradbox}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+\toprule
+Condition & Why it holds in a finite game with mixed strategies\\
+\midrule
+(1) $\Sigma=\prod_i\Delta(S_i)$ & product of simplices: nonempty, closed, bounded, convex\\
+(2) nonempty & $u_i(\cdot,\sigma_{-i})$ is linear, hence continuous, on compact $\Delta(S_i)$: a max exists\\
+(3) convex & best replies = mixtures over the pure best replies (indifference principle): a face of the simplex\\
+(4) closed graph & $u_i$ continuous: if $\sigma_i^n\in BR_i(\sigma_{-i}^n)$ and $(\sigma^n)\to\sigma$, the weak inequalities pass to the limit\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+\begin{pitfallbox}
+Pure strategies fail (1)/(3): a finite set is not convex --- matching pennies' pure $BR$ ``jumps over'' the diagonal (Brouwer fails for a jumping $f$, Tadelis Fig.~6.5, p.~117).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Generalizations and failures \gradtag}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\begin{gradbox}[\ (MWG Prop.~8.D.3, pp.~252--253 --- Debreu, Glicksberg, Fan)]
+A (pure) NE exists if for all $i$: (i) $S_i$ is nonempty, convex, compact in $\mathbb R^M$; (ii) $u_i$ is continuous in $s$ and quasiconcave in $s_i$.
+\end{gradbox}
+\textbf{Cournot check.} Restrict $q_i\in[0,a/b]$ (larger outputs are dominated): convex, compact. $\pi_i$ is continuous and concave in $q_i$. So a pure NE exists --- the one we computed.
+\end{column}
+\begin{column}{0.48\linewidth}
+\textbf{Bertrand fails (ii).} $u_i$ jumps at $p_i=p_j$. Symmetric costs: a NE still exists ($(c,c)$). Asymmetric costs $c_1<c_2$ with continuous prices: firm 1 wants the largest $p_1<c_2$, which does not exist; no NE (Tadelis \S5.2.4, pp.~88--93). A price grid restores existence.
+\begin{gradbox}[\scopetag]
+Continuous payoffs, compact strategy sets: a \emph{mixed} NE exists (Glicksberg, 1952). Discontinuous games: Dasgupta and Maskin (1986), cited by MWG pp.~252--253.
+\end{gradbox}
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+Convexity and continuity are the two ingredients. Mixing \emph{manufactures} them in finite games (MWG footnote 5, pp.~252--253); in economic models they often come for free.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{How mixed equilibrium is tested \gradtag\ \scopetag}
+\footnotesize
+\textbf{Penalty kicks and tennis serves} (Chiappori, Levitt and Groseclose, 2002, \emph{AER}; Walker and Wooders, 2001, \emph{AER}).
+\begin{itemize}
+  \item \emph{Formal setup.} Two players, kicker (left/centre/right) vs.\ goalkeeper; payoffs = scoring probabilities; zero-sum, no pure NE.
+  \item \emph{Testable predictions.} (i) Indifference: in equilibrium each kicker's scoring probability is the same for every side he uses (Prop.~8.D.1); (ii) independence: choices are serially uncorrelated (no exploitable pattern).
+  \item \emph{Data.} Professional matches: who kicked, which side, which way the keeper dived, outcome.
+  \item \emph{Estimator.} Compare success rates across sides within player (tests of equality, e.g.\ Pearson $\chi^2$); runs tests or regressions of today's side on past sides for independence.
+  \item \emph{Threats to identification.} Heterogeneity across kicker--keeper pairs (pooling can fake or hide indifference); small samples per player (low power); strategy may depend on match state; left- vs.\ right-footed kickers have different ``natural'' sides.
+\end{itemize}
+\begin{pitfallbox}
+Equal success rates across sides are the prediction, not equal \emph{frequencies}: the mix is pinned by the opponent's payoffs, exactly as in the monitoring case.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: Gibbons 1.2}
+\footnotesize
+\begin{exercisebox}{Gibbons (1992), Ch.~1, Problem 1.2, p.~48 (PDF 56) \textperiodcentered{} Answer in book: no}
+1.2. In the following normal-form game, what strategies survive iterated elimination of strictly dominated strategies? What are the pure-strategy Nash equilibria?
+\begin{center}
+\begin{tabular}{c|ccc}
+ & $L$ & $C$ & $R$\\\hline
+$T$ & 2,0 & 1,1 & 4,2\\
+$M$ & 3,4 & 1,2 & 2,3\\
+$B$ & 1,3 & 0,2 & 3,0
+\end{tabular}
+\end{center}
+\end{exercisebox}
+{\scriptsize\color{advgrey} The top-left cell scans as ``2.0'' in the local copy; read as (2,0) (errata note).}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{IESDS.} Round 1: T beats B in every column ($2>1$, $1>0$, $4>3$): remove B. Player 2: R vs.\ C is $2>1$, $3>2$ but $0<2$ at B; L vs.\ C fails at T. Nothing else.
+Round 2 (rows T, M): R beats C ($2>1$, $3>2$): remove C. Round 3: T $(2,4)$ vs.\ M $(3,2)$, L $(0,4)$ vs.\ R $(2,3)$: nothing. \textbf{Survivors $\{T,M\}\times\{L,R\}$.}\\[2pt]
+\\[2pt]\textbf{Pure NE} (search inside the survivors, by Prop.~1): $(M,L)$: $3$ is the best in column L, $4$ the best in row M. $(T,R)$: $4$ best in column R, $2$ best in row T. $(T,L)$, $(M,R)$ fail (player 2 switches). \textbf{NE: $(M,L)$ and $(T,R)$.}
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: Gibbons 1.11 (mixed equilibria of Problem 1.2)}
+\footnotesize
+\begin{exercisebox}{Gibbons (1992), Ch.~1, Problem 1.11, p.~50 (PDF 58) \textperiodcentered{} Answer in book: no}
+1.11. Solve for the mixed-strategy Nash equilibria in the game in Problem 1.2.\\[2pt]
+\emph{Problem 1.2's game (reproduced):}\quad
+\begin{tabular}{c|ccc}
+ & $L$ & $C$ & $R$\\\hline
+$T$ & 2,0 & 1,1 & 4,2\\
+$M$ & 3,4 & 1,2 & 2,3\\
+$B$ & 1,3 & 0,2 & 3,0
+\end{tabular}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{Reduce.} A strategy in the support of a NE is a best reply to $\sigma_{-i}^*$, so IESDS never removes it (Prop.~1 extended); hence all NE live on $\{T,M\}\times\{L,R\}$. Let $p=\Pr(T)$, $q=\Pr(L)$.\\[2pt]
+Player 2 indifferent: $u_2(L)=0\cdot p+4(1-p)$, $u_2(R)=2p+3(1-p)$; $4-4p=3-p\Rightarrow p=\tfrac13$.\\
+Player 1 indifferent: $u_1(T)=2q+4(1-q)$, $u_1(M)=3q+2(1-q)$; $4-2q=2+q\Rightarrow q=\tfrac23$.\\[2pt]
+Check (2) of the indifference principle: $u_1(T)=u_1(M)=\tfrac83>u_1(B)=\tfrac23\cdot1+\tfrac13\cdot3=\tfrac53$; $u_2(L)=u_2(R)=\tfrac83>u_2(C)=\tfrac13\cdot1+\tfrac23\cdot2=\tfrac53$.
+\[
+\sigma_1^*=(\tfrac13,\tfrac23,0)\text{ on }(T,M,B),\qquad\sigma_2^*=(\tfrac23,0,\tfrac13)\text{ on }(L,C,R);\quad\text{payoffs }(\tfrac83,\tfrac83).
+\]
+In the reduced $2\times2$ game the best-response correspondences cross three times: the two pure NE of 1.2 and this mixed one.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: Tadelis 5.3}
+\footnotesize
+\begin{exercisebox}{Tadelis (2013), Ch.~5, Exercise 5.3 ``Nash and IESDS'', pp.~95--96 (PDF 114--115) \textperiodcentered{} Answer in book: no}
+\textbf{Nash and IESDS:} Consider a two-player game with $m$ pure strategies for each player that can be represented by an $m\times m$ matrix.
+\begin{enumerate}[a.]
+  \item Show that if $m=2$ and the game has a unique pure-strategy Nash equilibrium then this is the unique strategy profile that survives IESDS.
+  \item Show that if $m=3$ and the game has a unique pure-strategy equilibrium then it may not be the only strategy profile that survives IESDS.
+\end{enumerate}
+\end{exercisebox}
+\textbf{Notation.} Rows $U,D$, columns $L,R$; WLOG the unique pure NE is $(U,L)$. ``No ties'': no player is indifferent between two of his own strategies against any opponent strategy.
+\begin{pitfallbox}
+Part (a) is false as stated when payoffs tie (errata note): $\begin{smallmatrix}1,1&1,0\\1,0&0,1\end{smallmatrix}$ has the unique pure NE $(U,L)$, yet nothing is strictly dominated. The solution proves it under ``no ties'' (true for all 432 strict ordinal $2\times2$ games with a unique pure NE, checked by enumeration).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{(a)} $(U,L)$ is a NE with no ties: $u_1(U,L)>u_1(D,L)$ \ (1) and $u_2(U,L)>u_2(U,R)$ \ (2).\\
+$(D,R)$ is not a NE, so either $u_1(U,R)>u_1(D,R)$ \ (3) or $u_2(D,L)>u_2(D,R)$ \ (4).
+\begin{itemize}
+  \item If (3): with (1), U beats D in both columns, so D is strictly dominated. Remove D; in row U, (2) says L beats R. Survivor $(U,L)$.
+  \item If (4): with (2), L beats R in both rows, so R is strictly dominated. Remove R; in column L, (1) says U beats D. Survivor $(U,L)$.
+\end{itemize}
+Either way IESDS ends at $\{(U,L)\}$.\hfill$\square$\\[3pt]
+\textbf{(b)} Tadelis's own matrix on p.~81 (frame ``Nash equilibrium: definition''), rows U, M, D, columns L, C, R:
+\(
+\begin{smallmatrix}7,7&4,2&1,8\\2,4&5,5&2,3\\8,1&3,2&0,0\end{smallmatrix}
+\). Unique pure NE: $(M,C)$.\\[2pt]
+Player 1: D is the best reply to L, M to C and R. U $=(7,4,1)$ is a best reply to no pure belief, but against $\tfrac12L+\tfrac12C$ it pays $5.5$, as D does, while M pays $3.5$: U is a best reply to that belief, hence not strictly dominated (Prop.~4.3). Player 2 has the same structure: R best vs.\ U, C vs.\ M and D; L best vs.\ $\tfrac12U+\tfrac12M$ ($5.5$, tied with R; C pays $3.5$).
+No strategy is strictly dominated (even by mixtures; LP check in the script): all 9 profiles survive IESDS, the pure NE is unique.\hfill$\square$
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: Gibbons 1.12}
+\footnotesize
+\begin{exercisebox}{Gibbons (1992), Ch.~1, Problem 1.12, p.~51 (PDF 59) \textperiodcentered{} Answer in book: no}
+1.12. Find the mixed-strategy Nash equilibrium of the following normal-form game.
+\begin{center}
+\begin{tabular}{c|cc}
+ & $L$ & $R$\\\hline
+$T$ & 2,1 & 0,2\\
+$B$ & 1,2 & 3,0
+\end{tabular}
+\end{center}
+\end{exercisebox}
+\begin{solutionbox}
+\textbf{No pure NE} (a cycle): $(T,L)\to$ 2 prefers R ($2>1$); $(T,R)\to$ 1 prefers B ($3>0$); $(B,R)\to$ 2 prefers L ($2>0$); $(B,L)\to$ 1 prefers T ($2>1$). So both must mix. $p=\Pr(T)$, $q=\Pr(L)$.\\[2pt]
+Player 2 indifferent: $u_2(L)=1\cdot p+2(1-p)=2-p$; $u_2(R)=2p+0$; $2-p=2p\Rightarrow p=\tfrac23$.\\
+Player 1 indifferent: $u_1(T)=2q$; $u_1(B)=q+3(1-q)=3-2q$; $2q=3-2q\Rightarrow q=\tfrac34$.
+\[
+\sigma^*=\bigl((\tfrac23,\tfrac13),(\tfrac34,\tfrac14)\bigr),\qquad u_1=2\cdot\tfrac34=\tfrac32,\quad u_2=2\cdot\tfrac23=\tfrac43 .
+\]
+Unique NE: the two best-response steps cross once.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 5: MWG 8.D.6}
+\footnotesize
+\begin{exercisebox}{MWG (1995), Ch.~8, Exercise 8.D.6$^{\mathrm B}$, p.~264 (PDF 143) \textperiodcentered{} Answer in book: no (MWG solutions manual covers it)}
+Consider any two-player game of the following form (where letters indicate arbitrary payoffs):
+\begin{center}
+\begin{tabular}{cc|cc}
+ & & \multicolumn{2}{c}{Player 2}\\
+ & & $b_1$ & $b_2$\\\hline
+Player 1 & $a_1$ & $u,v$ & $\ell,m$\\
+ & $a_2$ & $w,x$ & $y,z$
+\end{tabular}
+\end{center}
+Show that a mixed strategy Nash equilibrium always exists in this game. [\emph{Hint:} Define player 1's strategy to be his probability of choosing action $a_1$ and player 2's to be his probability of choosing $b_1$; then examine the best-response correspondences of the two players.]
+\end{exercisebox}
+\textbf{Notation.} $p=\Pr(a_1)$, $q=\Pr(b_1)$. Payoff gains from the first action:
+\[
+D_1(q)=u_1(a_1,q)-u_1(a_2,q)=q(u-w)+(1-q)(\ell-y),\qquad D_2(p)=p(v-m)+(1-p)(x-z).
+\]
+$BR_1(q)=\{1\}$ if $D_1(q)>0$, $\{0\}$ if $<0$, $[0,1]$ if $=0$; same for $BR_2(p)$ with $D_2$.
+\end{frame}
+
+\begin{frame}{Real exercise 5: solution}
+\footnotesize
+\begin{solutionbox}
+$D_1$ is affine in $q$, $D_2$ affine in $p$. An affine function on $[0,1]$ either (A) never vanishes, hence has constant strict sign, or (B) vanishes somewhere, in which case it is identically zero or has a unique zero.
+\begin{enumerate}
+  \item \textbf{$D_2$ never vanishes.} Then $BR_2(p)=\{\hat q\}$ is constant ($\hat q\in\{0,1\}$: player 2 has a strictly dominant action). $BR_1(\hat q)\ne\emptyset$; pick $\hat p\in BR_1(\hat q)$. Then $(\hat p,\hat q)$ is a NE.
+  \item \textbf{$D_1$ never vanishes.} Symmetric: $BR_1\equiv\{\hat p\}$; pick $\hat q\in BR_2(\hat p)$.
+  \item \textbf{$D_1\equiv0$} (player 1 indifferent everywhere): take any $\hat p$ and $\hat q\in BR_2(\hat p)$; $\hat p\in[0,1]=BR_1(\hat q)$. \ \textbf{$D_2\equiv0$}: symmetric.
+  \item \textbf{Both have a unique zero}, $D_1(q_0)=0$, $D_2(p_0)=0$. Then $BR_1(q_0)=[0,1]\ni p_0$ and $BR_2(p_0)=[0,1]\ni q_0$: $(p_0,q_0)$ is a NE.
+\end{enumerate}
+The cases are exhaustive, so a (possibly degenerate) mixed NE always exists.\hfill$\square$\\[3pt]
+\textbf{Check on the battle of the sexes} ($u=2,v=1,\ell=m=w=x=0,y=1,z=2$): $D_1(q)=3q-1$, $q_0=\tfrac13$; $D_2(p)=3p-2$, $p_0=\tfrac23$ --- the mixed NE of slide 50.
+\end{solutionbox}
+{\scriptsize\color{advgrey} Errata note: the MWG solutions manual (pp.~8-15--8-16) says ``Player 2'' where player 1 is meant in cases 3--4, and its catch-all formula is $0/0$ when a player is indifferent everywhere --- case 3 above.}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and further reading}
+
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}
+  \item Best responses turn beliefs into choices; ``never a best response'' must be tested against \emph{mixed} beliefs.
+  \item Rationalizability and IESDS use only common knowledge of rationality; Nash adds \emph{correct beliefs}. NE $\subseteq$ rationalizable $\subseteq$ IESDS.
+  \item Prop.~1 (NE survives IESDS) needs no finiteness; Prop.~2 (unique survivor is NE) does.
+  \item Cournot: $q_i^*=\frac{2q^m}{n+1}$, price $\to c$ as $n\to\infty$; cartel vs.\ deviation is a PD. Bertrand: $(c,c)$ unique with two firms; best replies can be empty.
+  \item Indifference principle: each player's mix is pinned by the \emph{other's} payoffs ($s^*=h/w$, $m^*=g/w$).
+  \item Nash's theorem: finite games have a mixed NE (Kakutani: convexity from mixing, continuity from linearity). Two players: IESDS = rationalizability; three or more: correlation matters.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading}
+\footnotesize
+\begin{itemize}
+  \item Tadelis (2013): \S4.3 pp.~69--76; Ch.~5 pp.~79--100; Ch.~6 pp.~101--126; exercises pp.~95--99, 123--126.
+  \item Gibbons (1992): \S1.1.C--1.3 pp.~8--48; Problems 1.3--1.14 pp.~49--51.
+  \item MWG (1995): \S8.C--8.D pp.~242--253; App.~A p.~260; exercises 8.C.1--8.D.9 pp.~262--264.
+  \item Mu\~noz-Garcia and Toro-Gonzalez (2019): Ch.~2 pp.~37--84, Ch.~3 pp.~85--151 (worked NE and mixed drills).
+  \item Cabral (2017): \S7.1 from p.~161 (Cournot and Bertrand applications).
+  \item Project material: \texttt{Notas/L02/} (notes unit), \texttt{Listas/pratica-lecture-02.md}.
+  \item \scopetag\ Pearce (1984) and Bernheim (1984), \emph{Econometrica}; Glicksberg (1952); Dasgupta and Maskin (1986); Chiappori, Levitt and Groseclose (2002); Walker and Wooders (2001).
+\end{itemize}
+\end{frame}
+
+\end{document}

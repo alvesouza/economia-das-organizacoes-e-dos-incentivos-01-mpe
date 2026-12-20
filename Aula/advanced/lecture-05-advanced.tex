@@ -1,0 +1,826 @@
+% Advanced companion deck, Lecture 5 (repeated games). Spec: .agent/plans/advanced-decks.md
+% Build: latexmk -pdf -interaction=nonstopmode lecture-05-advanced.tex  (in Aula/advanced/)
+% Numbers: checks/lecture-05_check.py (python -I)
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\newcommand{\gm}[2][r|c|c|]{\begin{tabular}{#1}#2\end{tabular}}
+\newcommand{\cl}[1]{\cline{#1}}
+% Denser boxes for this deck only (the shared .sty is untouched).
+\tcbset{advbase/.append style={fontupper=\footnotesize,top=0.5mm,bottom=0.5mm}}
+
+\title[Lecture 5 advanced: repeated games]{Lecture 5, advanced companion:\\ Repeated games}
+\subtitle{Unraveling, carrots and sticks, the one-stage deviation principle, grim trigger,
+tit-for-tat and tacit collusion}
+\author{Companion deck to \texttt{Aula/Lecture05.pdf} (Economics of Organizations and Incentives,
+MPE Insper)}
+\date{Detailed layer + graduate layer \gradtag}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+  \vspace{2mm}
+  {\footnotesize Box legend: \textcolor{advblue}{definition}, \textcolor{advgreen}{result},
+  \textcolor{advgrey}{intuition}, \textcolor{advred}{common confusion},
+  \textcolor{advpurple}{graduate layer}, \textcolor{advorange}{constructed example} (numbers made up
+  for teaching), \textcolor{advblue}{real exercise} (verbatim, with source line). Every number is
+  asserted in \texttt{checks/lecture-05\_check.py}.\par}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Where this sits}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Map to the professor's frames} (\texttt{Aula/Lecture05.pdf})
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Finite repetition, unraveling: frames 3, 5--10 $\to$ \S1
+  \item Two stage equilibria, carrot and stick: frames 11--13, 15--16 $\to$ \S1
+  \item One-stage deviation principle: frames 14, 24--25 $\to$ \S2
+  \item Infinite repetition, payoffs, continuation strategies: frames 18--23 $\to$ \S3
+  \item Automata, grim trigger, tit-for-tat: frames 26, 28--32 $\to$ \S3
+  \item Homework (tacit collusion), wrap-up: frames 34--35 $\to$ \S4
+\end{itemize}
+\textbf{Prerequisites.} Nash equilibrium and best replies (Lectures 1--2); subgame perfection and
+backward induction (Lectures 3--4); geometric series $\sum_{t\ge0}\delta^t = 1/(1-\delta)$.
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{Readings (printed pages)}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Tadelis (2013) \S9.4--9.5, pp.~180--186 (Prop.~9.2 p.~181; Thm.~9.1 p.~185)
+  \item Tadelis Ch.~10, \S10.1--10.4, pp.~190--203 (Prop.~10.1 p.~192; Def.~10.3 p.~194;
+  Prop.~10.3 p.~198; collusion pp.~200--203)
+  \item Gibbons (1992) \S2.3.A--B, pp.~82--102 (renegotiation pp.~87--88; Friedman's theorem
+  p.~97)
+  \item MWG (1995) \S12.D, pp.~400--405; App.~12.A, p.~417; Cabral (2017) \S7.3, p.~172
+\end{itemize}
+\textbf{Course material.} \texttt{Notas/L05} (repeated games), \texttt{Notas/L04} \S03;
+homework solved in \texttt{Resolucao/homework-lecture-05.pdf}; paper case
+\texttt{Cases/the race between deterrence and displacement/}.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Finite repetition: unraveling, carrots and sticks}
+
+\begin{frame}{The repeated game $G(T,\delta)$: what a strategy is}
+\lect{frames 3, 5--6} \book{Tadelis \S9.1, \S10.1, pp.~175--192}\par
+\footnotesize
+\begin{defbox}[: repeated game]
+Stage game $G=\langle I,(A_i),(u_i)\rangle$ played in $t=1,\dots,T$; actions are observed at the end
+of each period. Histories $H^1=\{\varnothing\}$, $H^t = A^{t-1}$. A pure strategy of player $i$ is a
+map $s_i:\bigcup_{t=1}^{T}H^t\to A_i$. Payoff $v_i=\sum_{t=1}^{T}\delta^{t-1}u_i(a^t)$.
+Every history starts a proper subgame, so the solution concept is subgame-perfect equilibrium.
+\end{defbox}
+\begin{constructedbox}[: how many strategies?]
+Prisoner's dilemma, $|A|=4$. The number of histories is $\sum_{t=1}^{T}4^{t-1}$: with $T=2$ it is
+$1+4=5$, so each player has $2^5=32$ pure strategies; with $T=3$, $1+4+16=21$ histories and
+$2^{21}=2{,}097{,}152$ strategies. Nobody checks Nash equilibrium by enumerating these: the
+structure (backward induction, one-stage deviations) does the work.
+\end{constructedbox}
+\begin{pitfallbox}
+A strategy must say what to do after \emph{every} history, including histories that never occur
+on the equilibrium path. Off-path prescriptions are exactly where credibility is tested.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Unraveling: the result and its proof}
+\lect{frames 7--10} \book{Tadelis Prop.~10.1, p.~192; Gibbons pp.~82--84}\par
+\footnotesize
+\begin{resbox}[ (Tadelis Prop.~10.1)]
+If the stage game has a \emph{unique} Nash equilibrium $a^*$, then for any finite $T$ and any
+$\delta$ the finitely repeated game has a unique SPE: play $a^*$ in every period after every
+history.
+\end{resbox}
+\textbf{Proof by backward induction on periods.}
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item \emph{Period $T$.} After any $h\in H^T$, payoffs are
+  $\sum_{t<T}\delta^{t-1}u_i(a^t)+\delta^{T-1}u_i(a^T)$: a constant fixed by $h$ plus a positive
+  multiple of the stage payoff, so the subgame is strategically the stage game; its only NE is $a^*$.
+  \item \emph{Induction step.} Suppose play in periods $k+1,\dots,T$ is $a^*$ after every history.
+  At any $h\in H^k$, today's action does not change the future (it is $a^*$ regardless), so the
+  future adds a constant and the period-$k$ subgame is again the stage game: play $a^*$.
+  \item By induction, $a^*$ after every history in every period. Uniqueness at each step gives
+  uniqueness of the SPE. $\square$
+\end{enumerate}
+{\color{advgrey}\emph{Intuition.}} Cooperation today can only be rewarded tomorrow; if tomorrow's play
+is pinned down, there is no reward, and the endgame propagates back to period 1.
+\end{frame}
+
+\begin{frame}{Unraveling: why each assumption matters}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \textbf{Unique stage equilibrium.} With two equilibria the last period can depend on the
+  past, and that dependence is the reward/punishment (next frames).
+  \item \textbf{$T$ finite and commonly known.} If the last period is uncertain (continuation
+  probability $p<1$ every period, no known end), period $T$ does not exist and the induction has
+  no anchor: this is the infinite-horizon model of \S3.
+  \item \textbf{Common knowledge of rationality and payoffs.} Each player must expect $a^*$ at $T$,
+  expect others to expect it, and so on. Kreps--Milgrom--Roberts--Wilson (1982) \scopetag: a small
+  probability of a ``tit-for-tat type'' sustains cooperation in most periods of a long finite game.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{resbox}[ (Tadelis Prop.~9.2, p.~181)]
+If $a^*$ is a Nash equilibrium of $G$, ``play $a^*$ in every period, whatever the history'' is an
+SPE of $G(T,\delta)$ (finite or infinite $T$).
+\end{resbox}
+\emph{Proof.} In any subgame, a player facing $a^*_{-i}$ forever cannot raise today's payoff
+($a^*_i$ is a best reply) and cannot change the future (it does not react). $\square$
+\begin{pitfallbox}
+The converse fails: an SPE need not play a stage equilibrium in early periods (carrot and stick),
+and ``repeat the stage equilibrium'' is unique only when the stage equilibrium is unique and $T$ is
+finite. ``Lame duck'' (frame 9): the finite-$T$ logic in politics.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Carrot and stick: the two-period construction, step by step}
+\lect{frames 11--13, 15} \book{Gibbons \S2.3.A, pp.~84--87; Tadelis \S9.4, pp.~180--184}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\centering
+\gm[r|c|c|c|]{\multicolumn{1}{r}{} & \multicolumn{1}{c}{$m$} & \multicolumn{1}{c}{$f$} &
+\multicolumn{1}{c}{$r$}\\\cl{2-4}
+$M$ & $4,4$ & $-1,5$ & $0,0$\\\cl{2-4}
+$F$ & $5,-1$ & $1,1$ & $0,0$\\\cl{2-4}
+$R$ & $0,0$ & $0,0$ & $3,3$\\\cl{2-4}}
+
+\vspace{1mm}
+Pure stage NE: $(F,f)$ with $(1,1)$; $(R,r)$ with $(3,3)$.
+\end{column}
+\begin{column}{0.62\textwidth}
+\textbf{Strategy profile $s$.} Period 1: $(M,m)$. Period 2: $(R,r)$ if period 1 was $(M,m)$;
+$(F,f)$ after any other history.
+
+\textbf{Step 1 (period 2).} After every $h\in H^2$, $s(h)$ is a stage NE and the subgame is the stage
+game plus a constant $\Rightarrow$ no profitable deviation.
+
+\textbf{Step 2 (period 1, player 1).} Follow: $4+\delta\cdot3$. Best deviation $F$ (5 against $m$;
+$R$ gives 0): $5+\delta\cdot 1$. Condition
+\[ 4+3\delta\ \ge\ 5+\delta \iff 2\delta\ge 1 \iff \delta\ge \tfrac12 .\]
+Without discounting ($\delta=1$): $7\ge 6$. Player 2 is symmetric. $\Rightarrow$ $s$ is an SPE iff
+$\delta\ge\frac12$.
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+Gain from cheating today: $5-4=1$. Loss tomorrow: carrot minus stick, $3-1=2$, worth $2\delta$
+today. Cooperation needs $2\delta\ge1$. Both carrot and stick are stage equilibria, so both
+promises are credible in period 2.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Carrot and stick: what breaks, sharper sticks, renegotiation}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{constructedbox}[: the harshest stage-equilibrium stick]
+The stage game also has a mixed equilibrium on $\{F,R\}\times\{f,r\}$: with $q=\Pr(f)$, player 1 is
+indifferent iff $q\cdot1=3(1-q)$, so $q=\frac34$ and the payoff is $\frac34<1$ ($M$ earns
+$-\frac34$, so it is not used). Punishing with it:
+\[4+3\delta\ge 5+\tfrac34\delta\iff \delta\ge\tfrac49<\tfrac12.\]
+A worse credible punishment widens the set of $\delta$ that support cooperation.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}[: renegotiation]
+After a deviation the stick $(F,f)$ gives $(1,1)$, while $(R,r)$ gives $(3,3)$ to \emph{both}.
+If players can talk before period 2, they would agree to ``let bygones be bygones'', and the
+threat collapses (Gibbons pp.~87--88). The construction is SPE but not renegotiation-proof.
+Gibbons's fix: add stage strategies $P,Q$ that create a stick which punishes only the deviator.
+\end{pitfallbox}
+\textbf{What breaks without each ingredient.} One stage equilibrium: no carrot/stick gap, the
+construction is impossible. $\delta<\frac12$: tomorrow's gap is worth less than today's gain.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Longer horizons: cooperation until the last period}
+\footnotesize
+\begin{constructedbox}[: the same stage game played $T$ times, no discounting]
+Play $(M,m)$ in periods $1,\dots,T-1$ and $(R,r)$ in period $T$; after any deviation, $(F,f)$
+forever. In period $t<T$, following gives $4(T-t)+3$ from $t$ on and the best deviation gives
+$5+1\cdot(T-t)$; the difference is $3(T-t)-2\ge1>0$. Period $T$ plays a stage NE. So the profile is
+an SPE for every $T\ge2$, with average payoff
+\[\frac{4(T-1)+3}{T} = 4-\frac1T\ \ \longrightarrow\ 4 \qquad(T=2:\ 3.5).\]
+\end{constructedbox}
+\begin{gradbox}[: the finite-horizon folk theorem \scopetag]
+Benoit and Krishna (1985, \emph{Econometrica}): if every player has two stage equilibria with
+different payoffs (and a dimensionality condition holds), then for $T$ large every feasible and
+individually rational payoff vector is approximately an SPE average payoff of $G(T,1)$. The
+endgame is used as the carrot/stick bank; the early periods can support almost anything. The
+infinite-horizon version (no last period needed) is in Lecture 6.
+\end{gradbox}
+{\color{advgrey}\emph{Intuition.}} The last period is ``spent'' to reward or punish; earlier, losing the
+carrot (gap $3-1$) outweighs the one-shot gain $1$.
+\end{frame}
+
+% =====================================================================
+\section{The one-stage deviation principle}
+
+\begin{frame}{The one-stage deviation principle: statement and use}
+\lect{frames 14, 24--25} \book{Tadelis Def.~9.1, Thm.~9.1, p.~185; Prop.~10.3, p.~198}\par
+\footnotesize
+\begin{defbox}[: one-stage deviation]
+A strategy $s_i'$ that differs from $s_i$ only at one history $h$. $s$ is \emph{one-stage
+unimprovable} if no one-stage deviation at any $h$ gains in the subgame starting at $h$.
+\end{defbox}
+\begin{resbox}[ (Tadelis Prop.~10.3)]
+In an infinitely repeated game $G(\delta)$, $s^*$ is an SPE \emph{if and only if} there is no player
+$i$ and no single history $h^{t-1}$ at which $i$ gains by deviating from $s_i^*(h^{t-1})$ and
+conforming to $s_i^*$ afterwards. Formally, for all $h$, $i$, $a_i\in A_i$:
+\[ U_i(s|_h)\ \ge\ (1-\delta)\,u_i\bigl(a_i,s_{-i}(h)\bigr)+\delta\,
+U_i\bigl(s|_{(h,(a_i,s_{-i}(h)))}\bigr). \]
+\end{resbox}
+\begin{intuitionbox}
+``Only if'' is trivial. The content is ``if'': infinitely many multi-period deviations reduce to
+one action at one history, given the prescribed continuation. With automata (few \emph{states}),
+there are only a few checks per state.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Proof, finite horizon \gradtag}
+\book{Tadelis pp.~184--186; Fudenberg--Tirole (1991) Thm.~4.1 \scopetag}\par
+\footnotesize
+\begin{gradbox}[: claim]
+In a finite multistage game with observed actions, if $s$ is one-stage unimprovable then $s$ is an
+SPE.
+\end{gradbox}
+\emph{Proof.} Suppose not: in the subgame at some $h$, player $i$ has a strategy $\hat s_i$ with
+$U_i(\hat s_i,s_{-i}\mid h)>U_i(s\mid h)$. Let $\tau$ be the \emph{last} period in which $\hat s_i$
+differs from $s_i$ at some history reached in the subgame (finite horizon, so $\tau$ exists).
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item At each period-$\tau$ history $h'$, $\hat s_i(h')$ followed by $s_i$ (what $\hat s_i$ does after
+  $\tau$) is a one-stage deviation from $s_i$ at $h'$: by hypothesis it does not gain. So replacing
+  $\hat s_i$ by $s_i$ at every period-$\tau$ history weakly raises $i$'s payoff in each such subgame.
+  \item The new strategy $\tilde s_i$ is still profitable against $s$ at $h$ (we only raised
+  continuation payoffs) and differs from $s_i$ only in periods $<\tau$.
+  \item Repeat: after at most $\tau-t(h)$ steps we obtain a strategy that differs from $s_i$ only at
+  $h$'s own period. At $h$ itself it is a one-stage deviation and it is profitable: contradiction.
+  $\square$
+\end{enumerate}
+{\color{advgrey}\emph{Intuition.}} Undo the deviations from the back; each undoing cannot hurt.
+If the whole deviation was profitable, its first piece alone already was.
+\end{frame}
+
+\begin{frame}{Proof, infinite horizon: continuity at infinity \gradtag}
+\footnotesize
+\begin{gradbox}[: the extra assumption]
+\emph{Continuity at infinity:} $\sup_{s,s'\ \text{equal up to}\ T}|U_i(s)-U_i(s')|\to0$ as
+$T\to\infty$. With discounting and bounded stage payoffs $u_i\in[\underline u,\bar u]$, average
+payoffs satisfy $|U_i(s)-U_i(s')|\le\delta^{T}(\bar u-\underline u)\to0$.
+\end{gradbox}
+\emph{Proof of ``if''.} Suppose $\hat s_i$ gains $\varepsilon>0$ over $s_i$ in the subgame at $h$.
+Choose $T$ with $\delta^T(\bar u-\underline u)<\varepsilon/2$ and let $\hat s_i^T$ follow $\hat s_i$
+for $T$ periods after $h$ and $s_i$ afterwards. Then
+\[ U_i(\hat s_i^T,s_{-i}\mid h)\ \ge\ U_i(\hat s_i,s_{-i}\mid h)-\tfrac{\varepsilon}{2}\ >\
+U_i(s\mid h)+\tfrac{\varepsilon}{2}, \]
+so $\hat s_i^T$ is a profitable deviation that differs from $s_i$ in finitely many periods. The
+finite-horizon argument (previous frame, applied period by period from $T$ back) produces a
+profitable one-stage deviation: contradiction. $\square$
+\begin{pitfallbox}[: without continuity at infinity the principle fails]
+One player, each period chooses $a$ or $b$; payoff $1$ if she plays $a$ in \emph{every} period, $0$
+otherwise (no discounting). ``Always $b$'' is one-stage unimprovable (one $a$ leaves the payoff at
+$0$), yet ``always $a$'' gives $1$: the payoff depends only on the infinite tail.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Infinite repetition: payoffs, grim trigger, tit-for-tat}
+
+\begin{frame}{Payoffs, discounting and continuation strategies}
+\lect{frames 18--23} \book{Tadelis Defs.~10.2--10.3, pp.~193--194; Gibbons p.~97}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{defbox}[: average discounted payoff]
+$U_i(s)=(1-\delta)\sum_{t\ge1}\delta^{t-1}u_i(a^t(s))$, $\delta\in(0,1)$. A constant stream $k$ is worth
+$(1-\delta)\frac{k}{1-\delta}=k$: same units as the stage game. One-period recursion:
+$U_i=(1-\delta)u_i(a^1)+\delta\,U_i(\text{continuation})$.
+\end{defbox}
+\begin{constructedbox}[: two readings of $\delta$]
+Interest $r=10\%$ and a continuation probability $p=0.9$ per period: $\delta=\frac{p}{1+r}
+=\frac{0.9}{1.1}=\frac9{11}\approx0.82$. What matters is that nobody knows which period is the last.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{defbox}[: continuation strategy]
+$s_i|_h(h'):=s_i(h,h')$. $G(\delta)$ is stationary: the subgame after any $h$ is $G(\delta)$ itself.
+$s$ is an SPE iff $s|_h$ is a Nash equilibrium of $G(\delta)$ for every $h$.
+\end{defbox}
+\begin{pitfallbox}
+Mixing scalings in one inequality, e.g.\ $4\ge 5+\frac{\delta}{1-\delta}$ (average on the left,
+present value on the right). Use average payoffs throughout, or present values throughout.
+\end{pitfallbox}
+{\color{advgrey}\emph{Intuition.}} Stationarity makes automata work: histories that lead to the same
+state have identical continuation games, so one check covers them all.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Grim trigger in the prisoner's dilemma: the two checks}
+\lect{frames 28--29} \book{Tadelis \S10.3, pp.~197--200}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.37\textwidth}
+\centering
+\gm{\multicolumn{1}{r}{} & \multicolumn{1}{c}{$m$} & \multicolumn{1}{c}{$f$}\\\cl{2-3}
+$M$ & $4,4$ & $-1,5$\\\cl{2-3}
+$F$ & $5,-1$ & $1,1$\\\cl{2-3}}
+
+\vspace{2mm}
+\begin{tikzpicture}[>=Stealth,node distance=1.8cm,every node/.style={font=\scriptsize}]
+\node[draw,circle,minimum size=7mm] (c) {$Mm$};
+\node[draw,circle,minimum size=7mm,right of=c] (p) {$Ff$};
+\draw[->] (c) -- node[above]{not $Mm$} (p);
+\draw[->] (c) edge[loop left] node{$Mm$} (c);
+\draw[->] (p) edge[loop right] node{any} (p);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.61\textwidth}
+\textbf{Cooperative state.} Follow: $4$ forever, $U_1=4$. One-stage deviation to $F$: $5$ today,
+then the absorbing punishment state, $1$ forever:
+\[ 4\ \ge\ (1-\delta)\,5+\delta\cdot1 \iff 4\delta\ge1\iff\delta\ge\tfrac14. \]
+\textbf{Punishment state.} Follow: $1$. Deviate to $M$: $-1$ today, still $1$ afterwards:
+$1\ge(1-\delta)(-1)+\delta$ always holds, because $(F,f)$ is a stage NE.
+
+By the one-stage deviation principle: grim trigger is an SPE iff $\delta\ge\frac14$.
+\end{column}
+\end{columns}
+\begin{resbox}[: general threshold]
+With cooperative payoff $c$, best one-shot deviation $d$ and punishment (stage-NE) payoff $n$:
+$\delta^*=\dfrac{d-c}{d-n}=\dfrac{g}{g+\ell}$, with gain $g=d-c$ and per-period loss $\ell=c-n$.
+Here $g=1$, $\ell=3$, $\delta^*=\frac14$.
+\end{resbox}
+\end{frame}
+
+\begin{frame}{Grim trigger: intuition, necessity, common confusions}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+One-period gain $g$ (weight $1-\delta$) against a perpetual loss $\ell$ (weight $\delta$):
+cooperation survives iff $\delta\ell\ge(1-\delta)g$.
+\end{intuitionbox}
+\begin{gradbox}[: when is $\delta\ge\frac14$ also necessary?]
+Player 1's \emph{minmax} is $\min_{q}\max_{a_1}u_1(a_1,q)=1$ ($f$ holds him to 1, and $F$ always
+earns at least 1). Any equilibrium path $(M,m)$ forever must give a deviator at least
+$(1-\delta)5+\delta\cdot1$, because he can play $F$ forever. Grim trigger already pushes him to his
+minmax, so \emph{no} SPE (not even a Nash equilibrium) supports $(M,m)$ forever when
+$\delta<\frac14$.
+\end{gradbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Checking only the cooperative state. SPE requires the punishment state too; it passes here
+  only because $(F,f)$ is a stage NE.
+  \item Using a deviation that is not the \emph{best} one-shot deviation (Tadelis 10.2 below).
+  \item ``Grim trigger is the unique SPE for $\delta\ge\frac14$''. Repeating $(F,f)$ is always an
+  SPE too, and many other paths are (folk theorem, Lecture 6).
+\end{itemize}
+\end{pitfallbox}
+\textbf{Shorter punishments.} A length-$T$ reversion needs $3\sum_{j=1}^T\delta^j\ge1$: more patience
+than grim trigger (Tadelis 10.3, solved below).
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tit-for-tat: a single deviation echoes forever}
+\lect{frames 30--31} \book{Tadelis \S10.3; M\~unoz-Garcia Ch.~6 Ex.~1, p.~274}\par
+\footnotesize
+\textbf{Rule.} Start with $M$; then copy the opponent's last action. The state is the last action
+profile, so there are four states: $Mm$ (or $\varnothing$), $Mf$, $Fm$, $Ff$.
+
+\textbf{The echo.} If player 1 plays $F$ once against a cooperating opponent, the path becomes
+$Fm,\,Mf,\,Fm,\,Mf,\dots$ Player 1's average payoff along this cycle:
+\[ (1-\delta)\bigl(5-\delta+5\delta^2-\delta^3+\cdots\bigr)=(1-\delta)\frac{5-\delta}{1-\delta^2}
+=\frac{5-\delta}{1+\delta}. \]
+Starting instead at $Mf$ (player 1 is the one who gets $-1$ first): $\dfrac{-1+5\delta}{1+\delta}$.
+
+\begin{intuitionbox}
+Under tit-for-tat a punishment is itself a ``defection'' that the other side punishes. Retaliation
+never stops unless someone forgives, and forgiving is a deviation from the rule.
+\end{intuitionbox}
+\begin{pitfallbox}
+Tit-for-tat in M\~unoz-Garcia Ch.~6 Ex.~1 means ``revert to $(C,C)$ for one period, then
+return'': a length-1 punishment, not the copy-the-opponent rule of the slides
+(\texttt{.agent/notes/errata-game-theory-books.md}). Check which rule a source uses.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Tit-for-tat: the four one-stage checks}
+\lect{frame 32}\par
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{center}\scriptsize
+\begin{tabular}{llll}
+\toprule
+State & Follow TFT & Deviate once & Condition\\
+\midrule
+$\varnothing$, $Mm$ & $4$ & $\frac{5-\delta}{1+\delta}$ (play $F$: echo) &
+$4+4\delta\ge5-\delta\iff\delta\ge\frac15$\\
+$Mf$ & $\frac{5-\delta}{1+\delta}$ (punish: $Fm$ next) & $4$ (play $M$: $Mm$ forever) &
+$\delta\le\frac15$\\
+$Fm$ & $\frac{5\delta-1}{1+\delta}$ (TFT: $M$ vs.\ $f$) & $1$ (play $F$: $Ff$ forever) &
+$5\delta-1\ge1+\delta\iff\delta\ge\frac12$\\
+$Ff$ & $1$ & $-(1-\delta)+\delta\frac{5-\delta}{1+\delta}$ (play $M$) &
+$1+\delta\ge 5\delta-1\iff\delta\le\frac12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Derivation of the last row.} Deviating gives $Mf$ ($-1$) and then the echo from $Fm$:
+$(1-\delta)(-1)+\delta\frac{5-\delta}{1+\delta}$; multiplying by $1+\delta$ gives
+$-(1-\delta^2)+5\delta-\delta^2=5\delta-1$.
+
+\textbf{Verdict.} Rows 1--2 need $\delta=\frac15$, rows 3--4 need $\delta=\frac12$: no $\delta$ works, so
+tit-for-tat is \emph{not} an SPE of this game for any $\delta$.
+\begin{intuitionbox}
+Patience helps on the path (row 1) and hurts off the path (rows 2 and 4): a patient player would
+rather forgive than sit through an endless echo, because punishing the rival also punishes himself.
+Lecture 6 shows the knife-edge game where all four rows meet.
+\end{intuitionbox}
+\end{frame}
+
+% =====================================================================
+\section{Tacit collusion: the homework and beyond}
+
+\begin{frame}{Homework (frame 34): items 1--3}
+\lect{frame 34} \book{Tadelis \S10.4, pp.~200--203; \texttt{Resolucao/homework-lecture-05.pdf}}\par
+\footnotesize
+$P=100-q_1-q_2$, $C(q_i)=10q_i$, repeated forever with discount factor $\delta$.
+\begin{enumerate}\setlength\itemsep{2pt}
+  \item \textbf{Stage Cournot.} FOC $100-10-2q_i-q_j=0$, symmetric: $q^N=30$, $P=40$, $\pi^N=900$.
+  \textbf{Cartel.} Monopoly $Q^M=45$, each $q^M=22.5$, $P=55$, $\pi^M=1012.5$.
+  \item \textbf{Best deviation} against $q^M$: $q^d=\frac{90-22.5}{2}=33.75$, $P=100-56.25=43.75$,
+  $\pi^d=33.75^2=1139.0625$.
+  \item \textbf{Grim trigger} (cartel output until anyone deviates, Cournot forever after).
+  Cooperative state: $\pi^M\ge(1-\delta)\pi^d+\delta\pi^N$; punishment state: Cournot is a stage NE.
+  \[\delta\ \ge\ \delta^*=\frac{\pi^d-\pi^M}{\pi^d-\pi^N}=\frac{126.5625}{239.0625}=\frac{9}{17}\approx0.5294.\]
+\end{enumerate}
+\begin{pitfallbox}
+The deviator best-responds to the \emph{rival's} cartel output (22.5), not to her own. Tadelis's
+own collusion example (p.~202) slips here: firm 2's deviation uses its own quantity
+(\texttt{.agent/notes/errata-game-theory-books.md}).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Homework items 4--5: the threshold does not depend on $(a,b,c)$}
+\footnotesize
+\textbf{Item 4.} $P=a-b(q_1+q_2)$, cost $c<a$; write $\Delta=a-c$.
+\[ \pi^N=\frac{\Delta^2}{9b},\qquad \pi^M=\frac{\Delta^2}{8b},\qquad
+q^d=\frac{\Delta-b\frac{\Delta}{4b}}{2b}=\frac{3\Delta}{8b},\qquad \pi^d=b(q^d)^2=\frac{9\Delta^2}{64b}. \]
+\[ \delta^*=\frac{\frac9{64}-\frac18}{\frac9{64}-\frac19}\cdot\frac{\Delta^2/b}{\Delta^2/b}
+=\frac{1/64}{17/576}=\frac{9}{17}. \]
+All profits are proportional to $\Delta^2/b$, which cancels: demand size and cost level rescale
+the game without changing incentives.
+
+\textbf{Item 5: what makes collusion easier} (lower $\delta^*$ or higher effective $\delta$).
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Frequent interaction and quick detection (higher effective $\delta$ per decision).
+  \item Few firms (next frame), stable and growing demand (future profits large), symmetry.
+  \item Observable prices or quantities: grim trigger assumes deviations are seen; with noisy
+  monitoring punishments are triggered by bad luck (Green--Porter, next frames).
+  \item Multimarket contact, capacity constraints and harsher credible punishments (stick
+  payoff below Cournot) lower $\delta^*$ (Abreu 1986 \scopetag).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Number of firms and the mode of competition \gradtag}
+\footnotesize
+\begin{gradbox}[: $n$ symmetric Cournot firms, linear demand]
+$\pi^N=\frac{\Delta^2}{b(n+1)^2}$, cartel share $\pi^M=\frac{\Delta^2}{4bn}$; best reply to $n-1$ rivals
+at $\frac{\Delta}{2bn}$ each: $q^d=\frac{(n+1)\Delta}{4bn}$, $\pi^d=\frac{(n+1)^2\Delta^2}{16bn^2}$. Then
+\[ \delta^*(n)=\frac{\pi^d-\pi^M}{\pi^d-\pi^N}
+=\frac{(n-1)^2/16n^2}{(n-1)^2(n^2+6n+1)/(16n^2(n+1)^2)}=\frac{(n+1)^2}{n^2+6n+1}. \]
+\end{gradbox}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccc}
+\toprule
+$n$ & 2 & 3 & 5 & 10\\\midrule
+Cournot $\delta^*$ & $\frac9{17}$ & $\frac47$ & $\frac9{14}$ & $\frac{121}{161}$\\
+Bertrand $\delta^*=1-\frac1n$ & $\frac12$ & $\frac23$ & $\frac45$ & $\frac9{10}$\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+Bertrand: collude at the monopoly price, share $\frac{\pi^m}{n}$; undercutting takes (almost) all of
+$\pi^m$; punishment profit $0$: $\frac{\pi^m}{n}\ge(1-\delta)\pi^m\iff\delta\ge1-\frac1n$. Both tend to
+1 as $n\to\infty$.
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+More firms shrink each firm's share of the collusive pie but not the pie a deviator can grab, so the
+temptation grows relative to the reward. Bertrand has both a bigger temptation and a harsher
+punishment; with $n=2$ the punishment effect wins ($\frac12<\frac9{17}$).
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Empirics: is cartel behavior consistent with trigger strategies? \gradtag \scopetag}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Theory with imperfect monitoring.} Green and Porter (1984, \emph{Econometrica}): firms see
+the price, not rivals' output; demand shocks are unobserved. Equilibrium: collude while the price
+stays above a trigger, revert to Cournot for a fixed period when it falls. \emph{Prediction:} price
+wars happen on the equilibrium path, after low-demand shocks, not because anyone cheated.
+
+\textbf{Data.} Porter (1983, \emph{Bell J.\ Econ.}): weekly prices and quantities of the Joint
+Executive Committee railroad cartel, 1880--1886; Ellison (1994, \emph{RAND}) re-examines them.
+
+{\scriptsize Course case: Maheshri--Mastrobuoni (2021), bank guards with carrots and sticks
+(\texttt{Cases/the race between deterrence and displacement/}).\par}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Estimator.} Switching-regression demand and supply system: the conduct regime
+(collusive vs.\ reversion) is a latent or recorded indicator that shifts the supply relation;
+estimate the regime's price effect and the timing of switches.
+
+\textbf{Testable predictions.} (i) Prices fall discretely in reversion periods; (ii) reversions
+follow demand shocks; (iii) reversion lasts a finite time, then collusion resumes.
+
+\textbf{Threats to identification.} Demand shocks that move price directly look like regime
+switches; the conduct parameter is not identified without exclusion restrictions (Corts 1999,
+\emph{J.\ Econometrics}); cartels in the data are the ones that were discovered or legal
+(selection; Levenstein--Suslow 2006, \emph{JEL}); entry confounds regimes.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: carrot and stick in a $3\times3$ game}
+\footnotesize
+\begin{exercisebox}{Gibbons (1992), Ch.~2, Exercise 2.11, p.~135 (PDF 142) $\cdot$ Answer in book:
+no}
+2.11. The simultaneous-move game (below) is played twice, with the outcome of the first stage
+observed before the second stage begins. There is no discounting. Can the payoff $(4,4)$ be achieved
+in the first stage in a pure-strategy subgame-perfect Nash equilibrium? If so, give strategies that
+do so. If not, prove why not.
+\begin{center}
+\gm[r|c|c|c|]{\multicolumn{1}{r}{} & \multicolumn{1}{c}{$L$} & \multicolumn{1}{c}{$C$} &
+\multicolumn{1}{c}{$R$}\\\cl{2-4}
+$T$ & $3,1$ & $0,0$ & $5,0$\\\cl{2-4}
+$M$ & $2,1$ & $1,2$ & $3,1$\\\cl{2-4}
+$B$ & $1,2$ & $0,1$ & $4,4$\\\cl{2-4}}
+\end{center}
+\end{exercisebox}
+\begin{intuitionbox}
+Before solving: $(B,R)$ is not a stage equilibrium (against $R$ player 1 prefers $T$: $5>4$), so it
+can only appear in stage 1 if stage 2 offers player 1 a carrot and a stick.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{Stage equilibria.} Best replies of player 1: $L\to T$, $C\to M$, $R\to T$; of player 2:
+$T\to L$, $M\to C$, $B\to R$. Pure NE: $(T,L)$ with $(3,1)$ and $(M,C)$ with $(1,2)$.
+
+\textbf{Who must be deterred.} At $(B,R)$ player 2 already best-responds; player 1 gains $5-4=1$
+by moving to $T$. Player 1 earns $3$ in $(T,L)$ and $1$ in $(M,C)$: carrot--stick gap $2>1$.
+
+\textbf{Strategies.} Stage 1: $(B,R)$. Stage 2: $(T,L)$ if stage 1 was $(B,R)$, $(M,C)$ otherwise.
+
+\textbf{One-stage checks.} Stage 2 is always a stage NE. Stage 1, player 1: $4+3=7$ against $T$:
+$5+1=6$, and $M$: $3+1=4$. Player 2: $4+1=5$ against $L$: $2+2=4$, and $C$: $1+2=3$. All
+deviations lose.
+
+\textbf{Answer: yes}, $(4,4)$ in stage 1 with total payoffs $(7,5)$. With discounting, player 1's
+constraint $4+3\delta\ge5+\delta$ gives $\delta\ge\frac12$. Of the $2^9=512$ assignments of $(T,L)$ or
+$(M,C)$ to the nine stage-1 outcomes, $128$ support $(B,R)$.
+\end{solutionbox}
+\begin{pitfallbox}
+Renegotiation does not bite here: player 2 \emph{prefers} the stick $(M,C)$ to the carrot $(T,L)$, so
+after player 1 deviates she would refuse to forgive. M\~unoz-Garcia Ch.~6 Ex.~7 (same game) punishes
+with the mixed equilibrium, which is not a pure-strategy SPE as asked (errata note).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: grim trigger with three actions}
+\footnotesize
+\begin{exercisebox}{Tadelis (2013), Ch.~10, Exercise 10.2, p.~215 (PDF 234) $\cdot$ Answer in book:
+no}
+\textbf{Grim Trigger:} Consider the infinitely repeated game with discount factor $\delta<1$ of the
+following variant of the Prisoner's Dilemma:
+\begin{center}
+\gm[r|c|c|c|]{\multicolumn{1}{r}{} & \multicolumn{1}{c}{$L$} & \multicolumn{1}{c}{$C$} &
+\multicolumn{1}{c}{$R$}\\\cl{2-4}
+$T$ & $6,6$ & $-1,7$ & $-2,8$\\\cl{2-4}
+$M$ & $7,-1$ & $4,4$ & $-1,5$\\\cl{2-4}
+$B$ & $8,-2$ & $5,-1$ & $0,0$\\\cl{2-4}}
+\end{center}
+\begin{enumerate}[a.]
+  \item For which values of the discount factor $\delta$ can the players support the pair of actions
+  $(M,C)$ played in every period?
+  \item For which values of the discount factor $\delta$ can the players support the pair of actions
+  $(T,L)$ played in every period? Why is your answer different from that for (a)?
+\end{enumerate}
+\end{exercisebox}
+{\scriptsize Player 1 chooses rows ($T,M,B$), player 2 columns ($L,C,R$); payoffs (player 1, player 2).\par}
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{Stage game.} $B$ strictly dominates $T$ and $M$ ($8>7>6$, $5>4>-1$, $0>-1>-2$); by
+symmetry $R$ is dominant. Unique NE $(B,R)$, payoff $(0,0)$, which is also each player's minmax.
+
+\textbf{Grim trigger} (target profile until any deviation, then $(B,R)$ forever). Punishment state:
+$(B,R)$ is a stage NE, no gain. Cooperative state, $\delta^*=\frac{d-c}{d-n}$:
+\begin{enumerate}[(a)]
+  \item $(M,C)$: best deviation against $C$ is $B$ ($5$). $4\ge(1-\delta)5\iff\delta\ge\frac15$.
+  \item $(T,L)$: best deviation against $L$ is $B$ ($8$, not $M$'s $7$). $6\ge(1-\delta)8\iff
+  \delta\ge\frac14$.
+\end{enumerate}
+Because $(B,R)$ is the minmax, no other punishment can lower these thresholds: they are necessary
+and sufficient.
+
+\textbf{Why they differ.} $\delta^*=g/(g+\ell)$: for $(M,C)$, $g=1$, $\ell=4$; for $(T,L)$, $g=2$,
+$\ell=6$. The better outcome raises the temptation proportionally more than the loss
+($g/\ell$: $\frac14\to\frac13$). For $\delta\in[\frac15,\frac14)$ only the modest outcome is sustainable.
+\end{solutionbox}
+\begin{pitfallbox}
+Using the ``neighbouring'' deviation $M$ against $L$ gives $\frac{7-6}{7}=\frac17$: wrong. The
+one-stage check uses the \emph{best} deviation.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: length-$T$ punishments}
+\begin{exercisebox}{Tadelis (2013), Ch.~10, Exercise 10.3, pp.~215--216 (PDF 234--235) $\cdot$
+Answer in book: no}
+\scriptsize
+\begin{minipage}[c]{0.68\linewidth}
+\textbf{Not-So-Grim Trigger:} Consider the infinitely repeated Prisoner's Dilemma with discount
+factor $\delta<1$ described by the following matrix:
+\end{minipage}\hfill
+\begin{minipage}[c]{0.28\linewidth}\centering
+\gm{\multicolumn{1}{r}{} & \multicolumn{1}{c}{$m$} & \multicolumn{1}{c}{$f$}\\\cl{2-3}
+$M$ & $4,4$ & $-1,5$\\\cl{2-3}
+$F$ & $5,-1$ & $1,1$\\\cl{2-3}}
+\end{minipage}
+
+\smallskip
+Instead of using grim-trigger strategies to support a pair of actions $(a_1,a_2)$ other than $(F,f)$
+as a subgame-perfect equilibrium, assume that the players wish to choose a less draconian punishment
+called a ``length-$T$ punishment'' strategy. If there is a deviation from $(a_1,a_2)$ then the
+players will play $(F,f)$ for $T$ periods and then resume playing $(a_1,a_2)$. Let $\delta_T$ be the
+critical discount factor so that if $\delta>\delta_T$ then the adequately defined strategies will
+implement the desired path of play with length-$T$ punishment as the threat.
+\begin{enumerate}[a.]
+  \item Let $T=1$. What is the critical value $\delta_1$ to support the pair of actions $(M,m)$ played
+  in every period?
+  \item Let $T=2$. What is the critical value $\delta_T$ to support the pair of actions $(M,m)$ played
+  in every period?\textsuperscript{12}
+  \item Compare the two critical values in (a) and (b). How do they differ and what is the intuition
+  for this?
+\end{enumerate}
+{\scriptsize\textsuperscript{12} Hint: You should encounter an equation of the form
+$a\delta^3-(a+1)\delta+1=0$, for which it is easy to see that $\delta=1$ is a root. In this case you
+know that the equation can be written in the form $(\delta-1)(a\delta^2+a\delta-1)=0$, and you can
+solve for the other relevant root of the cubic equation.\par}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{Strategies.} Play $(M,m)$; after a deviation play $(F,f)$ for $T$ periods, then return (a
+deviation during the punishment restarts it). \textbf{Punishment phase:} $F$ is a stage best reply
+and deviating only lengthens the punishment, so it never binds.
+
+\textbf{Cooperation phase.} Streams differ only in periods $0,\dots,T$ after the deviation:
+\[ 4+4\textstyle\sum_{j=1}^T\delta^j\ \ge\ 5+\sum_{j=1}^T\delta^j\iff 3\sum_{j=1}^T\delta^j\ge1. \]
+\begin{enumerate}[(a)]
+  \item $T=1$: $3\delta\ge1$, so $\delta_1=\frac13$ (present values give $(3\delta-1)(\delta-1)\le0$).
+  \item $T=2$: present values give $\frac4{1-\delta}\ge5+\delta+\delta^2+\frac{4\delta^3}{1-\delta}$, i.e.\
+  $3\delta^3-4\delta+1\le0$, the hint's cubic with $a=3$: $(\delta-1)(3\delta^2+3\delta-1)\le0$. For
+  $\delta<1$: $3\delta^2+3\delta-1\ge0$, so $\delta_2=\frac{\sqrt{21}-3}{6}\approx0.2638$.
+  \item $\delta_1=\frac13>\delta_2\approx0.264>\frac14=\delta_\infty$ (grim trigger). A longer punishment
+  costs the deviator more ($3\delta$, $3(\delta+\delta^2)$, $\frac{3\delta}{1-\delta}$) for the same gain $1$,
+  so less patience is needed; the effect shrinks because later periods are discounted
+  ($\delta_1-\delta_2\approx0.070$, $\delta_2-\delta_\infty\approx0.014$).
+\end{enumerate}
+\end{solutionbox}
+{\scriptsize\color{advred}Common confusion: keeping the root $\delta=1$ of the cubic, or writing the deviation
+stream as $5+\delta+\delta^2$ and forgetting that cooperation \emph{resumes}.\par}
+\end{frame}
+
+\begin{frame}{Real exercise 4: tacit collusion, Cournot vs.\ Bertrand}
+\begin{exercisebox}{Tadelis (2013), Ch.~10, Exercise 10.8, p.~218 (PDF 237) $\cdot$ Answer in book:
+no}
+\scriptsize
+\textbf{Tacit Collusion:} Two firms, which have zero marginal cost and no fixed cost, produce some
+good, each producing $q_i\ge0$, $i\in\{1,2\}$. The demand for this good is given by $p=200-Q$, where
+$Q=q_1+q_2$.
+\begin{enumerate}[a.]
+  \item First consider the case of Cournot competition, in which each form chooses $q_i$ and this
+  game is infinitely repeated with a discount factor $\delta<1$. Solve for the static stage-game
+  Cournot-Nash equilibrium.
+  \item For which values of $\delta$ can you support the firms' equally splitting monopoly profits in
+  each period as a subgame-perfect equilibrium that uses grim-trigger strategies (i.e., after one
+  deviates from the proposed split, they resort to the static Cournot-Nash equilibrium thereafter)?
+  (Note: Be careful in defining the strategies of the firms!)
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: tacit collusion (statement, continued)}
+\begin{exercisebox}[ (continued)]{Tadelis (2013), Ch.~10, Exercise 10.8, p.~218 (PDF 237)}
+\scriptsize
+\begin{enumerate}[a.]\setcounter{enumi}{2}
+  \item Now assume that the firms compete \`a la Bertrand, each choosing a price $p_i\ge0$, where the
+  lowest-price firm gets all the demand and in case of a tie they split the market. Solve for the
+  static stage-game Bertrand-Nash equilibrium.
+  \item For which values of $\delta$ can you support the firms' equally splitting monopoly profits in
+  each period as a subgame-perfect equilibrium that uses grim-trigger strategies (i.e., after one
+  deviates from the proposed split, they resort to the static Bertrand-Nash equilibrium thereafter)?
+  (Note: Be careful in defining the strategies of the firms!)
+  \item Now instead of using grim-trigger strategies, try to support the firms' equally splitting
+  monopoly profits as a subgame-perfect equilibrium in which after a deviation firms would resort to
+  the static Bertrand competition for only two periods. For which values of $\delta$ will this work?
+  Why is this answer different than your answer in (d)?
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: solution}
+\begin{solutionbox}
+\scriptsize
+\begin{enumerate}[(a)]\setlength\itemsep{1pt}
+  \item FOC $200-2q_i-q_j=0$: $q_i=q_j=\frac{200}3$, $p=\frac{200}3$, $\pi^N=\frac{40000}9\approx4444.4$.
+  \item Monopoly: $Q=100$, $p=100$, profit $10000$; split: $q_i=50$, $\pi^M=5000$. \emph{Strategies:}
+  each firm produces 50 in period 1 and as long as \emph{both} produced 50 in every past period;
+  after any history in which either firm (itself included) did not, it produces $\frac{200}3$
+  forever. Best deviation against 50: $q^d=75$, $p=75$, $\pi^d=5625$.
+  $5000\ge(1-\delta)5625+\delta\frac{40000}9\iff\delta\ge\frac{9}{17}$ (punishment state: Cournot NE).
+  \item Bertrand NE: $p_1=p_2=0$ (marginal cost), profits $0$: any higher common price invites
+  undercutting; any price $p_i>0$ against $p_j=0$ sells nothing.
+  \item Collude at $p=100$, $\pi^M=5000$ each; a deviation $p<100$ earns $p(200-p)<10000$, with
+  supremum $10000$; then $0$ forever. $\frac{5000}{1-\delta}\ge10000\iff\delta\ge\frac12$ (at $\delta=\frac12$
+  every actual deviation earns strictly less than $10000$, so the bound is attained).
+  \item Two-period punishment, then return to $p=100$: streams differ in three periods,
+  $5000(1+\delta+\delta^2)\ge10000\iff\delta^2+\delta-1\ge0\iff\delta\ge\frac{\sqrt5-1}2\approx0.618$. The
+  threat is weaker than eternal reversion, so more patience is needed than in (d).
+\end{enumerate}
+\textbf{Cournot vs.\ Bertrand.} $\frac12<\frac9{17}$: Bertrand's deviation gain is larger, but its
+punishment (zero profit) is much harsher, and the second effect wins with two firms.
+\end{solutionbox}
+{\scriptsize The ``careful'' definition: the trigger conditions on \emph{both} firms' past actions,
+including the firm's own deviation, so the profile is well defined after every history.\par}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and further reading}
+
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}\setlength\itemsep{3pt}
+  \item A known last period and a unique stage equilibrium make cooperation unravel (Tadelis
+  Prop.~10.1); the proof is backward induction with ``the future adds a constant''.
+  \item Two stage equilibria create a carrot and a stick: cooperation today iff $\delta\times$(carrot
+  $-$ stick) $\ge$ one-shot gain. Worse credible sticks (even mixed ones) widen the range;
+  renegotiation can destroy Pareto-dominated sticks.
+  \item The one-stage deviation principle reduces SPE to local checks; in infinite games it needs
+  continuity at infinity, which discounting provides.
+  \item Grim trigger: $\delta^*=g/(g+\ell)$; when the punishment is the minmax, the bound is also
+  necessary. Shorter punishments need more patience.
+  \item Tit-for-tat fails in the slides' game: the echo makes punishing costly for the punisher.
+  \item Collusion: $\delta^*=\frac9{17}$ in linear Cournot duopoly, whatever $(a,b,c)$; more firms raise the
+  bar; Bertrand duopoly needs only $\frac12$. Empirically, price wars may be equilibrium phenomena
+  under imperfect monitoring.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item Tadelis (2013) Ch.~9, \S9.4--9.5, pp.~180--186; Ch.~10, pp.~190--212 (exercises pp.~215--219).
+  \item Gibbons (1992) \S2.3, pp.~82--102; problems 2.11--2.15, pp.~135--136.
+  \item MWG (1995) \S12.D, pp.~400--405; App.~12.A, pp.~417--422 (Nash-reversion folk theorem,
+  Props.~12.AA.1--12.AA.5).
+  \item M\~unoz-Garcia \& Toro-Gonzalez (2019) Ch.~6, pp.~273--316 (worked answers).
+  \item Cabral (2017) \S7.3, p.~172. \quad Course notes: \texttt{Notas/L05}, \texttt{Notas/L04} \S03.
+  \item \scopetag\ Fudenberg and Tirole (1991), \emph{Game Theory}, Ch.~4--5; Mailath and Samuelson
+  (2006), \emph{Repeated Games and Reputations}; Abreu (1986, 1988) on optimal penal codes; Green
+  and Porter (1984); Porter (1983); Benoit and Krishna (1985).
+\end{itemize}
+\vspace{2mm}
+\textbf{Next (Lecture 6 companion):} the tit-for-tat knife edge, the folk theorem with proof,
+bargaining (Rubinstein) and Bayesian games.
+\end{frame}
+
+\end{document}

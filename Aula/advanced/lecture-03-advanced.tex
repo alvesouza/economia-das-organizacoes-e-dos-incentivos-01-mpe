@@ -1,0 +1,1040 @@
+% Advanced companion deck, Lecture 3 (mixed strategies closed; dynamic games, SPE).
+% Build: latexmk -pdf -interaction=nonstopmode lecture-03-advanced.tex (inside Aula/advanced/)
+% Numbers: checks/lecture-03_check.py (python -I).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\title[Lecture 3 advanced]{Lecture 3, advanced companion:\\ mixed strategies and dynamic games}
+\subtitle{Economics of Organizations and Incentives, MPE Insper}
+\date{Companion to \texttt{Aula/Lecture03.pdf}}
+
+% ---- deck-local macros -------------------------------------------------
+\tikzset{
+  dec/.style={circle,fill,inner sep=1.4pt},
+  ter/.style={inner sep=1pt,font=\scriptsize},
+  lab/.style={font=\scriptsize},
+  iset/.style={dashed,thick,advblue},
+  bi/.style={very thick,advred}}
+\newcommand{\pay}[2]{$(#1,#2)$}
+\newcommand{\E}{\mathbb{E}}
+\tcbset{advbase/.append style={fontupper=\footnotesize,top=0.4mm,bottom=0.4mm,before skip=3pt,after skip=3pt}}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  {\scriptsize\color{advgrey}Layers: detailed (every result of the slides re-derived) $\cdot$
+  \textcolor{advpurple}{[GRADUATE]} formal statements and proofs $\cdot$
+  \textcolor{advorange}{[BEYOND THE COURSE SCOPE]} previews. Constructed examples are labelled.
+  Numbers checked in \texttt{checks/lecture-03\_check.py}.}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents
+\end{frame}
+
+\begin{frame}{Where this sits}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Map to the professor's slides} (\texttt{Aula/Lecture03.pdf})
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Edgeworth paradox: slides 4--6; appendix 45--49
+        \item Mixed strategies, indifference, BoS, existence: 8--17
+        \item Game trees, information sets, strategies: 19--26
+        \item Mixed vs behavioral, perfect recall: 27--28
+        \item Sequential rationality, backward induction: 29--31
+        \item Subgames, SPE, examples 3--5: 32--38
+        \item Mini case ``Work or shirk?'': 40--42
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Readings} (printed pages)
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Tadelis \S6.1--6.4 (pp.~101--123); Ch.~7 (pp.~129--150); \S8.1--8.3 (pp.~151--166)
+        \item Gibbons \S1.3 (mixed); \S2.1.A--B (pp.~57--64); \S2.4 (pp.~115--129)
+        \item MWG \S7.C (perfect recall, pp.~225--226), \S7.E (p.~233); \S9.A--9.B (pp.~267--281)
+      \end{itemize}
+      \textbf{Prerequisites:} best responses and Nash equilibrium (Lecture~2); expected utility.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Mixed strategies, closed}
+
+\begin{frame}{Edgeworth paradox: the four cases, re-derived}
+  \lect{4--6} \book{Tadelis \S6.1 motivation; Cabral \S7.2 (p.~167)}
+  \small
+  Demand $Q(p)=100-p$, capacity $\bar q=60$ per firm, $c=5$. The cheaper firm sells first;
+  the dearer one faces the \emph{residual} $100-p-60=40-p$ (efficient rationing).
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item $p_i=p_j=5$: profits $0$. Raise $p_i$ to 6: the rival sells its capacity 60, so $i$
+      sells $94-60=34$ and earns $(6-5)\cdot34=34>0$.
+    \item $p_i=p_j=10$: each sells $90/2=45$ and earns $5\cdot45=225$. Undercut to $9.5$: demand
+      $90.5>60$, so $i$ sells $60$ and earns $4.5\cdot60=270>225$. In general, at any common
+      $p\in(5,40)$, $60>(100-p)/2$, so undercutting wins.
+    \item $p_i>p_j\ge 40$: demand at $p_j$ is $\le 60$, $j$ serves everyone, $\pi_i=0$;
+      $p_i=p_j-\varepsilon$ earns $>0$.
+    \item $p_i>p_j$, $p_j<40$: $j$ is capacity-bound; raising $p_j$ slightly (still $<p_i$)
+      keeps $60$ units at a higher margin.
+  \end{enumerate}
+  \begin{resbox}
+    No pure-strategy Nash equilibrium exists: every profile falls in one of the four cases.
+  \end{resbox}
+\end{frame}
+
+\begin{frame}{Why it works, what breaks, and the common confusion}
+  \small
+  \begin{intuitionbox}
+    Bertrand's ``price $=$ cost'' relies on the undercutter being able to serve the whole market.
+    With $\bar q<Q(c)$, a firm at cost loses nothing by raising its price: the rival cannot take
+    its residual customers.
+  \end{intuitionbox}
+  \textbf{Assumptions and what each buys}
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item $\bar q < Q(c)=95$: without it (e.g.\ $\bar q\ge 95$) case 1 is an equilibrium again.
+    \item $2\bar q > Q(c)$ here ($120>95$): together the firms could serve the market at cost; the
+      paradox is not ``too little capacity'', it is that \emph{one} firm cannot.
+    \item Efficient rationing (high-value consumers served first): fixes the residual as $40-p$.
+      Proportional rationing changes the residual and the numbers, not the non-existence.
+  \end{itemize}
+  \begin{pitfallbox}
+    ``No pure equilibrium, so no equilibrium.'' Wrong: payoffs are discontinuous at $p_i=p_j$, so
+    Nash's finite theorem does not apply directly, but a \emph{mixed} equilibrium exists here
+    (next frame; Dasgupta--Maskin 1986 cover discontinuous games).
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The slides' example solved in mixed strategies}
+  \begin{constructedbox}[: built on the numbers of slides 4--6]
+    \small
+    Symmetric atomless price distribution $F$ on $[\underline p,\bar p]$. At price $p<40$:
+    cheaper with prob.\ $1-F(p)$ (sells 60), dearer with prob.\ $F(p)$ (sells $40-p$):
+    \[
+      u(p;F)=(p-5)\bigl[60\,(1-F(p))+(40-p)\,F(p)\bigr].
+    \]
+    \textbf{Top of the support.} $F(\bar p)=1$: the firm is surely dearer, so $\bar p$ maximizes
+    $(p-5)(40-p)$: $\bar p=22.5$, value $\pi^*=17.5^2=306.25$.\\
+    \textbf{Indifference} (slide 11's principle) $u(p;F)=306.25$ on the support gives
+    \[
+      F(p)=\frac{60-306.25/(p-5)}{20+p},\qquad
+      \underline p = 5+\frac{306.25}{60}\approx 10.10 .
+    \]
+    Values: $F(12)=65/128\approx0.51$, $F(15)=47/56\approx0.84$, $F(22.5)=1$.
+    \textbf{No deviation:} below $\underline p$ a firm sells 60 at a margin $<306.25/60$; above
+    $22.5$ it is surely dearer and $(p-5)(40-p)<306.25$.
+  \end{constructedbox}
+  {\scriptsize Profit $306.25>0=$ Bertrand: capacity limits soften price competition; prices
+  are dispersed (``sales'').}
+\end{frame}
+
+\begin{frame}{Appendix model (slides 45--49), derived}
+  \small
+  Inelastic demand $1$, reservation value $1$, capacity $\bar q\in(\tfrac12,1)$, zero cost.
+  Payoff: $\bar q\,p_i$ if cheaper, $(1-\bar q)p_i$ if dearer (with $p_i\le1$).
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Against $p_j\le1$: charge $1$ and serve the residual ($1-\bar q$) or undercut and earn
+      $\approx\bar q p_j$. Undercut iff $p_j>(1-\bar q)/\bar q$; there is no best price just below
+      $p_j$ (open set), and against $p_j=1$ the best reply is empty. No pure NE.
+    \item Mixed: indifference with $\bar p=1$, value $1-\bar q$:
+  \end{itemize}
+  \[
+    (1-F(p))\,\bar q\,p+F(p)\,(1-\bar q)\,p=1-\bar q
+    \;\Longrightarrow\;
+    F(p)=\frac{\bar q\,p-(1-\bar q)}{(2\bar q-1)\,p},\qquad
+    \underline p=\frac{1-\bar q}{\bar q}.
+  \]
+  \begin{constructedbox}[: $\bar q=2/3$]
+    \small $\underline p=1/2$, $F(p)=2-1/p$ on $[\tfrac12,1]$, $F(1)=1$, each firm earns $1/3$.
+  \end{constructedbox}
+  \begin{pitfallbox}
+    $2\bar q-1>0$ is needed: with $\bar q\le\tfrac12$ each firm is a local monopolist on its
+    capacity and simply charges 1 (a pure equilibrium).
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Mixed strategies and expected payoffs}
+  \lect{8--10} \book{Tadelis \S6.1--6.2, Defs.~6.1--6.4, pp.~101--108}
+  \small
+  \begin{defbox}
+    A mixed strategy is $\sigma_i\in\Delta(S_i)$: $\sigma_i(s_i)\ge0$, $\sum_{s_i}\sigma_i(s_i)=1$.
+    Profiles $\sigma=(\sigma_1,\dots,\sigma_n)\in\Delta(S_1)\times\cdots\times\Delta(S_n)$ (independent
+    randomization).
+  \end{defbox}
+  Three expected payoffs, each linear in what it averages over:
+  \begin{gather*}
+    u_i(\sigma)=\sum_{s\in S}\Bigl(\prod_j\sigma_j(s_j)\Bigr)u_i(s),\qquad
+    u_i(s_i,\sigma_{-i})=\sum_{s_{-i}}\Bigl(\prod_{j\ne i}\sigma_j(s_j)\Bigr)u_i(s_i,s_{-i}),\\
+    u_i(\sigma_i,\sigma_{-i})=\sum_{s_i}\sigma_i(s_i)\,u_i(s_i,\sigma_{-i}).
+  \end{gather*}
+  \begin{defbox}[: Nash equilibrium in mixed strategies]
+    $\sigma^*$ is a NE iff $u_i(\sigma_i^*,\sigma_{-i}^*)\ge u_i(\sigma_i,\sigma_{-i}^*)$ for every
+    $\sigma_i\in\Delta(S_i)$ and every $i$.
+  \end{defbox}
+  \begin{pitfallbox}
+    Payoffs are von Neumann--Morgenstern utilities: averaging them is meaningful only because of
+    expected-utility theory. Ordinal payoffs (enough for pure NE) do \emph{not} pin down mixed NE.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The principle of indifference: statement and full proof}
+  \lect{10--12} \book{Tadelis Prop.~6.1, p.~108}
+  \small
+  \begin{resbox}
+    $\sigma^*$ is a NE iff for every $i$: (1) $u_i(\sigma^*)=u_i(s_i,\sigma^*_{-i})$ for all
+    $s_i\in\operatorname{supp}\sigma_i^*$; (2) $u_i(\sigma^*)\ge u_i(s_i,\sigma^*_{-i})$ for all
+    $s_i\notin\operatorname{supp}\sigma_i^*$.
+  \end{resbox}
+  \textbf{($\Leftarrow$)} Let $v_i=u_i(\sigma^*)$. By (1)--(2), $u_i(s_i,\sigma^*_{-i})\le v_i$ for
+  \emph{every} $s_i$. For any $\sigma_i$, by linearity,
+  \[
+    u_i(\sigma_i,\sigma^*_{-i})=\sum_{s_i}\sigma_i(s_i)\,u_i(s_i,\sigma^*_{-i})
+    \le \sum_{s_i}\sigma_i(s_i)\,v_i = v_i .
+  \]
+  \textbf{($\Rightarrow$)} Suppose (1) fails: $s_j',s_j''\in\operatorname{supp}\sigma_j^*$ with
+  $u_j(s_j',\sigma^*_{-j})>u_j(s_j'',\sigma^*_{-j})$. Move the mass of $s_j''$ onto $s_j'$:
+  $\hat\sigma_j(s_j')=\sigma_j^*(s_j')+\sigma_j^*(s_j'')$, $\hat\sigma_j(s_j'')=0$. Then
+  \[
+    u_j(\hat\sigma_j,\sigma^*_{-j})-u_j(\sigma^*)=\sigma_j^*(s_j'')\bigl[u_j(s_j',\sigma^*_{-j})-u_j(s_j'',\sigma^*_{-j})\bigr]>0,
+  \]
+  a contradiction. If (2) fails for $s_j\notin\operatorname{supp}$, put all mass on $s_j$. $\square$\\[2pt]
+  {\scriptsize\textbf{Why it matters:} checking a NE needs only finitely many pure deviations, and
+  the equations that pin down $\sigma_j^*$ are the \emph{other} players' indifference conditions.}
+\end{frame}
+
+\begin{frame}{Battle of the sexes: every equilibrium, step by step}
+  \lect{13--16}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \footnotesize
+      $q=\Pr(\text{Chris }O)$, $p=\Pr(\text{Alex }O)$ (rows Alex, columns Chris):
+      \begin{align}
+        u_A(O,q)&=2q,\quad u_A(F,q)=1-q \label{eq:bosA}\\
+        u_C(O,p)&=p,\quad u_C(F,p)=2-2p \label{eq:bosC}
+      \end{align}
+      Equating \eqref{eq:bosA}: $q^*=1/3$. Equating \eqref{eq:bosC}: $p^*=2/3$.
+      Payoffs $u_A=2q^*=2/3$, $u_C=p^*=2/3$: below both pure equilibria. Miscoordination
+      probability $p^*(1-q^*)+(1-p^*)q^*=5/9$.\\[2pt]
+      NE $(p,q)$: $(0,0)$, $(1,1)$, $(\tfrac23,\tfrac13)$.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{r|c|c|}
+        \multicolumn{1}{r}{} & \multicolumn{1}{c}{$O$} & \multicolumn{1}{c}{$F$}\\\cline{2-3}
+        $O$ & $2,1$ & $0,0$\\\cline{2-3}
+        $F$ & $0,0$ & $1,2$\\\cline{2-3}
+      \end{tabular}\\[2pt]
+      \begin{tikzpicture}[scale=1.8]
+        \draw[->] (0,0) -- (1.1,0) node[right,lab] {$q$};
+        \draw[->] (0,0) -- (0,1.1) node[above,lab] {$p$};
+        \draw[very thick,advblue] (0,0) -- (1/3,0) -- (1/3,1) -- (1,1);
+        \draw[very thick,dashed,advred] (0,0) -- (0,2/3) -- (1,2/3) -- (1,1);
+        \foreach \x/\y in {0/0,1/1,0.3333/0.6667} \fill (\x,\y) circle (0.025);
+        \node[lab,below] at (1/3,0) {$\tfrac13$};
+        \node[lab,left] at (0,2/3) {$\tfrac23$};
+        \node[lab,below] at (1,0) {1};
+        \node[lab,left] at (0,1) {1};
+        \node[lab,advblue] at (0.72,0.3) {Alex};
+        \node[lab,advred] at (0.6,0.82) {Chris};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    ``Alex's mix reflects Alex's payoffs.'' No: $p^*$ comes from \emph{Chris's} indifference;
+    raising Alex's $(O,O)$ payoff moves $q^*$, not $p^*$.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Mini case ``Work or shirk?'': the same logic, with parameters}
+  \lect{40--42} \book{analogue: Tadelis Exercise 6.4 ``Monitoring'', p.~123; \texttt{Resolucao/mini-case-lecture-03.pdf}}
+  \small
+  Employee $W/S$ (shirk with prob.\ $p$), manager $M/N$ (monitor with prob.\ $q$); payoffs
+  $W$: $w-g$; $(S,M)$: $(0,-h)$; $(S,N)$: $(w,-w)$; $(W,M)$: manager $v-w-h$; $(W,N)$: $v-w$.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item No pure NE: $W\Rightarrow N\Rightarrow S\Rightarrow M\Rightarrow W$ (best replies cycle).
+    \item Employee indifferent: $w-g=(1-q)w \Rightarrow q^*=g/w$.
+    \item Manager indifferent: $(v-w)(1-p)-h=(v-w)(1-p)-wp \Rightarrow p^*=h/w$.
+  \end{itemize}
+  \begin{center}\small
+    \begin{tabular}{lcc}
+      \toprule
+      & shirking $p^*=h/w$ & monitoring $q^*=g/w$\\
+      \midrule
+      Base ($w=10,g=2,h=1$) & $0.10$ & $0.20$\\
+      Cheaper software $h=0.5$ & $0.05$ & $0.20$\\
+      Higher wage $w=20$ & $0.05$ & $0.10$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{intuitionbox}
+    Cheaper monitoring does \emph{not} raise monitoring: it lowers shirking, because shirking must
+    fall until the manager is again indifferent. Assumption doing the work: the manager's
+    payoff from monitoring changes with $h$ only.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Interpretations and existence}
+  \lect{17} \book{Tadelis \S6.4, pp.~117--121 (Kakutani: Thm.~6.1, p.~120); MWG Prop.~8.D.2, p.~252}
+  \small
+  \textbf{Interpretations:} beliefs of the others; long-run frequencies; population shares
+  (purification: Harsanyi 1973, a mix as the limit of pure play under small private payoff noise).
+  \begin{resbox}[: Nash (1950)]
+    Every finite normal-form game has a NE in mixed strategies. A pure NE is a degenerate mixed NE,
+    so the theorem is about \emph{existence}, not about mixing.
+  \end{resbox}
+  \begin{gradbox}[: proof sketch (Kakutani)]
+    $\Sigma=\prod_i\Delta(S_i)$ is nonempty, compact and convex. Define
+    $BR(\sigma)=\prod_i\arg\max_{\sigma_i'}u_i(\sigma_i',\sigma_{-i})$. (i) Nonempty: continuous
+    function on a compact set. (ii) Convex-valued: $u_i$ is linear in $\sigma_i'$, so the argmax is a
+    face of the simplex. (iii) Closed graph: $u_i$ is continuous (Berge). Kakutani gives
+    $\sigma^*\in BR(\sigma^*)$, which is the definition of a NE.
+  \end{gradbox}
+  {\scriptsize\textbf{What breaks:} infinite strategy sets with discontinuous payoffs (Edgeworth,
+  Bertrand ties) violate (iii); existence then needs other theorems (Glicksberg for continuous
+  payoffs, Dasgupta--Maskin for some discontinuous ones).}
+\end{frame}
+
+% =====================================================================
+\section{Extensive form, strategies and perfect recall}
+
+\begin{frame}{Game trees and information sets}
+  \lect{19--24} \book{Tadelis Defs.~7.1--7.3, pp.~133--136; MWG \S7.C}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Tree:} nodes $X$, precedence $x\succ x'$; unique root $x_0$; each node has one
+      predecessor; terminal nodes $Z$ carry payoffs; other nodes belong to a player $i(x)$ (actions
+      $A_i(x)$) or to Nature.\\[3pt]
+      \textbf{Information sets} $h_i\in H_i$ partition $i$'s nodes; $x,x'\in h_i\Rightarrow
+      A_i(x)=A_i(x')$ (otherwise the actions would reveal the node).\\[3pt]
+      \textbf{Perfect information:} every $h_i$ a singleton, no Nature.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{tikzpicture}[level distance=11mm,
+          level 1/.style={sibling distance=22mm},
+          level 2/.style={sibling distance=10mm}]
+        \node[dec,label=above:{\scriptsize Alex}] {}
+          child {node[dec] (a) {}
+            child {node[ter] {\pay21} edge from parent node[lab,left] {$o$}}
+            child {node[ter] {\pay00} edge from parent node[lab,right] {$f$}}
+            edge from parent node[lab,left] {$O$}}
+          child {node[dec] (b) {}
+            child {node[ter] {\pay00} edge from parent node[lab,left] {$o$}}
+            child {node[ter] {\pay12} edge from parent node[lab,right] {$f$}}
+            edge from parent node[lab,right] {$F$}};
+        \draw[iset] (a) -- node[above,lab] {Chris} (b);
+      \end{tikzpicture}\\
+      {\scriptsize Simultaneous BoS: Chris's two nodes in one information set (dashed). Remove
+      the dashed line: sequential BoS, perfect information.}
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    ``Simultaneous'' is about information, not the clock: a later mover who does not observe the
+    earlier move is in a simultaneous game. Conversely Alex's 3:00 p.m.\ call makes the game
+    sequential only because Chris observes it.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Pure strategies are complete plans: Example 1 answered}
+  \lect{25--26} \book{Tadelis Def.~7.4, p.~138}
+  \small
+  $s_i:H_i\to A_i$ with $s_i(h_i)\in A_i(h_i)$; hence $|S_i|=\prod_{h_i\in H_i}|A_i(h_i)|$.
+  \begin{center}
+    \begin{tabular}{lll}
+      \toprule
+      & Sequential BoS & Simultaneous BoS\\
+      \midrule
+      Players & Alex, Chris & Alex, Chris\\
+      Nodes & $x_0$; $x_1$ (after $O$), $x_2$ (after $F$); 4 terminal & same\\
+      Information sets & $\{x_0\}$; $\{x_1\}$, $\{x_2\}$ & $\{x_0\}$; $\{x_1,x_2\}$\\
+      Alex's strategies & $\{O,F\}$ & $\{O,F\}$\\
+      Chris's strategies & $\{oo,of,fo,ff\}$ (after $O$, after $F$) & $\{o,f\}$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  Normal form of the sequential game (payoffs (Alex, Chris)):
+  \begin{center}
+    \begin{tabular}{r|c|c|c|c|}
+      \multicolumn{1}{r}{} & \multicolumn{1}{c}{$oo$} & \multicolumn{1}{c}{$of$} &
+      \multicolumn{1}{c}{$fo$} & \multicolumn{1}{c}{$ff$}\\\cline{2-5}
+      $O$ & $2,1$ & $2,1$ & $0,0$ & $0,0$\\\cline{2-5}
+      $F$ & $0,0$ & $1,2$ & $0,0$ & $1,2$\\\cline{2-5}
+    \end{tabular}
+  \end{center}
+  \begin{pitfallbox}
+    A strategy specifies actions even at information sets the strategy itself makes unreachable.
+    Dropping them makes it impossible to state, or test, a threat.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Mixed versus behavioral strategies}
+  \lect{27--28} \book{Tadelis Defs.~7.5--7.7, pp.~139--142; MWG \S7.E, p.~233}
+  \small
+  \begin{defbox}
+    Mixed: $\sigma_i\in\Delta(S_i)$, one lottery over complete plans, drawn before play.
+    Behavioral: $\beta_i=(\beta_i(\cdot\mid h_i))_{h_i\in H_i}$, an independent lottery over
+    $A_i(h_i)$ at each information set, drawn when called to move.
+  \end{defbox}
+  Sizes with action counts $m_k$ at information set $k$: mixed has dimension $\prod_k m_k-1$,
+  behavioral $\sum_k(m_k-1)$. For $(m_k)=(2,3,4)$: $23$ versus $6$.
+  \begin{constructedbox}[: from a mixed to a behavioral strategy]
+    Player 1 picks $U/D$; after $U$, player 2 picks $a/b$; after $(U,a)$, player 1 picks $l/r$.
+    $\sigma_1=(Ul\,.3,\ Ur\,.1,\ Dl\,.2,\ Dr\,.4)$. Then
+    \[
+      \beta_1(U)=\sigma_1(Ul)+\sigma_1(Ur)=0.4,\qquad
+      \beta_1(l\mid Ua)=\frac{\sigma_1(Ul)}{\sigma_1(Ul)+\sigma_1(Ur)}=\frac{0.3}{0.4}=0.75 .
+    \]
+    Against $a$: outcomes $Ual$, $Uar$, $D$ with $0.3,0.1,0.6$ under both; against $b$: $Ub$, $D$
+    with $0.4,0.6$ under both. The split between $Dl$ and $Dr$ is irrelevant: many mixed strategies
+    map to one behavioral strategy.
+  \end{constructedbox}
+\end{frame}
+
+\begin{frame}{Kuhn's theorem \gradtag}
+  \book{Kuhn (1953); Tadelis p.~142; MWG \S7.E, p.~233}
+  \footnotesize
+  \begin{defbox}[: perfect recall (MWG pp.~225--226)]
+    (i) No information set contains two nodes one of which precedes the other; (ii) if
+    $x,x'\in h_i$ and $x''$ is a predecessor of $x$ in $i$'s information set $h_i'$, then some
+    predecessor of $x'$ is in $h_i'$ and the action taken there towards $x'$ is the same as
+    towards $x$.
+  \end{defbox}
+  \begin{resbox}[: Kuhn 1953]
+    In a finite game with perfect recall, for every mixed $\sigma_i$ there is a behavioral
+    $\beta_i$, and for every behavioral $\beta_i$ a mixed $\sigma_i$, inducing the same
+    distribution over terminal nodes against every $\sigma_{-i}$.
+  \end{resbox}
+  \textbf{Proof sketch.} Behavioral $\to$ mixed: $\sigma_i(s_i)=\prod_{h_i}\beta_i(s_i(h_i)\mid h_i)$;
+  each play crosses each $h_i$ at most once (condition (i)), so the probabilities multiply the same
+  way. Mixed $\to$ behavioral: let $R(h_i)$ be the plans that do not exclude $h_i$ by $i$'s own
+  earlier moves and set
+  \[
+    \beta_i(a\mid h_i)=\frac{\sum_{s_i\in R(h_i),\,s_i(h_i)=a}\sigma_i(s_i)}{\sum_{s_i\in R(h_i)}\sigma_i(s_i)}
+  \]
+  (any distribution if the denominator is 0). Condition (ii) makes $R(h_i)$ the same for every node
+  of $h_i$, so this conditional is well defined; multiplying along a path telescopes back to
+  $\sigma_i$'s probability.
+  {\scriptsize\textbf{Use:} SPE (slide 34) is defined with behavioral strategies without loss.}
+\end{frame}
+
+\begin{frame}{Without perfect recall \scopetag}
+  \small
+  \textbf{Mixed $\not\to$ behavioral.} In Tadelis's Fig.~7.14 merge player 2's two lower information
+  sets (she forgets her first move). The plan $\tfrac12(a,t)+\tfrac12(b,z)$ coordinates the second
+  move with the forgotten first one; a behavioral $(\alpha,\tau)$ would need
+  $\alpha\tau=\tfrac12$, $\alpha(1-\tau)=0$, $(1-\alpha)(1-\tau)=\tfrac12$: no solution. (Worked in
+  full in Real exercise 7.10 below.)
+  \begin{gradbox}[: the absent-minded driver (Piccione--Rubinstein 1997; Tadelis p.~142)]
+    One information set containing both exits: exit 1 pays $0$, exit 2 pays $4$, driving on pays
+    $1$. Pure plans: ``exit'' $\to 0$, ``continue'' $\to 1$; so every mixed strategy earns at most 1.
+    Behavioral: exit with prob.\ $p$ at each pass,
+    \[
+      U(p)=0\cdot p+4p(1-p)+1\cdot(1-p)^2=1+2p-3p^2,\qquad p^*=\tfrac13,\quad U=\tfrac43>1 .
+    \]
+    Here behavioral beats mixed: condition (i) of perfect recall fails (one play crosses the set
+    twice).
+  \end{gradbox}
+  \begin{pitfallbox}
+    Perfect recall concerns a player's \emph{own} past information and moves; not observing the
+    opponent's move is imperfect information, not imperfect recall.
+  \end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Sequential rationality, backward induction, SPE}
+
+\begin{frame}{Sequential BoS: three pure Nash equilibria, one sensible}
+  \lect{29--31} \book{Tadelis \S8.1, pp.~151--153}
+  \small
+  From the normal form two frames back, by best-reply marking:
+  \[
+    \text{pure NE} = \{(O,oo),\ (O,of),\ (F,ff)\},
+  \]
+  plus a continuum $(F,\ a\cdot of+(1-a)\cdot ff)$ with $a\le\tfrac12$ (Alex gets $2a$ from $O$,
+  $1$ from $F$).
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item $(F,ff)$: Chris ``threatens'' $f$ after $O$. If Alex chose $O$, Chris would get $0$ from $f$
+      and $1$ from $o$: the threat is not credible, but Nash never tests it (it is off the path).
+    \item $(O,oo)$: plays $o$ after $F$, again off the path, again not optimal there ($0<2$).
+  \end{itemize}
+  \begin{defbox}[: sequential rationality (Tadelis Def.~8.1, p.~152)]
+    $\sigma_i$ is sequentially rational given $\sigma_{-i}$ iff it is a best response to
+    $\sigma_{-i}$ at \emph{each} of $i$'s information sets.
+  \end{defbox}
+  Backward induction: Chris plays $o$ after $O$, $f$ after $F$ ($of$); then Alex compares $2$ with $1$:
+  $O$. Unique sequentially rational profile: $(O,of)$, payoffs $(2,1)$.
+  \begin{intuitionbox}
+    Moving first is valuable here: Alex selects the coordination outcome she prefers, a first
+    glimpse of commitment (Lecture 4).
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Backward induction and Zermelo's theorem \gradtag}
+  \lect{30} \book{Tadelis Prop.~8.1, p.~153; MWG Prop.~9.B.1, p.~272}
+  \small
+  \begin{resbox}[: Zermelo / Kuhn]
+    Every finite game of perfect information has a pure-strategy NE that is obtained by backward
+    induction and is sequentially rational. If no player has the same payoff at two terminal nodes,
+    it is unique.
+  \end{resbox}
+  \textbf{Proof} (induction on the length $\ell(x)$ of the longest path from $x$ to $Z$).
+  \begin{enumerate}\setlength\itemsep{1pt}
+    \item $\ell(x)=1$: $i(x)$ picks a maximizer among finitely many terminal payoffs (exists:
+      finite set).
+    \item Suppose every node with $\ell\le k$ has an assigned action and continuation payoff vector
+      $v(y)$. At $x$ with $\ell(x)=k+1$, $i(x)$ picks $y\in\arg\max_{y\in C(x)}v_{i(x)}(y)$; set
+      $v(x)=v(y)$.
+    \item The resulting profile is optimal at every node given the rest (by construction), hence
+      optimal at the root: a NE. Without ties every argmax is a singleton: uniqueness.
+  \end{enumerate}
+  \begin{pitfallbox}
+    Finiteness is used twice: the induction must start (finite length) and each argmax must exist
+    (finite actions). In Stackelberg (a continuum) existence is checked by calculus instead.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Ties: when backward induction branches}
+  \begin{constructedbox}[: a tie for the follower]
+    \small
+    \begin{columns}[T]
+      \begin{column}{0.4\textwidth}
+        \begin{tikzpicture}[level distance=10mm,
+            level 1/.style={sibling distance=22mm},
+            level 2/.style={sibling distance=12mm}]
+          \node[dec,label=above:{\scriptsize 1}] {}
+            child {node[dec,label=left:{\scriptsize 2}] {}
+              child {node[ter] {\pay31} edge from parent node[lab,left] {$x$}}
+              child {node[ter] {\pay01} edge from parent node[lab,right] {$y$}}
+              edge from parent node[lab,left] {$L$}}
+            child {node[ter] {\pay22} edge from parent node[lab,right] {$R$}};
+        \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.58\textwidth}
+        Player 2 is indifferent after $L$ ($1=1$). Pure SPE: $(L,x)$ with $(3,1)$ and $(R,y)$ with
+        $(2,2)$. If 2 plays $x$ with prob.\ $z$, player 1 plays $L$ iff $3z>2$, i.e.\ $z>2/3$;
+        at $z=2/3$ any mix of $L,R$ is optimal.
+      \end{column}
+    \end{columns}
+  \end{constructedbox}
+  \small
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item The ``no ties'' condition of Zermelo's uniqueness clause is generic: it holds for almost
+      all payoff vectors, but games built from real stories often have ties (equal splits, zero
+      payoffs).
+    \item With ties the set of SPE \emph{payoffs} can be non-unique, except in two-player zero-sum
+      games (Real exercise MWG 9.B.4 below). The check script finds several SPE payoffs in 157 of 300
+      random non-zero-sum trees with payoffs in $\{-1,0,1\}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Subgames}
+  \lect{32--33} \book{Tadelis Def.~8.2, p.~155; MWG Def.~9.B.1, p.~274}
+  \small
+  \begin{defbox}
+    A proper subgame $G$ of $\Gamma$ starts at a single node $x$, contains all successors of $x$, and
+    if $x'\in G$ and $x''\in h(x')$ then $x''\in G$ (it cuts no information set).
+  \end{defbox}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Voluntary BoS} (Tadelis Fig.~8.2, p.~154): player 1 chooses $N$ $(1.5,1.5)$ or $Y$, then
+      a simultaneous BoS. Subgames: the whole game and the one at $x_1$ (after $Y$). Player 2's nodes
+      $x_2,x_3$ share an information set: neither starts a subgame.\\[3pt]
+      \textbf{MAD} (Fig.~8.11): three subgames (root, player 2's node, the war stage).
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tikzpicture}[level distance=10mm,
+          level 1/.style={sibling distance=20mm},
+          level 2/.style={sibling distance=18mm},
+          level 3/.style={sibling distance=8mm}]
+        \node[dec,label=above:{\scriptsize 1, $x_0$}] {}
+          child {node[dec,label=left:{\scriptsize 1, $x_1$}] {}
+            child {node[dec] (p) {}
+              child {node[ter] {\pay21} edge from parent node[lab,left] {$o$}}
+              child {node[ter] {\pay00} edge from parent node[lab,right] {$f$}}
+              edge from parent node[lab,left] {$O$}}
+            child {node[dec] (q) {}
+              child {node[ter] {\pay00} edge from parent node[lab,left] {$o$}}
+              child {node[ter] {\pay12} edge from parent node[lab,right] {$f$}}
+              edge from parent node[lab,right] {$F$}}
+            edge from parent node[lab,left] {$Y$}}
+          child {node[ter] {\pay{1.5}{1.5}} edge from parent node[lab,right] {$N$}};
+        \draw[iset] (p) -- node[above,lab] {2} (q);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    A subgame need not have perfect information inside (the BoS after $Y$ is one); what it cannot do
+    is start inside a non-singleton information set.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Subgame-perfect equilibrium and its relation to Nash \gradtag}
+  \lect{34--35} \book{Tadelis Def.~8.3, p.~157, Fact p.~158; MWG Def.~9.B.2, p.~275, Prop.~9.B.2}
+  \small
+  \begin{defbox}
+    A behavioral profile $\sigma^*$ is an SPE iff for every proper subgame $G$ of $\Gamma$ the
+    restriction $\sigma^*|_G$ is a NE of $G$.
+  \end{defbox}
+  \begin{resbox}
+    (a) $\mathrm{SPE}\subseteq\mathrm{NE}$, since $\Gamma$ is a subgame of itself. (b) In finite
+    perfect-information games, SPE $=$ the profiles that survive backward induction. (c) Every finite
+    game has an SPE (possibly mixed): apply Nash's theorem to the last subgames, replace each by its
+    equilibrium value, repeat (MWG Prop.~9.B.3, the reduced-game method).
+  \end{resbox}
+  \begin{resbox}[: one-shot deviation principle, finite games]
+    In a finite game of perfect information, $\sigma$ is an SPE iff no player gains by changing her
+    action at a \emph{single} node and following $\sigma$ afterwards.
+  \end{resbox}
+  \textbf{Proof ($\Leftarrow$).} Suppose $i$ gains in some subgame with a deviation $\hat s_i$; take
+  one with the fewest nodes where it differs from $\sigma_i$, and let $x$ be a deepest such node
+  (no deviation below it). At $x$, $\hat s_i$ is a one-shot deviation from $\sigma$. If it gains in
+  the subgame at $x$, the hypothesis is contradicted; if not, revert $\hat s_i$ to $\sigma_i$ at $x$:
+  the gain persists with fewer deviation nodes, contradicting minimality. $\square$
+  {\scriptsize\ (Infinite horizons add a continuity-at-infinity condition: Lecture 5.)}
+\end{frame}
+
+\begin{frame}{Example 3: voluntary Battle of the Sexes, every NE and SPE}
+  \lect{36} \book{Tadelis \S8.2, pp.~157--158, and Exercise 8.1}
+  \small
+  Player 1's strategies $\{YO,YF,NO,NF\}$, player 2's $\{o,f\}$:
+  \begin{center}
+    \begin{tabular}{r|c|c|}
+      \multicolumn{1}{r}{} & \multicolumn{1}{c}{$o$} & \multicolumn{1}{c}{$f$}\\\cline{2-3}
+      $YO$ & $2,1$ & $0,0$\\\cline{2-3}
+      $YF$ & $0,0$ & $1,2$\\\cline{2-3}
+      $NO$ & $1.5,1.5$ & $1.5,1.5$\\\cline{2-3}
+      $NF$ & $1.5,1.5$ & $1.5,1.5$\\\cline{2-3}
+    \end{tabular}
+  \end{center}
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Pure NE: $(YO,o)$, $(NO,f)$, $(NF,f)$.
+    \item Subgame after $Y$ has NE $(O,o)$, $(F,f)$ and the mixed $(\tfrac23 O,\tfrac13 o)$ worth
+      $(\tfrac23,\tfrac23)$ (BoS frame).
+    \item Reduced games: $(O,o)\Rightarrow Y$ ($2>1.5$); $(F,f)\Rightarrow N$ ($1<1.5$); mixed
+      $\Rightarrow N$ ($\tfrac23<1.5$).
+  \end{itemize}
+  \begin{resbox}
+    SPE: $(YO,o)$, $(NF,f)$ and $(N\text{ with }\tfrac23 O,\ \tfrac13 o)$. $(NO,f)$ is Nash but not
+    subgame perfect: $(O,f)$ is not a NE of the subgame.
+  \end{resbox}
+\end{frame}
+
+\begin{frame}{Example 4: Stackelberg, and a Nash equilibrium that is not SPE}
+  \lect{37} \book{Tadelis \S8.3.2, pp.~160--163; Gibbons \S2.1.B, pp.~61--64}
+  \footnotesize
+  $P=100-q_1-q_2$, $c=10$. \textbf{Follower} (subgame after each $q_1$):
+  \begin{equation}\label{eq:br2}
+    \max_{q_2}(90-q_1-q_2)q_2 \;\Rightarrow\; q_2(q_1)=\tfrac{90-q_1}{2}.
+  \end{equation}
+  \textbf{Leader}, substituting \eqref{eq:br2}: $\pi_1=(90-q_1-\tfrac{90-q_1}{2})q_1=\tfrac{90-q_1}{2}q_1$,
+  so $q_1^*=45$, then $q_2=22.5$, $P=32.5$.
+  \begin{center}
+    \begin{tabular}{lcccc}
+      \toprule
+      & $Q$ & $P$ & profits & consumer surplus\\
+      \midrule
+      Monopoly & 45 & 55 & 2025 & 1012.5\\
+      Stackelberg & 67.5 & 32.5 & $1012.5,\ 506.25$ & 2278.125\\
+      Cournot & 60 & 40 & $900,\ 900$ & 1800\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  Leader $+112.5$, follower $-393.75$ versus Cournot. \textbf{Non-SPE NE} (Tadelis p.~162):
+  $q_1=30$, $q_2(q_1)\equiv30$; best reply to a constant 30 is $(90-30)/2=30$; but $q_2\equiv30$ is
+  not optimal after any $q_1\ne30$.
+  {\scriptsize\color{advred}Book slip: Tadelis's remark on p.~163 prints ``$q_2=40$'' as the best
+  response to $q_1=20$; by \eqref{eq:br2} it is $35$ (his strategy uses 35).}
+\end{frame}
+
+\begin{frame}{Example 5: the Cuban missile crisis (mutually assured destruction)}
+  \lect{38} \book{Tadelis \S8.3.3, pp.~163--166}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \begin{tikzpicture}[level distance=9mm,
+          level 1/.style={sibling distance=18mm},
+          level 2/.style={sibling distance=18mm},
+          level 3/.style={sibling distance=18mm},
+          level 4/.style={sibling distance=9mm}]
+        \node[dec,label=above:{\scriptsize 1}] {}
+          child {node[dec,label=left:{\scriptsize 2}] {}
+            child {node[dec,label=left:{\scriptsize 1}] {}
+              child {node[dec] (r) {}
+                child {node[ter] {$\begin{smallmatrix}-5\\-5\end{smallmatrix}$} edge from parent node[lab,left] {$r$}}
+                child {node[ter] {$\begin{smallmatrix}-100\\-100\end{smallmatrix}$} edge from parent node[lab,right] {$d$}}
+                edge from parent node[lab,left] {$R$}}
+              child {node[dec] (d) {}
+                child {node[ter] {$\begin{smallmatrix}-100\\-100\end{smallmatrix}$} edge from parent node[lab,left] {$r$}}
+                child {node[ter] {$\begin{smallmatrix}-100\\-100\end{smallmatrix}$} edge from parent node[lab,right] {$d$}}
+                edge from parent node[lab,right] {$D$}}
+              edge from parent node[lab,left] {$N$}}
+            child {node[ter] {\pay{10}{-10}} edge from parent node[lab,right] {$B$}}
+            edge from parent node[lab,left] {$E$}}
+          child {node[ter] {\pay00} edge from parent node[lab,right] {$I$}};
+        \draw[iset] (r) -- (d);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \small
+      $S_1=\{IR,ID,ER,ED\}$, $S_2=\{Br,Bd,Nr,Nd\}$. Six pure NE:
+      $(IR,Nr),(IR,Nd),(ID,Nr),(ID,Nd),(ED,Br),(ED,Bd)$.\\[3pt]
+      War stage NE: $(R,r)$ with $(-5,-5)$, $(D,d)$ with $(-100,-100)$.
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item If $(R,r)$: 2 plays $N$ ($-5>-10$), 1 plays $I$ ($0>-5$): SPE $(IR,Nr)$.
+        \item If $(D,d)$: 2 plays $B$ ($-10>-100$), 1 plays $E$ ($10>0$): SPE $(ED,Bd)$.
+      \end{itemize}
+      \begin{intuitionbox}
+        Escalation pays only if Doomsday is a credible continuation, which requires an equilibrium
+        of the war stage in which both choose $D$ (each $D$ is a weak best reply to the other's $d$).
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+  {\scriptsize (Tadelis footnote 3 announces a third, mixed war-stage equilibrium; it does not exist:
+  see Real exercise 8.2.)}
+\end{frame}
+
+\begin{frame}{When subgame perfection has no bite \scopetag}
+  \book{MWG Example 9.C.1 and Fig.~9.C.1, pp.~282--283; MWG \S9.C, App.~9.B}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \begin{tikzpicture}[level distance=11mm,
+          level 1/.style={sibling distance=21mm},
+          level 2/.style={sibling distance=11mm}]
+        \node[dec,label=above:{\scriptsize E}] {}
+          child {node[ter] {\pay02} edge from parent node[lab,left] {Out}}
+          child {node[dec] (a) {}
+            child {node[ter] {$\begin{smallmatrix}-1\\-1\end{smallmatrix}$} edge from parent node[lab,left] {F}}
+            child {node[ter] {$\begin{smallmatrix}3\\0\end{smallmatrix}$} edge from parent node[lab,right] {A}}
+            edge from parent node[lab,left] {In$_1$}}
+          child {node[dec] (b) {}
+            child {node[ter] {$\begin{smallmatrix}-1\\-1\end{smallmatrix}$} edge from parent node[lab,left] {F}}
+            child {node[ter] {$\begin{smallmatrix}2\\1\end{smallmatrix}$} edge from parent node[lab,right] {A}}
+            edge from parent node[lab,right] {In$_2$}};
+        \draw[iset] (a) -- node[above,lab] {I} (b);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      NE: (Out, Fight) and (In$_1$, Accommodate). The only subgame is the whole game, so
+      \emph{both} are SPE. Yet ``Fight'' is worse than ``Accommodate'' at both nodes, for every
+      belief $\mu$ about where I is.
+    \end{column}
+  \end{columns}
+  \begin{gradbox}[: refinements previewed]
+    \textbf{Sequential equilibrium} (Kreps--Wilson 1982): strategies plus beliefs $\mu$, sequential
+    rationality at every information set given $\mu$, and $\mu$ the limit of beliefs from completely
+    mixed strategies converging to $\sigma$. \textbf{Trembling-hand perfection} (Selten 1975):
+    $\sigma$ is the limit of equilibria of games where every action is played with a small minimum
+    probability. Both eliminate (Out, Fight); both imply SPE. Course use: PBE in signalling (Lecture 8).
+  \end{gradbox}
+\end{frame}
+
+\begin{frame}{Empirics: does backward induction predict play? \gradtag}
+  \book{Tadelis \S8.3.1, p.~159 (centipede); MWG pp.~281--282}
+  \small
+  \textbf{Testable prediction.} In a centipede game the unique SPE outcome is ``take'' at the first
+  node, whatever the length or the growth of the pot.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item \textbf{Data.} Laboratory centipedes (McKelvey--Palfrey 1992, four- and six-move games with
+      student subjects): very few take at the first node; most games end in the middle.
+      Palacios-Huerta--Volij (2009, ``Field Centipedes'', cited by Tadelis): professional chess
+      players take at the first node far more often, and almost always when facing other chess players.
+    \item \textbf{Estimator.} Empirical take frequency at each node; structural fits with a share
+      of ``altruistic'' types or noisy best responses (quantal response equilibrium).
+    \item \textbf{Threats to identification.} Social preferences (payoffs are not money),
+      beliefs that the opponent is not rational (common knowledge of rationality fails, not
+      rationality), learning across rounds, stake size.
+  \end{itemize}
+  \begin{intuitionbox}
+    Backward induction needs \emph{common knowledge} of rationality at nodes that, under the theory,
+    are never reached: once a deviation is seen, why still believe it? This is the tension MWG
+    discusses on pp.~281--282.
+  \end{intuitionbox}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: Tadelis 7.10}
+  \begin{exercisebox}{Tadelis (2013), Ch.~7, Exercise 7.10, p.~150 (PDF 169) $\cdot$ Answer in book: no}
+    \textbf{7.10 Perfect and Imperfect Recall:} Consider the game depicted in Figure 7.14.\par
+    \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+    \centering
+      \begin{tikzpicture}[level distance=8mm,
+          level 1/.style={sibling distance=30mm},
+          level 2/.style={sibling distance=15mm},
+          level 3/.style={sibling distance=7.5mm}]
+        \node[dec,label=above:{\scriptsize 2}] {}
+          child {node[dec,label=left:{\scriptsize 1}] {}
+            child {node[dec] (a1) {}
+              child {node[ter] {$\begin{smallmatrix}2\\1\end{smallmatrix}$} edge from parent node[lab,left] {$t$}}
+              child {node[ter] {$\begin{smallmatrix}0\\0\end{smallmatrix}$} edge from parent node[lab,right] {$z$}}
+              edge from parent node[lab,left] {$L$}}
+            child {node[dec] (a2) {}
+              child {node[ter] {$\begin{smallmatrix}0\\0\end{smallmatrix}$} edge from parent node[lab,left] {$t$}}
+              child {node[ter] {$\begin{smallmatrix}1\\2\end{smallmatrix}$} edge from parent node[lab,right] {$z$}}
+              edge from parent node[lab,right] {$R$}}
+            edge from parent node[lab,left] {$a$}}
+          child {node[dec,label=right:{\scriptsize 1}] {}
+            child {node[dec] (b1) {}
+              child {node[ter] {$\begin{smallmatrix}2\\1\end{smallmatrix}$} edge from parent node[lab,left] {$x$}}
+              child {node[ter] {$\begin{smallmatrix}0\\0\end{smallmatrix}$} edge from parent node[lab,right] {$y$}}
+              edge from parent node[lab,left] {$W$}}
+            child {node[dec] (b2) {}
+              child {node[ter] {$\begin{smallmatrix}0\\0\end{smallmatrix}$} edge from parent node[lab,left] {$x$}}
+              child {node[ter] {$\begin{smallmatrix}1\\2\end{smallmatrix}$} edge from parent node[lab,right] {$y$}}
+              edge from parent node[lab,right] {$E$}}
+            edge from parent node[lab,right] {$b$}};
+        \draw[iset] (a1) -- node[above,lab] {2} (a2);
+        \draw[iset] (b1) -- node[above,lab] {2} (b2);
+      \end{tikzpicture}\\[-2pt]
+      {\scriptsize FIGURE 7.14 Exercise 7.10.\\(Redrawn; payoffs (player 1, player 2).)}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+    {\footnotesize
+    a. What are the pure-strategy sets for each player?\\
+    b. Show that for any behavioral strategy for player 1 there is a mixed strategy that leads to the
+    same distribution over the terminal nodes regardless of the strategy chosen by player 2.\\
+    c. Show that for any behavioral strategy for player 2 there is a mixed strategy that leads to the
+    same distribution over the terminal nodes regardless of the strategy chosen by player 1.\\
+    d. Now imagine that the game does not have perfect recall so that player 2's bottom two
+    information sets are now one large information set. Can you find an example showing that the
+    claim in (c) is no longer true?}
+    \end{column}
+    \end{columns}
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks,t]{Real exercise 1: solution}
+  \small
+  \textbf{Notation.} Player 2: root action $r\in\{a,b\}$; at $h_a$ actions $t,z$; at $h_b$ actions
+  $x,y$. Player 1: $L/R$ after $a$, $W/E$ after $b$. Behavioral: player 1 $(\lambda,\omega)=
+  (\Pr L,\Pr W)$; player 2 $(\alpha,\tau,\xi)=(\Pr a,\Pr t,\Pr x)$.
+
+  \textbf{(a)} $S_1=\{L,R\}\times\{W,E\}=\{LW,LE,RW,RE\}$ (4). $S_2=\{a,b\}\times\{t,z\}\times\{x,y\}$
+  (8): player 2 has three information sets.
+
+  \textbf{(b)} Take the product $\sigma_1(LW)=\lambda\omega$, $\sigma_1(LE)=\lambda(1-\omega)$,
+  $\sigma_1(RW)=(1-\lambda)\omega$, $\sigma_1(RE)=(1-\lambda)(1-\omega)$. Fix any pure
+  $s_2=(r,m_a,m_b)$. If $r=a$, the terminal node $(a,L,m_a)$ has probability $\lambda$ under
+  $\beta_1$ and
+  \[
+    \sigma_1(LW)+\sigma_1(LE)=\lambda\omega+\lambda(1-\omega)=\lambda
+  \]
+  under $\sigma_1$; $(a,R,m_a)$ gets $1-\lambda$ under both. The case $r=b$ is symmetric with
+  $\omega$. Equality against every pure $s_2$ extends to mixed $\sigma_2$ by linearity.
+
+  \textbf{(c)} Take $\sigma_2(r,m_a,m_b)=\Pr_\alpha(r)\Pr_\tau(m_a)\Pr_\xi(m_b)$. Fix pure
+  $s_1=(\ell,m)$. Node $(a,\ell,t)$: probability $\alpha\tau$ under $\beta_2$; under $\sigma_2$
+  \[
+    \sigma_2(a,t,x)+\sigma_2(a,t,y)=\alpha\tau\xi+\alpha\tau(1-\xi)=\alpha\tau .
+  \]
+  Likewise $\alpha(1-\tau)$, $(1-\alpha)\xi$, $(1-\alpha)(1-\xi)$ for the other reachable nodes.
+
+  \framebreak
+  \textbf{(d)} Merge $h_a$ and $h_b$ into $h$; actions at one information set must coincide, so
+  identify $x\equiv t$, $y\equiv z$. Player 2 now has $\{a,b\}\times\{t,z\}$.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item \emph{The claim of (c) survives:} each play crosses $h$ once, so the product
+      $\sigma_2(r,m)=\Pr_\alpha(r)\Pr_\tau(m)$ still reproduces any behavioral $(\alpha,\tau)$. No
+      example exists for (c) as literally stated.
+    \item \emph{What fails is the converse} (mixed $\to$ behavioral). Take
+      $\sigma_2=\tfrac12(a,t)+\tfrac12(b,z)$. Against $s_1=LW$: $\Pr(a,L,t)=\tfrac12$,
+      $\Pr(b,W,z)=\tfrac12$, $\Pr(a,L,z)=0$. A behavioral $(\alpha,\tau)$ gives
+      \[
+        \Pr(a,L,t)=\alpha\tau,\quad \Pr(a,L,z)=\alpha(1-\tau),\quad \Pr(b,W,z)=(1-\alpha)(1-\tau).
+      \]
+      $\Pr(a,L,z)=0$ forces $\alpha=0$ (then $\Pr(a,L,t)=0$) or $\tau=1$ (then $\Pr(b,W,z)=0$):
+      contradiction. Payoff consequence: $\sigma_2$ earns player 2 $\tfrac12$ against $LW$ and $1$
+      against $RE$; no behavioral strategy replicates this coordination.
+  \end{itemize}
+  \textbf{Book issue.} Read literally, (d) asks for a failure of behavioral $\to$ mixed, which cannot
+  happen here (it needs a play crossing an information set twice, as in the absent-minded driver).
+  The intended failure is mixed $\to$ behavioral, shown above.\\
+  {\scriptsize Check: product construction verified on 200 random behavioral strategies against
+  every opponent pure strategy; the system in (d) has no solution on a $201\times201$ grid.}
+\end{frame}
+
+\begin{frame}{Real exercise 2: Tadelis 7.4}
+  \begin{exercisebox}{Tadelis (2013), Ch.~7, Exercise 7.4, p.~148 (PDF 167) $\cdot$ Answer in book: no}
+    \textbf{7.4 Centipedes:} Imagine a two-player game that proceeds as follows. A pot of money is
+    created with \$6 in it initially. Player 1 moves first, then player 2, then player 1 again, and
+    finally player 2 again. At each player's turn to move, he has two possible actions: grab ($G$) or
+    share ($S$). If he grabs he gets $\frac23$ of the current pot of money, the other player gets
+    $\frac13$ of the pot, and the game ends. If he shares then the size of the current pot is
+    multiplied by $\frac32$ and the next player gets to move. At the last stage at which player 2
+    moves, if he chooses $S$ then the pot is still multiplied by $\frac32$, player 2 gets $\frac13$
+    of the pot, and player 1 gets $\frac23$ of the pot.
+    \begin{enumerate}[a.]\setlength\itemsep{0pt}
+      \item Model this as an extensive-form game tree. Is it a game of perfect or imperfect
+        information?
+      \item How many terminal nodes does the game have? How many information sets?
+      \item How many pure strategies does each player have?
+      \item Find the Nash equilibria of this game. How many outcomes can be supported in equilibrium?
+      \item Now imagine that at the last stage at which player 2 moves, if he chooses to share then
+        the pot is equally split among the players. Does your answer to part (d) change?
+    \end{enumerate}
+  \end{exercisebox}
+  {\scriptsize The ``\$'' is the book's; the deck writes money amounts without it below.}
+\end{frame}
+
+\begin{frame}[allowframebreaks,t]{Real exercise 2: solution}
+  \small
+  \textbf{Pots} before moves 1--4: $6,\ 9,\ 13.5,\ 20.25$; after a final share $30.375$.
+  \begin{center}
+    \begin{tikzpicture}[x=24mm,y=11mm]
+      \foreach \i/\pl in {0/1,1/2,2/1,3/2} \node[dec,label=above:{\scriptsize \pl}] (n\i) at (\i,0) {};
+      \node[ter,right] (e) at (4,0) {$(20.25,\ 10.125)$};
+      \foreach \i/\j in {0/1,1/2,2/3} \draw (n\i) -- node[lab,above] {$S$} (n\j);
+      \draw (n3) -- node[lab,above] {$S$} (e.west);
+      \foreach \i/\p in {0/{(4,2)},1/{(3,6)},2/{(9,4.5)},3/{(6.75,13.5)}} {
+        \node[ter] (g\i) at (\i,-1) {$\p$};
+        \draw[bi] (n\i) -- node[lab,left] {$G$} (g\i);}
+    \end{tikzpicture}
+  \end{center}
+  \textbf{(a)} Perfect information (all information sets are singletons). \textbf{(b)} 5 terminal
+  nodes; 4 information sets (two per player). \textbf{(c)} $2^2=4$ each:
+  $\{GG,GS,SG,SS\}$ (move 1/3 for player 1, move 2/4 for player 2).
+
+  \framebreak
+  \textbf{(d) Backward induction:} move 4: $G$ ($13.5>10.125$); move 3: $G$ ($9>6.75$); move 2: $G$
+  ($6>4.5$); move 1: $G$ ($4>3$). SPE $(GG,GG)$.
+  \textbf{All NE.} Pure NE are the four profiles $\{GG,GS\}\times\{GG,GS\}$: player 1 grabs at once;
+  player 2 must plan to grab at move 2 (otherwise player 1 deviates to $SG$ and gets 9); the
+  move-3 and move-4 plans are free. \emph{Mixed NE give the same outcome:} if move 4 is reached
+  player 2 grabs; then at move 3 player 1 grabs ($9>6.75$); then at move 2 player 2 grabs
+  ($6>4.5$); then at move 1 player 1 grabs ($4>3$). So any node after the first is reached with
+  probability 0. With $g=\Pr(G$ at 2$)$ and $h=\Pr(G$ at 4$)$ the off-path condition is
+  $3g+M(1-g)\le4$, $M=\max\{9,\ 6.75h+20.25(1-h)\}$: $g\ge\tfrac56$ if $h=1$, $g\ge\tfrac{65}{69}$
+  if $h=0$. \textbf{One outcome}: $(4,2)$.
+
+  \framebreak
+  \textbf{(e) Equal split at the end:} final share gives each $30.375/2=15.1875$.
+  Backward induction: move 4 $S$ ($15.1875>13.5$), move 3 $S$ ($>9$), move 2 $S$ ($>6$), move 1 $S$
+  ($>4$): SPE $(SS,SS)$ with $(15.1875,15.1875)$.
+
+  \textbf{Yes, (d) changes.} The pure NE are $(SS,SS)$ and, as before, $\{GG,GS\}\times\{GG,GS\}$:
+  player 2's plan to grab at move 2 still deters player 1 and is never tested. Two outcomes are
+  supported: $(4,2)$ and $(15.1875,15.1875)$. Other outcomes fail: $(3,6)$ (player 1 prefers 4),
+  $(9,4.5)$ (player 2 prefers 6 at move 2), $(6.75,13.5)$ (player 1 prefers 9 at move 3).
+
+  \begin{intuitionbox}
+    Nash equilibrium supports the bad outcome with an untested threat (``I would grab at move 2'');
+    subgame perfection removes it in (e), where grabbing at move 2 is not optimal.
+  \end{intuitionbox}
+  {\scriptsize Check: the $4\times4$ normal forms of (d) and (e) are enumerated in the script.}
+\end{frame}
+
+\begin{frame}{Real exercise 3: Tadelis 8.2}
+  \begin{exercisebox}{Tadelis (2013), Ch.~8, Exercise 8.2, p.~170 (PDF 189) $\cdot$ Answer in book: no}
+    \textbf{8.2 Mutually Assured Destruction Revisited:} Consider the game in Section 8.3.3.
+    \begin{enumerate}[a.]\setlength\itemsep{-2pt}
+      \item Find the mixed-strategy Nash equilibrium of the war-stage game and argue that it is
+        unique.
+      \item What is the unique subgame-perfect equilibrium that includes the mixed strategy you found
+        in (a)?
+    \end{enumerate}
+    \smallskip
+    {\scriptsize\textbf{The game of Section 8.3.3} (Tadelis pp.~163--165, verbatim; footnote 2 omitted): ``To analyze this as a game, consider two
+    superpowers, player 1 (the United States) and player 2 (the USSR), that have engaged in a
+    provocative incident. [\dots] The game
+    starts with player 1's choice to either ignore the incident ($I$), resulting in maintenance of
+    the status quo with payoffs $(0,0)$, or escalate the situation ($E$). Following escalation by
+    player 1, player 2 can back down ($B$), causing it to lose face and resulting in payoffs of
+    $(10,-10)$, or it can choose to proceed to a nuclear confrontation ($N$). Upon this choice, the
+    players play a simultaneous-move game in which they can either retreat ($R$ for player 1, $r$
+    for player 2) or choose Doomsday ($D$ for player 1, $d$ for player 2), in which the world is all
+    but destroyed. If both call things off and retreat then they suffer a small loss due to the
+    mobilization process and payoffs are $(-5,-5)$, while if either party chooses Doomsday then the
+    world destructs and payoffs are $(-100,-100)$.'' (Figure 8.11, the tree, is drawn on the
+    Example 5 frame.)}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution (and a book error)}
+  \footnotesize
+  \textbf{(a)} Let $p=\Pr(R)$, $q=\Pr(r)$. Player 1's payoffs:
+  \begin{align}
+    u_1(R,q)&=-5q-100(1-q)=95q-100, \label{eq:mad1}\\
+    u_1(D,q)&=-100. \label{eq:mad2}
+  \end{align}
+  Subtracting \eqref{eq:mad2} from \eqref{eq:mad1}: $u_1(R,q)-u_1(D,q)=95q\ge0$, strict iff $q>0$.
+  Symmetrically $u_2(r,p)-u_2(d,p)=95p$.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item If $q>0$, player 1 plays $R$ ($p=1$); then $95p>0$, so $q=1$: the NE $(R,r)$.
+    \item If $q=0$, player 1 is indifferent, any $p$. But $p>0$ makes $r$ strictly better, so
+      $q=1$, contradiction. Hence $p=0$: the NE $(D,d)$.
+  \end{itemize}
+  So the war stage has exactly two NE, $(R,r)$ and $(D,d)$, and \textbf{no equilibrium with
+  non-degenerate mixing}. Indifference of player 1 requires $q=0$, of player 2 $p=0$: the only
+  ``mixed'' solution of the indifference system is the degenerate $(D,d)$.
+
+  \textbf{(b)} With no third war-stage equilibrium, the SPE are the two of the text:
+  $(IR,Nr)$ with $(0,0)$ and $(ED,Bd)$ with $(10,-10)$.
+  \begin{pitfallbox}[: book error]
+    Footnote 3 (p.~165) and the exercise presuppose a mixed war-stage NE. It does not exist: $R$
+    weakly dominates $D$, and the indifference equations $95q=0$, $95p=0$ give only $p=q=0$.
+    Check: a $41\times41$ grid of rational profiles finds only $(0,0)$ and $(1,1)$.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: MWG 9.B.4}
+  \begin{exercisebox}{MWG (1995), Ch.~9, Exercise 9.B.4$^{\mathrm B}$, p.~302 (PDF 162) $\cdot$ Answer in book: no (MWG Solutions Manual, pp.~9-1--9-2)}
+    9.B.4$^{\mathrm B}$ Prove that in a finite \emph{zero-sum} game of perfect information, there are
+    unique subgame perfect Nash equilibrium payoffs.
+  \end{exercisebox}
+  \small
+  \textbf{Why it is not trivial.} Zermelo gives existence and, without ties, uniqueness of the SPE.
+  Zero-sum trees can have ties (many SPE strategy profiles); the claim is that the \emph{payoffs}
+  are still unique. Strategy: induct on the subgames, carrying a value $V(x)$.
+\end{frame}
+
+\begin{frame}{Real exercise 4: solution}
+  \begin{solutionbox}
+    \small
+    \textbf{Notation.} Two players, $u_2(z)=-u_1(z)\equiv-v(z)$ at terminal $z$; $\Gamma_x$ the
+    subgame at $x$ (every node starts one: perfect information); $C(x)$ immediate successors.\\
+    \textbf{Claim.} For every $x$ there is $V(x)$ such that every SPE of $\Gamma_x$ pays $(V(x),-V(x))$.\\
+    \textbf{Induction} on the longest path from $x$ to $Z$. Base: $V(z)=v(z)$. Step: let $x$ belong
+    to $i$ and take any SPE $\sigma$ of $\Gamma_x$. (i) $\sigma|_{\Gamma_y}$ is an SPE of $\Gamma_y$
+    for $y\in C(x)$, so moving to $y$ pays $(V(y),-V(y))$ by hypothesis. (ii) $\sigma$ is a NE of
+    $\Gamma_x$, so every action in the support at $x$ leads to
+    $\arg\max_y V(y)$ if $i=1$, $\arg\min_y V(y)$ if $i=2$. (iii) All successors in the support share
+    one value, so $V(x)=\max_y V(y)$ or $\min_y V(y)$, independent of $\sigma$. At the root, every SPE
+    pays $(V(x_0),-V(x_0))$; one exists by Zermelo. $\square$\\
+    \textbf{Where zero-sum is used:} in (iii). A tie for the mover is a tie for the opponent. Without
+    it: 1 chooses between $(0,1)$ and $(0,2)$, two SPE payoffs. Three players with sum zero also fail:
+    $(0,1,-1)$ vs $(0,-1,1)$.
+  \end{solutionbox}
+  {\scriptsize Check: 300 random zero-sum trees (payoffs in $\{-1,0,1\}$, many ties) all have a single
+  SPE payoff; the manual's argument (ties give the same payoffs) agrees.}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways}
+
+\begin{frame}{Takeaways and further reading}
+  \small
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Mixed equilibria are pinned down by the \emph{opponents'} indifference; they exist in every
+      finite game (Kakutani) and rescue games like Edgeworth's, where the mix is a price distribution.
+    \item A strategy is a complete plan; behavioral and mixed strategies are equivalent under perfect
+      recall (Kuhn), so dynamic games are analysed node by node.
+    \item Nash equilibrium tests behavior only on the path; sequential rationality tests it
+      everywhere. Backward induction (finite, perfect information) and SPE (subgames) implement it.
+    \item SPE can be silent (no proper subgames) and can be rejected by data (centipede): the gap
+      that sequential equilibrium and behavioral game theory address.
+  \end{itemize}
+  \textbf{Further reading}
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Tadelis Ch.~7 (pp.~129--150), \S8.1--8.3 (pp.~151--166); exercises 7.1, 7.2, 7.9, 8.1, 8.5, 8.10
+    \item MWG \S9.B (pp.~267--281), \S9.C (pp.~282--290) for beliefs; App.~9.B (p.~299) trembles
+    \item Gibbons \S2.4 (pp.~115--129); Muñoz-Garcia Ch.~4 (pp.~153--214, worked answers)
+    \item Repo: \texttt{Notas/L02} \S07--09, \texttt{Notas/L03}, \texttt{Listas/pratica-lecture-03.md}
+  \end{itemize}
+\end{frame}
+
+\end{document}

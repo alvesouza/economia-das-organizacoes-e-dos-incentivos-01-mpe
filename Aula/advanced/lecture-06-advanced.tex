@@ -1,0 +1,886 @@
+% Advanced companion deck, Lecture 6 (folk theorem, bargaining, Bayesian games).
+% Spec: .agent/plans/advanced-decks.md
+% Build: latexmk -pdf -interaction=nonstopmode lecture-06-advanced.tex  (in Aula/advanced/)
+% Numbers: checks/lecture-06_check.py (python -I)
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\newcommand{\gm}[2][r|c|c|]{\begin{tabular}{#1}#2\end{tabular}}
+\newcommand{\cl}[1]{\cline{#1}}
+\newcommand{\E}{\mathbb{E}}
+% Denser boxes for this deck only (the shared .sty is untouched).
+\tcbset{advbase/.append style={fontupper=\footnotesize,top=0.5mm,bottom=0.5mm}}
+
+\title[Lecture 6 advanced: folk theorem, bargaining, Bayesian games]{Lecture 6, advanced
+companion:\\ Folk theorem, bargaining and Bayesian games}
+\subtitle{Tit-for-tat's knife edge, the folk theorem with proof, ultimatum and alternating offers,
+Rubinstein's uniqueness, Nash bargaining, Harsanyi types and Bayesian Nash equilibrium}
+\author{Companion deck to \texttt{Aula/Lecture06.pdf} (Economics of Organizations and Incentives,
+MPE Insper)}
+\date{Detailed layer + graduate layer \gradtag}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+  \vspace{2mm}
+  {\footnotesize Box legend: \textcolor{advblue}{definition}, \textcolor{advgreen}{result},
+  \textcolor{advgrey}{intuition}, \textcolor{advred}{common confusion},
+  \textcolor{advpurple}{graduate layer}, \textcolor{advorange}{constructed example} (numbers made up
+  for teaching), \textcolor{advblue}{real exercise} (verbatim, with source line). Every number is
+  asserted in \texttt{checks/lecture-06\_check.py}.\par}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Where this sits}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Map to the professor's frames} (\texttt{Aula/Lecture06.pdf})
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Tit-for-tat, knife edge: frames 5--8 $\to$ \S1
+  \item Folk theorem: frames 9--11 $\to$ \S1
+  \item Ultimatum, alternating offers, $T$ periods: frames 13--18 $\to$ \S2
+  \item Rubinstein, frequent offers, takeaways: frames 19--21 $\to$ \S2
+  \item Munich, types, Harsanyi: frames 23--27 $\to$ \S3
+  \item Bayesian game, strategies, BNE: frames 28--30 $\to$ \S3
+  \item Outsourcing application: frames 32--36 $\to$ \S3
+  \item Homework (Cournot with private costs; Baron--Ferejohn): frame 37 $\to$ \S3, \S4
+\end{itemize}
+\textbf{Prerequisites.} Lecture 5 (grim trigger, one-stage deviation principle); backward
+induction and SPE (Lecture 4); expected utility, Bayes' rule; Cournot best replies (Lecture 2).
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Readings (printed pages)}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Tadelis (2013) \S10.6, pp.~209--212 (Defs.~10.6--10.7; Thm.~10.1, p.~211)
+  \item Tadelis Ch.~11, pp.~220--237 (\S11.2 pp.~223--227; \S11.3 pp.~228--229)
+  \item Tadelis \S12.1--12.2, pp.~241--257 (Def.~12.1 p.~246; BNE Def.~12.4 p.~251)
+  \item Gibbons (1992) \S2.1.D, pp.~68--71; \S2.3.B (Friedman, p.~97); \S3.1, pp.~144--152 (BNE
+  p.~151)
+  \item MWG (1995) \S8.E, p.~253; \S9.AA, p.~296; App.~12.A, p.~417
+\end{itemize}
+\textbf{Course material.} \texttt{Notas/L04} \S05--07 (bargaining), \texttt{Notas/L05}
+\S06 (folk theorem), \texttt{Notas/L07} \S01--04 (Bayesian games); real list
+\texttt{Listas/lista-reais-lecture-06.pdf}.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Closing repeated games: tit-for-tat and the folk theorem}
+
+\begin{frame}{Tit-for-tat can be an SPE: the knife edge}
+\lect{frames 5--8} \book{Lecture 5 companion, \S3}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.3\textwidth}
+\centering
+\gm{\multicolumn{1}{r}{} & \multicolumn{1}{c}{$m$} & \multicolumn{1}{c}{$f$}\\\cl{2-3}
+$M$ & $2,2$ & $-1,3$\\\cl{2-3}
+$F$ & $3,-1$ & $0,0$\\\cl{2-3}}
+\end{column}
+\begin{column}{0.68\textwidth}
+Same four states as in Lecture 5; the echo after a defection is worth $\frac{3-\delta}{1+\delta}$ (start
+$Fm$) or $\frac{3\delta-1}{1+\delta}$ (start $Mf$).
+\end{column}
+\end{columns}
+\vspace{1mm}
+\renewcommand{\arraystretch}{1.2}
+\begin{center}\scriptsize
+\begin{tabular}{llll}
+\toprule
+State & Follow & Deviate once & Condition\\\midrule
+$\varnothing$, $Mm$ & $2$ & $\frac{3-\delta}{1+\delta}$ & $2+2\delta\ge3-\delta\iff\delta\ge\frac13$\\
+$Mf$ & $\frac{3-\delta}{1+\delta}$ & $2$ & $\delta\le\frac13$\\
+$Fm$ & $\frac{3\delta-1}{1+\delta}$ & $0$ & $3\delta-1\ge0\iff\delta\ge\frac13$\\
+$Ff$ & $0$ & $-(1-\delta)+\delta\frac{3-\delta}{1+\delta}$ & $0\ge3\delta-1\iff\delta\le\frac13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Result.} Tit-for-tat is an SPE of this game iff $\delta=\frac13$: on-path patience ($\ge$) and
+off-path impatience ($\le$) must hold at once.
+\begin{pitfallbox}
+``Tit-for-tat is robust, so it is an equilibrium.'' Its success in Axelrod's tournaments (Axelrod 1984
+\scopetag) is performance against a population of rules, not subgame perfection.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{When is tit-for-tat an SPE? The general condition \gradtag}
+\footnotesize
+\begin{gradbox}[: claim]
+In a symmetric prisoner's dilemma with payoffs $c$ (both cooperate), $s$ (sucker), $t$ (temptation),
+$d$ (both defect), $t>c>d>s$, tit-for-tat is an SPE iff
+\[ \delta=\frac{t-c}{c-s}\quad\text{and}\quad\delta=\frac{d-s}{t-d}. \]
+\end{gradbox}
+\emph{Proof.} The four one-stage checks (average payoffs; echo from $Fm$ is $\frac{t+\delta s}{1+\delta}$,
+from $Mf$ it is $\frac{s+\delta t}{1+\delta}$):
+\begin{itemize}\setlength\itemsep{1pt}
+  \item $Mm$: $c\ge\frac{t+\delta s}{1+\delta}\iff\delta\ge\frac{t-c}{c-s}$;\quad
+  $Mf$: $\frac{t+\delta s}{1+\delta}\ge c\iff\delta\le\frac{t-c}{c-s}$.
+  \item $Fm$: $\frac{s+\delta t}{1+\delta}\ge d\iff\delta\ge\frac{d-s}{t-d}$;\quad
+  $Ff$: $d\ge(1-\delta)s+\delta\frac{t+\delta s}{1+\delta}=\frac{s+\delta t}{1+\delta}\iff\delta\le\frac{d-s}{t-d}$. $\square$
+\end{itemize}
+Slides' game ($4,-1,5,1$): $\frac15\ne\frac12$, never. Knife-edge game ($2,-1,3,0$): $\frac13=\frac13$.
+\begin{intuitionbox}
+Each pair of states pins $\delta$ from both sides because tit-for-tat has \emph{no} slack: the
+punishment is exactly one period of copying. Variants with forgiveness (``contrite'' or generous
+tit-for-tat \scopetag) or with explicit punishment phases (Lecture 5's length-$T$ strategies) restore
+an interval of $\delta$.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Feasible payoffs, minmax and individual rationality}
+\lect{frames 9--11} \book{Tadelis Defs.~10.6--10.7, pp.~209--210; MWG App.~12.A}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{defbox}[s]
+\emph{Feasible} payoffs: $V=\mathrm{CoHull}\{u(a):a\in A\}$ (Tadelis Def.~10.7), reached with
+long-run frequencies of outcomes (or a public randomization device).\\
+\emph{Minmax} of $i$: $\underline v_i=\min_{\sigma_{-i}}\max_{a_i}u_i(a_i,\sigma_{-i})$.\\
+\emph{Individually rational}: $v_i>\underline v_i$ for all $i$ (Tadelis uses the weaker benchmark
+$v_i>v_i^*$, a stage NE payoff; since $v_i^*\ge\underline v_i$, his set is smaller).
+\end{defbox}
+\textbf{In the slides' PD.} $V$ is the quadrilateral with vertices $(-1,5)$, $(4,4)$, $(5,-1)$,
+$(1,1)$; $(1,1)$ is a vertex because writing it as a mix of the other three needs a negative weight
+($-\frac12$ on $(4,4)$). Minmax $=1=$ stage NE payoff. The IR part has corners $(1,1)$,
+$(\frac{23}5,1)$, $(4,4)$, $(1,\frac{23}5)$ (area $\frac{54}5$).
+\end{column}
+\begin{column}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.42]
+\draw[->] (-1.6,0) -- (5.8,0) node[right]{\scriptsize $v_1$};
+\draw[->] (0,-1.6) -- (0,5.8) node[above]{\scriptsize $v_2$};
+\fill[black!10] (-1,5) -- (4,4) -- (5,-1) -- (1,1) -- cycle;
+\fill[advred!35] (1,1) -- (4.6,1) -- (4,4) -- (1,4.6) -- cycle;
+\draw[thick] (-1,5) -- (4,4) -- (5,-1) -- (1,1) -- cycle;
+\draw[dashed] (1,-1.2) -- (1,5.4); \draw[dashed] (-1.2,1) -- (5.4,1);
+\foreach \p/\l/\a in {(-1,5)/{(-1,5)}/above, (4,4)/{(4,4)}/above right, (5,-1)/{(5,-1)}/right,
+  (1,1)/{(1,1)}/below left} {\fill \p circle (3pt); \node[\a] at \p {\tiny \l};}
+\end{tikzpicture}
+
+{\scriptsize Grey: $V$. Red: feasible and $v_i>1$.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The folk theorem (Nash reversion) and its proof \gradtag}
+\book{Tadelis Thm.~10.1, p.~211; Gibbons p.~97 (Friedman 1971); MWG Prop.~12.AA.3}\par
+\footnotesize
+\begin{resbox}[ (Tadelis Thm.~10.1, Friedman 1971)]
+Let $G$ be a finite simultaneous-move game of complete information, $(v_1^*,\dots,v_n^*)$ the
+payoffs of a Nash equilibrium of $G$, and $(v_1,\dots,v_n)$ a feasible payoff of $G$. If
+$v_i>v_i^*$ for all $i$ and $\delta$ is sufficiently close to 1, there is an SPE of $G(\delta)$ whose
+average payoff is arbitrarily close to $(v_1,\dots,v_n)$.
+\end{resbox}
+\emph{Proof (with a public randomization device).} Write $v=\sum_k\alpha_k u(a^k)$. Each period a
+public lottery picks $a^k$ with probability $\alpha_k$; play $a^k$. After any deviation, play the
+stage NE $a^*$ forever. Let $b_i=\max_{k}\bigl[\max_{a_i'}u_i(a_i',a^k_{-i})-u_i(a^k)\bigr]$ (largest
+one-shot gain).
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item Punishment phase: a stage NE forever; no one-stage deviation gains (Lecture 5).
+  \item Cooperative phase, after the lottery picked $a^k$: follow gives $(1-\delta)u_i(a^k)+\delta v_i$;
+  deviate gives at most $(1-\delta)[u_i(a^k)+b_i]+\delta v_i^*$. No gain iff
+  \[ (1-\delta)\,b_i\le\delta\,(v_i-v_i^*)\iff\delta\ge\underline\delta_i=\frac{b_i}{b_i+v_i-v_i^*}<1. \]
+  \item Take $\underline\delta=\max_i\underline\delta_i<1$; the one-stage deviation principle gives SPE.
+  Without the device, deterministic cycles approximate $v$ as $\delta\to1$ (``arbitrarily close''). $\square$
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Constructed example: an asymmetric point of the folk region}
+\footnotesize
+\begin{constructedbox}[: target $(4.5,\,1.5)$ in the slides' PD]
+Public lottery: $(F,m)$ with probability $\lambda=\frac12$, $(M,m)$ with probability $\frac12$:
+$v=(4+\lambda,\,4-5\lambda)=(\frac92,\frac32)$, which is IR since $\frac32>1$. Grim reversion to $(F,f)$.
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Player 1 when $(M,m)$ is drawn: $(1-\delta)4+\delta\frac92\ge(1-\delta)5+\delta\iff\delta\ge\frac29$.
+  When $(F,m)$ is drawn he already earns the stage maximum 5.
+  \item Player 2 when $(M,m)$ is drawn: $(1-\delta)4+\delta\frac32\ge(1-\delta)5+\delta\iff\delta\ge\frac23$.
+  \item Player 2 when $(F,m)$ is drawn (she is the ``sucker'', gain $b_2=2$ from $f$):
+  $(1-\delta)(-1)+\delta\frac32\ge(1-\delta)1+\delta\iff\delta\ge\frac45$.
+\end{itemize}
+So $(\frac92,\frac32)$ is an SPE payoff iff $\delta\ge\frac45$. As $\lambda\to\frac35$, $v_2\to1$ and the
+binding threshold $\frac{2}{v_2+1}\to1$: points near the IR boundary need $\delta$ near 1.
+\end{constructedbox}
+{\color{advgrey}\emph{Intuition.}} For fixed $\delta$ only targets with enough slack $v_i-v_i^*$ relative to
+the temptation $b_i$ survive.
+\begin{pitfallbox}
+``Folk theorem $\Rightarrow$ cooperation is predicted.'' Cooperation is \emph{possible}; mutual defection
+forever and very unequal splits are SPE too (frame 11: little predictive power on its own).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Beyond Nash reversion: the minmax folk theorem \gradtag \scopetag}
+\footnotesize
+\begin{gradbox}[: Fudenberg and Maskin (1986, \emph{Econometrica})]
+For $n=2$, or for $n\ge3$ when $V$ has dimension $n$ (\emph{full dimensionality}):  for every $v\in V$ with
+$v_i>\underline v_i$ for all $i$ there is $\underline\delta<1$ such that for all $\delta\in(\underline\delta,1)$
+$v$ is the average payoff of an SPE of $G(\delta)$.
+\end{gradbox}
+\textbf{Idea of the strategies.} After a deviation by $i$, minmax $i$ for $L$ periods (harsher than
+Nash reversion, but punishers may hurt themselves); then move to a phase that rewards the punishers
+slightly (so they are willing to punish), which needs room to reward each player separately, hence
+full dimensionality. MWG Props.~12.AA.4--12.AA.5 (App.~12.A) give the Cournot duopoly version.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+Nash reversion bounds payoffs below by $v_i^*$; minmax punishments by $\underline v_i\le v_i^*$. In
+the PD both are 1 and the theorems coincide; in Cournot the stage-NE profit exceeds the minmax
+(zero: the rival floods the market), so the minmax version sustains more.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}
+Imperfect monitoring, renegotiation-proofness and finite horizons all restrict the set. Folk
+theorems are \emph{limit} results; with $\delta$ fixed the sustainable set can be small.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Bargaining: ultimatum, alternating offers, Rubinstein}
+
+\begin{frame}{The ultimatum game: why the responder accepts at indifference}
+\lect{frames 13--14} \book{Tadelis \S11.1, pp.~221--223; Gibbons pp.~68--70}\par
+\footnotesize
+\textbf{Game.} Player 1 offers $(x_1,1-x_1)$, $x_1\in[0,1]$; player 2 accepts (division implemented)
+or rejects ($(0,0)$). $S_1=[0,1]$; $S_2=\{s_2:[0,1]\to\{A,R\}\}$.
+
+\textbf{SPE.} Player 2 strictly prefers $A$ for every $x_1<1$. At $x_1=1$ she is indifferent.
+\begin{itemize}\setlength\itemsep{1pt}
+  \item If $s_2(1)=A$: player 1's best offer is $x_1=1$. SPE: $(x_1=1;\ s_2\equiv A)$.
+  \item If $s_2(1)=R$ (or rejection with positive probability): player 1 wants the largest
+  $x_1<1$, which does not exist $\Rightarrow$ no best response, no SPE.
+\end{itemize}
+Hence a \emph{unique} SPE. The tie-break is a conclusion, not an assumption.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{constructedbox}[: offers in cents]
+On the grid $\{0,0.01,\dots,1\}$ there are two SPE: $s_2(1)=A$ with $x_1=1$, and $s_2(1)=R$ with
+$x_1=0.99$. The continuum result is the limit of the grid.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}[: Nash vs.\ SPE]
+\emph{Every} split $x_1\in[0,1]$ is a Nash outcome: ``I reject anything below $1-x_1$'' makes it
+optimal to offer $x_1$. These threats are not credible off the path, so only $x_1=1$ survives.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Alternating offers with $T$ periods: the recursion and its closed form}
+\lect{frames 15--19} \book{Tadelis \S11.2, pp.~223--227; Prop.~11.3, p.~226}\par
+\footnotesize
+\textbf{Two periods.} Period 2 is an ultimatum by player 2: she keeps 1. In period 1 player 2
+accepts iff $1-x_1\ge\delta_2\cdot1$, so $x_1=1-\delta_2$: division $(1-\delta_2,\delta_2)$, immediate
+agreement. E.g.\ $\delta_2=0.9$: $(0.1,0.9)$, the second mover wins.
+
+\textbf{Periods remaining.} $x_i^s$ = what proposer $i$ keeps with $s$ periods left, $x^0=0$:
+\[ 1-x_i^s=\delta_{-i}\,x_{-i}^{s-1}. \]
+\textbf{Closed form, common $\delta$.} $x^s=1-\delta x^{s-1}$ gives
+\[ x^s=\frac{1-(-\delta)^s}{1+\delta}\qquad\Bigl(\text{check: }1-\delta\,\frac{1-(-\delta)^{s-1}}{1+\delta}
+=\frac{1+\delta(-\delta)^{s-1}}{1+\delta}=\frac{1-(-\delta)^{s}}{1+\delta}\Bigr). \]
+\begin{constructedbox}[: $\delta=0.9$]
+$x^1,\dots,x^6=1,\ 0.1,\ 0.91,\ 0.181,\ 0.8371,\ 0.24661$: odd horizons favour the first proposer
+(she is also last), even ones the second; both converge to $\frac1{1.9}\approx0.5263$.
+\end{constructedbox}
+{\color{advgrey}\emph{Intuition.}} The proposer offers \emph{exactly} the responder's value of rejecting;
+delay would waste surplus the proposer could keep, so there is none.
+\end{frame}
+
+\begin{frame}{Different discount factors and the infinite horizon}
+\lect{frames 19--20} \book{Tadelis \S11.3, pp.~228--229; Gibbons pp.~70--71; MWG 9.AA, p.~296}\par
+\footnotesize
+\textbf{Two-step recursion} (player 1 proposes with $s$ odd): $x_1^s=1-\delta_2x_2^{s-1}$,
+$x_2^{s-1}=1-\delta_1x_1^{s-2}$, so
+\[ x_1^s=(1-\delta_2)+\delta_1\delta_2\,x_1^{s-2}\ \longrightarrow\ x_1^*=\frac{1-\delta_2}{1-\delta_1\delta_2},\qquad
+1-x_1^*=\frac{\delta_2(1-\delta_1)}{1-\delta_1\delta_2}, \]
+a contraction with factor $\delta_1\delta_2<1$, so the finite-horizon offers converge whatever the
+terminal value.
+\begin{resbox}[ (Rubinstein 1982)]
+The infinite-horizon alternating-offer game has a unique SPE. Player $i$ always offers
+$(x_i^*,1-x_i^*)$ with $x_i^*=\frac{1-\delta_{-i}}{1-\delta_1\delta_2}$ and accepts an offer iff it gives him
+at least $\delta_i x_i^*$. Agreement is immediate. With $\delta_1=\delta_2=\delta$: $\bigl(\frac1{1+\delta},
+\frac\delta{1+\delta}\bigr)$.
+\end{resbox}
+\begin{constructedbox}[: $\delta_1=0.9$, $\delta_2=0.8$]
+$x_1^*=\frac{0.2}{0.28}=\frac57$, player 2 gets $\frac27$: patience is bargaining power.
+\end{constructedbox}
+{\color{advred}\emph{Common confusion.}} A stationary SPE (Gibbons 2.20 below) is not uniqueness; that
+needs Shaked--Sutton (next frame).
+\end{frame}
+
+\begin{frame}{Uniqueness: the Shaked--Sutton sup/inf argument \gradtag}
+\book{Gibbons pp.~70--71; Shaked--Sutton (1984); Osborne--Rubinstein (1990) Ch.~3 \scopetag}\par
+\footnotesize
+Let $M_1,m_1$ be the sup and inf of player 1's SPE payoffs in subgames where \emph{1 proposes}, and
+$M_2,m_2$ those of player 2 where \emph{2 proposes} (stationarity: all such subgames are the same
+game).
+\begin{enumerate}\setlength\itemsep{2pt}
+  \item $m_1\ge1-\delta_2M_2$. In any SPE player 2 accepts every offer giving her more than
+  $\delta_2M_2$ (rejecting yields at most $\delta_2M_2$), so player 1 can secure $1-\delta_2M_2-\varepsilon$ for every $\varepsilon>0$.
+  \item $M_1\le1-\delta_2m_2$. Player 2 never accepts less than $\delta_2m_2$ (she gets at least that by
+  rejecting). If agreement comes later, player 1 gets at most $\delta_1(1-m_2)\le1-\delta_2m_2$.
+  \item Symmetrically $m_2\ge1-\delta_1M_1$ and $M_2\le1-\delta_1m_1$.
+\end{enumerate}
+\textbf{Combine.} $M_1\le1-\delta_2m_2\le1-\delta_2(1-\delta_1M_1)\Rightarrow M_1\le\frac{1-\delta_2}{1-\delta_1\delta_2}$;
+\quad $m_1\ge1-\delta_2M_2\ge1-\delta_2(1-\delta_1m_1)\Rightarrow m_1\ge\frac{1-\delta_2}{1-\delta_1\delta_2}$.
+
+Since $m_1\le M_1$: $m_1=M_1=x_1^*$, and likewise for player 2. Payoffs are unique; then the
+responder's acceptance rule (accept iff $\ge\delta_i x_i^*$, accepting at indifference as in the
+ultimatum game) and immediate agreement follow, so the SPE strategies are unique. $\square$
+{\color{advgrey}\emph{Intuition.}} The game two periods ahead is the game itself, so the best and worst
+payoffs are fixed points of $M\mapsto1-\delta_2(1-\delta_1M)$, whose slope $\delta_1\delta_2<1$ allows only one.
+\end{frame}
+
+\begin{frame}{Frequent offers and the Nash bargaining solution \gradtag}
+\lect{frame 20} \book{MWG \S9.AA, p.~296; Binmore--Rubinstein--Wolinsky (1986) \scopetag}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Frequent offers.} $\delta_i=e^{-r_i\Delta}$. By L'H\^opital,
+\[ x_1^*=\frac{1-e^{-r_2\Delta}}{1-e^{-(r_1+r_2)\Delta}}\ \xrightarrow[\Delta\to0]{}\ \frac{r_2}{r_1+r_2}. \]
+\begin{constructedbox}[: $r_1=0.05$, $r_2=0.10$]
+$\Delta=1$: $x_1^*\approx0.6832$; $\Delta=0.1$: $0.6683$; limit $\frac23$. With $r_1=r_2$ the limit is
+$\frac12$: the first-mover advantage $\frac{1-\delta}{1+\delta}$ vanishes.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{defbox}[: Nash bargaining solution]
+Feasible utility set $U$ (convex, compact), disagreement point $d$. The NBS maximizes
+$(u_1-d_1)^{\alpha}(u_2-d_2)^{1-\alpha}$ over $u\in U$, $u\ge d$; $\alpha=\frac12$ is the symmetric
+solution (Nash's axioms: efficiency, symmetry, scale invariance, independence of irrelevant
+alternatives).
+\end{defbox}
+Pie of 1, $d=(0.2,0.1)$: $x_1=d_1+\frac{1-d_1-d_2}2=0.55$ (constructed).
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{From Rubinstein to Nash bargaining \gradtag}
+\footnotesize
+\begin{gradbox}[: the link]
+Rubinstein's limit share $\frac{r_2}{r_1+r_2}$ is the asymmetric NBS with $d=0$ and
+$\alpha=\frac{r_2}{r_1+r_2}$ (maximize $x^\alpha(1-x)^{1-\alpha}\Rightarrow x=\alpha$; here $\alpha=\frac23$).
+Bargaining power in the axiomatic model is relative patience in the strategic one. The
+disagreement point corresponds to what players earn \emph{while} bargaining; an outside option
+only matters if it binds (outside option principle, Binmore--Shaked--Sutton 1989 \scopetag).
+\end{gradbox}
+\textbf{Why the limit matters.} The NBS is axiomatic: it says nothing about \emph{how} agreement is
+reached. Rubinstein supplies a game whose unique SPE converges to it, so the NBS can be used in
+applied models (wage bargaining, hold-up, supplier contracts) with weights interpreted as relative
+patience.
+\begin{pitfallbox}
+Plugging an outside option into $d$. If player 1 can leave for $w_1$ when responding, Rubinstein's split is unchanged
+when $w_1\le x_1^*$; only when $w_1>x_1^*$ does player 1 get $w_1$. In the NBS with $d=(w_1,0)$ every
+$w_1>0$ would move the split.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Bargaining: intuition, assumptions and confusions}
+\lect{frame 21}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{What each assumption buys.}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \emph{Complete information}: the proposer knows the responder's value of waiting, so she
+  offers exactly that and there is no delay. With private valuations, delay and breakdown appear
+  (\texttt{Notas/L04} \S09).
+  \item \emph{Discounting} ($\delta<1$): makes rejection costly; at $\delta=1$ every split is an SPE outcome of
+  the infinite game.
+  \item \emph{Rejected offers are void}: no commitment; otherwise the first offer would be an
+  ultimatum.
+  \item \emph{Common knowledge of rationality}: needed for backward induction (see the experiments).
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Discounting the responder's continuation with the \emph{proposer's} $\delta$.
+  \item Treating the first-mover advantage as power: it is the cost of one period of delay.
+  \item Confusing the outside option with the disagreement point.
+  \item Reading the odd/even-horizon swings of finite $T$ as economics: they vanish as $T\to\infty$.
+\end{itemize}
+\end{pitfallbox}
+{\color{advgrey}\emph{Intuition.}} As in the Brexit case (Lecture 4), what each side gets with no deal
+now determines the split.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Empirics: ultimatum and alternating-offer experiments \gradtag \scopetag}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Data.} Laboratory ultimatum games: G\"uth, Schmittberger and Schwarze (1982, \emph{JEBO});
+four countries in Roth, Prasnikar, Okuno-Fujiwara and Zamir (1991, \emph{AER}); small-scale societies
+in Henrich et al.\ (2001, \emph{AER P\&P}); high stakes in Cameron (1999, \emph{Econ.\ Inquiry}). Survey:
+Camerer (2003), \emph{Behavioral Game Theory}, Ch.~2.
+
+\textbf{Prediction (SPE).} Offers at (or one unit above) zero; every offer accepted.
+
+\textbf{Typical findings.} Modal offers near an equal split; low offers are often rejected. In
+alternating-offer games, first offers are closer to equal splits than Rubinstein predicts and
+``disadvantageous counteroffers'' occur (Ochs--Roth 1989, \emph{AER}).
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Estimator.} Responder side: probability of acceptance as a function of the offered share
+(logit/probit on the offer, with subject or session effects). Proposer side: compare the mean offer
+with the offer that maximizes expected payoff given the estimated acceptance curve.
+
+\textbf{Threats to identification.} (i) Preferences vs.\ strategy: rejections may reflect inequity
+aversion, not failed backward induction; the dictator-game comparison (Forsythe et al.\ 1994,
+\emph{GEB}) separates fear of rejection from generosity. (ii) Stakes and subject pools. (iii)
+Experimenter demand and anonymity. (iv) Learning across rounds. (v) Selection of the bargaining
+protocol: the lab imposes it; in the field it is chosen.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Bayesian games and Bayesian Nash equilibrium}
+
+\begin{frame}{The Munich Agreement: types and a threshold}
+\lect{frames 23--27}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+Chamberlain: (C)oncede or (N)ot; Hitler: (W)ar or (A)ccommodate. Payoffs (Chamberlain, Hitler):
+\renewcommand{\arraystretch}{1.1}
+\begin{center}\scriptsize
+\begin{tabular}{lcccc}
+\toprule
+ & $C,W$ & $C,A$ & $N,W$ & $N,A$\\\midrule
+Friendly ($0.6$) & $1,3$ & $3,4$ & $2,2$ & $4,1$\\
+Belligerent ($0.4$) & $1,4$ & $3,2$ & $2,3$ & $4,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Step 1 (each type best-responds).} Friendly: $A$ after $C$ ($4>3$), $W$ after $N$ ($2>1$).
+Belligerent: $W$ after both ($4>2$, $3>1$).
+
+\textbf{Step 2 (Chamberlain's expected payoff).} $U(C)=0.6\cdot3+0.4\cdot1=2.2$;
+$U(N)=0.6\cdot2+0.4\cdot2=2$. He concedes.
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{constructedbox}[: how much optimism is needed?]
+With $p=\Pr(\text{friendly})$: $U(C)=3p+(1-p)=1+2p$, $U(N)=2$. Concede iff $p\ge\frac12$. At the slides'
+$p=0.6$ the margin is $0.2$.
+\end{constructedbox}
+\begin{pitfallbox}
+``Conceding was a mistake, so the model is wrong.'' Ex post the belligerent type was realized; ex
+ante, given $p=0.6$, conceding was a best response. Equilibrium is about decisions given beliefs.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Harsanyi's model: the definition}
+\lect{frames 27--28} \book{Tadelis Def.~12.1, p.~246; Gibbons p.~150; MWG \S8.E, p.~253}\par
+\footnotesize
+\begin{defbox}[ (Tadelis Def.~12.1)]
+The normal-form representation of an $n$-player static Bayesian game of incomplete information is
+$\langle N,\{A_i\}_{i=1}^n,\{\Theta_i\}_{i=1}^n,\{v_i(\cdot;\theta_i),\theta_i\in\Theta_i\}_{i=1}^n,
+\{\phi_i\}_{i=1}^n\rangle$, where $A_i$ is $i$'s action set, $\Theta_i$ her type space,
+$v_i:A\times\Theta_i\to\mathbb R$ her type-dependent payoff, and $\phi_i(\theta_{-i}\mid\theta_i)$ her belief
+about the others' types.
+\end{defbox}
+\textbf{Timing.} (1) Nature draws $\theta=(\theta_1,\dots,\theta_n)$ from a common prior $P$; (2) each $i$
+learns $\theta_i$ only; (3) actions are chosen simultaneously. Beliefs come from the prior by Bayes'
+rule: $\phi_i(\theta_{-i}\mid\theta_i)=P(\theta_i,\theta_{-i})/\sum_{\theta'_{-i}}P(\theta_i,\theta'_{-i})$.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+Harsanyi turns uncertainty about \emph{payoffs} (incomplete information, no game tree) into
+uncertainty about \emph{Nature's move} (imperfect information), which our tools already handle.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}
+The common prior is an assumption with bite: it rules out ``agreeing to disagree'' and makes beliefs
+consistent across players. Payoffs may also depend on others' types (common values, Lecture 8).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Strategies, expected payoffs and Bayesian Nash equilibrium}
+\lect{frames 29--30} \book{Tadelis Def.~12.4, p.~251; Gibbons p.~151}\par
+\footnotesize
+A pure strategy maps types to actions, $s_i:\Theta_i\to A_i$. Interim expected payoff of type $\theta_i$:
+\[ U_i(a_i,s_{-i};\theta_i)=\sum_{\theta_{-i}}\phi_i(\theta_{-i}\mid\theta_i)\,v_i\bigl(a_i,s_{-i}(\theta_{-i});\theta_i\bigr). \]
+\begin{resbox}[ (Tadelis Def.~12.4)]
+$s^*=(s_1^*(\cdot),\dots,s_n^*(\cdot))$ is a pure-strategy Bayesian Nash equilibrium iff for every
+player $i$, every type $\theta_i\in\Theta_i$ and every $a_i\in A_i$:
+$U_i(s_i^*(\theta_i),s_{-i}^*;\theta_i)\ge U_i(a_i,s_{-i}^*;\theta_i)$.
+\end{resbox}
+\begin{gradbox}[: interim = ex ante]
+Ex ante payoff $\bar U_i(s)=\sum_{\theta_i}P(\theta_i)U_i(s_i(\theta_i),s_{-i};\theta_i)$. If every type has
+$P(\theta_i)>0$, $s^*$ is a BNE iff it is a Nash equilibrium of the ex ante game with strategy sets
+$A_i^{\Theta_i}$ (a positive-weight sum over types is maximized term by term).
+\end{gradbox}
+\begin{pitfallbox}
+A strategy is a \emph{function} of the type: the equilibrium specifies every type's action. Munich:
+$s_{\text{Hitler}}=$ (friendly: $A$ if $C$, $W$ if $N$; belligerent: $W$), $s_{\text{Chamberlain}}=C$.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Existence, continuous types and purification \gradtag}
+\book{MWG \S8.E, pp.~253--255; Harsanyi (1967--68, 1973) \scopetag}\par
+\footnotesize
+\begin{gradbox}[: existence with finitely many types]
+If $N$, every $A_i$ and every $\Theta_i$ are finite, a Bayesian Nash equilibrium in mixed strategies
+exists. \emph{Proof.} The ex ante game (previous frame) is a finite normal-form game with pure
+strategies $A_i^{\Theta_i}$; Nash's theorem gives a mixed equilibrium $\sigma^*$. Behavior strategies
+$\sigma_i(\cdot\mid\theta_i)$ derived from $\sigma^*_i$ give each type of positive probability a best
+response, by the interim = ex ante argument. $\square$ (Equivalently, treat each type as a separate
+player, the ``agent normal form''.)
+\end{gradbox}
+\textbf{Continuous types.} Existence needs more structure (e.g.\ monotone best replies, Athey 2001
+\scopetag); in linear games one guesses a linear or threshold strategy and verifies it (Cournot
+next; auctions in Lecture 8).
+
+\textbf{Purification (Harsanyi 1973) \scopetag.} A mixed equilibrium of a complete-information game
+is the limit of pure BNE of nearby games with small private payoff shocks: each type plays a pure
+action, and the opponent's uncertainty about the type looks like mixing (Tadelis \S12.5, p.~264;
+exercise 12.9 in the real list).
+{\color{advgrey}\emph{Intuition.}} BNE adds no new equilibrium concept: it is Nash equilibrium of the game
+whose strategies are type-contingent plans.
+\end{frame}
+
+\begin{frame}{Application: outsourcing and social responsibility}
+\lect{frames 32--36}\par
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+Payoffs (supplier, multinational); the supplier knows its type, the multinational believes
+``responsible'' with probability $p$.
+\begin{center}\scriptsize
+\begin{tabular}{c|cc|cc}
+ & \multicolumn{2}{c|}{Responsible ($p$)} & \multicolumn{2}{c}{Irresponsible ($1-p$)}\\
+ & $H$ & $N$ & $H$ & $N$\\\hline
+$R$ & $2,2$ & $0,-1$ & $-1,2$ & $0,-1$\\
+$I$ & $-1,-2$ & $-1,0$ & $2,-2$ & $1,0$\\
+\end{tabular}
+\end{center}
+\textbf{Step 1.} Responsible type: $R$ gives $2$ or $0$, $I$ gives $-1$: $R$ dominant. Irresponsible:
+$I$ gives $2$ or $1$, $R$ gives $-1$ or $0$: $I$ dominant. $s_S=(R,I)$.
+
+\textbf{Step 2.} $U_M(H)=2p-2(1-p)=4p-2$; $U_M(N)=-p$. Hire iff $5p\ge2$, i.e.\ $p\ge\frac25$.
+
+\textbf{BNE:} $\{(R,I),H\}$ if $p\ge\frac25$; $\{(R,I),N\}$ if $p\le\frac25$ (both at $p=\frac25$).
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{constructedbox}[: value of a certification]
+An audit raises $p$ from $0.3$ to $0.5$. Before: $\max\{4(0.3)-2,\,-0.3\}=-0.3$ (do not hire).
+After: $\max\{0,\,-0.5\}=0$ (hire). The multinational would pay up to $0.3$ for the audit.
+\end{constructedbox}
+\begin{pitfallbox}
+Hiring at $p\ge\frac25$ is not ``trusting'' every supplier: the irresponsible type does act
+irresponsibly, and the multinational knowingly accepts that risk.
+\end{pitfallbox}
+
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Homework 1: Cournot with private costs, closed form}
+\lect{frame 37} \book{Gibbons \S3.1.A, pp.~144--146; Tadelis Ex.~12.2}\par
+\footnotesize
+$u_i=q_i(\theta_i-q_i-q_j)$, $\theta_i$ private, independent across firms. Type $\theta_i$ maximizes
+$\E_{\theta_j}[q_i(\theta_i-q_i-q_j(\theta_j))]=q_i(\theta_i-q_i-\E[q_j])$: linear demand means only the rival's
+\emph{expected} output matters.
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item FOC: $\theta_i-2q_i-\E[q_j]=0\Rightarrow q_i(\theta_i)=\frac{\theta_i-\E[q_j(\theta_j)]}2$.
+  \item Take expectations over $\theta_i$: $\E[q_i]=\frac{\E\theta_i-\E[q_j]}2$, $i=1,2$. Solve the $2\times2$
+  system: $\E[q_i]=\frac{2\E\theta_i-\E\theta_j}3$.
+  \item Substitute: $q_i(\theta_i)=\dfrac{\theta_i}2-\dfrac{2\E\theta_j-\E\theta_i}6$.
+\end{enumerate}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{constructedbox}[: $\theta\in\{8,12\}$, equally likely, both firms]
+$\E\theta=10$, $q(8)=\frac73$, $q(12)=\frac{13}3$, $\E q=\frac{10}3$, the complete-information Cournot
+output at $\theta=10$. Check: $q(8)=\frac{8-10/3}2=\frac73$.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{gradbox}[: uniqueness]
+The averaged best-reply map $(\E q_1,\E q_2)\mapsto(\frac{\E\theta_1-\E q_2}2,\frac{\E\theta_2-\E q_1}2)$ is a
+contraction (slope $\frac12$), so the means are unique, and each type's output is then pinned down.
+Needs an interior solution ($q_i(\theta_i)\ge0$ for all types).
+\end{gradbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: feasible and individually rational payoffs}
+\begin{exercisebox}{M\~unoz-Garcia \& Toro-Gonzalez (2019), Ch.~6, Exercise 9, p.~305 (PDF 316)
+$\cdot$ Answer in book: yes, pp.~305--309}
+Consider an infinitely-repeated game where the stage game is depicted Table 6.6. Player 1 chooses
+rows and player 2 chooses columns. Players discount the future using a common discount factor
+$\delta$.
+
+\textbf{Part (a)} What outcomes in the stage-game are consistent with Nash equilibrium play?
+
+\textbf{Part (b)} Let $v_1$ and $v_2$ be the repeated game payoffs to player 1 and player 2
+respectively. Draw the set of feasible payoffs from the repeated game, explaining any normalization
+you use.
+
+\textbf{Part (c)} Find the set of individually rational feasible set of payoffs.
+
+\textbf{Part (d)} Find a Nash equilibrium in which the players obtain $(9,9)$ each period. What
+restrictions on $\delta$ are necessary?
+\begin{center}
+\gm{\multicolumn{1}{r}{} & \multicolumn{1}{c}{$L$} & \multicolumn{1}{c}{$R$}\\\cl{2-3}
+$U$ & $9,9$ & $1,10$\\\cl{2-3}
+$D$ & $10,1$ & $7,7$\\\cl{2-3}}
+
+{\scriptsize \textit{Table 6.6} Simultaneous-move game}
+\end{center}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{(a)} $D$ beats $U$ against both columns ($10>9$, $7>1$); $R$ beats $L$ for player 2. Only
+$(D,R)$, payoffs $(7,7)$; no mixed equilibrium (dominance is strict).
+
+\textbf{(b)} Normalize by average payoffs $(1-\delta)\sum\delta^{t-1}u_i$, so a constant stream $x$ is worth $x$
+and the repeated-game payoffs live in the stage-payoff plane. Feasible set: convex hull of $(9,9)$,
+$(1,10)$, $(10,1)$, $(7,7)$, reached with public randomization (or long-run frequencies). Since
+$(7,7)=\frac37(9,9)+\frac27(1,10)+\frac27(10,1)$, it is interior: $V$ is the triangle $(1,10)$, $(9,9)$, $(10,1)$.
+
+\textbf{(c)} Minmax: player 2 holds player 1 to $\min_q\max\{1+8q,\,7+3q\}=7$ (at $q=\Pr(L)=0$); by
+symmetry $(7,7)$. FIR set: $\{v\in V:v_1>7,v_2>7\}$, the quadrilateral $(7,7)$, $(\frac{37}4,7)$, $(9,9)$,
+$(7,\frac{37}4)$ (edge points: on $(1,10)$--$(9,9)$, $v_1=7$ gives $v_2=10-\frac68=\frac{37}4$), area $\frac92$.
+
+\textbf{(d)} Grim trigger: $(U,L)$ until any deviation, then $(D,R)$ forever. Cooperative phase:
+$9\ge(1-\delta)10+7\delta\iff\delta\ge\frac13$; punishment phase: stage NE. The strategies are an SPE, hence a
+Nash equilibrium, iff $\delta\ge\frac13$. Necessary for \emph{any} NE with this path: a deviator can play
+$D$ forever and earn at least the minmax $7$ afterwards.
+\end{solutionbox}
+{\scriptsize\color{advred}Book slips (errata note): $u_2(L;p)$ printed $7+3p$ (is $1+8p$); the convex
+hull called ``not convex''; ``Fig.~6.7'' cited for Fig.~6.11. Its $\delta\ge\frac13$ is right.\par}
+\end{frame}
+
+\begin{frame}{Real exercise 2: asymmetric patience, three periods}
+\begin{exercisebox}{Tadelis (2013), Ch.~11, Exercise 11.5, pp.~236--237 (PDF 255--256) $\cdot$
+Answer in book: no}
+\scriptsize
+\textbf{Asymmetric Patience 1:} Consider a three-period sequential (alternating-offer) bargaining
+model in which two players have to split a pie worth 1 (starting with player 1 making the offer).
+Now the players have different discount factors, $\delta_1$ and $\delta_2$.
+\begin{enumerate}[a.]\setlength\itemsep{0pt}
+  \item Compute the outcome of the unique subgame-perfect equilibrium.
+  \item Show that when $\delta_1=\delta_2$ player 1 has an advantage.
+  \item What conditions on $\delta_1$ and $\delta_2$ give player 2 an advantage? Why?
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: the referenced model}
+\begin{exercisebox}[: referenced model]{Tadelis (2013), Ch.~11, p.~221 (PDF 240), the model the
+exercise modifies (excerpts, verbatim)}
+\scriptsize
+In the first round: Player 1 offers shares $(x,1-x)$, where player 1 receives $x$ and player 2
+receives $1-x$. Player 2 then chooses to accept, causing the game to end with payoffs $v_1=x$ and
+$v_2=1-x$, or reject, causing the game to move to the second round. In the second round: A share
+$1-\delta$ of the pie is dissipated (the pie is discounted with discount factor $0<\delta<1$). Player 2
+offers shares $(x,1-x)$, where player 1 receives $x$ and player 2 receives $1-x$. Player 1 chooses to
+accept, causing the game to end with payoffs $v_1=\delta x$ and $v_2=\delta(1-x)$, or reject, causing the
+game to move to the third round. In the third round and beyond: The game continues in the same way,
+where following rejection in an odd period player 2 gets to offer in the next even period, and vice
+versa. Each period has further discounting of the pie, so that in period $t$ the total pie is worth
+$\delta^{t-1}$. [\ldots] Assume for now that the game ends in some prespecified final period $T$, which
+will be reached if the players did not reach an agreement in the $T-1$ periods that preceded $T$.
+Furthermore assume that period $T$ is a ``hard deadline,'' so that both players receive a payoff of
+zero if they fail to reach an agreement in this last period.
+\end{exercisebox}
+{\scriptsize With $\delta_1\ne\delta_2$, player $i$ discounts with $\delta_i$.\par}
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{(a) Backward induction.} Period 3 (player 1 proposes, hard deadline): player 2 accepts any
+$x<1$ and must accept $x=1$ in an SPE (else player 1 has no best offer), so $x_3=1$. Period 2 (player 2
+proposes): player 1 accepts iff $x\ge\delta_1\cdot1$, so $x_2=\delta_1$ and player 2 keeps $1-\delta_1$.
+Period 1: player 2 accepts iff $1-x\ge\delta_2(1-\delta_1)$, with her \emph{own} $\delta_2$, so
+\[ x_1=1-\delta_2(1-\delta_1),\qquad (v_1,v_2)=\bigl(1-\delta_2(1-\delta_1),\ \delta_2(1-\delta_1)\bigr), \]
+immediate agreement. A rejected offer would give player 1 only $\delta_1^2$, and
+$x_1-\delta_1^2=(1-\delta_1)(1+\delta_1-\delta_2)>0$.
+
+\textbf{(b)} $\delta_1=\delta_2=\delta$: $v_1-v_2=1-2\delta+2\delta^2=(1-\delta)^2+\delta^2>0$, with minimum $\frac12$ at
+$\delta=\frac12$ ($v_1=\frac34$). Player 1 proposes first \emph{and} last.
+
+\textbf{(c)} Player 2 is ahead iff $\delta_2(1-\delta_1)>\frac12\iff\delta_1<1-\frac1{2\delta_2}$, which needs
+$\delta_2>\frac12$. E.g.\ $\delta_2=0.9$: cutoff $\delta_1<\frac49$; with $\delta_1=0.2$, $v_2=0.72$. \emph{Why:}
+player 1's power comes from period 3, worth little to an impatient player 1 ($\delta_1$ small); player 2's
+period-2 position is worth a lot to a patient player 2. $\partial v_1/\partial\delta_1=\delta_2>0$,
+$\partial v_1/\partial\delta_2=-(1-\delta_1)<0$: patience is bargaining power.
+\end{solutionbox}
+{\scriptsize\color{advred}Common confusion: discounting player 2's continuation with $\delta_1$; letting a
+responder reject at indifference.\par}
+\end{frame}
+
+\begin{frame}{Real exercise 3: Rubinstein's strategies are subgame-perfect}
+\begin{exercisebox}{Gibbons (1992), Ch.~2, Exercise 2.20, pp.~137--138 (PDF 144--145) $\cdot$
+Answer in book: no}
+\scriptsize
+2.20. Consider the following strategies in the infinite-horizon version of Rubinstein's bargaining
+model. (Recall the notational convention that the offer $(s,1-s)$ means that Player 1 will get $s$
+and Player 2 will get $1-s$, independent of who made the offer.) Let $s^*=1/(1+\delta)$. Player 1
+always offers $(s^*,1-s^*)$ and accepts an offer $(s,1-s)$ only if $s\ge\delta s^*$. Player 2 always
+offers $(1-s^*,s^*)$ and accepts an offer $(s,1-s)$ only if $1-s\ge\delta s^*$. Show that these
+strategies are a Nash equilibrium. Show that this equilibrium is subgame-perfect.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: the referenced model}
+\begin{exercisebox}[: referenced model]{Gibbons (1992), \S2.1.D, pp.~68--70 (PDF 75--77), excerpts
+verbatim; footnote 7 omitted}
+\scriptsize
+Players 1 and 2 are bargaining over one dollar. They alternate in making offers: first player 1
+makes a proposal that player 2 can accept or reject; if 2 rejects then 2 makes a proposal that 1 can
+accept or reject; and so on. Once an offer has been rejected, it ceases to be binding and is
+irrelevant to the subsequent play of the game. Each offer takes one period, and the players are
+impatient: they discount payoffs received in later periods by the factor $\delta$ per period, where
+$0<\delta<1$. [\ldots] (1a) At the beginning of the first period, player 1 proposes to take a share
+$s_1$ of the dollar, leaving $1-s_1$ for player 2. (1b) Player 2 either accepts the offer (in which
+case the game ends and the payoffs $s_1$ to player 1 and $1-s_1$ to player 2 are immediately
+received) or rejects the offer (in which case play continues to the second period). (2a) At the
+beginning of the second period, player 2 proposes that player 1 take a share $s_2$ of the dollar,
+leaving $1-s_2$ for player 2. (Note the convention that $s_t$ always goes to player 1, regardless of
+who made the offer.) (2b) Player 1 either accepts the offer (in which case the game ends and the payoffs $s_2$ to player 1
+and $1-s_2$ to player 2 are immediately received) or rejects the offer (in which case play continues
+to the third period). (3) At the beginning of the third period, player 1 receives a share $s$ of the
+dollar, leaving $1-s$ for player 2, where $0<s<1$. [\ldots] Now consider the infinite-horizon case. The timing is as described previously, except that
+the exogenous settlement in step (3) is replaced by an infinite sequence of steps (3a), (3b), (4a),
+(4b), and so on. Player 1 makes the offer in odd-numbered periods, player 2 in even-numbered;
+bargaining continues until one player accepts an offer.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{Identities.} $s^*=\frac1{1+\delta}$ gives $1-s^*=\delta s^*$ and $1-\delta s^*=s^*$: each proposer offers the
+responder exactly her acceptance threshold $\delta s^*$. Path: agreement in period 1 on
+$(\frac1{1+\delta},\frac\delta{1+\delta})$.
+
+\textbf{Nash equilibrium.} Against player 2's strategy, any agreement player 1 can reach is either in
+an odd period on an offer with $1-s\ge\delta s^*$, i.e.\ $s\le s^*$, or in an even period on $s=\delta s^*$;
+discounting makes $t=1$ with $s=s^*$ best. Against player 1's strategy, player 2 gets $1-s^*$ in
+period 1 or at most $\delta(1-\delta s^*)=\delta s^*=1-s^*$ in period 2 (later is worse): accepting is a best
+reply (she is indifferent between the two dates).
+
+\textbf{Subgame perfection.} Strategies ignore history, so there are four subgame types; by the
+one-stage deviation principle (payoffs discounted and bounded) check single deviations.
+\begin{itemize}\setlength\itemsep{0pt}
+  \item 2 responds to $(s,1-s)$: accept gives $1-s$; reject leads to her proposing $s^*$ next period,
+  worth $\delta s^*$: accept iff $1-s\ge\delta s^*$ (her rule), for every $s$, on or off path.
+  \item 1 responds: accept $s$ vs.\ $\delta s^*$: accept iff $s\ge\delta s^*$ (his rule).
+  \item 1 proposes: $s\le s^*$ is accepted (best: $s^*$); $s>s^*$ is rejected and yields
+  $\delta\cdot\delta s^*<s^*$. Player 2 proposes: symmetric, best offer $s=\delta s^*$.
+\end{itemize}
+No profitable one-stage deviation anywhere: SPE. Uniqueness is Shaked--Sutton (\S2 above).
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: Cournot with private costs}
+\begin{exercisebox}{Tadelis (2013), Ch.~12, Exercise 12.2, p.~266 (PDF 285) $\cdot$ Answer in book:
+no}
+\textbf{Cournot Revisited:} Consider the Cournot duopoly model in which two firms, 1 and 2,
+simultaneously choose the quantities they supply, $q_1$ and $q_2$. The price each will face is
+determined by the market demand function $p(q_1,q_2)=a-b(q_1+q_2)$. Each firm has a probability $\mu$
+of having a marginal unit cost of $c_L$ and a probability $1-\mu$ of having a marginal unit cost of
+$c_H$. These probabilities are common knowledge, but the true type is revealed only to each firm
+individually. Solve for the Bayesian Nash equilibrium.
+\end{exercisebox}
+\begin{solutionbox}[ (part 1)]
+\scriptsize
+\textbf{Step 1.} Type $c$ of firm $i$ facing $\bar q_j=\mu q_j(c_L)+(1-\mu)q_j(c_H)$ maximizes
+$(a-c-b\bar q_j-bq)q$ (concave): $q_i(c)=\frac{a-c-b\bar q_j}{2b}$, $c\in\{c_L,c_H\}$.
+\textbf{Step 2.} Average over $i$'s types with $\bar c=\mu c_L+(1-\mu)c_H$: $\bar q_i=\frac{a-\bar c-b\bar q_j}{2b}$
+for $i=1,2$; the unique solution is symmetric, $\bar q=\frac{a-\bar c}{3b}$.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: solution (continued)}
+\begin{solutionbox}[ (part 2)]
+\scriptsize
+\textbf{Step 3.} Substitute $\bar q$ into Step 1 (using $\bar c-c_L=(1-\mu)(c_H-c_L)$, $\bar c-c_H=-\mu(c_H-c_L)$):
+\[ q^*(c_L)=\frac{2a-3c_L+\bar c}{6b}=\frac{a-c_L}{3b}+\frac{(1-\mu)(c_H-c_L)}{6b},\qquad
+q^*(c_H)=\frac{2a-3c_H+\bar c}{6b}=\frac{a-c_H}{3b}-\frac{\mu(c_H-c_L)}{6b}. \]
+The BNE is unique and symmetric (interior if $2a-3c_H+\bar c>0$).
+
+\textbf{Numbers} ($a=10$, $b=1$, $c_L=1$, $c_H=3$, $\mu=\frac25$): $\bar c=\frac{11}5$, $\bar q=\frac{13}5$,
+$q^*(c_L)=\frac{16}5$, $q^*(c_H)=\frac{11}5$; complete-information Cournot against an identical rival:
+$3$ and $\frac73$.
+
+\textbf{Link to the homework.} With $b=1$ and $\theta_i=a-c_i$, Step 1 is
+$q_i(\theta_i)=\frac{\theta_i-\E[q_j]}2$ and the solution is $q_i(\theta_i)=\frac{\theta_i}2-\frac{2\E\theta_j-\E\theta_i}6$.
+\end{solutionbox}
+{\footnotesize\color{advgrey}\emph{Intuition.}} The low-cost type produces more than against a known
+low-cost rival (the rival might be high-cost); the high-cost type produces less. Each type answers
+the rival's \emph{average} output.
+
+
+{\footnotesize\color{advred}\emph{Common confusion.}} Plugging in the rival's own-type output (``low faces
+low''), or using $(a-\bar c)/3b$ as each type's output (only the mean). Four FOCs, linked by $\bar q_j$.
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and further reading}
+
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}\setlength\itemsep{3pt}
+  \item Tit-for-tat is an SPE only on a knife edge, $\delta=\frac{t-c}{c-s}=\frac{d-s}{t-d}$; it has no slack
+  between on-path and off-path incentives.
+  \item Folk theorem (Nash reversion): any feasible $v$ with $v_i>v_i^*$ is an SPE payoff for $\delta$ near
+  1, with explicit bound $\delta\ge\frac{b_i}{b_i+v_i-v_i^*}$; the minmax version needs full dimensionality.
+  Possibility, not prediction.
+  \item Ultimatum: unique SPE $x_1=1$; acceptance at indifference is forced by existence. Many Nash
+  outcomes rest on non-credible rejections.
+  \item Alternating offers: the proposer offers the responder's value of waiting; Rubinstein's split
+  $\frac{1-\delta_2}{1-\delta_1\delta_2}$ is the \emph{unique} SPE (Shaked--Sutton); with frequent offers it becomes
+  the asymmetric Nash bargaining solution with weights $\frac{r_2}{r_1+r_2}$.
+  \item Experiments reject the pure-self-interest SPE in ultimatum games; identifying why needs
+  dictator-game and stake variation.
+  \item Bayesian games: types, common prior, strategies as functions of types; BNE = Nash in the ex ante
+  game; exists with finite types; Cournot with private costs depends only on expected rival output.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item Tadelis (2013) \S10.6, pp.~209--212; Ch.~11, pp.~220--237 (exercises pp.~236--237); Ch.~12,
+  pp.~241--264 (exercises pp.~265--269).
+  \item Gibbons (1992) \S2.1.D, pp.~68--71; \S2.3.B, pp.~88--102; \S3.1, pp.~144--152.
+  \item MWG (1995) \S8.E, pp.~253--255; \S9.AA, p.~296; App.~12.A, pp.~417--422.
+  \item M\~unoz-Garcia \& Toro-Gonzalez (2019) Ch.~6 (pp.~273--316), Ch.~7 (pp.~317--347).
+  \item Course notes: \texttt{Notas/L04} \S05--09, \texttt{Notas/L05} \S06, \texttt{Notas/L07} \S01--04;
+  Baron--Ferejohn homework: Tadelis 11.7 in \texttt{Listas/lista-reais-lecture-06.pdf}.
+  \item \scopetag\ Fudenberg and Maskin (1986); Rubinstein (1982); Shaked and Sutton (1984);
+  Binmore, Rubinstein and Wolinsky (1986); Osborne and Rubinstein (1990), \emph{Bargaining and
+  Markets}; Camerer (2003); Harsanyi (1967--68, 1973).
+\end{itemize}
+\vspace{2mm}
+\textbf{Next (Lecture 7 companion):} adverse selection, perfect Bayesian equilibrium and signaling.
+\end{frame}
+
+\end{document}

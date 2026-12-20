@@ -1,0 +1,871 @@
+% Advanced companion deck, Lecture 4 (Brexit case, credible threats, subgame perfection,
+% commitment, start of repeated games).
+% Build: latexmk -pdf -interaction=nonstopmode lecture-04-advanced.tex (inside Aula/advanced/)
+% Numbers: checks/lecture-04_check.py (python -I).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\title[Lecture 4 advanced]{Lecture 4, advanced companion:\\ credible threats and subgame perfection}
+\subtitle{Economics of Organizations and Incentives, MPE Insper}
+\date{Companion to \texttt{Aula/Lecture04.pdf}}
+
+% ---- deck-local macros -------------------------------------------------
+\tikzset{
+  dec/.style={circle,fill,inner sep=1.4pt},
+  ter/.style={inner sep=1pt,font=\scriptsize},
+  lab/.style={font=\scriptsize},
+  iset/.style={dashed,thick,advblue},
+  bi/.style={very thick,advred}}
+\newcommand{\pay}[2]{$(#1,#2)$}
+\newcommand{\gbp}{\pounds}
+\newcommand{\E}{\mathbb{E}}
+\tcbset{advbase/.append style={fontupper=\footnotesize,top=0.4mm,bottom=0.4mm,before skip=3pt,after skip=3pt}}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  {\scriptsize\color{advgrey}Layers: detailed (every result of the slides re-derived) $\cdot$
+  \textcolor{advpurple}{[GRADUATE]} formal statements and proofs $\cdot$
+  \textcolor{advorange}{[BEYOND THE COURSE SCOPE]} previews. Constructed examples are labelled.
+  Numbers checked in \texttt{checks/lecture-04\_check.py}.}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents
+\end{frame}
+
+\begin{frame}{Where this sits}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Map to the professor's slides} (\texttt{Aula/Lecture04.pdf})
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Brexit case: data 4, tree 5, expected payoffs 6, strategic form 7--8, backward
+          induction 9--10, lessons 11
+        \item Non-credible threats: 13
+        \item Subgames and counting: 14--16; SPE 17; Brexit again 18; Example 2: 19
+        \item Repeated games, definition: 21--22
+      \end{itemize}
+      \textbf{Case material:} \texttt{Cases/Brexit/brexit-game.pdf} (14 pp.), Darden UV9621/UV9624.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Readings} (printed pages)
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Tadelis Ch.~8 (pp.~151--174); \S9.1--9.5 (pp.~175--186); \S10.1--10.2 (pp.~190--196)
+        \item Gibbons \S2.1.A--B (pp.~57--64); \S2.3.A (pp.~82--88); \S2.4 (pp.~115--129)
+        \item MWG \S9.B (pp.~267--281)
+        \item Cabral \S7.2 (p.~167): entry and commitment
+      \end{itemize}
+      \textbf{Prerequisites:} Lecture 3 (trees, strategies, backward induction, SPE);
+      expected values.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{The Brexit game}
+
+\begin{frame}{The data and what each assumption buys}
+  \lect{4} \book{Darden UV9621/UV9624; Exhibit TN2 of UV9622}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \begin{tabular}{lcc}
+        \toprule
+        Cost (\gbp bn; payoff $=-$cost) & UK & EU\\
+        \midrule
+        Hard Brexit, not prepared & 35 & 18\\
+        Hard Brexit, prepared & 27.5 & 18\\
+        Favorable deal & 19 & 13\\
+        Neutral deal & 23 & 9\\
+        Unfavorable deal & 27 & 5\\
+        \bottomrule
+      \end{tabular}\\[3pt]
+      {\scriptsize $27.5=35-12.5+5$: preparation costs 5, mitigates 12.5 of a hard Brexit, and is
+      sunk (a deal costs the prepared UK $c+5$).}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \textbf{Timing:} UK prepares or not (observed) $\to$ EU offers F/N/U $\to$ UK rejects (hard
+      Brexit) or presents the deal $\to$ Parliament passes it with prob.\ 0.8, else hard Brexit.
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item \emph{All-or-nothing preparation}: a binary first move (a continuum would need calculus).
+        \item \emph{Observed}: makes preparation a commitment (dropped in the ``secret preparation'' variant).
+        \item \emph{Every deal costs 32 jointly}: the offer is a pure transfer; only hard Brexit
+          destroys value (53, or 45.5 if prepared).
+        \item \emph{Risk neutrality in \gbp}: lets Nature be replaced by expected values.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The game tree, with Nature replaced by expected payoffs}
+  \lect{5--6}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \resizebox{\linewidth}{!}{\begin{tikzpicture}[grow=right,level distance=15mm,
+          level 1/.style={sibling distance=27mm},
+          level 2/.style={sibling distance=9mm},
+          level 3/.style={sibling distance=4.3mm,level distance=10mm},
+          every child node/.style={font=\scriptsize}]
+        \node[dec,label=left:{\scriptsize UK}] {}
+          child {node[dec,label=below:{\scriptsize EU}] {}
+            child {node[dec] {} child {node[ter,right] {$-35,-18$} edge from parent node[lab,below] {R}}
+                                 child {node[ter,right] {$-28.6,-7.6$} edge from parent node[lab,above] {A}}
+                   edge from parent node[lab,below] {U}}
+            child {node[dec] {} child {node[ter,right] {$-35,-18$}}
+                                 child {node[ter,right] {$-25.4,-10.8$}}
+                   edge from parent node[lab,above] {N}}
+            child {node[dec] {} child {node[ter,right] {$-35,-18$}}
+                                 child {node[ter,right] {$-22.2,-14$}}
+                   edge from parent node[lab,above] {F}}
+            edge from parent node[lab,below left] {D}}
+          child {node[dec,label=above:{\scriptsize EU}] {}
+            child {node[dec] {} child {node[ter,right] {$-27.5,-18$} edge from parent node[lab,below] {R}}
+                                 child {node[ter,right] {$-31.1,-7.6$} edge from parent node[lab,above] {A}}
+                   edge from parent node[lab,below] {U}}
+            child {node[dec] {} child {node[ter,right] {$-27.5,-18$}}
+                                 child {node[ter,right] {$-27.9,-10.8$}}
+                   edge from parent node[lab,above] {N}}
+            child {node[dec] {} child {node[ter,right] {$-27.5,-18$}}
+                                 child {node[ter,right] {$-24.7,-14$}}
+                   edge from parent node[lab,above] {F}}
+            edge from parent node[lab,above left] {P}};
+      \end{tikzpicture}}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \footnotesize
+      At each UK node: upper branch A (present the deal), lower R (reject). Example:
+      \begin{align*}
+        u_{UK}(P,F,A)&=0.8(-24)+0.2(-27.5)\\&=-24.7,\\
+        u_{EU}(\cdot,F,A)&=0.8(-13)+0.2(-18)\\&=-14.
+      \end{align*}
+      \begin{pitfallbox}
+        Replacing the chance node by its mean is valid because payoffs are vNM utilities (here:
+        risk neutral in \gbp). With risk-averse players, use $\E u$, not $u(\E\,\text{cost})$.
+      \end{pitfallbox}
+      {\scriptsize Subgames: 9 in this reduced tree (root, 2 EU nodes, 6 UK nodes); 15 in the
+      original, where each of the 6 chance nodes also starts one.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The strategic form and its nine Nash equilibria}
+  \lect{7--8}
+  \scriptsize
+  \begin{center}
+    \setlength\tabcolsep{2.5pt}
+    \resizebox{\textwidth}{!}{\begin{tabular}{r|ccccccccc}
+      UK$\backslash$EU & UU & UN & UF & NU & NN & NF & FU & FN & FF\\
+      \midrule
+      PU & $-31.1,-7.6$ & $-31.1,-7.6$ & $-31.1,-7.6$ & $-27.9,-10.8$ & $-27.9,-10.8$ & $-27.9,-10.8$ & $-24.7,-14$ & $-24.7,-14$ & $-24.7,-14$\\
+      PN & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$ & $-27.9,-10.8$ & $-27.9,-10.8$ & $-27.9,-10.8$ & $-24.7,-14$ & $-24.7,-14$ & $-24.7,-14$\\
+      PF & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$ & \fbox{$-24.7,-14$} & \fbox{$-24.7,-14$} & $-24.7,-14$\\
+      P0 & \fbox{$-27.5,-18$} & $-27.5,-18$ & $-27.5,-18$ & \fbox{$-27.5,-18$} & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$ & $-27.5,-18$\\
+      DU & $-28.6,-7.6$ & $-25.4,-10.8$ & $-22.2,-14$ & $-28.6,-7.6$ & $-25.4,-10.8$ & $-22.2,-14$ & $-28.6,-7.6$ & $-25.4,-10.8$ & $-22.2,-14$\\
+      DN & $-35,-18$ & \fbox{$-25.4,-10.8$} & $-22.2,-14$ & $-35,-18$ & \fbox{$-25.4,-10.8$} & $-22.2,-14$ & $-35,-18$ & $-25.4,-10.8$ & $-22.2,-14$\\
+      DF & $-35,-18$ & $-35,-18$ & \fbox{$-22.2,-14$} & $-35,-18$ & $-35,-18$ & \fbox{$-22.2,-14$} & $-35,-18$ & $-35,-18$ & \fbox{$-22.2,-14$}\\
+      D0 & $-35,-18$ & $-35,-18$ & $-35,-18$ & $-35,-18$ & $-35,-18$ & $-35,-18$ & $-35,-18$ & $-35,-18$ & $-35,-18$\\
+    \end{tabular}}
+  \end{center}
+  \footnotesize
+  UK: prepare/do not, then ``accept any deal at least as good as U/N/F'' or 0 (reject all). EU:
+  offer if prepared, offer if not. Boxed: the 9 pure NE, found by enumeration
+  $\{(PF,FU),(PF,FN),(P0,UU),(P0,NU),(DN,UN),(DN,NN),(DF,UF),(DF,NF),(DF,FF)\}$.
+  \begin{pitfallbox}
+    This is a \emph{reduced} strategic form: the UK's 6 accept/reject nodes give $2\cdot2^6=128$
+    full plans; the table keeps monotone threshold rules on the branch actually chosen. Plans on the
+    unchosen branch do not change payoffs, so they collapse; that is exactly why the table cannot
+    test credibility there.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Is ``I accept only a favorable deal'' credible?}
+  \lect{8--9}
+  \small
+  $(DF,FF)$: UK does not prepare and ``accepts only F''; the EU offers F to both types. Payoffs
+  $(-22.2,-14)$, better for the UK than the backward-induction outcome.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Column FF: $DF$ and $DU$ both give $-22.2$ (U is never offered), so the matrix
+      \emph{cannot} tell whether rejecting U would be carried out.
+    \item Column FU tests it: $DF$ gives $-35$, $DU$ gives $-28.6$. Not prepared, the UK would accept U.
+  \end{itemize}
+  \begin{center}\footnotesize
+    \begin{tabular}{lcccc}
+      \toprule
+      Offer & \multicolumn{2}{c}{Prepared} & \multicolumn{2}{c}{Not prepared}\\
+      & Accept & Reject & Accept & Reject\\
+      \midrule
+      Favorable & $\mathbf{-24.7}$ & $-27.5$ & $\mathbf{-22.2}$ & $-35$\\
+      Neutral & $-27.9$ & $\mathbf{-27.5}$ & $\mathbf{-25.4}$ & $-35$\\
+      Unfavorable & $-31.1$ & $\mathbf{-27.5}$ & $\mathbf{-28.6}$ & $-35$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{intuitionbox}
+    A prepared UK rejects N and U; an unprepared UK accepts everything. Preparation does not change
+    what the deals are worth; it changes the \emph{outside option}, from $-35$ to $-27.5$.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Backward induction, step by step}
+  \lect{9--10}
+  \small
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item \textbf{UK's last move} (table above): after P accept only F; after D accept all.
+    \item \textbf{EU, anticipating it.} After P: F gives $-14$; N and U are rejected, $-18$.
+      Offer F. After D: everything is accepted, so compare $-14,\ -10.8,\ -7.6$: offer U.
+    \item \textbf{UK at the root.} P leads to $(F,\text{accept})$: $-24.7$. D leads to
+      $(U,\text{accept})$: $-28.6$. Prepare.
+  \end{enumerate}
+  \begin{resbox}
+    UK: prepare; if prepared accept only F; if not, accept any deal. EU: F if prepared, U otherwise
+    (FU). Outcome: preparation and a favorable deal, $(-24.7,-14)$. In the reduced table this is
+    $(PF,FU)$; it is the only one of the nine NE that is a NE in every subgame.
+  \end{resbox}
+  \begin{pitfallbox}
+    ``The UK prepares because a hard Brexit is likely.'' No: on the equilibrium path the UK never
+    rejects. It prepares to make rejection of N and U credible; the 5bn buys a better deal
+    ($-24.7$ vs $-28.6$), not insurance.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Lessons, with the assumption behind each}
+  \lect{11}
+  \small
+  \begin{itemize}\setlength\itemsep{3pt}
+    \item \textbf{Sunk investments can be strategic.} The 5bn is wasted if a deal passes, but it
+      raises the UK's payoff from rejecting, which moves the EU's offer. Needs: sunk. If the 5bn
+      were refunded whenever a deal passes, a prepared UK would accept any deal with
+      $0.8c+0.2\cdot27.5<27.5$, i.e.\ $c<27.5$, including U (27): the EU would offer U again.
+    \item \textbf{Observability matters.} The EU must see the investment for its offer to depend on
+      it (variant on the next frames).
+    \item \textbf{Talk is cheap.} ``I will reject a bad deal'' without preparing is a plan at a node
+      where rejecting is not optimal ($-35<-28.6$). Words do not change payoffs; investments do.
+  \end{itemize}
+  \begin{intuitionbox}
+    Schelling (1960): the power to bind oneself. Commitment works by \emph{removing} or
+    \emph{worsening} one's own options so that the remaining threat is in one's interest to execute.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{How much mitigation does the threat need?}
+  \begin{constructedbox}[: comparative statics in the slides' mitigation $M$ (base $M=12.5$)]
+    \footnotesize
+    Prepared hard-Brexit cost before the sunk 5 is $35-M$. A prepared UK presents a deal of cost
+    $c$ iff $0.8c+0.2(35-M)<35-M$, i.e.\ iff $c<35-M$ (the sunk 5 cancels). So it rejects U iff
+    $M>8$, N iff $M>12$, F iff $M>16$.
+    \begin{center}
+      \begin{tabular}{llll}
+        \toprule
+        $M$ & EU's offer after P & UK cost if prepared & UK choice\\
+        \midrule
+        $M<8$ & U (all accepted) & $33.6-0.2M>28.6$ & do not prepare\\
+        $8<M<12$ & N & $30.4-0.2M$ ($<28.6$ iff $M>9$) & prepare iff $M>9$\\
+        $12<M<16$ & F & $27.2-0.2M$ (24.7 at $M=12.5$) & prepare\\
+        $M>16$ & none accepted & $40-M$ (hard Brexit) & prepare\\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    Checked by backward induction at $M\in\{7,8.5,9.5,10,12.5,14,17\}$.
+  \end{constructedbox}
+  \small
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item The case's 12.5 sits just above the 12 needed to reject N: credibility is a knife-edge
+      fact about the numbers, worth stress-testing.
+    \item For $M>16$ preparation over-commits: the UK rejects even F and a hard Brexit follows
+      with certainty (UK $-23$, EU $-18$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What if preparation were secret?}
+  \lect{11, ``What if preparation were secret?''} \book{\texttt{Cases/Brexit/brexit-game.pdf}, unobservable variant}
+  \begin{constructedbox}[: the slides' numbers, EU cannot observe P/D]
+    \footnotesize
+    The EU's two nodes merge into one information set; the UK's accept/reject nodes still start
+    subgames and are solved as before. Reduced game (rows UK, columns EU):
+    \begin{center}
+      \begin{tabular}{r|ccc}
+        & F & N & U\\\midrule
+        P & $-24.7,-14$ & $-27.5,-18$ & $-27.5,-18$\\
+        D & $-22.2,-14$ & $-25.4,-10.8$ & $-28.6,-7.6$
+      \end{tabular}
+    \end{center}
+    Best replies cycle ($P\to F\to D\to U\to P$): no pure NE. N is never used. With
+    $\sigma=\Pr(P)$, $\tau=\Pr(F)$:
+    \begin{align*}
+      \text{EU indifferent F/U: } & -14=-18\sigma-7.6(1-\sigma)\ \Rightarrow\ \sigma=\tfrac{6.4}{10.4}=\tfrac{8}{13},\\
+      \text{UK indifferent P/D: } & -24.7\tau-27.5(1-\tau)=-22.2\tau-28.6(1-\tau)\ \Rightarrow\ \tau=\tfrac{1.1}{3.6}=\tfrac{11}{36}.
+    \end{align*}
+    UK payoff $-27.5+2.8\tau=-1199/45\approx-26.64$ (vs $-24.7$ observed): observability is worth
+    $35/18\approx1.94$bn to the UK; the EU gets $-14$ either way. Hard Brexit probability rises from
+    0.2 to $317/585\approx0.54$.
+  \end{constructedbox}
+\end{frame}
+
+% =====================================================================
+\section{Non-credible threats, subgames and SPE}
+
+\begin{frame}{Nash equilibrium constrains behavior only on the path \gradtag}
+  \lect{13} \book{Tadelis \S7.3, pp.~145--147; MWG \S9.B, p.~268}
+  \small
+  \begin{resbox}
+    Let $\sigma$ be a behavioral profile and $\Pr_\sigma(h_i)$ the probability that play reaches
+    $h_i$. Then $\sigma$ is a NE iff, for every $i$ and every $h_i$ with $\Pr_\sigma(h_i)>0$,
+    $\sigma_i$ is optimal at $h_i$ given $\sigma_{-i}$ (and $i$'s continuation). Behavior at
+    information sets with $\Pr_\sigma(h_i)=0$ is unrestricted for $i$ (it matters only through the
+    others' incentives).
+  \end{resbox}
+  \textbf{Sketch.} $u_i(\sigma)=\sum_{h_i\text{ first reached}}\Pr_\sigma(h_i)\,u_i(\sigma\mid h_i)+
+  (\text{terms not through }h_i)$. Changing $\sigma_i$ only at $h_i$ changes $u_i$ by
+  $\Pr_\sigma(h_i)\times$(change in $u_i(\cdot\mid h_i)$): zero if $\Pr_\sigma(h_i)=0$, so no
+  off-path plan is ever tested; strictly positive if a better continuation exists at a reached
+  $h_i$, so on-path optimality is necessary. Sufficiency follows by applying this to the first
+  information sets where a deviation differs (perfect recall).
+  \begin{pitfallbox}
+    Off-path plans still matter: they shape the \emph{other} players' best replies. That is how
+    $(DF,FF)$ deters the EU from offering U, at no cost to the UK because U is never offered.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Subgames: definition and counting}
+  \lect{14--16} \book{Tadelis Def.~8.2, p.~155; MWG Def.~9.B.1, p.~274}
+  \small
+  A proper subgame starts at a node whose information set is a singleton, contains all its
+  successors, and cuts no information set.
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tikzpicture}[level distance=10mm,
+          level 1/.style={sibling distance=34mm},
+          level 2/.style={sibling distance=14mm},
+          level 3/.style={sibling distance=6mm}]
+        \node[dec,label=above:{\scriptsize A (1)}] {}
+          child {node[dec,label=above left:{\scriptsize B (2)}] {}
+            child {node[dec,label=left:{\scriptsize C (1)}] {}
+              child {node[ter] {} } child {node[ter] {}}}
+            child {node[dec,label=left:{\scriptsize E}] (e) {}
+              child {node[ter] {} } child {node[ter] {}}}
+            child {node[dec,label=right:{\scriptsize F}] (f) {}
+              child {node[ter] {} } child {node[ter] {}}}}
+          child {node[dec,label=right:{\scriptsize D (2)}] {}
+            child {node[ter] {}} child {node[ter] {}}};
+        \draw[iset] (e) -- (f);
+        \node[lab,advblue] at ($(e)!0.5!(f)+(0,-1.25)$) {$\{E,F\}$: player 1};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{constructedbox}[: a tree in the spirit of slide 16]
+        Subgames start at A (the whole game), B, C and D: \textbf{four}. E and F share player 1's
+        information set: a subgame starting at E would cut it. B does start one: $\{E,F\}$ lies
+        entirely inside it.
+      \end{constructedbox}
+      Brexit: root, 2 EU nodes, 6 UK nodes: \textbf{9}.
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    ``Every node starts a subgame.'' Only under perfect information. And chance nodes do start
+    subgames when they are singletons: the count depends on whether Nature was kept in the tree.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{SPE in the Brexit game}
+  \lect{17--18} \book{Tadelis Def.~8.3, p.~157; MWG Def.~9.B.2, p.~275}
+  \footnotesize
+  \begin{defbox}
+    $\sigma^*$ is an SPE iff its restriction to every proper subgame is a NE of that subgame.
+    Hence $\mathrm{SPE}\subseteq\mathrm{NE}$ (the game is its own subgame); in finite games of perfect
+    information, SPE $=$ backward-induction profiles (Tadelis, Fact, p.~158).
+  \end{defbox}
+  Testing the nine NE subgame by subgame:
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item $(DF,FF)$: in the subgame after (D, U), rejecting ($-35$) is not a best reply to itself
+      (accept: $-28.6$). Fails.
+    \item $(DN,\cdot N)$, $(DF,\cdot F)$: same subgame, same failure.
+    \item $(P0,\cdot U)$: after (P, F) the UK rejects F ($-27.5<-24.7$). Fails.
+    \item $(PF,FN)$: after D the EU offers N; but in the UK's subgames after D accepting is optimal
+      for every offer, so at the EU's D-node U ($-7.6$) beats N ($-10.8$). Fails.
+    \item $(PF,FU)$ with ``accept all'' after D: a NE in all 9 subgames.
+  \end{itemize}
+  \begin{intuitionbox}
+    $(PF,FN)$ is a threat by the \emph{EU} (``I would give a neutral deal to an unprepared UK'')
+    that is not credible either; SPE disciplines both players.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{The reduced-game method and Example 2 \gradtag}
+  \lect{19} \book{MWG Prop.~9.B.3, pp.~277--278; Tadelis \S8.2, pp.~157--158}
+  \small
+  \begin{resbox}[: MWG Prop.~9.B.3]
+    Let $S$ be a subgame of $\Gamma$ and $\sigma_S$ an SPE of $S$; let $\hat\Gamma$ replace $S$ by a
+    terminal node with payoffs $u(\sigma_S)$. If $\hat\sigma$ is an SPE of $\hat\Gamma$, then
+    $(\sigma_S,\hat\sigma)$ is an SPE of $\Gamma$; and every SPE of $\Gamma$ arises this way.
+  \end{resbox}
+  \textbf{Proof idea.} A subgame of $\Gamma$ either lies inside $S$ (NE by $\sigma_S$), or contains
+  $S$: there, any deviation's payoff equals a deviation's payoff in the reduced subgame, because
+  $S$'s continuation is fixed at $u(\sigma_S)$.\\[3pt]
+  \textbf{Example 2, voluntary BoS} (player 1: $N\to(1.5,1.5)$ or $Y\to$ BoS):
+  \begin{center}\footnotesize
+    \begin{tabular}{lccl}
+      \toprule
+      SPE of the BoS subgame & value & player 1 at root & SPE of the game\\
+      \midrule
+      $(O,o)$ & $(2,1)$ & $Y$ & $(YO,o)$\\
+      $(F,f)$ & $(1,2)$ & $N$ & $(NF,f)$\\
+      $(\tfrac23 O,\tfrac13 o)$ & $(\tfrac23,\tfrac23)$ & $N$ & $(N\,\tfrac23 O,\ \tfrac13 o)$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  {\scriptsize Pure NE $(NO,f)$ is not an SPE: $(O,f)$ is not a NE of the subgame. (Full matrix in
+  the Lecture 3 companion.)}
+\end{frame}
+
+% =====================================================================
+\section{Commitment}
+
+\begin{frame}{The value of commitment: Stackelberg versus Cournot}
+  \book{Tadelis \S8.3.2, pp.~160--163; Gibbons \S2.1.B, pp.~61--64}
+  \small
+  $P=a-q_1-q_2$, cost $c$. Follower: $q_F(q_L)=\frac{a-c-q_L}{2}$. Leader maximizes
+  $\bigl(a-c-q_L-\frac{a-c-q_L}{2}\bigr)q_L=\frac{a-c-q_L}{2}q_L$:
+  \begin{center}
+    \begin{tabular}{lccc}
+      \toprule
+      & leader & follower & total\\
+      \midrule
+      Stackelberg quantity & $\frac{a-c}{2}$ & $\frac{a-c}{4}$ & $\frac34(a-c)$\\
+      Stackelberg profit & $\frac{(a-c)^2}{8}$ & $\frac{(a-c)^2}{16}$ & \\
+      Cournot profit (each) & $\frac{(a-c)^2}{9}$ & $\frac{(a-c)^2}{9}$ & $q=\frac23(a-c)$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  With $a=100$, $c=10$: $1012.5>900>506.25$. The leader's gain comes from committing to a
+  quantity the follower must take as given; the follower's best reply has slope $-\frac12$, so
+  each unit the leader adds displaces half a unit.
+  \begin{pitfallbox}
+    ``Moving first always helps.'' Only when the leader's action is observed, irreversible and
+    strategic substitutes push the rival back. In matching pennies, moving first and being observed
+    drops the leader from $\tfrac12$ to $0$; with price competition (strategic complements) there is
+    often a second-mover advantage.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{When does moving first help? A general statement \gradtag}
+  \book{MWG Exercise 9.B.5 (E.~Maskin), p.~302 (solved below)}
+  \small
+  \begin{resbox}
+    Finite two-player game $\phi$. If player 2 is never indifferent between two action pairs, then
+    in every SPE of the game where player 1 moves first (and is observed) player 1 earns at least
+    $\phi_1(\hat m_1,\hat m_2)$ for every pure NE $(\hat m_1,\hat m_2)$ of the simultaneous game.
+  \end{resbox}
+  \textbf{Why:} player 2's reply to $\hat m_1$ is unique and equals $\hat m_2$; player 1 can always
+  play $\hat m_1$. Three ways it fails:
+  \begin{enumerate}\setlength\itemsep{1pt}
+    \item ties for player 2 (her tie-breaking can punish 1 at no cost to herself);
+    \item a \emph{mixed} simultaneous NE (being predictable is costly: pennies);
+    \item Nash rather than subgame-perfect play in the sequential game (non-credible threats).
+  \end{enumerate}
+  \begin{gradbox}[: Stackelberg as a special case]
+    Cournot $(\frac{a-c}{3},\frac{a-c}{3})$ is a pure NE of the simultaneous game and the follower's
+    reply is unique; so the leader's SPE profit is at least $\frac{(a-c)^2}{9}$; it is in fact
+    $\frac{(a-c)^2}{8}$.
+  \end{gradbox}
+\end{frame}
+
+\begin{frame}{Commitment devices and their fragility \scopetag}
+  \small
+  \textbf{What makes a commitment work} (Schelling 1960; Dixit 1980 on capacity as a deterrent):
+  sunk, observable, and changing one's own continuation payoffs. Examples: Brexit preparation,
+  capacity before entry, the posted price of Tadelis 8.13, the cost-reducing investment of Real
+  exercise 8.6.
+  \begin{gradbox}[: observability is fragile (Bagwell 1995)]
+    Let the follower observe the leader's quantity with a small noise (the signal is wrong with
+    probability $\varepsilon>0$). Then the leader's action no longer affects the follower's
+    information in a way pure strategies can exploit, and the \emph{pure} equilibria of the noisy
+    sequential game are exactly the pure NE of the simultaneous game: the first-mover advantage
+    vanishes for every $\varepsilon>0$. (Van Damme--Hurkens 1997: a mixed equilibrium near the
+    Stackelberg outcome survives.)
+  \end{gradbox}
+  \begin{intuitionbox}
+    The Brexit ``secret preparation'' variant is the extreme case ($\varepsilon=\tfrac12$: the
+    signal is uninformative), where the UK's payoff falls from $-24.7$ to $-26.64$.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Empirics: is strategic commitment visible in data? \gradtag}
+  \small
+  \textbf{Ellison and Ellison (2011, AEJ: Micro), pharmaceutical incumbents before patent expiry.}
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item \textbf{Testable prediction.} If an investment (advertising, product proliferation)
+      deters generic entry, its use should be \emph{non-monotonic} in market size: small markets
+      attract no entrant anyway, large ones attract entrants regardless, so deterrence pays only in
+      the middle. Without a deterrence motive, investment rises monotonically with size.
+    \item \textbf{Data and estimator.} Cross-section of drugs approaching patent expiration;
+      regress the incumbent's pre-expiry investment on flexible functions of market size (revenue)
+      and test for an interior extremum (a U or inverted-U shape).
+    \item \textbf{Finding.} Advertising is lower in intermediate-size markets, consistent with
+      incumbents making the market look less attractive to entrants.
+    \item \textbf{Threats to identification.} Market size is correlated with drug age, therapeutic
+      class and demand elasticity; the non-monotonicity could reflect these, not deterrence; entry
+      thresholds are not observed directly.
+  \end{itemize}
+  {\scriptsize Course link: the identification idea (look where the strategic motive bites) is the
+  empirical counterpart of ``what does the threat change off the path?''.}
+\end{frame}
+
+% =====================================================================
+\section{Repeated games: the start}
+
+\begin{frame}{Finitely repeated games: definition, histories, strategies}
+  \lect{21--22} \book{Tadelis \S10.1, p.~190; Gibbons \S2.3.A, pp.~82--88, defs.\ pp.~94--95}
+  \small
+  \begin{defbox}
+    Stage game $G=(N,(A_i),(u_i))$. $G(T,\delta)$: $G$ is played in $t=1,\dots,T$; before each
+    period all past actions are observed. Payoff $\sum_{t=1}^T\delta^{t-1}u_i(a^t)$, $\delta\in(0,1]$.
+    History $h^t=(a^1,\dots,a^t)$; a pure strategy is $s_i=(s_i^t)_{t}$ with
+    $s_i^t:H^{t-1}\to A_i$.
+  \end{defbox}
+  \textbf{Counting.} With a $2\times2$ stage game, $|H^{t-1}|=4^{t-1}$, so each player has
+  $\sum_{t=1}^T4^{t-1}=\frac{4^T-1}{3}$ information sets and $2^{(4^T-1)/3}$ pure strategies:
+  $T=2$: 5 sets, 32 strategies; $T=3$: 21 sets, $2^{21}=2{,}097{,}152$.\\[2pt]
+  \textbf{Discounting:} payoff 1 per period, $\delta=0.9$, $T=3$: $1+0.9+0.81=2.71$.\\[2pt]
+  \textbf{Subgames.} Each history $h^t$ starts a subgame ($G(T-t,\delta)$ after $h^t$), because
+  everyone knows $h^t$.
+  \begin{pitfallbox}
+    A strategy says what to play after \emph{every} history, including those it rules out; ``play
+    $C$ until someone defects'' must also say what to play after one's own defection.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{First results, previewing Lecture 5 \gradtag}
+  \book{Tadelis Props.~9.1--9.3, pp.~180--181; \S9.5, pp.~184--186}
+  \small
+  \begin{resbox}[: Tadelis Props.~9.1 and 9.3]
+    (i) Playing a stage NE in every period, regardless of history, is an SPE of $G(T,\delta)$.
+    (ii) If $G$ has a unique NE, then $G(T,\delta)$ has a unique SPE: that NE in every period after
+    every history.
+  \end{resbox}
+  \textbf{Proof of (ii)} by induction from $T$. In any subgame starting at period $T$ the
+  continuation is the one-shot $G$: its unique NE $a^*$ is played after every $h^{T-1}$. At $T-1$
+  the future is then fixed and independent of today's actions, so period-$T-1$ play must be a NE of
+  $G$ (payoffs shifted by a constant): $a^*$. Continue backwards. $\square$
+  \begin{constructedbox}[: two-stage prisoners' dilemma]
+    Stage payoffs $(L,L)=(1,1)$, $(L,R)=(5,0)$, $(R,L)=(0,5)$, $(R,R)=(4,4)$ ($L$ dominant). Each
+    player has 32 strategies; enumeration finds 16 pure NE, all with outcome $(L,L)$ twice, and a
+    unique SPE ($L$ after every history).
+  \end{constructedbox}
+  {\scriptsize One-stage deviation principle (Tadelis \S9.5): in finite multistage games, it suffices
+  to check deviations at one history followed by a return to the strategy. Lecture 5 adds
+  $T=\infty$ and multiple stage NE (carrots and sticks).}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: Tadelis 8.8}
+  \begin{exercisebox}{Tadelis (2013), Ch.~8, Exercise 8.8, pp.~171--172 (PDF 190--191) $\cdot$ Answer in book: no}
+    \textbf{8.8 Entry Deterrence 1:} NSG Corporation is considering entry into the local phone
+    market in the San Francisco Bay Area. The incumbent, S\&P Corporation, predicts that a price war
+    will result if NSG enters. If NSG stays out, S\&P earns monopoly profits valued at \$10 million
+    (net present value of profits) while NSG earns zero. If NSG enters, it must incur irreversible
+    entry costs of \$2 million. If there is a price war, each firm earns \$1 million. S\&P always
+    has the option of accommodating entry (i.e., not starting a price war). In such a case both firms
+    earn \$4 million (net present value). Suppose that the timing is such that NSG first has to
+    choose whether or not to enter the market. Then S\&P decides whether to ``accommodate entry'' or
+    ``engage in a price war.'' What is the subgame-perfect equilibrium outcome to this sequential
+    game? Set up a game tree.
+  \end{exercisebox}
+  {\scriptsize The ``\$'' signs are the book's (verbatim quote); below, amounts are in millions
+  without a currency sign.}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution}
+  \footnotesize
+  \textbf{Notation.} NSG $=E$ chooses Out/In; S\&P $=I$ chooses $W$ (war) or $A$ (accommodate).
+  The sunk entry cost 2 is subtracted after In: $(u_E,u_I)$ = Out $(0,10)$; $(In,W)$ $(1-2,1)=(-1,1)$;
+  $(In,A)$ $(4-2,4)=(2,4)$.
+  \begin{columns}[T]
+    \begin{column}{0.36\textwidth}
+      \begin{tikzpicture}[level distance=11mm,
+          level 1/.style={sibling distance=22mm},
+          level 2/.style={sibling distance=14mm}]
+        \node[dec,label=above:{\scriptsize NSG}] {}
+          child {node[ter] {\pay0{10}} edge from parent node[lab,left] {Out}}
+          child {node[dec,label=right:{\scriptsize S\&P}] {}
+            child {node[ter] {\pay{-1}1} edge from parent node[lab,left] {$W$}}
+            child {node[ter] {\pay24} edge from parent[bi] node[lab,right] {$A$}}
+            edge from parent[bi] node[lab,right] {In}};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \textbf{Step 1.} After In: $u_I(A)=4>1=u_I(W)$: accommodate.\\
+      \textbf{Step 2.} NSG: In gives 2, Out gives 0: enter.\\
+      \textbf{SPE} $(In,A)$, outcome entry and accommodation, $(2,4)$.\\[3pt]
+      \textbf{All NE.} Normal form: $(Out,W)=(0,10)$, $(Out,A)=(0,10)$, $(In,W)=(-1,1)$,
+      $(In,A)=(2,4)$. With $w=\Pr(W)$, In pays $2-3w$; Out is a best reply iff $w\ge\frac23$. NE set:
+      $\{(In,A)\}\cup\{(Out,\,wW+(1-w)A):w\ge\frac23\}$. The second family relies on the
+      non-credible war.
+    \end{column}
+  \end{columns}
+  \begin{intuitionbox}
+    S\&P's ``prediction'' of a price war is cheap talk. It would become credible only with a
+    commitment that makes accommodating cost more than 3 (e.g.\ a penalty $b>3$: then $1>4-b$).
+    Such a commitment is worth up to $10-4=6$ to S\&P and is never paid in equilibrium.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: Tadelis 8.6}
+  \begin{exercisebox}{Tadelis (2013), Ch.~8, Exercise 8.6, pp.~170--171 (PDF 189--190) $\cdot$ Answer in book: no}
+    \textbf{8.6 Investment in the Future:} Consider two firms that play a Cournot competition game
+    with demand $p=100-q$ and costs for each firm given by $c_i(q_i)=10q_i$. Imagine that before the
+    two firms play the Cournot game firm 1 can invest in cost reduction. If it invests the costs of
+    firm 1 will drop to $c_1(q_1)=5q_1$. The cost of investment is $F>0$. Firm 2 does not have this
+    investment opportunity.
+    \begin{enumerate}[a.]\setlength\itemsep{0pt}
+      \item Find the value $F^*$ for which the unique subgame-perfect equilibrium involves firm 1
+        investing.
+      \item Assume that $F>F^*$. Find a Nash equilibrium of the game that is not subgame perfect.
+    \end{enumerate}
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks,t]{Real exercise 2: solution}
+  \footnotesize
+  \textbf{Notation.} Firm 1 chooses $I$ (invest) or $N$, observed; then Cournot.
+  $\pi_i=(100-q_1-q_2-c_i)q_i$, minus $F$ after $I$.\\
+  \textbf{Cournot subgame with costs $(c_1,c_2)$.} First-order conditions
+  \begin{equation}\label{eq:foc86}
+    100-2q_1-q_2-c_1=0,\qquad 100-q_1-2q_2-c_2=0,
+  \end{equation}
+  solve to
+  \begin{equation}\label{eq:q86}
+    q_1=\tfrac{100-2c_1+c_2}{3},\qquad q_2=\tfrac{100-2c_2+c_1}{3},\qquad \pi_i=q_i^2
+  \end{equation}
+  (from \eqref{eq:foc86}, $p-c_i=q_i$). Subgame $N$ ($c_1=c_2=10$): $(30,30)$, profits $(900,900)$.
+  Subgame $I$ ($c_1=5$): $q_1=\frac{100-10+10}{3}=\frac{100}{3}$, $q_2=\frac{100-20+5}{3}=\frac{85}{3}$,
+  profits $(\frac{10000}{9},\frac{7225}{9})$. Each subgame equilibrium is unique (best replies of
+  slope $-\frac12$ cross once).
+
+  \textbf{(a)} Firm 1 compares $\frac{10000}{9}-F$ with 900:
+  \[
+    F^*=\frac{10000}{9}-900=\frac{1900}{9}\approx211.1 .
+  \]
+  For $F<F^*$ the unique SPE is: invest; Cournot play in each subgame as in \eqref{eq:q86}. For
+  $F>F^*$, no investment; at $F=F^*$ two SPE.\\
+  \emph{Decomposition.} Holding $q_2=30$, firm 1's best reply at cost 5 is $\frac{95-30}{2}=32.5$,
+  profit $1056.25$: a \emph{direct} gain $156.25=\frac{625}{4}$. Firm 2's retreat to $\frac{85}{3}$
+  adds a \emph{strategic} gain $\frac{1975}{36}\approx54.9$. Sum: $\frac{1900}{9}$.
+
+  \framebreak
+  \textbf{(b)} Strategies: firm 1 $(\text{invest?},q_1^N,q_1^I)$; firm 2 $(q_2^N,q_2^I)$. For
+  $F\in(F^*,\frac{10000}{9}]$ take
+  \[
+    \text{firm 1: }(I,\ 0,\ \tfrac{100}{3}),\qquad \text{firm 2: }(q_2^N=90,\ q_2^I=\tfrac{85}{3}).
+  \]
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Firm 2: on the path ($I$) it best-replies $\frac{85}{3}$ to $\frac{100}{3}$; the plan after
+      $N$ is off the path.
+    \item Firm 1: on the path it earns $\frac{10000}{9}-F\ge0$; deviating to $N$ faces $q_2=90$,
+      and $\max_{q_1}(100-90-q_1-10)q_1=\max(-q_1^2)=0$. So $I$ is a best reply.
+  \end{itemize}
+  A NE in which firm 1 invests although the SPE does not; not subgame perfect because after $N$
+  firm 2's best reply to $q_1=0$ is $45$, not $90$.\\
+  \emph{For any $F>F^*$} (also $F>\frac{10000}{9}$): firm 1 $(N,30,0)$, firm 2 $(30,90)$ (flood if
+  firm 1 invests). On the path Cournot $(30,30)$; investing would earn at most
+  $\max_{q_1}(100-90-q_1-5)q_1-F=\frac{25}{4}-F<900$. Nash, but $(0,90)$ is not a NE of the
+  subgame after $I$.
+  \begin{intuitionbox}
+    The investment is a sunk, observed commitment, like Brexit preparation: about a quarter of its
+    value comes from moving the rival.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: Tadelis 8.4}
+  \begin{exercisebox}{Tadelis (2013), Ch.~8, Exercise 8.4, p.~170 (PDF 189) $\cdot$ Answer in book: no}
+    \textbf{8.4 Industry Leader:} Three oligopolists operate in a market with inverse demand given by
+    $P(Q)=a-Q$, where $Q=q_1+q_2+q_3$, and $q_i$ is the quantity produced by firm $i$. Each firm has
+    a constant marginal cost of production, $c$, and no fixed cost. The firms choose their
+    quantities dynamically as follows: Firm 1, which is the industry leader, chooses $q_1\ge0$.
+    Firms 2 and 3 observe $q_1$ and then simultaneously choose $q_2$ and $q_3$, respectively.
+    \begin{enumerate}[a.]\setlength\itemsep{0pt}
+      \item How many proper subgames does this dynamic game have? Explain briefly.
+      \item Is it a game of perfect or imperfect information? Explain briefly.
+      \item What is the subgame-perfect equilibrium of this game? Show that it is unique.
+      \item Find a Nash equilibrium that is not a subgame-perfect equilibrium.
+    \end{enumerate}
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks,t]{Real exercise 3: solution}
+  \footnotesize
+  \textbf{Notation.} $a>c\ge0$; $\pi_i=(a-Q-c)q_i$. A follower's strategy is a function $q_j(q_1)$.
+
+  \textbf{(a)} Every $q_1\ge0$ leads to a node where everyone knows $q_1$, and the followers'
+  simultaneous choice lies inside what follows: one proper subgame per $q_1$, a \textbf{continuum},
+  plus the whole game. Firm 3's nodes pool all of firm 2's quantities, so none starts a subgame.
+
+  \textbf{(b)} \textbf{Imperfect} information: firms 2 and 3 move simultaneously, so one of them
+  has a non-singleton information set (complete but imperfect information).
+
+  \textbf{(c)} \emph{Subgame after $q_1<a-c$.} First-order conditions
+  \begin{align}
+    a-c-q_1-2q_2-q_3&=0, \label{eq:84a}\\
+    a-c-q_1-q_2-2q_3&=0. \label{eq:84b}
+  \end{align}
+  Subtracting \eqref{eq:84b} from \eqref{eq:84a}: $q_3=q_2$. Substituting into \eqref{eq:84a}:
+  $a-c-q_1-3q_2=0$, so $q_2(q_1)=q_3(q_1)=\frac{a-c-q_1}{3}$. Unique: the linear system has
+  determinant $3\ne0$, corners are impossible, and best replies have slope $-\frac12$. For
+  $q_1\ge a-c$ both produce 0.\\
+  \emph{Leader.} Substituting: $\pi_1=\bigl(a-q_1-\frac{2(a-c-q_1)}{3}-c\bigr)q_1=\frac{a-c-q_1}{3}q_1$,
+  strictly concave, $\frac{d\pi_1}{dq_1}=\frac{a-c-2q_1}{3}=0\Rightarrow q_1^*=\frac{a-c}{2}$
+  ($q_1\ge a-c$ gives $\pi_1\le0$).\\
+  \emph{SPE:} $q_1^*=\frac{a-c}{2}$, $q_j^*(q_1)=\max\{0,\frac{a-c-q_1}{3}\}$. Path: $q_2=q_3=\frac{a-c}{6}$,
+  $P=\frac{a+5c}{6}$, profits $\frac{(a-c)^2}{12}$ and $\frac{(a-c)^2}{36}$. Unique: each subgame has a
+  unique NE, and the leader's problem a unique solution.
+
+  \framebreak
+  \textbf{(d)} Let $\hat q=\frac{a-c}{4}$ and
+  \[
+    q_1=\hat q,\qquad q_2(q_1)=q_3(q_1)=\begin{cases}\hat q,& q_1=\hat q,\\ a-c,& q_1\ne\hat q.\end{cases}
+  \]
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Followers: on the path each best-replies $\frac{a-c-2\hat q}{2}=\hat q$; off-path plans do
+      not affect their payoffs.
+    \item Leader: on the path three-firm Cournot, $\pi_1=\frac{(a-c)^2}{16}>0$; any other $q_1$
+      triggers $Q\ge2(a-c)$, price $\le c-(a-c)<c$, profit $\le0$.
+  \end{itemize}
+  A NE with the Cournot outcome; not subgame perfect because $(a-c,a-c)$ is not a NE of the subgame
+  after $q_1\ne\hat q$ (each follower's best reply to $a-c$ is 0).
+  \begin{intuitionbox}
+    The leader's first-mover advantage ($\frac{(a-c)^2}{12}$ vs $\frac{(a-c)^2}{16}$) exists only in
+    SPE; Nash allows the followers to ``threaten'' it away.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: MWG 9.B.5}
+  \begin{exercisebox}{MWG (1995), Ch.~9, Exercise 9.B.5$^{\mathrm B}$, p.~302 (PDF 162) $\cdot$ Answer in book: no (MWG Solutions Manual, pp.~9-2--9-4)}
+    \scriptsize
+    9.B.5$^{\mathrm B}$ (E. Maskin) Consider a game with two players, player 1 and player 2, in which
+    each player $i$ can choose an action from a finite set $M_i$ that contains $m_i$ actions. Player
+    $i$'s payoff if the action choices are $(m_1,m_2)$ is $\phi_i(m_1,m_2)$.\\
+    \textbf{(a)} Suppose, first, that the two players move simultaneously. How many strategies does
+    each player have?\\
+    \textbf{(b)} Now suppose that player 1 moves first and that player 2 observes player 1's move
+    before choosing her move. How many strategies does each player have?\\
+    \textbf{(c)} Suppose that the game in (b) has multiple SPNEs. Show that if this is the case, then
+    there exist two pairs of moves $(m_1,m_2)$ and $(m_1',m_2')$ (where either $m_1\ne m_1'$ or
+    $m_2\ne m_2'$) such that either
+    (i) $\phi_1(m_1,m_2)=\phi_1(m_1',m_2')$ or (ii) $\phi_2(m_1,m_2)=\phi_2(m_1',m_2')$.\\
+    \textbf{(d)} Suppose that for any two pairs of moves $(m_1,m_2)$ and $(m_1',m_2')$ such that
+    $m_1\ne m_1'$ or $m_2\ne m_2'$, condition (ii) is violated (i.e., player 2 is never indifferent
+    between pairs of moves). Suppose also that there exists a pure strategy Nash equilibrium in the
+    game in \textbf{(a)} in which $\pi_1$ is player 1's payoff. Show that in any SPNE of the game in
+    \textbf{(b)}, player 1's payoff is at least $\pi_1$. Would this conclusion necessarily hold for
+    any \emph{Nash} equilibrium of the game in \textbf{(b)}?\\
+    \textbf{(e)} Show by example that the conclusion in \textbf{(d)} may fail either if condition
+    (ii) holds for some strategy pairs $(m_1,m_2)$, $(m_1',m_2')$ with $m_1\ne m_1'$ or $m_2\ne m_2'$
+    or if we replace the phrase \emph{pure strategy Nash equilibrium} with the phrase \emph{mixed
+    strategy Nash equilibrium}.
+  \end{exercisebox}
+  {\scriptsize The label of part (e) is blurred in the scan and read as (e), as in the solutions
+  manual.}
+\end{frame}
+
+\begin{frame}[allowframebreaks,t]{Real exercise 4: solution}
+  \footnotesize
+  \textbf{Notation.} $m_i$ is both the number of actions (parts (a)--(b)) and a typical action
+  (from (c)); write $|M_i|$ for the number. In (b) player 2's strategy is $s_2:M_1\to M_2$.
+
+  \textbf{(a)} $|M_1|$ and $|M_2|$ pure strategies (one information set each).
+  \textbf{(b)} Player 1: $|M_1|$. Player 2: one information set per $m_1$, so $|M_2|^{|M_1|}$ (functions
+  $M_1\to M_2$).
+
+  \textbf{(c)} Suppose no ties: $\phi_i(m_1,m_2)\ne\phi_i(m_1',m_2')$ for both $i$ whenever the pairs
+  differ. Then after each $m_1$ player 2's best reply $b(m_1)$ is unique (her one-player subgame),
+  so her SPNE strategy is the function $b$. Given $b$, player 1's payoffs $\phi_1(m_1,b(m_1))$ come
+  from distinct pairs, hence are distinct: a unique maximizer $m_1^*$. The SPNE $(m_1^*,b)$ is unique,
+  a contradiction. So multiple SPNE imply (i) or (ii). $\square$
+
+  \textbf{(d)} Let $(\hat m_1,\hat m_2)$ be a pure NE of (a), $\pi_1=\phi_1(\hat m_1,\hat m_2)$.
+  (i) $\hat m_2$ is a best reply to $\hat m_1$; with no ties it is the unique one: $b(\hat m_1)=\hat m_2$.
+  (ii) In any SPNE player 2 plays $b$. (iii) An SPNE is a NE, so player 1 earns at least what
+  deviating to $\hat m_1$ gives: $\phi_1(\hat m_1,b(\hat m_1))=\pi_1$. $\square$\\
+  \emph{Not for every Nash equilibrium.} Example (player 2 has no ties):
+  $\phi=\bigl(\begin{array}{c|cc}&O&F\\\hline O&2,1&0,0\\F&0,-1&1,2\end{array}\bigr)$. Simultaneous pure NE $(O,O)$ gives
+  $\pi_1=2$. Sequential: unique SPNE $(O,(O\text{ after }O,F\text{ after }F))$ pays 2; but
+  $(F,(F,F))$ is a NE (player 1 gets 0 from $O$, 1 from $F$) paying $1<2$: the threat ``$F$ after
+  $O$'' ($0<1$ for player 2) is not credible.
+
+  \framebreak
+  \textbf{(e.1) Ties for player 2.} $\phi=\bigl(\begin{array}{c|cc}&L&R\\\hline U&0,1&1,1\\D&0,0&1,0\end{array}\bigr)$.
+  $(U,R)$ is a pure NE of (a) with $\pi_1=1$. In (b) player 2 is indifferent at both nodes, so
+  $(U,(L,L))$ is an SPNE: player 1 gets $0<1$.
+
+  \textbf{(e.2) Mixed instead of pure.} Matching pennies
+  $\phi=\bigl(\begin{array}{c|cc}&L&R\\\hline U&1,0&0,1\\D&0,1&1,0\end{array}\bigr)$. No pure NE; the mixed NE pays
+  player 1 $\frac12$. In (b) player 2 answers $R$ to $U$ and $L$ to $D$: SPNE $(U,(R,L))$ and
+  $(D,(R,L))$ pay $0<\frac12$.
+
+  \textbf{Comparison with the MWG Solutions Manual} (pp.~9-2 to 9-4): same answers and examples;
+  the manual (or its OCR) writes the second pennies SPNE as ``$(L,(R,L))$'', which must be
+  $(D,(R,L))$.
+
+  \begin{intuitionbox}
+    Moving first is a commitment the follower must answer; it cannot hurt if her answer is pinned
+    down and the leader has no use for unpredictability. Ties and mixing mark the limits.
+  \end{intuitionbox}
+  {\scriptsize Check: on 3000 random games ($|M_i|\in\{2,3\}$, payoffs in $\{0,\dots,4\}$), all 1805
+  with multiple SPNE have a tie; in all 144 without ties for player 2, every SPNE beats every pure
+  NE payoff of (a).}
+\end{frame}
+
+\begin{frame}{Real exercise 5: Gibbons 2.12}
+  \begin{exercisebox}{Gibbons (1992), Ch.~2, Problem 2.12, p.~135 (PDF 142) $\cdot$ Answer in book: no}
+    2.12. What is a strategy in a repeated game? What is a subgame in a repeated game? What is a
+    subgame-perfect Nash equilibrium?
+  \end{exercisebox}
+  \begin{solutionbox}
+    \textbf{Strategy.} A complete plan: the action in each stage for each possible history of play
+    through the previous stage (Gibbons p.~94), $s_i=(s_i^t)$, $s_i^t:H^{t-1}\to A_i$, including
+    histories the plan itself never produces. Two-stage $2\times2$ game: $1+4=5$ instructions,
+    $2^5=32$ strategies.\\[2pt]
+    \textbf{Subgame.} The part of the game that remains from any point at which the complete history
+    is common knowledge (Gibbons p.~94): in $G(T)$, after each $h^t$, the game $G(T-t)$; in
+    $G(\infty,\delta)$, after each $h^t$, a copy of $G(\infty,\delta)$. A single stage $t<T$ on its own is
+    \emph{not} a subgame (it omits what follows).\\[2pt]
+    \textbf{SPNE.} A NE whose strategies form a NE in every subgame (Selten 1965; Gibbons p.~95):
+    after every history, on or off the path, the continuation strategies are a NE of the
+    continuation game.\\[2pt]
+    \textbf{Example (computed).} Two-stage PD with $(L,L)=(1,1)$, $(L,R)=(5,0)$, $(R,L)=(0,5)$,
+    $(R,R)=(4,4)$: of $32\times32$ profiles, 16 are NE (all with outcome $(L,L)$ twice, payoffs
+    $(2,2)$; they differ off the path); exactly one is an SPNE, $L$ after every history.
+  \end{solutionbox}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways}
+
+\begin{frame}{Takeaways and further reading}
+  \small
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Nash equilibrium tests plans only where play goes; off-path threats, by either side, can
+      sustain many outcomes (9 NE in Brexit). Subgame perfection tests every subgame and leaves one.
+    \item Credibility is created by sunk, observed investments that change one's own continuation
+      payoffs; it is lost when the investment is hidden (UK $-24.7\to-26.64$) and depends on the
+      numbers (mitigation above 12).
+    \item Moving first helps when the follower's answer is pinned down (Stackelberg,
+      $\frac{(a-c)^2}{8}>\frac{(a-c)^2}{9}$), not when unpredictability matters.
+    \item Repeated games: strategies are history-contingent plans, each history starts a subgame;
+      with a unique stage NE, finite repetition changes nothing (Lecture 5 continues).
+  \end{itemize}
+  \textbf{Further reading}
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Tadelis Ch.~8 exercises 8.5--8.13 (pp.~170--174); Ch.~9 (pp.~175--189)
+    \item MWG \S9.B (pp.~267--281); Gibbons \S2.2--2.3 (pp.~71--102); Cabral \S7.2 (p.~167)
+    \item Repo: \texttt{Cases/Brexit/brexit-game.pdf}, \texttt{Notas/L03} \S05--06,
+      \texttt{Notas/L05} \S01, \S03, \texttt{Listas/pratica-lecture-04.md}
+  \end{itemize}
+\end{frame}
+
+\end{document}

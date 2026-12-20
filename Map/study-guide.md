@@ -64,6 +64,28 @@ the model; Lecture 9 presentations, 10 minutes per group plus Q&A.
 
 **Solving guide, Lectures 1–9:** `Notas/guides/solving-games-by-lecture.pdf` (games, concepts, recipes, worked examples per lecture).
 
+**Advanced companion decks (2026-12-20).** One Beamer deck per lecture in `Aula/advanced/` (style `advdeck.sty`; plan
+`.agent/plans/advanced-decks.md`). Each re-derives the professor's slides step by step (assumptions, intuition,
+common confusions), adds a graduate layer (formal statements and proofs from MWG/Tadelis/Gibbons; material beyond the
+course scope tagged), constructed worked examples (labelled) and real exercises with verbatim statements, source lines
+and full solutions. Numbers are asserted in `Aula/advanced/checks/lecture-0N_check.py`; book errors found are flagged
+on the slides and logged in `.agent/notes/errata-game-theory-books.md`.
+
+| L | Deck | Pages | Real exercises |
+|---|---|---|---|
+| 1 | `Aula/advanced/lecture-01-advanced.pdf` | 47 | Tadelis 4.5, 4.10; MWG 8.B.4, 8.B.5 |
+| 2 | `Aula/advanced/lecture-02-advanced.pdf` | 48 | Gibbons 1.2, 1.11, 1.12; Tadelis 5.3; MWG 8.D.6 |
+| 3 | `Aula/advanced/lecture-03-advanced.pdf` | 45 | Tadelis 7.4, 7.10, 8.2; MWG 9.B.4 |
+| 4 | `Aula/advanced/lecture-04-advanced.pdf` | 40 | Tadelis 8.4, 8.6, 8.8; MWG 9.B.5; Gibbons 2.12 |
+| 5 | `Aula/advanced/lecture-05-advanced.pdf` | 38 | Gibbons 2.11; Tadelis 10.2, 10.3, 10.8 |
+| 6 | `Aula/advanced/lecture-06-advanced.pdf` | 40 | Muñoz-Garcia Ch. 6 Ex. 9; Tadelis 11.5, 12.2; Gibbons 2.20 |
+| 7 | `Aula/advanced/lecture-07-advanced.pdf` | 40 | Tadelis 12.5, 15.6, 16.8; Muñoz-Garcia Ch. 9 Ex. 5 |
+| 8 | `Aula/advanced/lecture-08-advanced.pdf` | 39 | Gibbons 3.6, 3.7; Tadelis 13.4, 13.8, 13.9–13.10 |
+| 9 | `Aula/advanced/lecture-09-advanced.pdf` | 48 | Tadelis 14.1; Cabral 6.11, 6.15; MWG 23.B.2 |
+
+Papers cited in the graduate-layer empirics frames (outside the course books) are cited from memory: check them
+before quoting.
+
 **Per-lecture kit** (every lecture N = 1–9): notes [[Notas/00-index|`Notas/LNN/`]] and their PDF
 `Notas/LNN/LNN-notes.pdf` · narration `Leituras/lecture-NN-notes-narrated.txt` · NotebookLM audio
 `NotebookLM/audio/lecture-NN-audio-part{1,2}.md` ([[NotebookLM/README|README]]) · quizzes

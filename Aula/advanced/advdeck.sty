@@ -1,0 +1,77 @@
+% advdeck.sty -- shared style for the "advanced" companion decks (Aula/advanced/).
+% Load with \usepackage{advdeck} in a beamer document (aspectratio=169, 11pt).
+% Copied verbatim in both MPE course repos; keep the two copies identical.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{advdeck}[2026/12/20 Advanced companion decks]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}   % Type 1 vector fonts (global rule)
+\RequirePackage{cmap}      % ToUnicode CMap -> copyable text
+\RequirePackage[english]{babel}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{booktabs,array,multirow,makecell}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,shapes.geometric}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+
+% ---- Look -------------------------------------------------------------
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{theorems}[numbered]
+\definecolor{advblue}{RGB}{20,50,100}
+\definecolor{advgrey}{RGB}{110,110,110}
+\definecolor{advgreen}{RGB}{20,110,60}
+\definecolor{advred}{RGB}{160,30,30}
+\definecolor{advpurple}{RGB}{95,45,130}
+\definecolor{advorange}{RGB}{190,100,0}
+\setbeamercolor{frametitle}{fg=advblue}
+\setbeamercolor{title}{fg=advblue}
+\setbeamercolor{structure}{fg=advblue}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{footline}{%
+  \hspace{0.6em}{\tiny\color{advgrey}\insertshorttitle\ \textbar\ \insertsectionhead}%
+  \hfill{\tiny\color{advgrey}\insertframenumber/\inserttotalframenumber}\hspace{0.6em}\vspace{0.4em}}
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]{Roadmap}
+    \tableofcontents[currentsection,hideallsubsections]
+  \end{frame}}
+
+% ---- Content markers ---------------------------------------------------
+% \lect{...}     where the professor's slides cover this (e.g. Lecture 7, frames 31--36)
+% \book{...}     book anchor (e.g. Tadelis \S15.2, p. 309)
+\newcommand{\lect}[1]{{\scriptsize\color{advgrey}[Slides: #1]}}
+\newcommand{\book}[1]{{\scriptsize\color{advgrey}[#1]}}
+\newcommand{\hl}[1]{{\color{advred}#1}}
+
+% Graduate layer: material beyond the lecture. Title tag shows it.
+\newcommand{\gradtag}{{\color{advpurple}\scriptsize\ [GRADUATE]}}
+% Beyond the course scope: label it explicitly.
+\newcommand{\scopetag}{{\color{advorange}\scriptsize\ [BEYOND THE COURSE SCOPE]}}
+
+\tcbset{advbase/.style={enhanced,boxrule=0.5pt,arc=1.5mm,left=1.5mm,right=1.5mm,
+  top=0.8mm,bottom=0.8mm,fonttitle=\bfseries\small,fontupper=\small}}
+\newtcolorbox{defbox}[1][]{advbase,colback=advblue!4,colframe=advblue,title={Definition#1}}
+\newtcolorbox{resbox}[1][]{advbase,colback=advgreen!5,colframe=advgreen,title={Result#1}}
+\newtcolorbox{intuitionbox}[1][]{advbase,colback=black!3,colframe=advgrey,title={Intuition#1}}
+\newtcolorbox{pitfallbox}[1][]{advbase,colback=advred!4,colframe=advred,title={Common confusion#1}}
+\newtcolorbox{gradbox}[1][]{advbase,colback=advpurple!5,colframe=advpurple,title={Graduate layer#1}}
+% Constructed example: numbers made up for teaching, not from a source.
+\newtcolorbox{constructedbox}[1][]{advbase,colback=advorange!5,colframe=advorange,
+  title={Constructed example#1}}
+% Real exercise: first argument is the source line, printed above the verbatim statement.
+\newtcolorbox{exercisebox}[2][]{advbase,colback=white,colframe=advblue,
+  title={Real exercise#1},
+  before upper={{\scriptsize\color{advgrey}\textbf{Source:} #2}\par\smallskip}}
+\newtcolorbox{solutionbox}[1][]{advbase,colback=advgreen!3,colframe=advgreen!70!black,
+  title={Solution#1}}
+
+% Theorem-like environments numbered within the deck
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{claim}{Claim}

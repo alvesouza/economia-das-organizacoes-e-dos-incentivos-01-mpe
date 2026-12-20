@@ -1,0 +1,972 @@
+% Lecture 9 advanced companion deck: mechanism design and screening.
+% Build: latexmk -pdf -interaction=nonstopmode lecture-09-advanced.tex (in Aula/advanced/).
+% Numbers: checks/lecture-09_check.py (python -I).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\newcommand{\thL}{\theta_L}
+\newcommand{\thH}{\theta_H}
+\newcommand{\aH}{\alpha_H}
+\newcommand{\aL}{\alpha_L}
+\newcommand{\IR}[1]{\mathrm{IR}_{#1}}
+\newcommand{\IC}[1]{\mathrm{IC}_{#1}}
+\newcommand{\tf}{\tfrac}
+% Box text follows the frame's font size (set per frame); tighter spacing between boxes.
+\tcbset{advbase/.append style={fontupper={},before skip=3pt,after skip=3pt}}
+
+\title[Lecture 9 advanced: mechanism design and screening]{Lecture 9 --- Mechanism Design and Screening\\[2pt]
+  {\large Advanced companion deck: every step, plus the graduate layer}}
+\subtitle{Economics of Organizations and Incentives, MPE Insper, 4th term 2026}
+\author{Companion to the slides \texttt{Aula/Lecture09.pdf} (Tadelis 2013, Ch.~14)}
+\date{}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}[plain]
+  \titlepage
+  \centering\scriptsize\color{advgrey}
+  Boxes: \textcolor{advblue}{definition} \textbullet{} \textcolor{advgreen}{result} \textbullet{}
+  intuition \textbullet{} \textcolor{advred}{common confusion} \textbullet{} \textcolor{advpurple}{graduate}
+  \textbullet{} \textcolor{advorange}{constructed example (numbers made up for teaching)} \textbullet{}
+  \textcolor{advblue}{real exercise}. Every number is asserted in \texttt{checks/lecture-09\_check.py}.
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}[shrink=6]{Where this sits}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Map to the professor's slides (37 frames)}\\[2pt]
+\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Slides frames & This deck \\ \midrule
+4--11 setup & \S1: setup, assumptions \\
+13--17 mechanism, BNE & \S1: implementation \\
+19--23 revelation principle, IR & \S1 + \S3 (proof) \\
+25--27 benchmark & \S2: complete information \\
+28--32 screening & \S2: every step, corner \\
+34 screening vs signaling & \S2 end \\
+--- (book only) & \S3: VCG, continuum, Myerson, impossibility, empirics \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.45\textwidth}
+\textbf{Readings (printed pages)}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Tadelis Ch.~14, pp.~288--302: \S14.1 (288--292), \S14.2 (292--295), \S14.3 VCG (295--299).
+\item MWG \S14.C (p.~488 ff.; monopolistic screening), \S23.B (p.~858), \S23.C (p.~869), \S23.D (p.~883), \S23.E (p.~891), \S23.F (p.~897).
+\item Cabral \S6.2 ``Self selection'' (pp.~130--134), \S6.3 ``Non-linear pricing'' (pp.~135--140).
+\end{itemize}
+\textbf{Prerequisites}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Bayesian games and BNE (Lecture 7; Tadelis Ch.~12).
+\item Auctions, second price, revenue equivalence (Lecture 8; Tadelis Ch.~13).
+\item Spence signaling and PBE (Lectures 7--8; Tadelis Ch.~15--16).
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================
+\section{The framework: mechanisms as Bayesian games}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Setup and what each assumption buys \lect{frames 7--11}\ \book{Tadelis \S14.1.1--14.1.2, pp.~288--290}}
+\footnotesize
+\begin{defbox}[: environment]
+Players $N=\{1,\dots,n\}$; public alternatives $x\in X$; types $\theta_i\in\Theta_i$ privately observed;
+state $\theta=(\theta_1,\dots,\theta_n)\sim\phi(\cdot)$ on $\Theta=\Theta_1\times\cdots\times\Theta_n$, common prior.
+Payoff $v_i(x,m_i,\theta_i)=u_i(x,\theta_i)+m_i$ (quasilinear, private values). Feasible outcomes
+$Y=\{(x,m_1,\dots,m_n):x\in X,\ \sum_i m_i\le 0\}$. Choice rule $f(\theta)=(x(\theta),m_1(\theta),\dots,m_n(\theta))\in Y$.
+\end{defbox}
+\vspace{-2pt}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Quasilinearity}: money moves utility one-for-one, so transfers can ``pay for'' truth and
+efficiency reduces to $\max_x\sum_iu_i$ (Prop.~14.2). Without it, income effects make the transfer needed
+for IC depend on the type and the sum criterion fails.
+\item \textbf{Common prior}: needed to define a BNE (each type's expectation over $\theta_{-i}$) and the designer's
+expected objective.
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Private values}: $u_i$ depends on $\theta_i$ only. With interdependent values, VCG-type
+truth-telling can fail \scopetag.
+\item \textbf{No outside funds} $\sum m_i\le0$: this is what makes budget balance bite (\S3). With a
+subsidising designer, VCG would solve almost everything.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}{Mechanisms, equilibrium, implementation \lect{frames 13--17}\ \book{Tadelis Defs.~14.1--14.3, pp.~290--292}}
+\footnotesize
+\begin{defbox}[: mechanism and implementation]
+A mechanism $\Gamma=\langle A_1,\dots,A_n,g(\cdot)\rangle$: action sets and an outcome function
+$g:A_1\times\cdots\times A_n\to Y$. A strategy is $s_i:\Theta_i\to A_i$. $s^*$ is a BNE of $\Gamma$ if for all $i$, $\theta_i$, $a_i$:
+\[
+E_{\theta_{-i}}\!\big[v_i(g(s_i^*(\theta_i),s_{-i}^*(\theta_{-i})),\theta_i)\mid\theta_i\big]\ \ge\
+E_{\theta_{-i}}\!\big[v_i(g(a_i,s_{-i}^*(\theta_{-i})),\theta_i)\mid\theta_i\big].
+\]
+$\Gamma$ \textbf{implements} $f$ if some BNE $s^*$ has $g(s^*(\theta))=f(\theta)$ for all $\theta\in\Theta$.
+\end{defbox}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+Two maps must commute: types $\xrightarrow{s^*}$ actions $\xrightarrow{g}$ outcomes equals types $\xrightarrow{f}$ outcomes.
+The designer never sees $\theta$; she only sees actions, so the equilibrium must ``translate'' types into the actions
+that $g$ turns into $f(\theta)$.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+``Implements'' here means \emph{some} BNE delivers $f$ (partial implementation, Tadelis Remark p.~292).
+Other equilibria may deliver something else. Requiring \emph{every} equilibrium to deliver $f$ (full
+implementation) is a harder problem (MWG Ch.~23) \scopetag.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{Direct mechanisms and incentive compatibility \lect{frames 20--21}\ \book{Tadelis Defs.~14.4--14.5, p.~293}}
+\footnotesize
+\begin{defbox}[: direct revelation, truthful implementation (IC)]
+$\Gamma=\langle\Theta_1,\dots,\Theta_n,f(\cdot)\rangle$ is the direct revelation mechanism for $f$: $A_i=\Theta_i$, $g=f$.
+$f$ is \textbf{truthfully implementable in BNE} if $s_i(\theta_i)=\theta_i$ is a BNE of it:
+\[
+E_{\theta_{-i}}\big[v_i(f(\theta_i,\theta_{-i}),\theta_i)\mid\theta_i\big]\ \ge\ E_{\theta_{-i}}\big[v_i(f(\hat\theta_i,\theta_{-i}),\theta_i)\mid\theta_i\big]\quad\forall i,\ \forall\theta_i,\ \forall\hat\theta_i\in\Theta_i.
+\]
+\end{defbox}
+\textbf{Screening as a direct mechanism, step by step.} One player (the buyer), $\Theta=\{\thL,\thH\}$, outcome
+$(q,p)$ with $v(q,p,\theta)=\theta q-p$. A direct mechanism asks ``which type are you?'' and delivers
+$f(\hat\theta)=(q(\hat\theta),p(\hat\theta))$. Writing $(q_k,p_k)\equiv f(\theta_k)$, truthful implementation is
+\[
+\IC{H}:\ \thH q_H-p_H\ge\thH q_L-p_L,\qquad \IC{L}:\ \thL q_L-p_L\ge\thL q_H-p_H .
+\]
+There is no expectation: with one player there is no $\theta_{-i}$.
+\begin{intuitionbox}[: a menu is a direct mechanism]
+``Announce $\hat\theta$, get $f(\hat\theta)$'' is the same game as ``pick an item from the menu
+$\{(q_L,p_L),(q_H,p_H)\}$''. Real firms post menus (phone plans, seat classes); the theory solves for them as truthful direct mechanisms.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{The revelation principle and the designer's program \lect{frames 22--23}\ \book{Tadelis Prop.~14.1, pp.~293--294}}
+\footnotesize
+\begin{resbox}[: Proposition 14.1 (revelation principle for BNE)]
+A choice rule $f(\cdot)$ is implementable in Bayesian Nash equilibrium if and only if it is truthfully implementable in Bayesian Nash equilibrium.
+\end{resbox}
+\textbf{What it buys.} Search over \emph{all} games (any $A_i$, any $g$) collapses to
+\[
+\max_{f(\cdot)}\ \text{designer's objective}\quad\text{s.t.}\quad\text{IC (truth is a BNE)},\quad
+\text{IR: } E_{\theta_{-i}}[v_i(f(\theta),\theta_i)\mid\theta_i]\ge \bar v_i(\theta_i)\ \ \forall i,\theta_i .
+\]
+IR (participation) compares with walking away; in screening $\bar v=0$ (buy nothing, pay nothing).
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+The ``computer program'': whatever clever game you run, you could run the players' equilibrium strategies
+for them. Lying to your own program cannot help, because the program already plays a best response.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+It does \emph{not} say direct mechanisms are used in practice, nor that truth-telling is the only
+equilibrium. It needs the designer to \textbf{commit} to $g$: if she could re-optimise after learning $\theta$
+(renegotiation, ratchet effect), lies become valuable and the principle fails.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================
+\section{Screening: every step of the two-type model}
+
+% ---------------------------------------------------------------- 8
+\begin{frame}{The model and the complete-information benchmark \lect{frames 25--26}}
+\footnotesize
+Monopolist: $p-c(q)$, with $c'\ge0$, $c''\ge0$, $c(0)=0$, $c'(0)=0$, $c'(q)\to\infty$. Buyer: $\theta q-p$,
+$\theta\in\{\thL,\thH\}$, $0<\thL<\thH$, $\Pr(\theta_k)=\alpha_k\in(0,1)$, $\aL+\aH=1$. Outside option $0$.
+
+\textbf{Benchmark: $\theta$ observed.} For each type: $\max_{q,p}\ p-c(q)$ s.t. $\theta q-p\ge0$ (IR).
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{Price.} The objective rises in $p$; IR caps it. So IR binds:
+\(\ p(\theta)=\theta q(\theta).\)
+\item \emph{Quantity.} Substitute $p=\theta q$ into the objective: $\max_q\ \theta q-c(q)$.
+\item \emph{FOC.} $\theta-c'(q)=0\Rightarrow \theta=c'(q(\theta))$. \emph{SOC}: $-c''(q)\le0$. $c'(0)=0<\theta$ and $c'\to\infty$ give an interior root.
+\item \emph{Welfare.} $\theta q-c(q)$ is total surplus: the seller keeps all of it, so she picks the efficient $q$.
+\end{enumerate}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{resbox}[: slides' example]
+$c=q^2/2$ ($c'(q)=q$), $\thL=1$, $\thH=2$:\\
+$q_L=1$, $p_L=(1)(1)=1$; $q_H=2$, $p_H=(2)(2)=4$.\\
+As a two-part tariff, ``pay $c(q)$ plus fee $F=\theta q-c(q)$'': $F_L=1-\tf12=\tf12$, $F_H=4-2=2$.
+\end{resbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+The menu $\{(1,1),(2,4)\}$ is not IC when $\theta$ is private: the high type taking $(1,1)$ gets
+$\thH q_L-p_L=(2)(1)-1=1>0=\thH q_H-p_H$. Perfect discrimination needs to observe $\theta$.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{Private information: the program and monotonicity \lect{frames 28--29}}
+\footnotesize
+\[
+\max_{q_L,p_L,q_H,p_H}\ \aH\big(p_H-c(q_H)\big)+\aL\big(p_L-c(q_L)\big)\tag{P}
+\]
+\vspace{-4pt}
+\[
+\begin{array}{ll}
+(\IR{L})\ \ \thL q_L-p_L\ge0 & (\IC{L})\ \ \thL q_L-p_L\ge\thL q_H-p_H\\[2pt]
+(\IR{H})\ \ \thH q_H-p_H\ge0 & (\IC{H})\ \ \thH q_H-p_H\ge\thH q_L-p_L
+\end{array}
+\]
+\textbf{Monotonicity, step by step.} Rearrange each IC as a bound on the price difference:
+\begin{align*}
+\IC{H}:&\quad p_H-p_L\le\thH(q_H-q_L)\\
+\IC{L}:&\quad p_H-p_L\ge\thL(q_H-q_L)
+\end{align*}
+Chain them: $\thL(q_H-q_L)\le p_H-p_L\le\thH(q_H-q_L)$, so $(\thH-\thL)(q_H-q_L)\ge0$, and since $\thH>\thL$: $\boxed{q_H\ge q_L}$.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}[: single crossing]
+The marginal value of $q$, $\partial(\theta q)/\partial q=\theta$, rises with the type. Extra units are worth more to the high type, so she must get (weakly) more of them.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+Monotonicity is \emph{necessary} for IC, not sufficient: prices must also sit between the two bounds.
+Without single crossing (e.g.\ a type ranking that flips with $q$), monotonicity need not hold.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 10
+\begin{frame}{Which constraints bind (1): $\IR{H}$ is redundant \lect{frame 30}}
+\footnotesize
+\begin{resbox}[: Proposition (slides frame 30)]
+(1) $\IR{H}$ is redundant. (2) $\IR{L}$ and $\IC{H}$ hold with equality at the optimum. (3) If a menu satisfies
+$\IR{L}$ and $\IC{H}$ with equality, it satisfies $\IC{L}$ if and only if $q_H\ge q_L$.
+\end{resbox}
+\textbf{Proof of (1).} Start from $\IC{H}$, then use $(\thH-\thL)q_L\ge0$, then $\IR{L}$:
+\[
+\thH q_H-p_H\ \overset{\IC{H}}{\ge}\ \thH q_L-p_L\ =\ \thL q_L-p_L+(\thH-\thL)q_L\ \ge\ \thL q_L-p_L\ \overset{\IR{L}}{\ge}\ 0 .
+\]
+So any menu meeting $\IC{H}$ and $\IR{L}$ meets $\IR{H}$: drop it from (P).
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+The high type's best outside option is not ``walk away'' (worth 0) but ``pretend to be low'' (worth $(\thH-\thL)q_L\ge0$). Meeting the better outside option meets the worse one.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+The step uses $q_L\ge0$ and $\thH>\thL$. If types differed in outside options (e.g.\ the high type had a
+valuable alternative supplier), $\IR{H}$ could bind too: ``countervailing incentives'' \scopetag.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+\begin{frame}{Which constraints bind (2): $\IR{L}$ and $\IC{H}$ bind}
+\footnotesize
+\textbf{$\IR{L}$ binds.} Suppose a menu is optimal with $\thL q_L-p_L=s>0$. Raise \emph{both} prices by $\varepsilon\in(0,s]$:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\IC{H}$: both sides fall by $\varepsilon$, so $(\thH q_H-p_H-\varepsilon)\ge(\thH q_L-p_L-\varepsilon)$ still holds; same for $\IC{L}$.
+\item $\IR{L}$: $s-\varepsilon\ge0$. $\IR{H}$: implied by (1).
+\item Profit changes by $\aH\varepsilon+\aL\varepsilon=\varepsilon>0$. Contradiction.
+\end{itemize}
+\textbf{$\IC{H}$ binds.} Suppose $\IC{H}$ is slack by $s>0$. Raise $p_H$ alone by $\varepsilon\in(0,s]$:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\IC{H}$ still holds (slack $s-\varepsilon$); $\IC{L}$'s right side $\thL q_H-p_H$ falls, so it is easier.
+\item $\IR{L}$ is untouched; $\IR{H}$ follows from (1).
+\item Profit changes by $\aH\varepsilon>0$. Contradiction. $\square$
+\end{itemize}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+Uniform price rises leave every \emph{comparison} between items unchanged, so they can only be stopped by
+participation; the low type's IR is the first to stop them.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+Raising both prices requires a cost of money that is the same for both types (quasilinearity). With income effects, a uniform price rise changes the IC comparisons and the argument fails.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+\begin{frame}{Which constraints bind (3): $\IC{L}$ and why it is slack}
+\footnotesize
+With $\IR{L}$ and $\IC{H}$ binding, solve for the prices:
+\begin{align}
+p_L&=\thL q_L, \label{eq:pL}\\
+p_H&=\thH q_H-(\thH q_L-p_L) = \thH q_H-(\thH q_L-\thL q_L)=\thH q_H-(\thH-\thL)q_L. \label{eq:pH}
+\end{align}
+Substitute \eqref{eq:pL} and \eqref{eq:pH} into $\IC{L}$, $\thL q_L-p_L\ge\thL q_H-p_H$:
+\begin{align*}
+\thL q_L-(\thL q_L)&\ge\thL q_H-\big(\thH q_H-(\thH-\thL)q_L\big)\\
+0&\ge-(\thH-\thL)q_H+(\thH-\thL)q_L\\
+0&\ge-(\thH-\thL)(q_H-q_L)\iff q_H\ge q_L .
+\end{align*}
+\textbf{Slack of $\IC{L}$} $=(\thH-\thL)(q_H-q_L)\ge0$, strictly positive whenever $q_H>q_L$ (always at the optimum below).
+\begin{pitfallbox}
+``Two constraints bind, so drop the other two'' is a \emph{guess} to be verified: after solving the
+reduced problem one must check $q_H^*\ge q_L^*$ (done on the next frame). The brute-force grid in the check
+script, which assumes nothing about binding constraints, returns the same menu.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 13
+\begin{frame}{The reduced problem and its first-order conditions \lect{frame 31}}
+\footnotesize
+Substitute \eqref{eq:pL}--\eqref{eq:pH} into (P):
+\[
+\aH\big(\thH q_H-(\thH-\thL)q_L-c(q_H)\big)+\aL\big(\thL q_L-c(q_L)\big).
+\]
+Collect the $q_L$ terms, writing $\aH(\thH-\thL)q_L=\aL\cdot\tfrac{\aH}{\aL}(\thH-\thL)q_L$:
+\[
+\max_{q_H\ge q_L\ge0}\ \aH\big(\thH q_H-c(q_H)\big)+\aL\Big(\Big(\thL-\tfrac{\aH}{\aL}(\thH-\thL)\Big)q_L-c(q_L)\Big).
+\]
+Ignoring $q_H\ge q_L$, the problem separates. FOCs (SOCs from $c''\ge0$):
+\[
+\boxed{\ \thH=c'(q_H^*),\qquad \thL-\tfrac{\aH}{\aL}(\thH-\thL)=c'(q_L^*)\ }
+\]
+\textbf{Verify the ignored constraint.} The left side of the second FOC is $<\thL<\thH$; $c'$ is nondecreasing, so $q_L^*\le q_H^*$. \checkmark
+
+\begin{intuitionbox}[: the marginal trade-off]
+Raise $q_L$ by $dq$. With probability $\aL$ the seller gains $(\thL-c'(q_L))dq$ (charged via \eqref{eq:pL});
+with probability $\aH$ she must cut $p_H$ by $(\thH-\thL)dq$, since the low item just became worth that much more to a mimicking high type. Optimum: $\aL(\thL-c'(q_L))=\aH(\thH-\thL)$.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+\begin{frame}{The four properties of the optimal menu \lect{frame 32}}
+\footnotesize
+\begin{resbox}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textbf{Low type fully extracted:} $\thL q_L^*-p_L^*=0$ by \eqref{eq:pL}.
+\item \textbf{Downward distortion:} $c'(q_L^*)=\thL-\tfrac{\aH}{\aL}(\thH-\thL)<\thL$, so $q_L^*$ is below the efficient $q$ with $c'(q)=\thL$ (strictly, if $c''>0$).
+\item \textbf{Information rent:} $\thH q_H^*-p_H^*=\thH q_H^*-\big(\thH q_H^*-(\thH-\thL)q_L^*\big)=(\thH-\thL)q_L^*>0$ when $q_L^*>0$.
+\item \textbf{No distortion at the top:} $c'(q_H^*)=\thH$, the efficient quantity.
+\end{enumerate}
+\end{resbox}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+The rent is paid \emph{per unit sold to the low type}: $(\thH-\thL)q_L$. Cutting $q_L$ shrinks it. Nobody
+wants to mimic the high type, so her quantity carries no rent cost and is left efficient.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+``No distortion at the top'' is about \emph{quantity}, not price: the high type still keeps a rent and pays
+less than $\thH q_H^*$. And the low type is the one distorted, even though she gets zero surplus.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+\begin{frame}{The corner: when the low type is shut out}
+\footnotesize
+The objective is concave in $q_L$; its derivative at $q_L=0$ is $\aL\big(\thL-\tfrac{\aH}{\aL}(\thH-\thL)-c'(0)\big)$.
+With $c'(0)=0$, if this is $\le0$ then $q_L^*=0$ (and $p_L^*=0$). Solve the condition step by step:
+\begin{align*}
+\thL&\le\tfrac{\aH}{\aL}(\thH-\thL)\\
+(1-\aH)\thL&\le\aH(\thH-\thL)\qquad\text{(multiply by }\aL=1-\aH>0)\\
+\thL&\le\aH\thH\qquad\text{(add }\aH\thL\text{ to both sides)}\\
+\aH&\ge\thL/\thH .
+\end{align*}
+\begin{resbox}[: exclusion]
+$q_L^*=\max\big\{0,\ (c')^{-1}\big(\thL-\tfrac{\aH}{\aL}(\thH-\thL)\big)\big\}$. The low type is not served iff $\aH\ge\thL/\thH$; then the rent is $0$ and $p_H^*=\thH q_H^*$: the seller sells only to high types and extracts everything.
+\end{resbox}
+\begin{pitfallbox}
+The threshold $\thL/\thH$ uses $c'(0)=0$. With $c'(0)=k>0$ the condition becomes $\thL-\tf{\aH}{\aL}(\thH-\thL)\le k$, and exclusion can happen even at small $\aH$ (e.g.\ $k\ge\thL$ excludes the low type under complete information too).
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 16
+\begin{frame}{The slides' numbers for several $\aH$}
+\footnotesize
+\begin{constructedbox}[: $c=q^2/2$, $\thL=1$, $\thH=2$; $\aH$ values chosen for teaching]
+From the FOCs: $q_H^*=2$; $q_L^*=\max\{0,\ 1-\tfrac{\aH}{1-\aH}\}=\max\{0,\tfrac{1-2\aH}{1-\aH}\}$; $p_L^*=q_L^*$; $p_H^*=4-q_L^*$; rent $=q_L^*$.\\
+Profit $=\aH(p_H^*-2)+\aL\big(p_L^*-\tfrac12(q_L^*)^2\big)$; complete information: $2\aH+\tfrac12\aL$.
+\[
+\begin{array}{c|cccc|cc}
+\aH & q_L^* & p_L^* & p_H^* & \text{rent} & \text{profit} & \text{complete info}\\\hline
+1/10 & 8/9 & 8/9 & 28/9 & 8/9 & 5/9 & 13/20\\
+1/4 & 2/3 & 2/3 & 10/3 & 2/3 & 2/3 & 7/8\\
+1/3 & 1/2 & 1/2 & 7/2 & 1/2 & 3/4 & 1\\
+1/2 & 0 & 0 & 4 & 0 & 1 & 5/4\\
+2/3 & 0 & 0 & 4 & 0 & 4/3 & 3/2
+\end{array}
+\]
+Row $\aH=\tf13$, step by step: $\tf{\aH}{\aL}=\tf{1/3}{2/3}=\tf12$; $q_L^*=1-\tf12(2-1)=\tf12$; $p_H^*=(2)(2)-(1)(\tf12)=\tf72$;
+profit $=\tf13(\tf72-2)+\tf23(\tf12-\tf18)=\tf12+\tf14=\tf34$.
+\end{constructedbox}
+At $\aH=\tf12=\thL/\thH$ the corner starts: only $(2,4)$ is sold, profit $\tf12(4-2)=1$.
+\end{frame}
+
+% ---------------------------------------------------------------- 17
+\begin{frame}{Where the profit goes at $\aH=1/4$, and why distorting pays}
+\footnotesize
+\begin{constructedbox}[: $\aH=\tf14$ (slides' $c$, $\thL$, $\thH$)]
+Menu $(q_L^*,p_L^*)=(\tf23,\tf23)$, $(q_H^*,p_H^*)=(2,\tf{10}3)$; profit $\tf14(\tf{10}3-2)+\tf34(\tf23-\tf29)=\tf13+\tf13=\tf23$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Gap to complete information: $\tf78-\tf23=\tf5{24}$.
+\item Transfer to the buyer: expected rent $\aH\cdot\tf23=\tf14\cdot\tf23=\tf16=\tf4{24}$.
+\item Deadweight loss on the low type: efficient surplus $1-\tf12=\tf12$, actual $\tf23-\tf29=\tf49$; loss $\tf1{18}$, weighted $\tf34\cdot\tf1{18}=\tf1{24}$.
+\item Check: $\tf4{24}+\tf1{24}=\tf5{24}$. \checkmark
+\item Slacks: $\IR{H}$ slack by $\tf23$ (the rent); $\IC{L}$ slack by $(2-1)(2-\tf23)=\tf43$.
+\end{itemize}
+\textbf{Counterfactual: do not distort} ($q_L=1$, $p_L=1$, $p_H=4-1=3$): profit $\tf14(3-2)+\tf34(1-\tf12)=\tf58<\tf23$.
+Distortion gains $\tf1{24}$: it gives up $\tf1{24}$ of low-type surplus to save $\tf14(1-\tf23)=\tf1{12}$ of rent.
+\end{constructedbox}
+\begin{intuitionbox}
+Of the $\tf5{24}$ lost relative to perfect discrimination, four fifths is a transfer (the buyer keeps it) and one fifth is a real efficiency loss, created deliberately to protect revenue.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 18
+\begin{frame}{The whole range of $\aH$ at a glance}
+\footnotesize
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=5.2cm,xmin=0,xmax=0.9,ymin=0,ymax=2.2,
+  xlabel={$\aH$},ylabel={quantity},legend style={font=\tiny,at={(0.98,0.6)},anchor=east},
+  tick label style={font=\tiny},label style={font=\scriptsize}]
+\addplot[advblue,thick,domain=0:0.9] {2};
+\addplot[advred,thick,domain=0:0.5,samples=60] {(1-2*x)/(1-x)};
+\addplot[advred,thick,domain=0.5:0.9,forget plot] {0};
+\addplot[advgrey,dashed,domain=0:0.9] {1};
+\addplot[only marks,mark=*,mark size=1.5pt,advorange] coordinates {(0.25,0.6667)};
+\legend{$q_H^*=2$,$q_L^*$,efficient $q_L=1$}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=5.2cm,xmin=0,xmax=0.9,ymin=0.4,ymax=1.9,
+  xlabel={$\aH$},ylabel={expected profit},legend style={font=\tiny,at={(0.02,0.98)},anchor=north west},
+  tick label style={font=\tiny},label style={font=\scriptsize}]
+\addplot[advgreen,thick,domain=0:0.9] {0.5+1.5*x};
+\addplot[advred,thick,domain=0:0.5,samples=60] {x*(2-(1-2*x)/(1-x))+(1-x)*((1-2*x)/(1-x)-0.5*((1-2*x)/(1-x))^2)};
+\addplot[advred,thick,domain=0.5:0.9,forget plot] {2*x};
+\addplot[only marks,mark=*,mark size=1.5pt,advorange] coordinates {(0.25,0.6667) (0.25,0.875) (0.5,1)};
+\legend{complete information,optimal menu}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+The more likely the high type, the more each low unit ``costs'' in rent ($\tf{\aH}{\aL}$ per unit), so $q_L^*$ falls smoothly and hits $0$ at $\aH=\thL/\thH=\tf12$. Beyond that the only loss relative to complete information is the low type's lost trade, $\aL\thL^2/2$.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 19
+\begin{frame}{Screening vs signaling \lect{frame 34}}
+\footnotesize
+\begin{tabular}{@{}p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\toprule
+ & Signaling (Lectures 7--8) & Screening (today) \\ \midrule
+Who moves first? & the informed party (worker chooses education) & the uninformed party (monopolist offers a menu)\\
+Tool & a costly action, cheaper for the ``good'' type & a menu of contracts; each type self-selects\\
+Solution concept & PBE (beliefs matter; many equilibria) & optimisation s.t.\ IC and IR (revelation principle)\\
+Typical cost & wasteful signal & distortion of the low type, rent for the high type\\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+Both rest on the same single-crossing logic: the types differ in the marginal rate at which they trade the
+contract variable for money. In signaling it is the cost of education; in screening it is the value of $q$.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+Screening by a monopolist has a unique optimum; there is no ``belief'' to pin down because the uninformed
+party moves first and commits. Competitive screening (Rothschild--Stiglitz; MWG \S13.D) is different: an
+equilibrium may fail to exist \scopetag.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================
+\section{Graduate layer}
+
+% ---------------------------------------------------------------- 20
+\begin{frame}{The revelation principle: the proof\gradtag\ \book{Tadelis Prop.~14.1, pp.~293--294; MWG Prop.~23.D.1, \S23.D}}
+\scriptsize
+\textbf{($\Leftarrow$)} If $f$ is truthfully implementable, the direct mechanism implements it: done.\\
+\textbf{($\Rightarrow$)} Let $\Gamma=\langle A_1,\dots,A_n,g\rangle$ implement $f$ through the BNE $s^*$, so $g(s^*(\theta))=f(\theta)$ for all $\theta$.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item BNE of $\Gamma$: for all $i$, $\theta_i$ and \emph{every} $a_i\in A_i$,
+$E_{\theta_{-i}}[v_i(g(s_i^*(\theta_i),s_{-i}^*(\theta_{-i})),\theta_i)\mid\theta_i]\ge E_{\theta_{-i}}[v_i(g(a_i,s_{-i}^*(\theta_{-i})),\theta_i)\mid\theta_i]$.
+\item In particular take $a_i=s_i^*(\hat\theta_i)$ for any $\hat\theta_i\in\Theta_i$ (a special action):
+$E[v_i(g(s_i^*(\theta_i),s_{-i}^*(\theta_{-i})),\theta_i)]\ge E[v_i(g(s_i^*(\hat\theta_i),s_{-i}^*(\theta_{-i})),\theta_i)]$.
+\item Replace $g(s^*(\cdot))$ by $f(\cdot)$ on both sides:
+$E_{\theta_{-i}}[v_i(f(\theta_i,\theta_{-i}),\theta_i)\mid\theta_i]\ge E_{\theta_{-i}}[v_i(f(\hat\theta_i,\theta_{-i}),\theta_i)\mid\theta_i]$.
+\item This is exactly truthful implementation. $\square$
+\end{enumerate}
+\begin{gradbox}[: what the proof uses, and what breaks]
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Step 2 only shrinks the set of deviations: a lie in the direct mechanism is one of the deviations already available in $\Gamma$. The same proof works for dominant strategies (MWG Prop.~23.C.1).
+\item \textbf{Commitment}: the designer applies $f$ to the reports. In dynamic contracting without commitment (Laffont--Tirole ratchet effect) the principle must be modified \scopetag.
+\item \textbf{Full implementation}: the direct mechanism may have \emph{extra} equilibria that $\Gamma$ did not have; indirect mechanisms can matter for that problem \scopetag.
+\end{itemize}
+\end{gradbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 21
+\begin{frame}[shrink=4]{A continuum of types: IC $\Leftrightarrow$ monotonicity + envelope\gradtag\ \book{Mussa--Rosen 1978; Maskin--Riley 1984; MWG \S23.F}}
+\footnotesize
+Types $\theta\in[\underline\theta,\bar\theta]$, cdf $F$, density $f>0$. Direct mechanism $(q(\theta),T(\theta))$; utility $U(\theta)=\theta q(\theta)-T(\theta)$.
+\begin{align*}
+\text{IC}(\theta\text{ mimics }\theta'):&\quad U(\theta)\ge\theta q(\theta')-T(\theta')=U(\theta')+(\theta-\theta')q(\theta').\\
+\text{IC}(\theta'\text{ mimics }\theta):&\quad U(\theta')\ge U(\theta)+(\theta'-\theta)q(\theta).
+\end{align*}
+Combine: $(\theta-\theta')q(\theta')\le U(\theta)-U(\theta')\le(\theta-\theta')q(\theta)$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Monotonicity}: for $\theta>\theta'$, divide by $\theta-\theta'>0$: $q(\theta')\le q(\theta)$.
+\item \textbf{Envelope}: divide and let $\theta'\to\theta$: $U'(\theta)=q(\theta)$ a.e., so $U(\theta)=U(\underline\theta)+\int_{\underline\theta}^{\theta}q(s)\,ds$.
+\item \textbf{Converse}: with $q$ nondecreasing and the envelope formula, $U(\theta)-U(\theta')-(\theta-\theta')q(\theta')=\int_{\theta'}^{\theta}[q(s)-q(\theta')]\,ds\ge0$ for both orders of $\theta,\theta'$: IC holds.
+\end{itemize}
+\begin{gradbox}
+\begin{resbox}[: characterisation]
+$(q,T)$ is IC iff $q(\cdot)$ is nondecreasing and $U(\theta)=U(\underline\theta)+\int_{\underline\theta}^\theta q(s)\,ds$. IR then reduces to $U(\underline\theta)\ge0$ (binding at the optimum). The rent of type $\theta$ is the area under $q$ below $\theta$: the continuous version of $(\thH-\thL)q_L$.
+\end{resbox}
+\end{gradbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 22
+\begin{frame}[shrink=3]{Virtual valuation and the optimal nonlinear tariff\gradtag}
+\footnotesize
+Expected profit $=E[T-c(q)]=E[\theta q(\theta)-c(q(\theta))-U(\theta)]$ with $U(\underline\theta)=0$. Expected rent, swapping the order of integration:
+\[
+E[U]=\int_{\underline\theta}^{\bar\theta}\!\!\int_{\underline\theta}^{\theta}q(s)\,ds\,f(\theta)\,d\theta
+=\int_{\underline\theta}^{\bar\theta}q(s)\big(1-F(s)\big)\,ds
+=E\Big[q(\theta)\tfrac{1-F(\theta)}{f(\theta)}\Big].
+\]
+So the seller maximises, pointwise in $\theta$,
+\[
+E\big[\psi(\theta)q(\theta)-c(q(\theta))\big],\qquad \boxed{\psi(\theta)=\theta-\frac{1-F(\theta)}{f(\theta)}}\ \text{(virtual valuation)}.
+\]
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{resbox}
+$c'(q^*(\theta))=\psi(\theta)$ if $\psi(\theta)>0$, else $q^*=0$. At $\bar\theta$, $1-F=0$: no distortion at the top. Below, $\psi<\theta$: downward distortion. Two types: $\psi(\thL)=\thL-\tf{\aH}{\aL}(\thH-\thL)$.
+\end{resbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{gradbox}
+The pointwise solution satisfies the dropped monotonicity constraint iff $\psi$ is nondecreasing (``regular'' $F$; implied by a monotone hazard rate $f/(1-F)$). Otherwise $q^*$ would decrease somewhere and the seller must \textbf{iron}: pool an interval of types at one quantity (Myerson 1981) \scopetag.
+\end{gradbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+\begin{frame}{Constructed example: uniform types, quadratic cost\gradtag}
+\footnotesize
+\begin{constructedbox}[{: $\theta\sim U[0,1]$, $c(q)=q^2/2$}]
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $F(\theta)=\theta$, $f=1$: $\psi(\theta)=\theta-(1-\theta)=2\theta-1$, increasing (regular).
+\item $c'(q)=q=\psi(\theta)$: $q^*(\theta)=2\theta-1$ for $\theta\ge\tf12$; $q^*=0$ for $\theta<\tf12$ (half the market shut out).
+\item Rent: $U(\theta)=\int_{1/2}^{\theta}(2s-1)\,ds=\big[s^2-s\big]_{1/2}^{\theta}=(\theta-\tf12)^2$.
+\item Payment: $T(\theta)=\theta(2\theta-1)-(\theta-\tf12)^2=\theta^2-\tf14$.
+\item Tariff in $q$: $\theta=\tf{1+q}{2}$, so $T(q)=\tf{(1+q)^2}{4}-\tf14=\tf q2+\tf{q^2}4$. Marginal price $T'(q)=\tf12+\tf q2=\theta$; at the top $q=1$: $T'(1)=1=c'(1)$.
+\item Profit: $\int_{1/2}^{1}\big[\theta^2-\tf14-\tf12(2\theta-1)^2\big]d\theta=\tf7{24}-\tf18-\tf1{12}=\tf1{12}$; complete information ($q=\theta$, profit $\theta^2/2$): $\int_0^1\tf{\theta^2}2\,d\theta=\tf16$.
+\end{enumerate}
+\end{constructedbox}
+\begin{intuitionbox}
+Posting the single tariff $T(q)=\tf q2+\tf{q^2}4$ is enough: each type picks $q=2\theta-1$ (verified on a grid in the check script). This is the ``taxation principle'': a direct mechanism is equivalent to a nonlinear price schedule.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 24
+\begin{frame}{Myerson's optimal auction: the link to Lecture 8\scopetag\ \book{MWG \S23.F, Example 23.F.2}}
+\footnotesize
+$n$ bidders, values i.i.d.\ $F$ on $[0,\bar\theta]$, seller's value 0. Apply the envelope argument bidder by bidder, with $Q_i(\theta_i)$ = interim probability of winning in place of $q$:
+\[
+E[\text{revenue}]=E\Big[\sum_i\psi(\theta_i)\,y_i(\theta)\Big]-\sum_iU_i(0),\qquad \psi(\theta)=\theta-\tfrac{1-F(\theta)}{f(\theta)} .
+\]
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Revenue equivalence} (Lecture 8) is a corollary: two mechanisms with the same allocation rule $y(\cdot)$ and the same $U_i(0)$ raise the same expected revenue.
+\item \textbf{Optimal allocation}: give the object to the highest $\psi(\theta_i)$ if it is $\ge0$; keep it otherwise. Regular symmetric $F$: highest bidder wins if $\theta\ge r$, $\psi(r)=0$; a second-price auction with reserve $r$.
+\end{itemize}
+\begin{constructedbox}[{: two bidders, $U[0,1]$}]
+$\psi(\theta)=2\theta-1$, so $r=\tf12$. With $M=\max\{\theta_1,\theta_2\}$ (density $2m$): revenue $=E[(2M-1)^+]=\int_{1/2}^1(2m-1)\,2m\,dm=\tf5{12}$, above the $\tf13$ of any standard auction without reserve (Lecture 8). The object stays unsold with probability $\tf14$: an ex post inefficiency, like the exclusion of low types in screening.
+\end{constructedbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 25
+\begin{frame}{Dominant strategies and VCG\gradtag\ \book{Tadelis \S14.3, Defs.~14.6--14.7, Props.~14.2--14.3, pp.~295--298}}
+\footnotesize
+\textbf{Dominant-strategy IC}: $v_i(f(\theta_i,\theta_{-i}),\theta_i)\ge v_i(f(\hat\theta_i,\theta_{-i}),\theta_i)$ for all $\hat\theta_i$ and \emph{all} $\theta_{-i}$: no beliefs, no prior needed.\\
+\textbf{Efficiency} (Prop.~14.2): with quasilinear payoffs, $x$ is Pareto optimal iff $x\in x^*(\theta)\equiv\arg\max_x\sum_iu_i(x,\theta_i)$; transfers only move money around.
+\begin{defbox}[: VCG (Def.~14.7)]
+$x(\hat\theta)=x^*(\hat\theta)$ and $m_i(\hat\theta)=\sum_{j\ne i}u_j(x^*(\hat\theta),\hat\theta_j)+h_i(\hat\theta_{-i})$, $h_i$ arbitrary.
+\end{defbox}
+\textbf{Proof that truth is dominant (Prop.~14.3).} Type $\theta_i$, any $\hat\theta_{-i}$, chooses $\hat\theta_i$ to maximise
+\[
+u_i(x^*(\hat\theta_i,\hat\theta_{-i}),\theta_i)+\textstyle\sum_{j\ne i}u_j(x^*(\hat\theta_i,\hat\theta_{-i}),\hat\theta_j)+h_i(\hat\theta_{-i}).
+\]
+$h_i$ does not depend on $\hat\theta_i$; the rest is total surplus at (true $\theta_i$, reported $\hat\theta_{-i}$), maximised by
+$x^*(\theta_i,\hat\theta_{-i})$, which the report $\hat\theta_i=\theta_i$ delivers. $\square$\\
+\textbf{Clarke pivot}: $h_i=-\sum_{j\ne i}u_j(x^*_{-i}(\hat\theta_{-i}),\hat\theta_j)$, so $i$ pays the externality she imposes; zero if not pivotal. One object: the second-price auction (Tadelis Example 14.3).
+\end{frame}
+
+% ---------------------------------------------------------------- 26
+\begin{frame}[shrink=3]{Constructed example: the pivot mechanism on a public project\gradtag}
+\scriptsize
+\begin{constructedbox}[: build ($x=1$) or not; net values $\theta=(6,-3,-2)$, all truthful]
+Build iff $\sum_i\hat\theta_i\ge0$: $6-3-2=1\ge0$, build. Clarke transfer $m_i=(\text{others' sum at }x^*)-(\text{others' best without }i)$:
+\[
+\begin{array}{c|ccc}
+ & \text{others with } i & \text{others without } i\ (x^*_{-i}) & m_i\\\hline
+1 & -3-2=-5 & \max\{-5,0\}=0\ (\text{not build}) & -5-0=-5\\
+2 & 6-2=4 & 4\ (\text{build}) & 4-4=0\\
+3 & 6-3=3 & 3\ (\text{build}) & 3-3=0
+\end{array}
+\]
+Player 1 is pivotal and pays 5, the harm $(-3)+(-2)$ her presence imposes. Payoffs: $6-5=1$, $-3$, $-2$.
+Player 1's payoff against her report $r$: $0$ if $r<5$, $1$ if $r\ge5$; truth ($6$) is a best reply, as is any $r\ge5$ (weak dominance).
+\end{constructedbox}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+$\sum_i m_i=-5<0$: feasible but \emph{not balanced}. Returning the 5 to the players would make each one's
+transfer depend on her own report and destroy dominance.
+\end{pitfallbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+Players 2 and 3 are worse off than without the project ($-3$, $-2$): VCG is not individually rational here. Efficiency, DSIC, IR and balance cannot all be had in general (next frame).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 27
+\begin{frame}{Budget balance and the impossibility results\scopetag\ \book{MWG \S23.C (p.~869), \S23.D (p.~883), \S23.E (p.~891)}}
+\scriptsize
+\begin{gradbox}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Green--Laffont} (MWG Prop.~23.C.5): if each $u_i(\cdot,\theta_i)$ can be any function on $X$ (rich types), the efficient decision rule is truthfully implementable in dominant strategies \emph{only} by Groves (VCG) transfers. MWG Prop.~23.C.6: then, in general, \emph{no} such mechanism is budget balanced.
+\item \textbf{AGV / expected externality mechanism} (d'Aspremont--G\'erard-Varet 1979; Arrow 1979; MWG \S23.D): pay $i$ the \emph{expected} welfare of the others given her report,
+$m_i(\hat\theta)=E_{\theta_{-i}}\big[\sum_{j\ne i}u_j(x^*(\hat\theta_i,\theta_{-i}),\theta_j)\big]+h_i(\hat\theta_{-i})$, and pick the $h_i$ so that $\sum_im_i=0$. With independent types truth is a BNE: efficiency and exact balance, at the price of dominance and, often, of IR.
+\item \textbf{Myerson--Satterthwaite} (MWG Prop.~23.E.1): bilateral trade, independent types with densities on overlapping intervals. No BIC, interim IR mechanism that does not run a deficit is ex post efficient.
+\end{itemize}
+\end{gradbox}
+\textbf{Seen in the exercises.} MWG 23.B.2 (real exercise 3 below): splitting the difference is not IC; the buyer reports $\tf23\theta_2$. MWG 23.B.4 (double auction, in the course's real list): the linear BNE $b_1=\tf23\theta_1+\tf14$, $b_2=\tf23\theta_2+\tf1{12}$ trades iff $\theta_2>\theta_1+\tf14$: budget balanced and IR, but inefficient, as Myerson--Satterthwaite says it must be.
+\end{frame}
+
+% ---------------------------------------------------------------- 28
+\begin{frame}{Empirics of screening and nonlinear pricing\gradtag}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Data.} Posted menus and the choices made from them: calling plans and minutes (Miravete 2002), coffee cup sizes and prices (McManus 2007), cable bundles and quality (Crawford--Shum 2007), insurance deductibles and claims (Chiappori--Salani\'e 2000; Cohen--Einav 2007).\\[3pt]
+\textbf{Estimator.} Structural: each chosen $q$ satisfies the buyer's FOC $T'(q)=\theta$, so the choice distribution identifies $F$; then test the seller's FOC $T'(q)-c'(q)=\tf{1-F}{f}$, i.e.\ marginal markups. Reduced form for insurance: the conditional correlation between coverage chosen and claims (bivariate probit).
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Testable predictions.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item No distortion at the top: marginal price $=$ marginal cost on the largest option.
+\item Markups on smaller options fall as $q$ rises (quantity discounts with regular $F$).
+\item Lower versions degraded below the efficient quality.
+\end{itemize}
+\textbf{Threats to identification.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Marginal cost is unobserved; it must be estimated or proxied.
+\item Competition: oligopoly nonlinear pricing changes the predictions.
+\item Multidimensional types; consumer mistakes (DellaVigna--Malmendier 2006, gyms).
+\item Insurance: a positive correlation is also produced by moral hazard.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{gradbox}
+McManus (2007) finds markups that fall with cup size and are close to zero at the largest size, consistent with no distortion at the top. Citations are outside the course books; check them before quoting in an answer.
+\end{gradbox}
+\end{frame}
+
+% ================================================================
+\section{Real exercises}
+
+% ---------------------------------------------------------------- 29
+\begin{frame}{Real exercise 1: Brothers}
+\footnotesize
+\begin{exercisebox}{Tadelis (2013), Ch.~14, Exercise 14.1 ``Brothers'', p.~299 (PDF 318) $\cdot$ Answer in book: no. Reproduced verbatim.}
+\textbf{Brothers:} Imagine two brothers who have preferences over the next possible family vacation. The possible options are traveling to Amsterdam ($A$), to Barcelona ($B$), or to Calcutta ($C$). Brother 1's preferences are fixed and his type is $\theta_1$; he prefers $A$ to $B$ and $B$ to $C$. Brother 2 can be one of two types, $\theta_2\in\{\theta_2',\theta_2''\}$, where type $\theta_2'$ prefers $C$ to $B$ and $B$ to $A$ while type $\theta_2''$ prefers $B$ to $A$ and $A$ to $C$. Their parents wish to implement the following choice function: $f(\theta_1,\theta_2')=B$ and $f(\theta_1,\theta_2'')=A$.
+\begin{enumerate}[a.]
+\item If the parents use the direct revelation mechanism, is it a dominant strategy for brother 2 to reveal his type truthfully?
+\item Does your answer to (a) change if the choice function is $f(\theta_1,\theta_2')=C$ and $f(\theta_1,\theta_2'')=A$?
+\item Does your answer to (a) change if the choice function is $f(\theta_1,\theta_2')=B$ and $f(\theta_1,\theta_2'')=B$?
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 30
+\begin{frame}{Real exercise 1: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{Notation.} Rankings, best first: $\theta_2'$: $C\succ B\succ A$; $\theta_2''$: $B\succ A\succ C$. Brother 1 has one type, so his report changes nothing; brother 2's report picks $f(\theta_1,\theta_2')$ or $f(\theta_1,\theta_2'')$. Truth is dominant iff no type strictly prefers the other type's outcome.
+
+\emph{a. Is it a dominant strategy for brother 2 to reveal his type truthfully?}
+$\theta_2'$: truth $B$, lie $A$; $B\succ A$, truth. $\theta_2''$: truth $A$, lie $B$; $B\succ A$, so he \textbf{lies}. \textbf{No}.
+
+\emph{b. Does your answer to (a) change if $f(\theta_1,\theta_2')=C$ and $f(\theta_1,\theta_2'')=A$?}
+$\theta_2'$: truth $C$ (his best). $\theta_2''$: truth $A$, lie $C$; $A\succ C$. Both strictly prefer the truth: \textbf{yes, it changes}; truth is strictly dominant.
+
+\emph{c. Does your answer to (a) change if $f(\theta_1,\theta_2')=B$ and $f(\theta_1,\theta_2'')=B$?}
+The outcome is $B$ whatever he says: truth is weakly dominant (so is lying). \textbf{Yes}, trivially.
+\end{solutionbox}
+\begin{intuitionbox}
+A rule is truthfully implementable only if it never hands a type an outcome he likes less than another type's. Rule (b) moves the outcome toward each type's own preferences (a monotonicity property, the discrete cousin of $q_H\ge q_L$); rule (c) is IC because it ignores the information.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 31
+\begin{frame}{Real exercise 2: SoS}
+\footnotesize
+\begin{exercisebox}{Cabral (2017), Ch.~6, Exercise 6.11 ``SoS'', pp.~151--152 (PDF 163--164) $\cdot$ Answer in book: no. Reproduced verbatim.}
+\textbf{6.11. SoS.} SoS (Sounds of Silence, Inc.) prepares to launch a revolutionary system of Bluetooth-enabled noise-cancellation headphones. It is estimated that about 800,000 consumers would be willing to pay \$450 for the headphones; an additional 1,500,000 consumers would be willing to pay \$250 for the headphones. Though SoS knows this marketing information, it cannot identify a consumer as belonging to one group or the other.
+
+SoS is considering the launch of a stripped-down version of the headphones (the stripped-down version uses wires instead of bluetooth). The 800,000 high-valuation consumers would only be willing to pay \$325 for the stripped-down version. The remaining 1,500,000 consumers don't particularly care about bluetooth vs.\ wire connections; they are willing to pay the same \$250 for either version.
+
+Both the bluetooth version and the stripped-down version cost the same to produce: \$100 per unit.
+
+(a) Determine the optimal pricing policy assuming that SoS only sells bluetooth-enabled headphones.
+
+(b) Determine the optimal pricing policy assuming that SoS offers the two versions.
+
+(c) Suppose that SoS finds out that the estimate regarding the number of low-valuation users is overly optimistic. In fact, there are only 300,000 consumers who would be willing to pay \$250. How would you change your answer to (a) and (b)?
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 32
+\begin{frame}{Real exercise 2: solution}
+\scriptsize
+\begin{solutionbox}
+\textbf{Notation.} $H$: 0.8M consumers, \$450 bluetooth ($b$), \$325 wired ($w$). $L$: 1.5M (later 0.3M), \$250 for either. Unit cost \$100. Profits in \$ millions.
+
+\emph{(a) Optimal pricing if SoS only sells bluetooth.} Two candidate prices. \$450: $0.8\times(450-100)=280$. \$250: $(0.8+1.5)\times(250-100)=2.3\times150=345$. Optimal: \textbf{\$250}, profit 345.
+
+\emph{(b) Optimal pricing with the two versions.} $\IR{L}$ binds: $p_w=250$. $\IC{H}$ binds: $450-p_b=325-p_w=325-250=75$, so $p_b=450-75=\textbf{375}$.
+Checks: $\IR{H}$: $450-375=75\ge0$; $\IC{L}$: $250-250=0\ge250-375$. Profit $=0.8\times(375-100)+1.5\times(250-100)=220+225=\textbf{445}>345$.
+
+\emph{(c) Only 0.3M low types: how do (a) and (b) change?} (a): \$450 gives $280$; \$250 gives $(0.8+0.3)\times150=165$. Now \textbf{\$450}. (b): the menu gives $0.8\times275+0.3\times150=220+45=265<280$. Drop the wired version: sell bluetooth only at \textbf{\$450}, profit 280 (exclusion of the low type).
+\end{solutionbox}
+\begin{intuitionbox}
+The wired version costs the high types' rent, $325-250=\$75$ each, i.e.\ $0.8\times75=60$, and earns the low-type margin $\$150$ each. Serve $L$ iff $\aL\times150>\aH\times75$: $1.5\times150=225>60$ yes; $0.3\times150=45<60$ no. This is the corner condition of \S2 in discrete form; the wired version is a damaged good whose only role is to separate.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 33
+\begin{frame}{Real exercise 3: splitting the difference in bilateral trade}
+\scriptsize
+\begin{exercisebox}{Mas-Colell, Whinston \& Green (1995), Ch.~23, Exercise 23.B.2$^{\text{A}}$, p.~918 (PDF 470) $\cdot$ Answer in book: no (entry in the MWG solutions manual). Reproduced verbatim; the setting of Example 23.B.4 it refers to is on the next frame.}
+\textbf{23.B.2$^{\text{A}}$} Consider a bilateral trade setting (see Example 23.B.4) in which both the seller's (agent 1) and the buyer's (agent 2) types are drawn independently from the uniform distribution on $[0,1]$. Suppose that we try to implement the social choice function $f(\cdot)=(y_1(\cdot),y_2(\cdot),t_1(\cdot),t_2(\cdot))$ such that
+\begin{align*}
+y_1(\theta_1,\theta_2)&=1\text{ if }\theta_1\ge\theta_2;\ =0\text{ if }\theta_1<\theta_2.\\
+y_2(\theta_1,\theta_2)&=1\text{ if }\theta_2>\theta_1;\ =0\text{ if }\theta_2\le\theta_1.\\
+t_1(\theta_1,\theta_2)&=\tfrac12(\theta_1+\theta_2)\,y_2(\theta_1,\theta_2).\\
+t_2(\theta_1,\theta_2)&=-\tfrac12(\theta_1+\theta_2)\,y_2(\theta_1,\theta_2).
+\end{align*}
+Suppose that the seller truthfully reveals his type for all $\theta_1\in[0,1]$. Will the buyer find it worthwhile to reveal his type? Interpret.
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 34
+\begin{frame}{Real exercise 3: the referenced Example 23.B.4 (setting)}
+\scriptsize
+\begin{exercisebox}{Mas-Colell, Whinston \& Green (1995), Ch.~23, Example 23.B.4, pp.~862--863 (PDF 442). Copied because Exercise 23.B.2 refers to it; verbatim, the part not needed elided as [\dots].}
+\textbf{Example 23.B.4:} \emph{Allocation of a Single Unit of an Indivisible Private Good.} Consider a setting in which there is a single unit of an indivisible private good to be allocated to one of $I$ agents. Monetary transfers can also be made. An outcome here may be represented by a vector $x=(y_1,\ldots,y_I,t_1,\ldots,t_I)$, where $y_i=1$ if agent $i$ gets the good, $y_i=0$ if agent $i$ does not get the good, and $t_i$ is the monetary transfer received by agent $i$. The set of feasible alternatives is then
+\[
+X=\Big\{(y_1,\ldots,y_I,t_1,\ldots,t_I)\colon y_i\in\{0,1\}\text{ and }t_i\in\mathbb{R}\text{ for all }i,\ \textstyle\sum_iy_i=1,\text{ and }\sum_it_i\le0\Big\}.
+\]
+We suppose that type $\theta_i$'s Bernoulli utility function takes the quasilinear form
+\(u_i(x,\theta_i)=\theta_iy_i+(\bar m_i+t_i),\)
+where $\bar m_i$ is once again agent $i$'s initial endowment of the numeraire (``money''). Here $\theta_i\in\mathbb{R}$ can be viewed as agent $i$'s valuation of the good, and we take the set of possible valuations for agent $i$ to be $\Theta_i=[\underline\theta_i,\bar\theta_i]\subset\mathbb{R}$.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: the referenced Example 23.B.4 (setting, continued)}
+\scriptsize
+\begin{exercisebox}{Mas-Colell, Whinston \& Green (1995), Ch.~23, Example 23.B.4, pp.~862--863 (PDF 442), continued; verbatim.}
+
+In this situation, a social choice function $f(\theta)=(y_1(\theta),\ldots,y_I(\theta),t_1(\theta),\ldots,t_I(\theta))$ is ex post efficient if it always allocates the good to the agent who has the highest valuation (or to one of them if there are several) and if it involves no waste of the numeraire; that is, if for all $\theta=(\theta_1,\ldots,\theta_I)\in\Theta_1\times\cdots\times\Theta_I$,
+\(y_i(\theta)(\theta_i-\operatorname{Max}\{\theta_1,\ldots,\theta_I\})=0\ \text{for all }i\)
+and
+\(\sum_it_i(\theta)=0.\)
+
+Two special cases that have received a great deal of attention in the literature deserve mention. The first is the case of \emph{bilateral trade}. In this case we have $I=2$; agent 1 is interpreted as the initial owner of the good (the ``seller''), and agent 2 is the potential purchaser of the good (the ``buyer''). When $\underline\theta_2>\bar\theta_1$ there are certain to be gains from trade regardless of the realizations of $\theta_1$ and $\theta_2$; when $\underline\theta_1>\bar\theta_2$ there are certain to be no gains from trade; finally, if $\underline\theta_2<\bar\theta_1$ and $\underline\theta_1<\bar\theta_2$ then there may or may not be gains from trade, depending on the realization of $\theta$. [\dots]
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 35
+\begin{frame}{Real exercise 3: solution}
+\scriptsize
+\begin{solutionbox}
+\textbf{Notation.} $\theta_1,\theta_2\sim U[0,1]$ independent; $\hat\theta_2$ the buyer's report; buyer's payoff $\theta_2y_2+t_2$ (endowment dropped).
+
+\emph{Will the buyer find it worthwhile to reveal his type?} With a truthful seller, report $\hat\theta_2$ trades iff $\theta_1<\hat\theta_2$, at price $\tf12(\theta_1+\hat\theta_2)$:
+\begin{align}
+U(\hat\theta_2\mid\theta_2)&=\int_0^{\hat\theta_2}\Big[\theta_2-\tfrac12(\theta_1+\hat\theta_2)\Big]d\theta_1\label{eq:ub}\\
+&=\theta_2\hat\theta_2-\tfrac14\hat\theta_2^{\,2}-\tfrac12\hat\theta_2^{\,2}=\theta_2\hat\theta_2-\tfrac34\hat\theta_2^{\,2}.\notag
+\end{align}
+FOC of \eqref{eq:ub}: $\theta_2-\tf32\hat\theta_2=0\Rightarrow\hat\theta_2^*=\tf23\theta_2<\theta_2$ (SOC: $-\tf32<0$).
+Truth gives $U(\theta_2\mid\theta_2)=\theta_2^2-\tf34\theta_2^2=\tf14\theta_2^2$; the best lie gives $\tf23\theta_2^2-\tf34\cdot\tf49\theta_2^2=\tf13\theta_2^2$. \textbf{No}: the buyer understates, so $f$ is not truthfully implementable in BNE.
+\end{solutionbox}
+\begin{intuitionbox}[: interpret]
+Shading the report by $d\hat\theta_2$ loses only marginal trades, worth $\theta_2-\hat\theta_2\approx0$ near the truth, and cuts the price by $\tf12d\hat\theta_2$ on every trade (probability $\hat\theta_2$): first-order gain. Same logic as bid shading in a first-price auction. Truth needs the buyer's report to stay out of his own price (second-price logic) or an inefficient trading rule (Myerson--Satterthwaite).
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 36
+\begin{frame}[shrink=3]{Real exercise 4: multiple two-part tariffs}
+\footnotesize
+\begin{exercisebox}{Cabral (2017), Ch.~6, Exercise 6.15 ``Multiple two-part tariffs'', p.~153 (PDF 165) $\cdot$ Answer in book: no. Reproduced verbatim; the model it refers to is on the next frame.}
+\textbf{6.15. Multiple two-part tariffs.} Consider the model of non-linear pricing introduced in Section 6.2. Suppose there are two types of consumers, in equal number: type 1 have demand $D_1(p)=1-p$, and type 2 have demand $D_2(p)=2\,(1-p)$. Marginal cost is zero.
+
+(a) Show that if the seller is precluded from using non-linear pricing, then the optimal price is $p=\frac12$ and profit (per consumer) $\frac38$.
+
+(b) Show that if the seller must set a single two-part tariff, then the optimal values are $f=\frac{9}{32}$ and $p=\frac14$, for a profit of $\frac{9}{16}$.
+
+(c) Show that if the seller can set multiple two-part tariffs, then the optimal values are $f_1=\frac18$, $p_1=\frac12$, $f_2=\frac78$, $p_2=0$, for a profit of $\frac58$.
+
+(d) Show that, like profits, total surplus increases from (a) to (b) and from (b) to (c).
+\end{exercisebox}
+\begin{pitfallbox}[: two problems in the printed exercise]
+``Section 6.2'' should be Section 6.3 ``Non-linear pricing'' (pp.~135--140). Part (d) is false for (b) to (c): total surplus per consumer is $\tf9{16}$, $\tf{45}{64}$, $\tf{11}{16}$, so it falls slightly from (b) to (c) (\texttt{.agent/notes/errata-game-theory-books.md}).
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 37
+\begin{frame}{Real exercise 4: the referenced model (Cabral \S6.3)}
+\scriptsize
+\begin{exercisebox}{Cabral (2017), Ch.~6, \S6.3 ``Non-linear pricing'', pp.~136 and 139 (PDF 148 and 151). Copied because Exercise 6.15 refers to the model; verbatim.}
+[p.~136] The simplest case of non-linear pricing, the one I will focus on for most of this section, is a two-part tariff: a fixed part $f$, which each consumer must pay regardless of quantity purchased, and a variable part $p$, proportional to the quantity purchased.$^{g}$ \quad ($^{g}$Strictly speaking, the amount paid, $f+p\,q$, is a linear function of the quantity bought. The key point is that price per unit, $p+f/q$, is not constant.)
+
+[p.~139] \textbf{Multiple consumer types and multiple two-part tariffs.} Given that there are different types of consumers, it is natural to assume that the seller sets different two-part tariffs. If the seller could identify directly each consumer's type, then the solution would be quite simple: the seller would set $p=c$ and $f=CS_i(c)$, where $CS_i(p)$ is the consumer surplus for a type $i$ consumer. The problem is that in most real-world cases the seller cannot directly observe the consumer type; and, even if that were possible, price discrimination of this type (imposing different two-part tariffs on different consumers) would most likely be considered illegal.
+But suppose the seller offers consumers the choice of different two-part tariffs. Continuing with the example of a telecom operator, this would correspond to offering different optional calling plans, a common practice around the world. Could this improve the seller's profit? Consider the set of two-part tariffs suggested earlier: one calling plan with $p=c$ and $f=CS_1(c)$, intended to be chosen by type 1 consumers; and another calling plan with $p=c$ and $f=CS_2(c)$, intended to be chosen by type 2 consumers. This menu of calling plans would not work. Both consumers would strictly prefer to adopt the first calling plan: the marginal price is the same and the fixed fee is smaller for the first plan.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}[shrink=8]{Real exercise 4: the referenced model (Cabral \S6.3, continued)}
+\scriptsize
+\begin{exercisebox}{Cabral (2017), Ch.~6, \S6.3 ``Non-linear pricing'', p.~139 (PDF 151), continued; verbatim.}
+
+If the seller wants consumers to be sorted across different calling plans, then it must make sure that type 2 consumers have no incentive to adopt the first calling plan. Moreover, the seller must make sure that each consumer type prefers to pay the fixed fee and consume its optimal quantity than not consuming at all. In the economics jargon, which I introduced in page 132, the seller must take into account (a) incentive constraint (type $i$ prefers plan $i$ to plan $j$); and (b) the participation constraint (each consumer prefers some plan vis-a-vis no plan at all). In fact, this analysis generalizes the principles presented in the previous section. For example, when versioning, the seller must make sure that the high-valuation buyer does not prefer the stripped-down version (incentive constraint); and that the low-valuation buyer prefers buying to not buying (participation constraint).
+
+Let us return to the problem of setting a menu of calling plans. It can be shown that the optimal menu of calling plans consists of $f_1=CS_1(p_1)$, $p_1>c$; and $f_2>f_1$, $p_2=c$. In words, the high-consumption types pay a relatively high fixed fee but a low marginal fee, $p_2=c$. The low-consumption types, in turn, pay a lower fixed fee, $f_1=CS_1(p_1)$, but a higher marginal fee, $p_1>c$. The optimal value of $f_2$ is the highest value of $f_2$ such that the incentive constraint is satisfied:
+\[
+CS_2(p_2)-f_2=CS_2(p_1)-f_1
+\]
+The left-hand side gives the net value that a type 2 obtains from choosing plan 2, whereas the right-hand side gives the value that a type 2 obtains from choosing plan 1. Finally, the value of $p_1$ is obtained so as to maximize seller's profit, knowing that revenues are obtained from charging fixed fees as well as marginal fees. Exercise 6.15 considers a specific (and challenging) numerical example.
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 38
+\begin{frame}{Real exercise 4: solution, (a) and (b)}
+\scriptsize
+\begin{solutionbox}
+\textbf{Notation.} Marginal price $p$, fixed fee $f$, $c=0$. $CS_1(p)=\tf12(1-p)^2$, $CS_2(p)=(1-p)^2$. Profits and surplus per consumer (each type has weight $\tf12$).
+
+\emph{(a) Show that without non-linear pricing the optimal price is $p=\frac12$ and profit $\frac38$.}
+\[
+\Pi(p)=\tfrac12\big[p(1-p)+p\cdot2(1-p)\big]=\tfrac32p(1-p),\qquad \Pi'(p)=\tfrac32(1-2p)=0\Rightarrow p=\tfrac12,\quad \Pi=\tfrac32\cdot\tfrac12\cdot\tfrac12=\tfrac38 .
+\]
+\emph{(b) Show that with a single two-part tariff $f=\frac9{32}$, $p=\frac14$, profit $\frac9{16}$.} Serving both types caps the fee at the smaller surplus, $f=CS_1(p)$:
+\begin{align*}
+\Pi(p)&=\tfrac12(1-p)^2+\tfrac32p(1-p),\\
+\Pi'(p)&=-(1-p)+\tfrac32(1-2p)=\tfrac12-2p=0\Rightarrow p=\tfrac14,\\
+f&=\tfrac12\big(\tfrac34\big)^2=\tfrac9{32},\qquad \Pi=\tfrac9{32}+\tfrac32\cdot\tfrac14\cdot\tfrac34=\tfrac9{32}+\tfrac9{32}=\tfrac9{16}.
+\end{align*}
+Serving only type 2 ($p=0$, $f=CS_2(0)=1$) gives $\tf12\cdot1=\tf12<\tf9{16}$: confirmed.
+\end{solutionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 39
+\begin{frame}[shrink=5]{Real exercise 4: solution, (c) and (d)}
+\scriptsize
+\begin{solutionbox}
+\emph{(c) Show that with multiple two-part tariffs $f_1=\frac18$, $p_1=\frac12$, $f_2=\frac78$, $p_2=0$, profit $\frac58$.}
+$\IR{1}$ binds: $f_1=CS_1(p_1)$. No distortion at the top: $p_2=c=0$. $\IC{2}$ binds: $CS_2(0)-f_2=CS_2(p_1)-f_1$, so
+\[
+f_2=1-(1-p_1)^2+\tfrac12(1-p_1)^2=1-\tfrac12(1-p_1)^2 .
+\]
+\[
+\Pi(p_1)=\tfrac12\big[f_1+p_1(1-p_1)+f_2\big]=\tfrac12\big[\tfrac12(1-p_1)^2+p_1(1-p_1)+1-\tfrac12(1-p_1)^2\big]=\tfrac12\big[p_1(1-p_1)+1\big],
+\]
+maximised at $p_1=\tf12$: $f_1=\tf18$, $f_2=1-\tf18=\tf78$, $\Pi=\tf12(\tf14+1)=\tf58$. Checks: type 2 keeps rent $1-\tf78=\tf18$; type 1 from plan 2 gets $\tf12-\tf78<0$.
+
+\emph{(d) Show that total surplus increases from (a) to (b) and from (b) to (c).} With demand $k(1-p)$ and $c=0$, total surplus at marginal price $p$ is $\tf k2(1-p^2)$ (fees are transfers):
+\[
+\text{(a) }\tfrac12\big[\tfrac12\cdot\tfrac34+\tfrac34\big]=\tfrac9{16},\qquad
+\text{(b) }\tfrac12\big[\tfrac12\cdot\tfrac{15}{16}+\tfrac{15}{16}\big]=\tfrac{45}{64},\qquad
+\text{(c) }\tfrac12\big[\tfrac12\cdot\tfrac34+1\big]=\tfrac{11}{16}=\tfrac{44}{64}.
+\]
+Rises from (a) to (b); \textbf{falls} from (b) to (c), so (d) is false as printed for the second step.
+\end{solutionbox}
+\begin{intuitionbox}
+(c) is the two-type screening model with quantities: $p_2=c$ is no distortion at the top, $p_1=\tf12>c$ is the downward distortion of the low type, $\tf18$ is the information rent. Each extra instrument raises profit ($\tf38<\tf9{16}<\tf58$), but welfare need not rise: here type 1 loses more surplus than type 2 gains.
+\end{intuitionbox}
+\end{frame}
+
+% ================================================================
+\section{Wrap-up}
+
+% ---------------------------------------------------------------- 40
+\begin{frame}{Takeaways}
+\small
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item A mechanism is a Bayesian game designed so that some BNE delivers $f(\theta)$; the \textbf{revelation principle} reduces the design problem to $\max$ objective s.t.\ IC and IR. It relies on commitment.
+\item Two-type screening: $\IR{H}$ redundant, $\IR{L}$ and $\IC{H}$ bind, $\IC{L}$ slack by $(\thH-\thL)(q_H-q_L)$; $c'(q_H^*)=\thH$, $c'(q_L^*)=\thL-\tf{\aH}{\aL}(\thH-\thL)$; rent $(\thH-\thL)q_L^*$; shut-out iff $\aH\ge\thL/\thH$ (with $c'(0)=0$).
+\item Slides' numbers: $\aH=\tf14$ gives menu $(\tf23,\tf23)$, $(2,\tf{10}3)$, profit $\tf23$ against $\tf78$; the gap is $\tf16$ rent plus $\tf1{24}$ deadweight loss.
+\item Continuum: IC $\Leftrightarrow$ monotone $q$ + envelope $U'=q$; the seller maximises virtual surplus with $\psi(\theta)=\theta-\tf{1-F}{f}$; the same formula gives Myerson's auction and reserve price.
+\item VCG gives dominant-strategy efficiency but not budget balance or IR; AGV balances the budget in BNE; Myerson--Satterthwaite rules out efficient voluntary bilateral trade.
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- 41
+\begin{frame}{Further reading}
+\footnotesize
+\textbf{Course books}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Tadelis (2013) Ch.~14: \S14.1 pp.~288--292, \S14.2 pp.~292--295 (Prop.~14.1), \S14.3 pp.~295--299 (VCG, Example 14.3), Exercise 14.1 p.~299.
+\item MWG (1995): \S14.C p.~488 ff.\ (hidden information, monopolistic screening; revelation principle Prop.~14.C.2); \S23.B p.~858; \S23.C p.~869 (Groves, Green--Laffont); \S23.D p.~883 (Bayesian implementation, expected externality, revenue equivalence); \S23.E p.~891 (Myerson--Satterthwaite, Prop.~23.E.1); \S23.F p.~897 (optimal auctions, Example 23.F.2).
+\item Cabral (2017): \S6.2 pp.~130--134 (versioning), \S6.3 pp.~135--140 (menus of two-part tariffs); Exercises 6.10--6.15, pp.~151--153.
+\item Course material: \texttt{Notas/L09} (taught notes, 62 pp.), \texttt{Listas/lista-reais-lecture-09.pdf} (10 real exercises with solutions).
+\end{itemize}
+\textbf{Original papers (outside the course books)}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Mussa \& Rosen (1978, \emph{JET}); Maskin \& Riley (1984, \emph{RAND}); Myerson (1981, \emph{Math.\ of OR}); Vickrey (1961), Clarke (1971), Groves (1973); Green \& Laffont (1977, \emph{Econometrica}); d'Aspremont \& G\'erard-Varet (1979, \emph{J.\ Public Econ.}); Myerson \& Satterthwaite (1983, \emph{JET}).
+\item Empirics: Chiappori \& Salani\'e (2000, \emph{JPE}); Miravete (2002, \emph{REStud}); McManus (2007, \emph{RAND}); Crawford \& Shum (2007, \emph{J.\ Law Econ.}); Cohen \& Einav (2007, \emph{AER}); DellaVigna \& Malmendier (2006, \emph{AER}).
+\end{itemize}
+\end{frame}
+
+\end{document}

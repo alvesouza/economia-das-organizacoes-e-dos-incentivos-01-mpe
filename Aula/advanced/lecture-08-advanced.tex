@@ -1,0 +1,917 @@
+% Lecture 8 advanced companion deck: recap of Lecture 7 (lemons, PBE, Spence) and auctions.
+% Build: latexmk -pdf -interaction=nonstopmode lecture-08-advanced.tex (in Aula/advanced/).
+% Numbers: checks/lecture-08_check.py (python -I).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\newcommand{\tf}{\tfrac}
+\newcommand{\E}{\mathbb{E}}
+% Box text follows the frame's font size (set per frame); tighter spacing between boxes.
+\tcbset{advbase/.append style={fontupper={},before skip=3pt,after skip=3pt}}
+
+\title[Lecture 8 advanced: auctions]{Lecture 8 --- Adverse Selection and Signaling (recap) and Auctions\\[2pt]
+  {\large Advanced companion deck: every step, plus the graduate layer}}
+\subtitle{Economics of Organizations and Incentives, MPE Insper, 4th term 2026}
+\author{Companion to the slides \texttt{Aula/Lecture08.pdf} (Tadelis 2013, Ch.~13; Ch.~12, 15--16 recap)}
+\date{}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}[plain]
+  \titlepage
+  \centering\scriptsize\color{advgrey}
+  Boxes: \textcolor{advblue}{definition} \textbullet{} \textcolor{advgreen}{result} \textbullet{}
+  intuition \textbullet{} \textcolor{advred}{common confusion} \textbullet{} \textcolor{advpurple}{graduate}
+  \textbullet{} \textcolor{advorange}{constructed example (numbers made up for teaching)} \textbullet{}
+  \textcolor{advblue}{real exercise}. Every number is asserted in \texttt{checks/lecture-08\_check.py}.
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}{Where this sits}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Map to the professor's slides (56 frames + appendix)}\\[2pt]
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+Slides frames & This deck \\ \midrule
+3--32 lemons, PBE, Spence (= Lecture 7) & \S1 recap; depth in the Lecture 7 deck \\
+34--37 formats, private vs.\ common values & \S2 \\
+38--43 IPV, second-price & \S2, all cases incl.\ ties \\
+44--46 first-price, $\theta/2$, $(n-1)\theta/n$ & \S3 + general $F$ \\
+47--49 revenue equivalence & \S4 + Myerson's lemma \\
+50 when it fails & \S4: reserve, risk aversion \\
+51--52 oil field, winner's curse & \S5 + affiliation \\
+53 auctions in organizations & \S5, empirics \\
+58--60 appendix: general lemons & \S1 recap \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.43\textwidth}
+\textbf{Readings (printed pages)}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Tadelis Ch.~13: \S13.1.1 second-price p.~272; \S13.1.3 first-price p.~276; \S13.1.4 revenue
+equivalence p.~279; \S13.2 common values p.~282
+\item Gibbons \S3.2.B ``An Auction'', p.~155
+\item MWG Prop.~23.D.3 (revenue equivalence), p.~890 \scopetag
+\item Cabral \S6.4 auctions and negotiations, p.~140
+\item Lecture 7 deck for lemons, PBE, signaling
+\end{itemize}
+\textbf{Prerequisites}: BNE with a continuum of types; order statistics of $U[0,1]$; the envelope
+theorem (graduate layer).
+\end{column}
+\end{columns}
+\end{frame}
+
+% ====================================================================
+\section{Recap of Lecture 7}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Recap 1: lemons}
+\lect{Lecture 8, frames 5--7, 58--60}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+Good cars: seller 8, buyer 10; lemons: seller 2, buyer 4; half each. Pooled value
+$\tf12\cdot10+\tf12\cdot4=7<8$, so good cars are withdrawn; only lemons trade at $p^*\in[2,4]$.
+\begin{resbox}[: general two-type model]
+If $v^s_L<v^b_L<v^s_H<v^b_H$ and $\alpha_Hv^b_H+(1-\alpha_H)v^b_L<v^s_H$, the competitive equilibria are
+$p^*\in[v^s_L,v^b_L]$ with only low quality traded.
+\end{resbox}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{intuitionbox}[: the bridge to auctions]
+The lemons buyer must ask ``what is the car worth \emph{given that it is offered at this price}?'' The
+common-value bidder must ask ``what is the field worth \emph{given that I win}?''. Both are
+conditioning on an event that is bad news: adverse selection and the winner's curse are the same
+logic (\S5).
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}{Recap 2: PBE in the entry game}
+\lect{Lecture 8, frames 9--18}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+Entrant $C$ ($p$) or $W$ ($1-p$): out gives $(0,2)$; after entry the incumbent fights or
+accommodates: $C$: $F(-1,-1)$, $A(1,1)$; $W$: $F(-2,0)$, $A(-1,1)$.
+\begin{itemize}\setlength\itemsep{1pt}
+\item BNE for every $p$: $(OO,F)$ and $(EO,A)$.
+\item At $\{x_3,x_4\}$, $A$ beats $F$ at both nodes, so $F$ is optimal for \emph{no} belief: $(OO,F)$ fails R4.
+\item PBE: $(EO,A)$ with $\mu(x_3)=1$.
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{defbox}[: Requirements 1--4 (PBE)]
+Beliefs at every information set; Bayes' rule on path; any belief off path; best reply at every
+information set given beliefs.
+\end{defbox}
+\begin{pitfallbox}
+Auctions in this lecture are \emph{static} Bayesian games: BNE is the right concept there, and PBE
+adds nothing. PBE returns with dynamic auctions (English with observed exits).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{Recap 3: Spence with unproductive education}
+\lect{Lecture 8, frames 20--32}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\toprule
+Equilibrium & Conditions ($c_H<c_L$, wage $w$, revenue $\pi$ from $H$) & Off-path belief / mixing \\ \midrule
+Separating ($H\to E$, $L\to NE$) & $c_H\le w\le c_L$ & none needed \\
+Pooling on $E$ & $\Pr(H)\ge w/\pi$ and $c_L\le w$ & $\Pr(H\mid NE)\le w/\pi$ \\
+Pooling on $NE$, hired & $\Pr(H)\ge w/\pi$ & any \\
+Pooling on $NE$, not hired & $\Pr(H)< w/\pi$ & $\Pr(H\mid E)\le w/\pi$ (if $c_H<w$) \\
+Hybrid ($L$ mixes) & $\Pr(H)<w/\pi$, $c_L<w$ & $\sigma=\frac{\Pr(H)(\pi-w)}{(1-\Pr(H))w}$, $q=c_L/w$ \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{resbox}[: refinement]
+The intuitive criterion removes pooling on $NE$ (not hired) when $c_H<w<c_L$; with continuous
+education it leaves only the Riley outcome.
+\end{resbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{intuitionbox}
+Signaling: the informed side moves first. Auctions: the uninformed seller fixes the rules and lets
+bidders' bids reveal values, a first step towards mechanism design (Lecture 9).
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ====================================================================
+\section{Private values: second-price}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{Four formats, two equivalences, one Bayesian game}
+\lect{Lecture 8, frames 34--38} \book{Tadelis \S13.1, pp.~271--276}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+Format & Winner & Pays \\ \midrule
+English (ascending) & last one in & price where last rival quit \\
+Dutch (descending) & first to stop & the stopping price \\
+First-price sealed & highest bid & own bid \\
+Second-price sealed & highest bid & second-highest bid \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\textbf{Dutch $\equiv$ first-price}: in both, a bidder picks one number (a stopping price or a bid), with
+nothing learned before it matters. Strategically identical for \emph{any} value model.
+
+\textbf{English $\approx$ second-price}: with private values, staying in to your value is dominant and the
+winner pays the second-highest value. With common values, observed exits carry information, and
+the equivalence breaks.
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{defbox}[: IPV auction as a Bayesian game]
+Bidders $i=1,\dots,n$; type $\theta_i$ i.i.d.\ with cdf $F$ on $[\underline\theta,\bar\theta]$ (common knowledge);
+strategy $b_i(\theta_i)$; payoff $\theta_i-p$ if $i$ wins at price $p$, $0$ otherwise (risk neutral).
+\end{defbox}
+\begin{pitfallbox}
+``Private value'' means my value does not depend on \emph{your information}; it does not mean values
+are unrelated across bidders, and ``independent'' is a separate assumption on the joint
+distribution.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+\begin{frame}{Second-price: truthful bidding is weakly dominant (every case)}
+\lect{Lecture 8, frames 40--42} \book{Tadelis \S13.1.1, p.~272}
+\footnotesize
+Let $B=\max_{j\ne i}b_j$ and $m$ the number of rivals tied at $B$. Payoff: $\theta_i-B$ if $b_i>B$;
+$\frac{1}{m+1}(\theta_i-B)$ if $b_i=B$; $0$ if $b_i<B$. Compare $b_i=\theta_i$ with any $b\ne\theta_i$, for
+every value of $B$:
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Underbidding $b<\theta_i$}
+\begin{itemize}\setlength\itemsep{1pt}
+\item $B<b$: both win, pay $B$. Equal.
+\item $B=b$: $b$ ties, gets $\frac{\theta_i-B}{m+1}$; $\theta_i$ wins, gets $\theta_i-B$. Truth better.
+\item $b<B<\theta_i$: $b$ loses (0); $\theta_i$ wins, $\theta_i-B>0$. Truth better.
+\item $B=\theta_i$: $\theta_i$ ties at payoff 0; $b$ loses. Equal.
+\item $B>\theta_i$: both lose. Equal.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Overbidding $b>\theta_i$}
+\begin{itemize}\setlength\itemsep{1pt}
+\item $B<\theta_i$: both win, pay $B$. Equal.
+\item $B=\theta_i$: payoff 0 either way. Equal.
+\item $\theta_i<B<b$: $b$ wins and gets $\theta_i-B<0$; truth loses (0). Truth better.
+\item $B=b$: $b$ ties, gets $\frac{\theta_i-B}{m+1}<0$. Truth better.
+\item $B>b$: both lose. Equal.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{resbox}
+$b_i=\theta_i$ is never worse and, for some rival bids, strictly better: it weakly dominates every other bid,
+for any beliefs, any $n$, any $F$ (Vickrey 1961). Tadelis Exercise 13.1 is the overbidding column.
+\end{resbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{What weak dominance does and does not deliver}
+\lect{Lecture 8, frame 43}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Efficiency}: the highest value wins.
+\item \textbf{Revenue}: the second-highest value, $\E[\theta_{(2)}]=\frac{n-1}{n+1}$ for $U[0,1]$ ($\tf13$ with two bidders).
+\item \textbf{Robustness}: no beliefs needed, so the prediction survives any $F$, correlation of
+values, or risk aversion (dominance compares outcomes state by state).
+\end{itemize}
+\begin{pitfallbox}
+``The second-price auction has a unique equilibrium.'' False. With $U[0,1]$ values, bidder 1 bidding 1
+and everyone else bidding 0 is a BNE: 1 always wins and pays 0; a rival who outbids 1 pays $1\ge\theta_j$.
+It is inefficient and uses weakly dominated strategies (Tadelis 13.2(b) asks for such equilibria).
+\end{pitfallbox}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{constructedbox}[: one auction, three bidders]
+Values $0.9$, $0.6$, $0.3$, all truthful. Bidder 1 wins and pays $0.6$, surplus $0.3$. If bidder 1 shaded
+to $0.7$: same outcome; to $0.5$: loses a surplus of $0.3$. If bidder 3 bid $0.95$: wins and pays
+$0.9>0.3$, a loss of $0.6$.
+\end{constructedbox}
+\begin{intuitionbox}
+Your bid chooses \emph{whether} you win, never \emph{what} you pay; so the only question is ``do I want to
+win at the price the others set?'', answered by bidding your value.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ====================================================================
+\section{Private values: first-price}
+
+% ---------------------------------------------------------------- 10
+\begin{frame}{First-price, two bidders: guess, verify, and check globally}
+\lect{Lecture 8, frames 44--45} \book{Tadelis \S13.1.3, pp.~276--279}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+$\theta_1,\theta_2\sim U[0,1]$ i.i.d. Guess $b^*(\theta)=\theta/2$ for bidder 2; find bidder 1's best reply.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Win probability with bid $b_1\le\tf12$: $\Pr(\theta_2/2<b_1)=\Pr(\theta_2<2b_1)=2b_1$.
+\item Expected payoff: $U(b_1)=(\theta_1-b_1)\,2b_1$.
+\item FOC: $2\theta_1-4b_1=0\Rightarrow b_1=\theta_1/2$. SOC: $U''=-4<0$.
+\item Bids above $\tf12$ win for sure: $U=\theta_1-b_1<\theta_1-\tf12\le U(\tf12)\le U(\theta_1/2)$. Never optimal.
+\item So $b^*$ is a best reply to $b^*$: a symmetric BNE.
+\end{enumerate}
+Equilibrium interim payoff: $U(\theta)=\tf\theta2\cdot\theta=\tf{\theta^2}2$.
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{intuitionbox}[: the trade-off]
+Lowering the bid by $db$ raises the margin on every winning state (gain $2b\,db$) and loses the marginal
+states where you just win (loss $(\theta-b)\,2\,db$). At $b=\theta/2$ these are equal.
+\end{intuitionbox}
+\begin{pitfallbox}
+The FOC alone is not a proof: you must rule out corners (here $b>\tf12$ and $b=0$) and check the guess
+is \emph{increasing}, which is what makes ``win iff highest type'' true.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+\begin{frame}{$n$ bidders, and what the bid really is}
+\lect{Lecture 8, frame 46}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+Rivals bid $k\theta$. Bidder $i$ wins if all $n-1$ rivals have $\theta_j<b/k$:
+\[
+U(b)=(\theta-b)\Big(\frac bk\Big)^{n-1}.
+\]
+FOC: $-\big(\tfrac bk\big)^{n-1}+(\theta-b)(n-1)\tfrac{b^{n-2}}{k^{n-1}}=0\Rightarrow b=(n-1)(\theta-b)$, so
+\[
+b=\frac{n-1}{n}\,\theta,
+\]
+consistent with $k=\frac{n-1}n$. Two bidders: half; 13 bidders: $\tf{12}{13}$; $n\to\infty$: $b\to\theta$.
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{resbox}[: the bid is a conditional expectation]
+Let $Y_1$ be the highest of the $n-1$ rival values. For $U[0,1]$,
+$\E[Y_1\mid Y_1<\theta]=\frac{n-1}{n}\theta=b^*(\theta)$. You bid what you would pay \emph{in a second-price
+auction} on average, conditional on winning.
+\end{resbox}
+\begin{pitfallbox}
+``More bidders, more shading.'' The reverse: competition makes the marginal winning state
+more valuable, so shading falls as $n$ rises.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+\begin{frame}{General $F$: the ODE and its solution \gradtag}
+\book{Krishna (2002), Prop.~2.2; MWG Example 23.B.5 \scopetag}
+\scriptsize
+\begin{gradbox}
+Values i.i.d.\ $F$ on $[0,\bar\theta]$, density $f>0$; $G=F^{n-1}$ is the cdf of $Y_1$, density $g$. Look for a
+symmetric, increasing, differentiable $\beta$.
+
+\textbf{Necessity.} Bidding $\beta(z)$ (as if type $z$) gives $U(z;\theta)=G(z)\,(\theta-\beta(z))$. Truth-telling at $z=\theta$:
+\[
+g(\theta)(\theta-\beta(\theta))-G(\theta)\beta'(\theta)=0\iff\frac{d}{d\theta}\big[G(\theta)\beta(\theta)\big]=\theta g(\theta).
+\]
+With $\beta(0)=0$: $\displaystyle \beta(\theta)=\frac{1}{G(\theta)}\int_0^\theta y\,g(y)\,dy=\E[Y_1\mid Y_1<\theta]
+=\theta-\frac{\int_0^\theta G(y)\,dy}{G(\theta)}.$
+
+\textbf{Sufficiency.} Using $\int_0^z y g=G(z)\beta(z)$ and integrating by parts,
+$U(\theta;\theta)-U(z;\theta)=\int_z^\theta G(y)\,dy-G(z)(\theta-z)\ge0$ for $z<\theta$ and for $z>\theta$, because $G$ is
+increasing. No type gains by mimicking another; bids above $\beta(\bar\theta)$ are dominated.
+\end{gradbox}
+\begin{intuitionbox}
+The shading term $\int_0^\theta G/G(\theta)$ is the information rent of type $\theta$ divided by its win
+probability: exactly what revenue equivalence (\S4) predicts.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 13
+\begin{frame}{The formula at work}
+\footnotesize
+\begin{constructedbox}[{: $F(\theta)=\theta^a$ on $[0,1]$}]
+$G(y)=y^{a(n-1)}$, so $\int_0^\theta y\,g(y)\,dy=\frac{a(n-1)}{a(n-1)+1}\theta^{a(n-1)+1}$ and
+\[
+\beta(\theta)=\frac{(n-1)a}{(n-1)a+1}\,\theta .
+\]
+\begin{itemize}\setlength\itemsep{1pt}
+\item $a=1$ (uniform): $\frac{n-1}{n}\theta$, the slides' result.
+\item $a=2$, $n=2$ (density $2\theta$, values skewed up): $\beta=\tf23\theta$: less shading, because the rival is
+probably strong.
+\item $a=\tf12$, $n=2$ (values skewed down): $\beta=\tf13\theta$.
+\end{itemize}
+The check file confirms each closed form by numerical integration and by maximising the payoff
+against the formula.
+\end{constructedbox}
+\begin{pitfallbox}
+Shading depends on the \emph{distribution of the strongest rival}, not on your own value alone. Two bidders
+with the same value bid differently in auctions with different $F$ or $n$.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+\begin{frame}{Real exercise: $n$ bidders and a general density}
+\footnotesize
+\begin{exercisebox}{Gibbons (1992), Ch.~3, Problem 3.6, p.~170 (PDF 176) $\cdot$ Answer in book: no. Reproduced verbatim.}
+3.6. Consider a first-price, sealed-bid auction in which the bidders' valuations are independently
+and uniformly distributed on $[0,1]$. Show that if there are $n$ bidders, then the strategy of bidding
+$(n-1)/n$ times one's valuation is a symmetric Bayesian Nash equilibrium of this auction.
+\end{exercisebox}
+\begin{exercisebox}{Gibbons (1992), Ch.~3, Problem 3.7, pp.~170--171 (PDF 176--177) $\cdot$ Answer in book: no. Reproduced verbatim.}
+3.7. Consider a first-price, sealed-bid auction in which the bidders' valuations are independently
+and identically distributed according to the strictly positive density $f(v_i)$ on $[0,1]$. Compute a
+symmetric Bayesian Nash equilibrium for the two-bidder case.
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+\begin{frame}{Solutions: Gibbons 3.6 and 3.7}
+\footnotesize
+\begin{solutionbox}[: 3.6]
+Suppose the other $n-1$ bidders use $b_j=\frac{n-1}{n}v_j$. A bid $b\le\frac{n-1}n$ wins iff every
+$v_j<\frac{nb}{n-1}$: probability $\big(\frac{nb}{n-1}\big)^{n-1}$. Maximise $(v-b)\big(\frac{nb}{n-1}\big)^{n-1}$: FOC
+$-b+(n-1)(v-b)=0\Rightarrow b=\frac{n-1}nv$; the objective is single-peaked on $[0,\frac{n-1}n]$ (log-concave),
+and higher bids win for sure at a higher price. The best reply is the same linear rule: symmetric BNE.
+\end{solutionbox}
+\begin{solutionbox}[: 3.7]
+With two bidders, $G=F$. Guess $b(\cdot)$ strictly increasing; bidding $b(z)$ yields $F(z)(v-b(z))$. FOC at $z=v$:
+$f(v)(v-b(v))-F(v)b'(v)=0$, i.e.\ $\frac{d}{dv}[F(v)b(v)]=vf(v)$. A bidder with value 0 cannot win with a
+positive surplus, so $F(0)b(0)=0$, and
+\[
+b(v)=\frac{\int_0^v x f(x)\,dx}{F(v)}=\E[v_j\mid v_j<v]=v-\frac{\int_0^vF(x)\,dx}{F(v)} .
+\]
+It is increasing ($b'=\frac{f}{F}(v-b)>0$) and globally optimal by the sufficiency argument of the
+graduate frame. Example: $f(v)=2v$ gives $b(v)=\tf23v$; $f\equiv1$ gives $v/2$.
+\end{solutionbox}
+\end{frame}
+
+% ====================================================================
+\section{Revenue equivalence and optimal auctions}
+
+% ---------------------------------------------------------------- 16
+\begin{frame}{Revenue in both formats, computed}
+\lect{Lecture 8, frames 47--49} \book{Tadelis \S13.1.4, pp.~279--282}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Bidder-by-bidder (slides, $n=2$).} Second-price: type $\theta_1$ wins w.p.\ $\theta_1$ and pays
+$\E[\theta_2\mid\theta_2\le\theta_1]=\theta_1/2$; expected payment $\theta_1^2/2$. First-price: wins w.p.\ $\theta_1$, pays
+$\theta_1/2$: again $\theta_1^2/2$. Revenue $2\int_0^1\tf{\theta^2}2\,d\theta=\tf13$ in both.
+
+\textbf{Order statistics (any $n$).} Second-price: $\E[\theta_{(2)}]=\frac{n-1}{n+1}$. First-price:
+$\E[\beta(\theta_{(1)})]=\frac{n-1}n\E[\theta_{(1)}]=\frac{n-1}n\cdot\frac n{n+1}=\frac{n-1}{n+1}$.
+
+A Monte Carlo with 200{,}000 auctions (seed fixed) gives $\approx0.333$ for both formats.
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{defbox}[: the four conditions (slides, frame 47)]
+(1) independent types from a well-behaved distribution; (2) risk-neutral bidders; (3) the highest
+type wins; (4) the lowest type has expected payoff zero. Then every such auction gives the same
+expected revenue and the same interim payoff to each type.
+\end{defbox}
+\begin{pitfallbox}
+Equal \emph{expected} revenue, not equal revenue auction by auction: second-price revenue is more
+variable ($\theta_{(2)}$ ranges over $[0,1]$; first-price pays $\theta_{(1)}/2\in[0,\tf12]$).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 17
+\begin{frame}{Why it holds: Myerson's lemma via the envelope theorem \gradtag}
+\book{MWG Prop.~23.D.3, p.~890; Myerson (1981) \scopetag}
+\footnotesize
+\begin{gradbox}
+Fix a BNE of any auction. For bidder $i$ write $Q(\theta)$ = probability of winning and $m(\theta)$ = expected
+payment when $i$ has type $\theta$ and all play the equilibrium; mimicking type $z$ gives $\theta Q(z)-m(z)$.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Equilibrium: $U(\theta)=\max_z\{\theta Q(z)-m(z)\}$, a maximum of affine functions of $\theta$, so $U$ is convex.
+\item Envelope theorem: $U'(\theta)=Q(\theta)$ a.e.; hence $U(\theta)=U(\underline\theta)+\int_{\underline\theta}^{\theta}Q(s)\,ds$ and $Q$ is
+nondecreasing.
+\item Payment: $m(\theta)=\theta Q(\theta)-U(\underline\theta)-\int_{\underline\theta}^{\theta}Q(s)\,ds$.
+\end{enumerate}
+\textbf{Revenue equivalence (MWG Prop.~23.D.3).} Two equilibria with the same allocation rule $Q$ and the
+same $U(\underline\theta)$ give every type the same $m(\theta)$, hence the same expected revenue
+$n\,\E[m(\theta_i)]$.
+\end{gradbox}
+\begin{constructedbox}[{: check with $U[0,1]$, $n$ bidders}]
+Efficient auctions: $Q(\theta)=\theta^{n-1}$, $U(0)=0$, so $U(\theta)=\theta^n/n$ and $m(\theta)=\theta^n-\theta^n/n=\frac{n-1}n\theta^n$.
+For $n=2$: $m=\theta^2/2$, the slides' number.
+\end{constructedbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 18
+\begin{frame}{Optimal auction and reserve price \gradtag\scopetag}
+\lect{Lecture 8, frame 50 (``reserve price'')} \book{Myerson (1981); Tadelis Exercises 13.3--13.4}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{gradbox}[: virtual values]
+Integrating $m(\theta)$ against $f$ (with $U(\underline\theta)=0$):
+$\E[m(\theta_i)]=\E\big[\varphi(\theta_i)Q_i(\theta)\big]$, with \emph{virtual value}
+$\varphi(\theta)=\theta-\frac{1-F(\theta)}{f(\theta)}$. Revenue is maximised by giving the good to the highest
+$\varphi$ if it is $\ge0$. If $\varphi$ is increasing (regular $F$), this is a second-price auction with
+reserve $r$ solving $\varphi(r)=0$, the same for every $n$.
+\end{gradbox}
+\textbf{Uniform:} $\varphi(\theta)=2\theta-1$, so $r=\tf12$.
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{constructedbox}[{: $n=2$, $U[0,1]$, second-price with reserve $r$}]
+Revenue: $r$ when exactly one value is above $r$ (prob.\ $2r(1-r)$) plus $\E[\theta_{(2)};\theta_{(2)}\ge r]$:
+\[
+R(r)=\tf13+r^2-\tf43r^3,\qquad R'(r)=2r(1-2r).
+\]
+$R(0)=\tf13$, $R(\tf12)=\tf5{12}\approx0.417$ (+25\%). Monte Carlo with 400{,}000 auctions: $\approx0.417$.
+\end{constructedbox}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+A reserve price is not ``free money'': with probability $r^2=\tf14$ the good is not sold although both
+bidders value it, so the optimal auction is \emph{inefficient}. The seller trades efficiency for rent
+extraction, like a monopolist.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 19
+\begin{frame}{When revenue equivalence fails}
+\lect{Lecture 8, frame 50} \book{Tadelis Exercise 13.7}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{constructedbox}[: risk-averse bidders]
+Utility $(\theta-p)^\rho$, $\rho\in(0,1]$. Second-price: still truthful (dominance does not use
+attitudes to risk). First-price, rivals bid $k\theta$: maximise $(\theta-b)^\rho(b/k)^{n-1}$; FOC
+$\frac{\rho}{\theta-b}=\frac{n-1}{b}$, so
+\[
+b=\frac{n-1}{n-1+\rho}\,\theta .
+\]
+$n=2$, $\rho=\tf12$: $b=\tf23\theta$; revenue $\tf23\cdot\tf23=\tf49>\tf13$. Risk-averse bidders buy
+insurance against losing by bidding more.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}@{}}
+\toprule
+Condition broken & Consequence \\ \midrule
+Risk neutrality & first-price $>$ second-price \\
+Highest type wins & reserve prices, asymmetric bidders \\
+Independence & affiliated values: English $\ge$ second $\ge$ first (\S5) \\
+No collusion & open formats ease monitoring of rings (repeated games) \\
+\bottomrule
+\end{tabular}
+\begin{pitfallbox}
+Revenue equivalence is a benchmark, not a prediction: its value is in telling you \emph{which}
+assumption to look at when formats differ in practice.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 20
+\begin{frame}{Real exercise: reserve prices (harder)}
+\footnotesize
+\begin{exercisebox}{Tadelis (2013), Ch.~13, Exercise 13.4 ``Reserve Prices (Harder)'', p.~286 (PDF 305) $\cdot$ Answer in book: no. Reproduced verbatim.}
+\textbf{13.4 Reserve Prices (Harder):} Consider a seller who must sell a single private value good.
+There are two potential buyers, each with a valuation that is drawn independently and uniformly from
+the interval $[0,1]$. The seller will offer the good using a second-price sealed-bid auction, but he
+can set a ``reserve price'' of $r\ge0$ that modifies the rules of the auction as follows. If both bids
+are below $r$ then neither bidder obtains the good and it is destroyed. If both bids are at or above $r$
+then the regular auction rules prevail. If only one bid is at or above $r$ then that bidder obtains the
+good and pays $r$ to the seller.
+\begin{enumerate}
+\item[a.] Show that choosing $r=0$ is not optimal for the seller. What is the intuition for this fact?
+\item[b.] What is the optimal reserve price for the seller?
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 21
+\begin{frame}{Solution: reserve prices (harder)}
+\footnotesize
+\begin{solutionbox}
+\textbf{Bidding.} With reserve $r$, bidding one's value is still weakly dominant: the price is $r$ or the rival's
+bid, never one's own bid, and a bidder with $\theta<r$ does not want the good at any price $\ge r$.
+
+\textbf{Revenue.} Let $\theta_{(1)}\ge\theta_{(2)}$; the minimum has density $2(1-x)$.
+\begin{itemize}\setlength\itemsep{1pt}
+\item Exactly one value $\ge r$ (prob.\ $2r(1-r)$): revenue $r$.
+\item Both $\ge r$: revenue $\theta_{(2)}$: $\int_r^1 x\,2(1-x)\,dx=\tf13-r^2+\tf23r^3$.
+\end{itemize}
+Total $R(r)=2r^2(1-r)+\tf13-r^2+\tf23r^3=\tf13+r^2-\tf43r^3$.
+
+\textbf{(a)} $R(r)-R(0)=r^2(1-\tf43r)>0$ for $0<r<\tf34$: any small reserve beats $r=0$. Intuition: at $r$ near 0 the
+cost (no sale, prob.\ $r^2$, losing a sale worth at most $r$) is third order, $O(r^3)$; the gain (when one
+bidder is above $r$ and the other below, the price rises from $\theta_{(2)}<r$ to $r$) is second order.
+
+\textbf{(b)} $R'(r)=2r-4r^2=0\Rightarrow r^*=\tf12$ (and $R''(\tf12)=-2<0$). $R(\tf12)=\tf5{12}>\tf13$.
+\end{solutionbox}
+\begin{intuitionbox}
+$r^*=\tf12$ is the zero of the virtual value $2\theta-1$: the seller acts like a monopolist facing demand
+$1-F$, and does not change it when more bidders arrive.
+\end{intuitionbox}
+\end{frame}
+
+% ====================================================================
+\section{Common values and the winner's curse}
+
+% ---------------------------------------------------------------- 22
+\begin{frame}{The oil field: signals and conditional values}
+\lect{Lecture 8, frame 51} \book{Tadelis \S13.2, pp.~282--284}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+$v\in\{10,20,30\}$ (millions) with probabilities $\tf14,\tf12,\tf14$. Signals: $v=10\Rightarrow(L,L)$; $v=30\Rightarrow(H,H)$;
+$v=20\Rightarrow(L,H)$ or $(H,L)$, each w.p.\ $\tf12$. So each signal pair has probability $\tf14$:
+\smallskip
+
+\centering
+\begin{tabular}{c|cc}
+ & $\theta_2=L$ & $\theta_2=H$ \\ \hline
+$\theta_1=L$ & $\tf14$ ($v=10$) & $\tf14$ ($v=20$) \\
+$\theta_1=H$ & $\tf14$ ($v=20$) & $\tf14$ ($v=30$) \\
+\end{tabular}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Step by step.} Given $\theta_i=L$, the rival's signal is $L$ or $H$ w.p.\ $\tf12$ each, so
+$\E[v\mid L]=\tf12\cdot10+\tf12\cdot20=15$; similarly $\E[v\mid H]=\tf12\cdot20+\tf12\cdot30=25$. Prior mean $20$.
+\begin{pitfallbox}
+The value is common, but the \emph{signals} are correlated: my signal tells me about yours. That is
+what makes the rival's bid informative, and conditioning on winning necessary.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+\begin{frame}{Naive bidding loses, in both formats}
+\lect{Lecture 8, frame 52} \book{Tadelis p.~284}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Slides: first-price, bids 15 ($L$) and 25 ($H$).} Firm with $H$:
+\begin{itemize}\setlength\itemsep{1pt}
+\item rival $L$ (prob.\ $\tf12$, $v=20$): wins, pays 25: $-5$;
+\item rival $H$ (prob.\ $\tf12$, $v=30$): ties, wins w.p.\ $\tf12$, pays 25: $\tf12\cdot5$.
+\end{itemize}
+Expected: $\tf12(-5)+\tf12(2.5)=-1.25<0$.
+
+\textbf{Tadelis: second-price, same bids.} Firm with $L$ bidding 15: rival $L$ (prob.\ $\tf12$) ties, pays 15,
+$v=10$; rival $H$: loses. Expected $\tf12\cdot\tf12(10-15)=-1.25$.
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{resbox}[: the winner's curse]
+$\E[v\mid\theta_i=H,\ \text{win}]=20<25=\E[v\mid\theta_i=H]$. Winning happens when the rival's signal
+was low, which is bad news about $v$. A rational bidder bids against
+$\E[v\mid\text{signal},\ \text{win}]$, not $\E[v\mid\text{signal}]$.
+\end{resbox}
+\begin{pitfallbox}
+The curse is not ``bad luck'' and does not need irrational rivals: it is a selection effect that
+rational bidders anticipate. Only bidders who ignore it are ``cursed''.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 24
+\begin{frame}{Conditioning on winning: affiliated signals \gradtag}
+\book{Milgrom and Weber (1982) \scopetag; Krishna (2002), Ch.~6}
+\footnotesize
+\begin{gradbox}
+Symmetric model: $V=u(X_i,\mathbf X_{-i})$, signals \emph{affiliated} (a high $X_j$ makes high $X_i$ and high $V$
+more likely). Let $Y_1=\max_{j\ne i}X_j$ and $v(x,y)=\E[V\mid X_i=x,\,Y_1=y]$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Second-price}: $\beta^{II}(x)=v(x,x)$ is a symmetric equilibrium. Bid the value you would
+have if you were \emph{just} tied with the strongest rival: the only event in which your bid sets the price
+(the pivotal event).
+\item \textbf{Linkage principle}: with affiliation, expected revenue English $\ge$ second-price $\ge$
+first-price. Prices linked to others' information reduce the winner's information rent.
+\end{itemize}
+\end{gradbox}
+\smallskip
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Oil field}: $v(L,L)=10$, $v(H,H)=30$: bids $(10,30)$ form a BNE of the second-price auction
+(Tadelis 13.8, solved below).
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}
+$v(x,x)$ is not ``your estimate'': in the oil field $v(L,L)=10<15=\E[v\mid L]$ but
+$v(H,H)=30>25=\E[v\mid H]$. The relevant event is the tie, not the average.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 25
+\begin{frame}{The wallet game: equilibrium and the curse in numbers}
+\footnotesize
+\begin{constructedbox}[{: $V=\theta_1+\theta_2$, $\theta_i\sim U[0,1]$ independent (the setting of Tadelis 13.10)}]
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Second-price}: $v(x,x)=2x$, so bid $2\theta$. Winner pays $2\theta_{(2)}$; revenue $2\E[\theta_{(2)}]=\tf23$.
+\item \textbf{First-price}: bid $\theta$ (Tadelis 13.10, below). Revenue $\E[\theta_{(1)}]=\tf23$: equal, because signals
+are independent (no strict affiliation, so no linkage gain).
+\item \textbf{Naive first-price bidder} bids $\E[V\mid\theta_i]=0.5+\theta_i$ and wins when $\theta_i$ is the larger signal: profit
+$\theta_{(1)}+\theta_{(2)}-0.5-\theta_{(1)}=\theta_{(2)}-0.5$, expected $\tf13-\tf12=-\tf16$.
+\end{enumerate}
+Monte Carlo, 400{,}000 auctions, fixed seed: revenues $\approx0.667$ in both formats; naive winner $\approx-0.167$.
+\end{constructedbox}
+\begin{intuitionbox}
+The naive bidder's estimate is unbiased \emph{on average} over all auctions, but it is biased upwards
+\emph{in the auctions it wins}: $\E[\theta_j\mid\theta_j<\theta_i]=\theta_i/2\le0.5$.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 26
+\begin{frame}{Empirics: auction data \gradtag\scopetag}
+\scriptsize
+\begin{gradbox}[: structural estimation of first-price auctions (Guerre, Perrigne and Vuong 2000)]
+\textbf{Data}: bids and number of bidders $n$ in many independent IPV first-price auctions (e.g.\ timber,
+procurement, highway contracts). \textbf{Estimator}: the FOC of \S3 can be inverted using the bid
+distribution itself. With $G_B,g_B$ the cdf and density of \emph{one} rival's bid,
+\[
+\theta=b+\frac{G_B(b)}{(n-1)\,g_B(b)}.
+\]
+Step 1: estimate $G_B$, $g_B$ nonparametrically (kernels); step 2: compute a pseudo-value for each bid;
+step 3: estimate $F$ from the pseudo-values. \textbf{Testable prediction}: the inverse bid function is
+increasing. \textbf{Threats}: unobserved auction heterogeneity (bids correlated within an auction), endogenous
+entry ($n$ responds to the object), collusion, risk aversion (not separately identified without
+more structure), common values (not identified from bids alone, Laffont--Vuong 1996).
+\end{gradbox}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{constructedbox}[: inversion on simulated bids]
+$n=3$, $U[0,1]$, $b=\tf23\theta$: one bid's cdf $\tf32b$, density $\tf32$, so $\theta=b+\frac{b}{2}=\tf32b$. On
+200{,}000 simulated bids the empirical version recovers $\theta$ within 0.02.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Winner's curse in the field}: early offshore oil-lease bidding (Capen, Clapp and Campbell 1971);
+drainage leases, where neighbours hold better information (Hendricks and Porter 1988); laboratory
+evidence of cursed bidding (Kagel and Levin 1986).
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 27
+\begin{frame}{Real exercise: the oil field, second-price}
+\fontsize{7}{8.2}\selectfont
+\begin{exercisebox}{Tadelis (2013), Ch.~13, Exercise 13.8 ``Common Values'', p.~287 (PDF 306) $\cdot$ Answer in book: no. Reproduced verbatim, with the referenced example of Section 13.2 (pp.~282--283) copied below.}
+\textbf{13.8 Common Values:} Consider the common-values oil field example of Section 13.2. Find a
+Bayesian Nash equilibrium for the second-price sealed-bid auction of the oil field.
+
+\smallskip
+\textit{The example (Tadelis \S13.2, verbatim):} To illustrate an extreme example of pure common values in which each player has the same value from winning the auction, imagine that two identical oil firms are considering
+the purchase of a new oil field. It is common knowledge that the amount of oil is either small, worth
+\$10 million of net profits; medium, worth \$20 million of net profits; or large, worth \$30 million of
+net profits. Thus the oil field has one of three values, $v\in\{10,20,30\}$. Imagine that it is also
+common knowledge that these values are distributed so that it is equally likely that the amount is
+small or large, and twice as likely that it is medium, so that
+$\Pr\{v=10\}=\Pr\{v=30\}=\tf14$, and $\Pr\{v=20\}=\tf12$.
+
+Now assume that the government, which currently owns the field, will auction it off in a second-price
+sealed-bid auction, and that before the auction each of the two firms will perform a (free) exploration
+that will provide some signal about the quantity of oil in the field. Specifically each firm
+$i\in\{1,2\}$ receives a low or high signal, $\theta_i=\{L,H\}$, which is correlated with the amount of oil as
+follows:
+\begin{columns}[T]
+\begin{column}{0.66\linewidth}
+\begin{enumerate}\setlength\itemsep{0pt}
+\item If $v=10$ then $\theta_1=\theta_2=L$.
+\item If $v=30$ then $\theta_1=\theta_2=H$.
+\item If $v=20$ then either $\theta_1=L$ and $\theta_2=H$, or $\theta_1=H$ and $\theta_2=L$, where each of these two events
+(conditional on $v=20$) occurs with equal probability.
+\end{enumerate}
+\end{column}
+\begin{column}{0.30\linewidth}
+Thus the probabilities of each pair of signals materializing are given by the following probability
+distribution matrix:\\[2pt]
+\centering
+\begin{tabular}{c|cc}
+$\theta_1\backslash\theta_2$ & $L$ & $H$ \\ \hline
+$L$ & $\tf14$ & $\tf14$ \\
+$H$ & $\tf14$ & $\tf14$
+\end{tabular}
+\end{column}
+\end{columns}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 28
+\begin{frame}{Solution: the oil field, second-price}
+\footnotesize
+\begin{solutionbox}
+\textbf{Candidate} (pivotal values): $s(L)=v(L,L)=10$, $s(H)=v(H,H)=30$, for both firms.
+
+\textbf{Type $L$}, rival playing $(10,30)$. Rival $L$ (prob.\ $\tf12$, $v=10$): any bid $>10$ wins and pays 10:
+payoff 0; a bid of 10 ties: 0. Rival $H$ (prob.\ $\tf12$, $v=20$): winning needs a bid $\ge30$ and pays 30:
+$20-30<0$. So bidding 10 gives 0, the maximum (any bid in $[0,30)$ also gives at most 0).
+
+\textbf{Type $H$}. Rival $L$ ($v=20$): any bid $>10$ wins and pays 10: $+10$. Rival $H$ ($v=30$): winning pays
+30: payoff 0. Bidding 30 gives $\tf12\cdot10+\tf12\cdot0=5$; no bid does better (bids in $(10,30]$ also give 5;
+bids $\le10$ give at most $\tf12\cdot\tf12\cdot10$, a tie at 10).
+
+\textbf{BNE}: $s_i(L)=10$, $s_i(H)=30$, $i=1,2$. Payoffs: $L$ gets 0, $H$ gets 5. Revenue
+$\tf14\cdot10+\tf12\cdot10+\tf14\cdot30=15=20-2\cdot\tf12\cdot5$ (expected value minus the bidders' rents).
+\end{solutionbox}
+\begin{pitfallbox}
+$s(H)=30$ is \emph{above} $\E[v\mid H]=25$ and still safe: in a second-price auction you pay the rival's bid,
+and you only pay 30 when the rival also has $H$, i.e.\ when $v=30$. Bidding $\E[v\mid\text{signal}]$ is
+the naive rule that loses 1.25 for type $L$.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 29
+\begin{frame}{Real exercise: linear bidding, private vs.\ common values}
+\scriptsize
+\begin{exercisebox}{Tadelis (2013), Ch.~13, Exercises 13.9 ``Private Value Linear Bidding'' and 13.10 ``Common Values Linear Bidding'', p.~287 (PDF 306) $\cdot$ Answer in book: no. Reproduced verbatim (13.9 is copied because 13.10(c) refers to it).}
+\textbf{13.9 Private Value Linear Bidding:} Two players participate in a first-price sealed-bid auction in
+an IPV setting. The value of the good for each player is given by $0.5+\theta_i$, where $\theta_i$ is observed only
+by player $i$ and is uniformly distributed over the interval $[0,1]$.
+\begin{enumerate}\setlength\itemsep{0pt}
+\item[a.] Show that there is a symmetric Bayesian Nash equilibrium in which each bidder $i$'s bidding strategy
+is of the form $s_i^*(\theta_i)=a+b\theta_i$.
+\item[b.] What is the expected payoff of a player if his type is $\theta_i$?
+\end{enumerate}
+\textbf{13.10 Common Values Linear Bidding:} Two players participate in a first-price sealed-bid auction in a
+common-values setting. The value of the good for each player is given by $\theta_1+\theta_2$, where $\theta_i$ is a signal
+observed only by player $i$ and is uniformly distributed over the interval $[0,1]$. Hence if player $i$
+observes his signal $\theta_i$ then his expected valuation is equal to $0.5+\theta_i$ (but unlike the previous
+exercise, this is a common-values setting).
+\begin{enumerate}\setlength\itemsep{0pt}
+\item[a.] Show that there is a symmetric Bayesian Nash equilibrium in which each bidder $i$'s bidding strategy
+is of the form $s_i^*(\theta_i)=a+b\theta_i$.
+\item[b.] What is the expected payoff of a player if his type is $\theta_i$?
+\item[c.] Show that for each value of $\theta_i$ the equilibrium bid of player $i$ is less than what you found in (a)
+of the previous exercise.
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 30
+\begin{frame}{Solution: linear bidding (13.10, with 13.9 for comparison)}
+\footnotesize
+\begin{solutionbox}
+\textbf{13.9(a)} Rival bids $a+c\theta_2$ ($c>0$). Bid $x$ wins iff $\theta_2<\frac{x-a}{c}$; payoff
+$(0.5+\theta_1-x)\frac{x-a}{c}$. FOC: $0.5+\theta_1-x-(x-a)=0\Rightarrow x=\frac{0.5+\theta_1+a}{2}$. Matching
+$x=a+c\theta_1$: $c=\tf12$, $a=\frac{0.5+a}2\Rightarrow a=0.5$. So $s^*(\theta)=0.5+\theta/2$. \textbf{(b)} Wins iff
+$\theta_2<\theta_1$: payoff $(0.5+\theta_1-0.5-\theta_1/2)\,\theta_1=\theta_1^2/2$.
+
+\textbf{13.10(a)} Rival bids $a+c\theta_2$. With $z=\frac{x-a}c$ (the rival type you just beat), the payoff is
+$\int_0^z(\theta_1+\theta_2-x)\,d\theta_2=(\theta_1-x)z+\tf{z^2}2$ (value now depends on $\theta_2$ \emph{inside} the
+winning event). FOC in $x$: $-z+\frac{\theta_1-x}{c}+\frac zc=0$. Impose $x=a+c\theta_1$ (so $z=\theta_1$):
+$-c\theta_1+\theta_1-a-c\theta_1+\theta_1=0$ for all $\theta_1$ $\Rightarrow$ $c=1$, $a=0$: $s^*(\theta)=\theta$.
+\textbf{(b)} Payoff $(\theta_1-\theta_1)\theta_1+\theta_1^2/2=\theta_1^2/2$.
+
+\textbf{(c)} $\theta<0.5+\theta/2\iff\theta<1$: lower for every $\theta\in[0,1)$, equal at the single point $\theta=1$ (where
+both bids are 1); so ``less'' holds except at the top type.
+\end{solutionbox}
+\begin{intuitionbox}
+Same \emph{unconditional} expected value $0.5+\theta_i$, same interim payoff $\theta_i^2/2$, but lower bids under
+common values: winning tells you $\theta_j<\theta_i$, so the value given a win is $\theta_i+\theta_i/2$, not
+$\theta_i+0.5$. That gap is the winner's curse, priced in.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 31
+\begin{frame}{Auctions in organizations}
+\lect{Lecture 8, frame 53}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Procurement} (reverse auction): the lowest cost wins; every result above holds with costs
+in place of values and ``lowest'' in place of ``highest'' (a supplier shades its bid \emph{up}).
+\item \textbf{M\&A}: bidding for a target is close to common value (synergies are uncertain to every
+bidder); the winner's curse is one explanation for acquirers' poor returns (Roll 1986 ``hubris'').
+\item \textbf{Design levers}: format, reserve price, number of bidders (entry), information disclosure
+(linkage), and protection against rings.
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{intuitionbox}
+Adding one bidder is usually worth more to the seller than fine-tuning the format: with $U[0,1]$,
+going from 2 to 3 bidders raises revenue from $\tf13$ to $\tf12$, more than the optimal reserve
+($\tf5{12}$) does with 2 bidders.
+\end{intuitionbox}
+\begin{pitfallbox}
+Auctions are a special case of mechanism design: the seller chooses rules without knowing types.
+Lecture 9 generalises the envelope argument of \S4 to any mechanism.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ====================================================================
+\section{Takeaways and reading}
+
+% ---------------------------------------------------------------- 32
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}\setlength\itemsep{3pt}
+\item Lecture 7 in one line: adverse selection is a fixed point; PBE adds beliefs and sequential
+rationality; signaling needs single crossing (Lecture 7 deck for depth).
+\item \textbf{Second-price}: truthful bidding weakly dominates every other bid, case by case, including ties.
+It is not the only equilibrium.
+\item \textbf{First-price}: $\beta(\theta)=\E[Y_1\mid Y_1<\theta]$; $\frac{n-1}n\theta$ for $U[0,1]$. Check corners and monotonicity,
+not just the FOC.
+\item \textbf{Revenue equivalence} follows from $U'(\theta)=Q(\theta)$ (envelope): same allocation and same
+lowest-type payoff imply same payments. Expected revenue $\frac{n-1}{n+1}$ for $U[0,1]$.
+\item \textbf{Optimal auction} \scopetag: second-price with reserve where the virtual value is zero; $r=\tf12$ for
+$U[0,1]$, revenue $\tf5{12}$ with two bidders.
+\item \textbf{Common values}: bid on $\E[V\mid\text{signal},\text{win}]$; in second-price, $v(x,x)$; the oil field
+gives bids $(10,30)$; naive bidding loses 1.25.
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- 33
+\begin{frame}{Further reading (printed pages) and practice}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Books}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Tadelis Ch.~13, pp.~270--287 (exercises pp.~285--287)
+\item Gibbons \S3.2.B, pp.~155--158; Problems 3.6--3.7, pp.~170--171
+\item MWG \S23.B examples and Prop.~23.D.3 (p.~890) \scopetag
+\item Cabral \S6.4, p.~140
+\item Krishna, \emph{Auction Theory} (2002), Ch.~2--3, 6 (not in \texttt{Livros/}) \scopetag
+\end{itemize}
+\textbf{Papers}: Vickrey (1961); Myerson (1981); Milgrom and Weber (1982); Guerre, Perrigne and Vuong (2000).
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Practice in this repo}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \texttt{Listas/lista-reais-lecture-08.pdf} (10 auction items) + solutions
+\item Case: Subramanian, \emph{Auction Vignettes} (HBS 9-902-070) and answers, \texttt{Cases/leilao/}
+\item Notes: \texttt{Notas/L07} \S06--09 (auctions)
+\item Lecture 7 deck (lemons, PBE, signaling in depth); Lecture 9 deck (mechanism design)
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

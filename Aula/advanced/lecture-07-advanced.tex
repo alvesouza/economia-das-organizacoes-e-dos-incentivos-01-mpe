@@ -1,0 +1,1094 @@
+% Lecture 7 advanced companion deck: adverse selection, perfect Bayesian equilibrium, signaling.
+% Build: latexmk -pdf -interaction=nonstopmode lecture-07-advanced.tex (in Aula/advanced/).
+% Numbers: checks/lecture-07_check.py (python -I).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\newcommand{\PrH}{\Pr(H)}
+\newcommand{\tf}{\tfrac}
+% Box text follows the frame's font size (set per frame); tighter spacing between boxes.
+\tcbset{advbase/.append style={fontupper={},before skip=3pt,after skip=3pt}}
+\tikzset{nd/.style={circle,fill=black,inner sep=1.2pt},
+  lab/.style={font=\scriptsize},pay/.style={font=\scriptsize,align=center}}
+
+\title[Lecture 7 advanced: lemons, PBE, signaling]{Lecture 7 --- Adverse Selection, Perfect Bayesian Equilibrium and Signaling\\[2pt]
+  {\large Advanced companion deck: every step, plus the graduate layer}}
+\subtitle{Economics of Organizations and Incentives, MPE Insper, 4th term 2026}
+\author{Companion to the slides \texttt{Aula/Lecture07.pdf} (Tadelis 2013, Ch.~12, 15, 16)}
+\date{}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}[plain]
+  \titlepage
+  \centering\scriptsize\color{advgrey}
+  Boxes: \textcolor{advblue}{definition} \textbullet{} \textcolor{advgreen}{result} \textbullet{}
+  intuition \textbullet{} \textcolor{advred}{common confusion} \textbullet{} \textcolor{advpurple}{graduate}
+  \textbullet{} \textcolor{advorange}{constructed example (numbers made up for teaching)} \textbullet{}
+  \textcolor{advblue}{real exercise}. Every number is asserted in \texttt{checks/lecture-07\_check.py}.
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}{Where this sits}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Map to the professor's slides (58 frames)}\\[2pt]
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+Slides frames & This deck \\ \midrule
+4--21 Bayesian games, BNE & prerequisite (Lecture 6 deck) \\
+23--25 lemons, remedies & \S1, every step \\
+56--58 appendix: general lemons & \S1 + MWG 13.B \\
+27--30 entry game, two BNE & \S2 \\
+31--36 beliefs, Req.\ 1--4, PBE & \S2 + weak PBE vs.\ SE \\
+38--40 pooling/separating/hybrid & \S3 \\
+41--48 Spence (education) & \S3, all equilibria \\
+48 refinements (mention) & \S3: intuitive criterion, Riley \\
+49--50 summary, Akerlof vs.\ Spence & \S3 end, takeaways \\
+\bottomrule
+\end{tabular}
+\smallskip
+Lecture 8 repeats frames 23--50; its deck recaps them and owns auctions.
+\end{column}
+\begin{column}{0.43\textwidth}
+\textbf{Readings (printed pages)}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Tadelis \S12.3 ``Inefficient Trade and Adverse Selection'', p.~258
+\item Tadelis Ch.~15: \S15.1 p.~303, \S15.2 PBE p.~307, \S15.3 sequential equilibrium p.~312
+\item Tadelis Ch.~16: \S16.1 MBA game p.~319, \S16.3 refinements p.~332
+\item Gibbons \S4.1 p.~175; \S4.2 p.~183 (job market p.~190); \S4.4 p.~233
+\item MWG \S9.C pp.~282--294; \S13.B pp.~437--450; \S13.C pp.~450--460; \S13.AA (intuitive criterion) pp.~468--473
+\end{itemize}
+\textbf{Prerequisites}: Bayes' rule; BNE; subgame perfection.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ====================================================================
+\section{Adverse selection}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Akerlof's lemons, step by step}
+\lect{Lecture 7, frames 23--25} \book{Tadelis \S12.3, p.~258; M\&R p.~149}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quality (share) & Seller min & Buyer max \\ \midrule
+Good $H$ ($\tf12$) & 8 & 10 \\
+Lemon $L$ ($\tf12$) & 2 & 4 \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\textbf{Step 1 (full information).} Each quality has its own price; both trade because
+$10>8$ and $4>2$. Surplus per car: $\tf12(10-8)+\tf12(4-2)=2$.
+
+\textbf{Step 2 (one price for all).} A buyer facing a random car on sale values it at
+$E[v^b\mid\text{on sale}]$. If both qualities are on sale this is $\tf12\cdot10+\tf12\cdot4=7$.
+\end{column}
+\begin{column}{0.53\textwidth}
+\textbf{Step 3 (unravelling).} A price $p\le 7$ is below the good seller's 8, so good cars are
+withdrawn. Then a car on sale is a lemon for sure, worth 4.
+
+\textbf{Step 4 (equilibrium).} Price $p^*$ must make lemon sellers willing ($p^*\ge2$) and buyers
+willing ($p^*\le4$): $p^*\in[2,4]$, only lemons trade.
+
+\textbf{Step 5 (welfare).} Realised surplus $\tf12(4-2)=1$ per car: half the gains from trade are
+lost, all on the good cars.
+\begin{intuitionbox}
+The price does two jobs: it splits surplus and it selects \emph{which} cars are offered. Raising
+it attracts better cars, but the buyer's willingness to pay rises only by the \emph{average}
+improvement, which is too little.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}{Why each assumption matters}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Seller informed, buyer not.} With symmetric ignorance both sides value an unknown car at
+its average (seller $\tf12 8+\tf12 2=5$, buyer 7) and every car trades.
+\item \textbf{Ranking $v^s_L<v^b_L<v^s_H<v^b_H$.} Gains from trade for both qualities, and the good
+seller's reservation price exceeds the lemon's value to buyers.
+\item \textbf{Pooled value below $v^s_H$.} Here $7<8$. Unravelling needs
+$\alpha_H v^b_H+(1-\alpha_H)v^b_L<v^s_H$, i.e.\ $\alpha_H<\tf23$ with these numbers.
+\item \textbf{One price, no other instrument.} Warranties, inspection or a second contract let the
+price stop doing two jobs (signaling, screening).
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{constructedbox}[: what breaks if good cars are common]
+Same values, but $\alpha_H=\tf34$. Pooled value $\tf34\cdot10+\tf14\cdot4=8.5\ge8$. Any
+$p^*\in[8,\,8.5]$ is an equilibrium where \emph{both} qualities trade: no unravelling, and here
+the allocation is efficient (lemon buyers overpay, a pure transfer).
+\end{constructedbox}
+\begin{pitfallbox}
+``The price is 7 because that is the expected value.'' No: 7 is not an equilibrium, since at 7 the
+good cars are not offered and the average falls to 4. Equilibrium prices are fixed points:
+$p^*$ must equal (or not exceed) the average value of what is \emph{offered at $p^*$}.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{The general two-type model (slides' appendix), with the proof}
+\lect{Lecture 7, frames 56--58}
+\footnotesize
+\begin{defbox}[: competitive equilibrium with adverse selection]
+Quality $\theta\in\{H,L\}$, share $\alpha_H$; seller values $v^s_\theta$, buyer $v^b_\theta$, with
+(A1) $v^s_L<v^b_L<v^s_H<v^b_H$ and (A2) $\bar p\equiv\alpha_Hv^b_H+(1-\alpha_H)v^b_L<v^s_H$. A price $p^*$
+is a competitive equilibrium if (i) type $\theta$ offers iff $p^*\ge v^s_\theta$; (ii) buyers demand iff
+$p^*\le E[v^b_\theta\mid \theta: p^*\ge v^s_\theta]$; (iii) the market clears.
+\end{defbox}
+\begin{resbox}
+Under (A1)--(A2) the competitive equilibria are exactly the prices $p^*\in[v^s_L,v^b_L]$, and only
+low quality trades.
+\end{resbox}
+\textbf{Proof.} (1) Whatever set of types is offered, its average buyer value is at most $\bar p$
+(it is $v^b_L$ or $\bar p$). (2) So buyers demand only if $p^*\le\bar p<v^s_H$ by (A2); hence type $H$
+does not offer. (3) The offered set is $\{L\}$ (if $p^*\ge v^s_L$), its value $v^b_L$, so demand
+requires $p^*\le v^b_L$ and supply $p^*\ge v^s_L$. (4) Conversely any $p^*$ in $[v^s_L,v^b_L]$ satisfies
+(i)--(iii) with only $L$ offered, since $p^*\le v^b_L<v^s_H$. $\square$
+\begin{pitfallbox}
+(A1) alone does not give unravelling: (A2) is what makes the \emph{pooled} value too low. A price
+in $(v^b_L,v^s_H)$ is not an equilibrium either: only lemons are offered and buyers refuse.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{MWG \S13.B: a continuum of types and Pareto inefficiency \gradtag}
+\book{MWG \S13.B, Def.~13.B.1 p.~439; pp.~440--443; Prop.~13.B.2 p.~446}
+\scriptsize
+\begin{gradbox}[: definition and results as MWG state them]
+Workers of type $\theta\in[\underline\theta,\bar\theta]$ (cdf $F$) produce $\theta$ in a firm and $r(\theta)$
+at home; firms see only who applies. \textbf{Definition 13.B.1}: a competitive equilibrium is a wage
+$w^*$ and a set $\Theta^*$ of types who accept employment such that
+$\Theta^*=\{\theta: r(\theta)\le w^*\}$ and $w^*=E[\theta\mid\theta\in\Theta^*]$.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Pareto benchmark}: employ exactly $\{\theta:r(\theta)\le\theta\}$ (maximises aggregate surplus).
+\item \textbf{$r(\theta)\equiv r$}: $\Theta(w)$ is all types or none, so $w^*=E[\theta]$; if $E[\theta]\ge r$
+\emph{all} work (too many: those with $\theta<r$ should stay home), otherwise \emph{none} work (too few).
+\item \textbf{$r$ strictly increasing, $r(\theta)\le\theta$}: efficiency needs everyone employed, but at
+any wage only low types apply (adverse selection); the equilibrium can unravel, and several
+equilibria can coexist (MWG Fig.~13.B.3).
+\item \textbf{Prop.~13.B.2}: with $r$ strictly increasing, $r(\theta)\le\theta$ and a positive density, the
+\emph{highest-wage} competitive equilibrium is a \emph{constrained} Pareto optimum: a planner who
+cannot see types cannot improve on it.
+\end{itemize}
+\end{gradbox}
+\begin{intuitionbox}
+The externality: a high type who leaves the pool lowers the average and hence the wage of
+everyone who stays (MWG footnote 6, ``missing markets''). Prices cannot price it.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+\begin{frame}{Continuum lemons: partial and complete unravelling}
+\scriptsize
+\begin{constructedbox}[: partial unravelling]
+Quality $\theta\sim U[0,1]$; seller values $\theta$, buyer values $\theta+b$ with $b=\tf14$.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Supply at price $p$: sellers with $\theta\le p$. Average buyer value of what is offered:
+$E[\theta\mid\theta\le p]+b=\tf p2+\tf14$.
+\item Fixed point: $p=\tf p2+\tf14\Rightarrow p^*=\tf12$. Only $\theta\le\tf12$ trade (mass $\tf12$).
+\item Surplus: each trade creates $b$, so realised $\tf14\cdot\tf12=\tf18$ against first-best $\tf14$
+(everyone should trade): loss $\tf18$, all from the best half of the cars.
+\end{enumerate}
+\end{constructedbox}
+\begin{constructedbox}[: complete unravelling]
+Buyer values $\tf32\theta$ instead. Then $E[\tf32\theta\mid\theta\le p]=\tf34p<p$ for every $p>0$, so the
+only equilibrium price is $p^*=0$: (almost) no car trades although every car is worth 50\% more
+to a buyer. (This is the structure of Tadelis 12.6 ``Reap and Weep''.)
+\end{constructedbox}
+\begin{pitfallbox}
+``Adverse selection means the market disappears.'' Only in the extreme case. Generally the
+market \emph{shrinks} to the low end, and how far depends on how fast the average rises with $p$
+($\tf12$ here) relative to the 45-degree line.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{Remedies, and where they lead}
+\lect{Lecture 7, frame 25}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\toprule
+Remedy & Mechanism (course tool) \\ \midrule
+Warranty & costly signal: a warranty costs a lemon seller more (expected repairs), so it can
+separate (\S3) \\
+Inspection, certificate & verifiable disclosure; unravelling of \emph{silence} (Tadelis 15.2) \\
+Dealer reputation & repeated game: lying today loses future rents (Lectures 5--6) \\
+Menu of contracts & screening by the uninformed side (Lecture 9) \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{intuitionbox}[: why a warranty convinces]
+A warranty promises to pay repair costs. Expected repairs are higher for a lemon, so offering
+it is cheaper for the good-car seller. Different costs across types is exactly the
+\emph{single-crossing} condition that makes signaling work.
+\end{intuitionbox}
+\begin{pitfallbox}
+A certificate is not a signal in Spence's sense: it reveals the type directly. Its logic is
+disclosure: if the best types certify, silence is read as bad news, and the next-best types
+certify too (Tadelis 15.2(b)--(c)).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 10
+\begin{frame}{Empirics: does adverse selection show up in data? \gradtag}
+\footnotesize
+\begin{gradbox}[: how the lemons prediction is tested]
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Prediction.} Conditional on everything the uninformed side prices on, traded units
+are of worse quality (lemons), or, in insurance, buyers of more coverage have more claims (the
+\emph{positive-correlation test}).
+\item \textbf{Data and estimator.} Used cars: compare repair records or prices of traded vs.\ kept vehicles of
+the same make, model and age (Bond 1982, pickup trucks: little difference). Insurance: two
+equations, coverage choice and claim occurrence, each a probit on the insurer's pricing variables;
+test whether the residuals are correlated (Chiappori and Salani\'e 2000, young French drivers: no
+significant correlation).
+\item \textbf{Threats to identification.} (i) Moral hazard predicts the same correlation (coverage
+causes claims), so a positive correlation does not tell the two apart; (ii) the econometrician must
+condition on \emph{exactly} the variables the seller prices on; (iii) selection into the sample
+(who trades) and quality-dependent holding times; (iv) offsetting private information, e.g.\ risk
+aversion, can hide the correlation (advantageous selection).
+\end{itemize}
+\end{gradbox}
+\scopetag{} \scriptsize The papers are cited for method; their details are outside the course readings.
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+\begin{frame}{Real exercise: Not All That Glitters}
+\scriptsize
+\begin{exercisebox}{Tadelis (2013), Ch.~12, Exercise 12.5 ``Not All That Glitters'', pp.~267--268 (PDF 286--287) $\cdot$ Answer in book: no. Reproduced verbatim.}
+\textbf{12.5 Not All That Glitters:} A prospector owns a gold mine where he can dig to
+recover gold. His output depends on the amount of gold in the mine, denoted by $x$. The prospector
+knows the value of $x$, but the rest of the world knows only that the amount of gold is uniformly
+distributed on the interval $[0,1]$. Before deciding to mine, the prospector can try to sell his mine
+to a large mining company, which is much more efficient in its extraction methods. The prospector
+can ask the company owner for any price $p\ge0$, and the owner can reject ($R$) or accept ($A$) the
+offer. If the owner rejects the offer then the prospector is left to mine himself, and his payoff
+from self-mining is equal to $3x$. If the owner accepts the offer then the prospector's payoff is the
+price $p$, while the owner's payoff is given by the net value $4x-p$, and this is common knowledge.
+\begin{enumerate}
+\item[a.] Show that for a given price $p\ge0$ there is a threshold type $x(p)\in[0,1]$ of prospector,
+such that types below $x(p)$ will prefer to sell the mine, while types above $x(p)$ will prefer to
+self-mine.
+\item[b.] Find the pure-strategy Bayesian Nash equilibrium of this game, and show that it is unique.
+What is the expected payoff of each type of prospector and of the company owner in the
+equilibrium you derived?
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+\begin{frame}{Solution: Not All That Glitters}
+\footnotesize
+\begin{solutionbox}
+\textbf{(a)} If $p$ is accepted, type $x$ gets $p$; otherwise $3x$. It prefers selling iff $p\ge3x$, i.e.\
+$x\le x(p)\equiv\min\{p/3,\,1\}$. Types below the threshold sell, types above self-mine.
+
+\textbf{(b)} \emph{Owner's side.} If the owner accepts $p$, the types who are happy to have sold at $p$ are
+$x\le x(p)$, uniform on $[0,x(p)]$, so
+$E[4x-p\mid x\le x(p)]=4\cdot\tf{x(p)}{2}-p=2x(p)-p$. For $0<p\le3$ this is $\tf{2p}3-p=-\tf p3<0$; for $p>3$
+it is $2-p<0$. Accepting any $p>0$ loses money.
+
+\emph{Uniqueness.} Suppose some $p>0$ were accepted with trade of positive probability, and let
+$\bar p$ be the highest accepted price asked. Every type with $3x<\bar p$ would ask $\bar p$ (it beats
+self-mining and any lower accepted price), so the sellers at $\bar p$ are $[0,\bar p/3]$ and the owner
+earns $-\bar p/3<0$: contradiction. Hence in every pure BNE the owner rejects all $p>0$
+(acceptance at $p=0$ is payoff-irrelevant), the prospector's asking rule is irrelevant, and no mine
+is sold (except type $0$, a null event).
+
+\emph{Payoffs.} Type $x$ gets $3x$ (expected $\tf32$ over types); the owner gets $0$.
+\end{solutionbox}
+\begin{intuitionbox}
+Every mine is worth more to the company ($4x>3x$), so the first-best is ``all sell''; the expected
+loss is $E[x]=\tf12$. The price that a type accepts reveals that it is a bad type: this is the
+continuous version of the slides' lemons (compare the constructed $\tf32\theta$ case).
+\end{intuitionbox}
+\end{frame}
+
+% ====================================================================
+\section{Sequential rationality and PBE}
+
+% ---------------------------------------------------------------- 13
+\begin{frame}{The entry game with types: tree and Bayesian normal form}
+\lect{Lecture 7, frames 27--28} \book{Tadelis \S15.1, p.~303}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.88,yscale=0.85]
+\node[nd,label=above:{\scriptsize Nature}] (N) at (0,0) {};
+\node[nd,label=left:{\scriptsize 1}] (C) at (-1.8,-1) {};
+\node[nd,label=right:{\scriptsize 1}] (W) at (1.8,-1) {};
+\draw (N) -- node[lab,above left]{$C\ (p)$} (C);
+\draw (N) -- node[lab,above right]{$W\ (1-p)$} (W);
+\node[pay] (OC) at (-3.2,-1.9) {$(0,2)$}; \draw (C) -- node[lab,above]{$O$} (OC);
+\node[pay] (OW) at (3.2,-1.9) {$(0,2)$}; \draw (W) -- node[lab,above]{$O$} (OW);
+\node[nd,label=left:{\scriptsize $x_3$}] (x3) at (-1.2,-2.4) {};
+\node[nd,label=right:{\scriptsize $x_4$}] (x4) at (1.2,-2.4) {};
+\draw (C) -- node[lab,right]{$E$} (x3); \draw (W) -- node[lab,left]{$E$} (x4);
+\draw[dashed] (x3) -- node[lab,above]{2} (x4);
+\node[pay] at (-1.9,-3.6) {$(-1,-1)$}; \draw (x3) -- node[lab,left]{$F$} (-1.9,-3.4);
+\node[pay] at (-0.5,-3.6) {$(1,1)$}; \draw (x3) -- node[lab,right]{$A$} (-0.5,-3.4);
+\node[pay] at (0.5,-3.6) {$(-2,0)$}; \draw (x4) -- node[lab,left]{$F$} (0.5,-3.4);
+\node[pay] at (1.9,-3.6) {$(-1,1)$}; \draw (x4) -- node[lab,right]{$A$} (1.9,-3.4);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.50\textwidth}
+Strategies of 1: (action of $C$, action of $W$). Expected payoffs for general $p$:
+\smallskip
+
+\begin{tabular}{lcc}
+\toprule
+ & $F$ & $A$ \\ \midrule
+$OO$ & $0,\ 2$ & $0,\ 2$ \\
+$OE$ & $-2(1-p),\ 2p$ & $-(1-p),\ 1+p$ \\
+$EO$ & $-p,\ 2-3p$ & $p,\ 2-p$ \\
+$EE$ & $-2+p,\ -p$ & $-1+2p,\ 1$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+At $p=\tf12$: $OE$: $(-1,1)$, $(-\tf12,\tf32)$; $EO$: $(-\tf12,\tf12)$, $(\tf12,\tf32)$; $EE$:
+$(-\tf32,-\tf12)$, $(0,1)$, as on frame 28.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+\begin{frame}{Two BNE for every prior, and why subgame perfection cannot help}
+\lect{Lecture 7, frames 29--30}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Derivation.} Best replies of 1 against $F$: both types stay out ($0>-1$, $0>-2$), so $OO$. Against
+$A$: $C$ enters ($1>0$), $W$ stays out ($0>-1$), so $EO$. Player 2 against $OO$: payoff 2 whatever
+she does, so $F$ and $A$ are both best replies. Against $EO$: $2-p>2-3p$ for $p>0$, so $A$.
+\begin{resbox}
+For every $p\in(0,1)$ the pure BNE are exactly $(OO,F)$ and $(EO,A)$.
+\end{resbox}
+\textbf{SPE adds nothing.} Player 2's information set $\{x_3,x_4\}$ does not start a subgame (cutting
+it would separate nodes she cannot tell apart). The only proper subgame is the whole game, so
+every NE is an SPE, $(OO,F)$ included.
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{intuitionbox}
+$(OO,F)$ is the incomplete-information twin of the incredible threat in Lecture 3: fighting
+costs player 2 nothing \emph{because she is never asked to fight}.
+\end{intuitionbox}
+\begin{pitfallbox}
+``$(OO,F)$ fails because $F$ is dominated.'' $F$ is \emph{not} dominated in the normal form
+(against $OO$ it ties). It is dominated \emph{at the information set}: $A$ is better at $x_3$
+($1>-1$) and at $x_4$ ($1>0$). That is a statement about beliefs and sequential rationality, not
+about the normal form.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+\begin{frame}{Beliefs, Requirements 1--4 and the PBE}
+\lect{Lecture 7, frames 31--36} \book{Tadelis \S15.2, pp.~307--312}
+\scriptsize
+\begin{defbox}[: Requirements of sequential rationality (Tadelis, as on frame 34)]
+\textbf{R1} every information set $h$ carries beliefs $\mu(x)\in[0,1]$, $\sum_{x\in h}\mu(x)=1$.
+\textbf{R2} on the equilibrium path, $\mu$ follows Bayes' rule from $\sigma^*$ and the prior.
+\textbf{R3} off the path, any belief may be assigned.
+\textbf{R4} at every information set, each player best-responds given $\mu$ and the others' strategies.
+A pair $(\sigma^*,\mu^*)$ satisfying R1--R4 is a \textbf{perfect Bayesian equilibrium}.
+\end{defbox}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Apply to $(OO,F)$.} The set $\{x_3,x_4\}$ is off path (R3: any $\mu(x_3)$). Expected payoffs
+given $\mu=\mu(x_3)$: $F$: $-\mu+0(1-\mu)=-\mu$; $A$: $\mu+(1-\mu)=1$. $A$ wins for every $\mu$, so R4
+fails: not a PBE.
+
+\textbf{Apply to $(EO,A)$.} On path; Bayes: $\mu(x_3)=\frac{p\cdot1}{p\cdot1+(1-p)\cdot0}=1$. $A$
+is optimal (R4); the entrant's choices were checked above. PBE.
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+(1) Beliefs are \emph{part of} the equilibrium: state $\mu$ explicitly. (2) ``Any belief off path''
+does not mean ``any strategy off path'': the strategy must be optimal for \emph{some} belief you
+write down. (3) Every PBE is a BNE (R2 + R4 on path give NE), not the converse.
+\end{pitfallbox}
+\begin{intuitionbox}
+PBE is subgame perfection made to work without subgames: we replace ``Nash in every subgame''
+by ``optimal at every information set, given beliefs''.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 16
+\begin{frame}{Weak PBE and sequential equilibrium: the formal statements \gradtag}
+\book{MWG \S9.C: Def.~9.C.3 p.~285, Prop.~9.C.1 p.~285, Def.~9.C.4 and Prop.~9.C.2 p.~291; Tadelis \S15.3 p.~312}
+\scriptsize
+\begin{gradbox}
+\textbf{Definition 9.C.3 (weak PBE).} $(\sigma,\mu)$ is a weak perfect Bayesian equilibrium iff (i)
+$\sigma$ is sequentially rational given $\mu$ at \emph{every} information set; (ii) for every $H$ with
+$\Pr(H\mid\sigma)>0$, $\mu(x)=\Pr(x\mid\sigma)/\Pr(H\mid\sigma)$ for all $x\in H$.
+
+\textbf{Proposition 9.C.1.} $\sigma$ is a Nash equilibrium iff there is $\mu$ such that (i) holds at
+every $H$ with $\Pr(H\mid\sigma)>0$ and (ii) holds. (So weak PBE = NE + rationality off path.)
+
+\textbf{Definition 9.C.4 (sequential equilibrium, Kreps--Wilson).} $(\sigma,\mu)$ is a sequential
+equilibrium iff (i) $\sigma$ is sequentially rational given $\mu$; (ii) there is a sequence of
+\emph{completely mixed} profiles $\sigma^k\to\sigma$ with $\mu=\lim_k\mu^k$, where $\mu^k$ is derived from
+$\sigma^k$ by Bayes' rule.
+
+\textbf{Proposition 9.C.2.} Every sequential equilibrium is a subgame perfect Nash equilibrium and a
+weak PBE.
+\end{gradbox}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{intuitionbox}
+Consistency: off-path beliefs must be explainable by \emph{small, independent mistakes}, so they
+respect Nature's odds and what each player can condition on.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+The course's ``PBE'' (R1--R4) is MWG's \emph{weak} PBE. It can fail subgame perfection (MWG Example
+9.C.5) and allow structurally impossible beliefs (Example 9.C.4, next frame).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 17
+\begin{frame}{A weak PBE that is not a sequential equilibrium \gradtag}
+\book{in the spirit of MWG Example 9.C.4, p.~289}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[xscale=1,yscale=0.72]
+\node[nd,label=above:{\scriptsize 1}] (r) at (0,0) {};
+\node[pay] at (-1.8,-0.9) {$(0,2)$}; \draw (r) -- node[lab,above left]{Out} (-1.6,-0.7);
+\node[nd,label=right:{\scriptsize Nature}] (n) at (0.8,-1.1) {};
+\draw (r) -- node[lab,right]{In} (n);
+\node[nd,label=left:{\scriptsize $x$}] (x) at (-0.4,-2.2) {};
+\node[nd,label=right:{\scriptsize $y$}] (y) at (2.0,-2.2) {};
+\draw (n) -- node[lab,left]{$\tf12$} (x); \draw (n) -- node[lab,right]{$\tf12$} (y);
+\draw[dashed] (x) -- node[lab,above]{2} (y);
+\node[pay] at (-1.0,-3.3) {$(-1,1)$}; \draw (x) -- node[lab,left]{$F$} (-1.0,-3.1);
+\node[pay] at (0.3,-3.3) {$(1,0)$}; \draw (x) -- node[lab,right]{$A$} (0.3,-3.1);
+\node[pay] at (1.4,-3.3) {$(-1,-1)$}; \draw (y) -- node[lab,left]{$F$} (1.4,-3.1);
+\node[pay] at (2.7,-3.3) {$(1,1)$}; \draw (y) -- node[lab,right]{$A$} (2.7,-3.1);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.55\textwidth}
+\begin{constructedbox}
+After In, Nature picks $x$ or $y$ with probability $\tf12$; player 2 sees In but not Nature's move.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Player 2 with belief $\mu=\mu(x)$: $F$ gives $\mu-(1-\mu)=2\mu-1$; $A$ gives $1-\mu$. $F$ iff $\mu\ge\tf23$.
+\item \textbf{Weak PBE}: (Out, $F$) with $\mu=0.9$. The set is off path, so R3 allows $\mu=0.9$; $F$ is
+optimal; Out gives 1 its $0>-1$.
+\item \textbf{Consistency}: any trembles $\sigma^k$ put weight $\epsilon_k$ on In, then Nature splits
+$\tf12$-$\tf12$, so $\mu^k(x)=\tf12$ for all $k$: the limit belief must be $\tf12$.
+\item With $\mu=\tf12$ player 2 plays $A$, so 1 enters ($1>0$). The unique sequential equilibrium is
+(In, $A$) with $\mu=\tf12$.
+\end{enumerate}
+\end{constructedbox}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+Off-path freedom concerns \emph{who deviated}, never Nature's odds: no deviation by 1 makes $x$ likelier than $y$.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 18
+\begin{frame}{Real exercise: Selten's horse}
+\footnotesize
+\begin{exercisebox}{Tadelis (2013), Ch.~15, Exercise 15.6 ``Selten's Horse'', p.~317 (PDF 336) $\cdot$ Answer in book: no. Reproduced verbatim; Figure 15.6 redrawn.}
+\textbf{15.6 Selten's Horse:} Consider the three-person game described in Figure 15.6, known as
+Selten's horse (for the obvious reason).
+\begin{enumerate}
+\item[a.] What are the pure-strategy Bayesian Nash equilibria of this game?
+\item[b.] Which of the Bayesian Nash equilibria that you found in (a) are perfect Bayesian equilibria?
+\item[c.] Which of the Bayesian Nash equilibria that you found in (a) are sequential equilibria?
+\end{enumerate}
+\centering
+\begin{tikzpicture}[xscale=1.25,yscale=0.8]
+\node[nd,label=above:{\scriptsize 1},label=below right:{\scriptsize $x_1$}] (x1) at (0,0) {};
+\node[nd,label=above:{\scriptsize 2},label=below left:{\scriptsize $x_2$}] (x2) at (3,0) {};
+\draw (x1) -- node[lab,above]{$B$} (x2);
+\node[pay] at (4.7,0) {$(1,1,1)$}; \draw (x2) -- node[lab,above]{$D$} (4.2,0);
+\node[nd,label=above right:{\scriptsize $x_3$}] (x3) at (0,-1.3) {};
+\node[nd,label=above left:{\scriptsize $x_4$}] (x4) at (3,-1.3) {};
+\draw (x1) -- node[lab,left]{$A$} (x3); \draw (x2) -- node[lab,right]{$C$} (x4);
+\draw[dashed] (x3) -- node[lab,above]{3} (x4);
+\node[pay] at (-0.8,-2.6) {$(3,3,2)$}; \draw (x3) -- node[lab,left]{$E$} (-0.6,-2.35);
+\node[pay] at (0.8,-2.6) {$(0,0,0)$}; \draw (x3) -- node[lab,right]{$F$} (0.6,-2.35);
+\node[pay] at (2.2,-2.6) {$(4,4,0)$}; \draw (x4) -- node[lab,left]{$E$} (2.4,-2.35);
+\node[pay] at (3.8,-2.6) {$(0,0,1)$}; \draw (x4) -- node[lab,right]{$F$} (3.6,-2.35);
+\end{tikzpicture}
+
+{\scriptsize FIGURE 15.6 Selten's horse, exercise 15.6. Payoffs (player 1, player 2, player 3).}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 19
+\begin{frame}{Solution: Selten's horse}
+\footnotesize
+\begin{solutionbox}
+\textbf{(a)} Check the 8 profiles $(s_1,s_2,s_3)$ for unilateral deviations.
+$(A,D,E)$: outcome $(3,3,2)$; 1 to $B$ gets 1 (2 plays $D$); 3 to $F$ gets 0; 2 is not reached. NE.
+$(B,D,F)$: outcome $(1,1,1)$; 1 to $A$ gets 0 (3 plays $F$); 2 to $C$ gets 0; 3 is not reached. NE.
+All others fail: $(A,C,E)$ 1 to $B$ (4); $(A,\cdot,F)$ 3 to $E$ (2); $(B,D,E)$ 1 to $A$ (3); $(B,C,E)$
+3 to $F$ (1); $(B,C,F)$ 2 to $D$ (1). Pure BNE: $(A,D,E)$ and $(B,D,F)$.
+
+\textbf{(b)} $(A,D,E)$: $x_2$ is off path but a singleton, so 2's belief is trivial; there $C$ leads to
+$x_4$ and $E$, worth 4, against 1 from $D$. R4 fails: not a PBE.
+$(B,D,F)$: 3's set is off path; with $\mu=\mu(x_3)$, $E$ gives $2\mu$ and $F$ gives $1-\mu$, so $F$ is
+optimal iff $\mu\le\tf13$. At $x_2$, $D$ (1) beats $C$ (0 after $F$); 1 prefers $B$ (1 $>$ 0). PBE for
+every $\mu(x_3)\le\tf13$.
+
+\textbf{(c)} Trembles $A$ with prob.\ $\epsilon_1$ and $C$ with prob.\ $\epsilon_2$ give
+$\mu^k(x_3)=\frac{\epsilon_1}{\epsilon_1+(1-\epsilon_1)\epsilon_2}$, which tends to any number in $[0,1]$ by
+choosing relative rates (e.g.\ $\epsilon_1=\epsilon_2^2$ gives $0$). So $(B,D,F)$ with any $\mu\le\tf13$
+is a sequential equilibrium; $(A,D,E)$ is not (not even a PBE).
+\end{solutionbox}
+\begin{intuitionbox}
+Two independent players can deviate into 3's set, so consistency leaves the belief free here;
+contrast the previous frame, where only Nature separated the nodes.
+\end{intuitionbox}
+\end{frame}
+
+% ====================================================================
+\section{Signaling}
+
+% ---------------------------------------------------------------- 20
+\begin{frame}{Signaling games: structure and Bayes' rule with mixing}
+\lect{Lecture 7, frames 38--40, 44} \book{Gibbons \S4.2.A, p.~183; Tadelis Ch.~16}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Timing.} Nature draws the sender's type $t$ (prior $\Pr(t)$); the sender sees $t$ and sends $m$;
+the receiver sees $m$, updates to $\mu(t\mid m)$ and responds $a$.
+
+\textbf{Bayes' rule with mixed sender strategies} $\sigma(m\mid t)$:
+\[
+\mu(t\mid m)=\frac{\sigma(m\mid t)\Pr(t)}{\sum_{t'}\sigma(m\mid t')\Pr(t')}
+\]
+whenever the denominator is positive.\par
+\begin{tabular}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+Separating & each type a different $m$: $\mu\in\{0,1\}$ \\
+Pooling & all types the same $m$: $\mu=$ prior \\
+Hybrid & some type mixes: $\mu$ strictly between \\
+\end{tabular}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{intuitionbox}[: the single-crossing idea]
+A message can carry information only if it is costly and \emph{costlier for the type that wants to
+hide}. Then there is a level of the signal that one type will pay and the other will not.
+\end{intuitionbox}
+\begin{pitfallbox}
+In a pooling equilibrium the message that is \emph{not} sent is off path, so Bayes' rule is silent
+there. Equilibria differ mainly in what they assume about those beliefs, which is why
+refinements exist.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 21
+\begin{frame}{Spence with unproductive education: the separating equilibrium}
+\lect{Lecture 7, frames 41--45} \book{Gibbons \S4.2.B, p.~190; Tadelis \S16.1, p.~319}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Model (slides).} Type $H$ (prob.\ $\PrH$) or $L$. Worker chooses $E$ or $NE$ at cost $c_H<c_L$
+($c$ only if $E$). Firm sees the signal, chooses $J$ (wage $w$) or $NJ$. Firm's revenue $\pi$ from $H$,
+$0$ from $L$, with $\pi>w>0$.
+
+\textbf{Candidate}: $H\to E$, $L\to NE$.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Beliefs (Bayes): $\Pr(H\mid E)=1$, $\Pr(H\mid NE)=0$. Both signals on path.
+\item Firm: after $E$, $J$ gives $\pi-w>0$; after $NE$, $J$ gives $-w<0$. So $(J\mid E,\ NJ\mid NE)$.
+\item $H$: $E$ gives $w-c_H$, $NE$ gives 0: needs $c_H\le w$.
+\item $L$: $NE$ gives 0, $E$ gives $w-c_L$: needs $c_L\ge w$.
+\end{enumerate}
+\begin{resbox}
+A separating PBE exists iff $c_H\le w\le c_L$.
+\end{resbox}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{What each assumption buys}
+\begin{itemize}\setlength\itemsep{1pt}
+\item $c_H<c_L$ (single crossing): makes the interval $[c_H,c_L]$ non-empty.
+\item $\pi>w$: hiring a known $H$ pays; $w>0$: hiring a known $L$ loses.
+\item Education unproductive: the \emph{only} return is the wage it unlocks, so the equilibrium cost
+$\PrH\,c_H$ is pure social waste.
+\end{itemize}
+\textbf{Reverse profile} ($H\to NE$, $L\to E$): the firm would hire only after $NE$; then $L$ gets
+$-c_L$ from $E$ and $w$ from $NE$, and deviates. Not an equilibrium for any parameters.
+
+\textbf{If $c_H>c_L$}: separation with $H\to E$ needs $c_H\le w\le c_L$, impossible; education would
+then be cheaper for $L$, and no profile separates with $E$ meaning ``high''.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 22
+\begin{frame}{Pooling equilibria and the role of off-path beliefs}
+\lect{Lecture 7, frames 47--48}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Pooling on $E$.} $\Pr(H\mid E)=\PrH$. Firm after $E$: $J$ gives $\PrH\pi-w$, so $J$ iff
+$\PrH\ge w/\pi$. After $NE$ (off path, belief $\mu_N$): must play $NJ$, or both types would save
+the cost; $NJ$ is optimal iff $\mu_N\pi-w\le0$, i.e.\ $\mu_N\le w/\pi$. Workers: $w-c_t\ge0$ for both,
+i.e.\ $c_L\le w$.
+\begin{resbox}
+Pooling on $E$: $\PrH\ge w/\pi$, $c_L\le w$, and $\Pr(H\mid NE)\le w/\pi$.
+\end{resbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Pooling on $NE$.} $\Pr(H\mid NE)=\PrH$. Two cases:
+\begin{itemize}\setlength\itemsep{1pt}
+\item $\PrH\ge w/\pi$: firm hires after $NE$; both get $w$. Deviating to $E$ gives at most $w-c_t<w$:
+supported by \emph{any} belief after $E$.
+\item $\PrH< w/\pi$: firm does not hire; both get 0. If $c_H<w$, type $H$ would deviate to $E$ if
+hired after it, so we need $NJ\mid E$, i.e.\ $\Pr(H\mid E)\le w/\pi$.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``In pooling the firm learns nothing, so beliefs do not matter.'' On path the firm learns nothing;
+\emph{off} path, the belief is exactly what deters the deviation. Writing $\mu$ after the unsent
+signal is not optional.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+\begin{frame}{All pure PBE for one set of numbers}
+\footnotesize
+\begin{constructedbox}[: $\pi=10$, $w=5$, $c_H=2$, $c_L=6$, $\PrH=0.6$ (so $w/\pi=\tf12$)]
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Separating} ($H\to E$, $L\to NE$; $J\mid E$, $NJ\mid NE$): $2\le5\le6$, yes. Payoffs: $H$ gets 3,
+$L$ gets 0, firm $0.6(10-5)=3$.
+\item \textbf{Pooling on $E$}: needs $c_L\le w$, but $6>5$: no.
+\item \textbf{Pooling on $NE$ with $J\mid NE$}: $0.6\ge\tf12$, so the firm hires; both types get 5 and
+$E$ would give at most $5-2=3$. Supported with $J\mid E$ or $NJ\mid E$ (any belief after $E$).
+\item \textbf{Pooling on $NE$ with $NJ\mid NE$}: impossible, the firm hires at belief $0.6$.
+\end{enumerate}
+A brute-force search over all $4\times4$ pure profiles (check file) finds exactly these.
+\end{constructedbox}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{intuitionbox}
+The pooling-on-$NE$ outcome is better for \emph{both} worker types (5 each) than separation (3 and 0)
+and the firm earns $0.6\cdot10-5=1<3$; signaling here only redistributes and burns $c_H$.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}
+``The separating equilibrium is the prediction.'' Both coexist; which one arises depends on beliefs
+nobody observes. That is the multiplicity problem refinements address.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 24
+\begin{frame}{Hybrid (semi-separating) equilibrium, derived}
+\lect{Lecture 7, frame 40 (mention)} \book{Gibbons \S4.2.A, p.~183}
+\footnotesize
+\textbf{Candidate}: $H$ plays $E$; $L$ plays $E$ with probability $\sigma\in(0,1)$; firm plays $NJ\mid NE$ and
+$J\mid E$ with probability $q\in(0,1)$.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Firm mixes after $E$} only if indifferent: $\Pr(H\mid E)\pi=w$. Bayes:
+$\Pr(H\mid E)=\frac{\PrH}{\PrH+(1-\PrH)\sigma}=\frac w\pi\ \Rightarrow\ \sigma=\frac{\PrH(\pi-w)}{(1-\PrH)w}$.
+$\sigma<1$ iff $\PrH<w/\pi$.
+\item \textbf{After $NE$}: only $L$ sends it, $\Pr(H\mid NE)=0$, so $NJ$.
+\item \textbf{$L$ mixes} only if indifferent: $qw-c_L=0\Rightarrow q=c_L/w$; needs $c_L<w$.
+\item \textbf{$H$}: $qw-c_H=c_L-c_H>0$, so $E$ strictly.
+\end{enumerate}
+\begin{resbox}
+If $c_L<w$ and $\PrH<w/\pi$, there is a hybrid PBE with $\sigma=\frac{\PrH(\pi-w)}{(1-\PrH)w}$,
+$q=\frac{c_L}{w}$, $\Pr(H\mid E)=\frac w\pi$, $\Pr(H\mid NE)=0$.
+\end{resbox}
+\begin{intuitionbox}
+Each side mixes to keep the \emph{other} indifferent: $L$'s mixing fixes the firm's belief at the
+hiring threshold; the firm's mixing fixes $L$'s return to education at its cost. It fills exactly the
+region $\PrH<w/\pi$, $c_L<w$ where pooling on $E$ fails.
+\end{intuitionbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 25
+\begin{frame}{Hybrid equilibrium in numbers}
+\footnotesize
+\begin{constructedbox}[: $\pi=10$, $w=5$, $c_H=1$, $c_L=4$, $\PrH=0.3$]
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Pure PBE: separating needs $w\le c_L$ ($5>4$): no. Pooling on $E$ needs $\PrH\ge\tf12$: no.
+Pooling on $NE$: $\PrH<\tf12$, firm plays $NJ$, nobody is hired; supported iff
+$\Pr(H\mid E)\le\tf12$. The brute-force search finds only this one.
+\item Hybrid: $\sigma=\frac{0.3\cdot5}{0.7\cdot5}=\tf37$. Check:
+$\Pr(H\mid E)=\frac{0.3}{0.3+0.7\cdot\tf37}=\frac{0.3}{0.6}=\tf12=w/\pi$. \checkmark
+\item $q=c_L/w=0.8$; $L$: $0.8\cdot5-4=0$ (indifferent) \checkmark; $H$: $0.8\cdot5-1=3>0$ \checkmark.
+\end{enumerate}
+\end{constructedbox}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+Mixing probabilities come from the \emph{other} player's indifference: $\sigma$ (the worker's) is pinned by
+the firm's payoffs $\pi,w$; $q$ (the firm's) by the worker's $c_L,w$.
+\end{pitfallbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{intuitionbox}
+The degree is a noisy signal: half of the educated are $L$. Information is partial, and the low
+type is exactly indifferent, so it earns its outside option 0.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 26
+\begin{frame}{The intuitive criterion (Cho--Kreps)}
+\lect{Lecture 7, frame 48 (mention)} \book{Tadelis \S16.3, Def.~16.1, p.~333; Gibbons \S4.4, p.~233}
+\footnotesize
+\begin{defbox}[: Tadelis Definition 16.1, with the book's typo fixed]
+Let $BR_2(\widehat\Theta,a_1)$ be player 2's best replies to $a_1$ under beliefs concentrated on
+$\widehat\Theta\subset\Theta$. A PBE $\sigma^*$ \textbf{fails the intuitive criterion} if there exist $a_1$,
+$\theta$ and $\widehat\Theta$ with
+(1) $v_1(\sigma^*;\theta')>\max_{a_2\in BR_2(\Theta,a_1)}v_1(a_1,a_2;\theta')$ for all $\theta'\in\widehat\Theta$ (deviation
+equilibrium-dominated for those types), and
+(2) $v_1(\sigma^*;\theta)<\min_{a_2\in BR_2(\Theta\setminus\widehat\Theta,a_1)}v_1(a_1,a_2;\theta)$.
+The book prints $v_2$ in (2); it must be the sender's $v_1$.
+\end{defbox}
+\textbf{Recipe.} For each off-path message: (i) find types for which it is equilibrium-dominated;
+(ii) put zero weight on them; (iii) if some remaining type then gains for \emph{every} best reply, the
+equilibrium fails.
+
+\textbf{Apply to the slides' model ($c_H<w<c_L$).} Pooling on $NE$ with $NJ$ gives both types 0. Signal $E$:
+for $L$, at best $w-c_L<0$: dominated. For $H$, $w-c_H>0$ if hired. Remove $L$: belief $\Pr(H\mid E)=1$,
+firm hires, $H$ gains. \textbf{Fails.} The separating PBE has no off-path signal: survives.
+\begin{pitfallbox}
+In the pooling-on-$NE$-with-$J$ equilibrium of the constructed example above ($c_H=2$, $c_L=6$, $\PrH=0.6$), $E$ is dominated for \emph{both} types; the criterion then
+puts no restriction (Tadelis: ``if neither can or if both can, I will keep my\ldots beliefs''), so that
+pooling survives.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 27
+\begin{frame}{Spence with continuous education \gradtag}
+\book{MWG \S13.C, pp.~450--460; Gibbons \S4.2.B, pp.~190--205}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Model.} Productivity $\theta\in\{\theta_L,\theta_H\}$, $\Pr(\theta_H)=\lambda$; education $e\ge0$,
+unproductive, cost $e/\theta$; competitive firms pay $w(e)=E[\theta\mid e]$; payoff $w-e/\theta$.
+Single crossing: marginal cost $1/\theta$ is lower for $\theta_H$.
+
+\textbf{Separating PBE} ($e_L\ne e_H$). Then $w(e_L)=\theta_L$, so $e_L=0$. $w(e_H)=\theta_H$.
+\begin{itemize}\setlength\itemsep{1pt}
+\item $L$ must not mimic: $\theta_L\ge\theta_H-e_H/\theta_L\iff e_H\ge\underline e\equiv\theta_L(\theta_H-\theta_L)$.
+\item $H$ must not drop to 0: $\theta_H-e_H/\theta_H\ge\theta_L\iff e_H\le\bar e\equiv\theta_H(\theta_H-\theta_L)$.
+\end{itemize}
+Off path: $w(e)=\theta_L$ for $e\ne e_H$ supports every $e_H\in[\underline e,\bar e]$: a \emph{continuum}.
+
+\textbf{Pooling PBE} at $e_p$: $w(e_p)=\bar\theta=\lambda\theta_H+(1-\lambda)\theta_L$, supported by
+$w(e)=\theta_L$ off path, for $e_p\le\theta_L(\bar\theta-\theta_L)$.
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{constructedbox}[: $\theta_L=1$, $\theta_H=2$, $\lambda=0.8$]
+$\underline e=1$, $\bar e=2$: any $e_H\in[1,2]$ separates. Riley (least-cost) outcome $e_H=1$: $H$ gets
+$2-\tf12=1.5$, $L$ gets 1. Pooling at $e=0$: $\bar\theta=1.8$ for both.
+\end{constructedbox}
+\begin{intuitionbox}
+Higher $e_H$ than $\underline e$ is pure waste, sustained only by the threat ``anything less and I think
+you are $L$''.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 28
+\begin{frame}{The intuitive criterion selects the Riley outcome \gradtag}
+\book{MWG \S13.AA, pp.~468--473; Cho and Kreps (1987)}
+\scriptsize
+\begin{gradbox}[: claim and proof sketch (two types)]
+\textbf{Claim.} The unique PBE outcome passing the intuitive criterion is separating with $e_L=0$,
+$e_H=\underline e=\theta_L(\theta_H-\theta_L)$.
+
+\textbf{(i) Separating with $e_H>\underline e$ fails.} Take $e'\in(\underline e,e_H)$. For $L$, $e'$ is
+equilibrium-dominated: even at wage $\theta_H$, $\theta_H-e'/\theta_L<\theta_L$. Remove $L$: $w(e')=\theta_H$, and
+$H$ gains ($e'<e_H$).
+
+\textbf{(ii) Pooling at $e_p$ fails.} Look for $e'$ with
+$\theta_H-e'/\theta_L<\bar\theta-e_p/\theta_L$ (dominated for $L$) and $\theta_H-e'/\theta_H>\bar\theta-e_p/\theta_H$ ($H$
+gains if believed). The set is $e'-e_p\in\big(\theta_L(\theta_H-\bar\theta),\,\theta_H(\theta_H-\bar\theta)\big)$, non-empty
+because $\theta_H>\theta_L$ (single crossing).
+\end{gradbox}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{constructedbox}[: breaking pooling at $e_p=0$]
+$\bar\theta=1.8$: interval $(0.2,\,0.4)$. At $e'=0.3$: $L$ gets at most $2-0.3=1.7<1.8$; $H$ gets
+$2-0.15=1.85>1.8$ if paid 2. Pooling fails.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{pitfallbox}
+The selected equilibrium need not be efficient: here pooling at 0 gives both types 1.8, more than
+Riley's $1.5$ and $1$. The criterion is about \emph{credible beliefs}, not welfare (MWG \S13.C).
+\end{pitfallbox}
+\scopetag{} \scriptsize With three or more types the intuitive criterion can leave several
+equilibria; the stronger \emph{D1} criterion (Banks--Sobel 1987) selects the Riley outcome there.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 29
+\begin{frame}{Is signaling efficient? Akerlof vs.\ Spence}
+\lect{Lecture 7, frames 49--50}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{tabular}{@{}p{0.26\linewidth}p{0.32\linewidth}p{0.32\linewidth}@{}}
+\toprule
+ & Akerlof & Spence \\ \midrule
+Private info & car quality & worker ability \\
+Informed side & passive (accept price) & moves first (signal) \\
+Failure & good units withdrawn & resources burnt on the signal \\
+Tool & competitive equilibrium (fixed point) & PBE (beliefs off path) \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{resbox}[: private vs.\ social return]
+With unproductive education the social return of the signal is zero (it only reallocates who is
+paid what), yet the private return to $H$ is $w(e_H)-w(0)>0$. Signaling can still raise welfare if
+the information improves \emph{allocation} (e.g.\ hiring only $H$ when $w>0$ is a real cost of
+hiring $L$, as in the slides' firm).
+\end{resbox}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``Separation is good because information is revealed.'' Revelation has value only if someone acts
+differently on it. In the competitive continuous model every worker is employed anyway, so the
+whole cost $\lambda\,\underline e/\theta_H$ is waste (here $0.8\cdot0.5=0.4$ per worker).
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 30
+\begin{frame}{Empirics: is education a signal? \gradtag}
+\footnotesize
+\begin{gradbox}[: what can and cannot be identified]
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Prediction.} Pure human capital: wages rise smoothly with skills learned. Signaling:
+wages jump at \emph{credentials} (``sheepskin effects'') holding years of schooling and skills fixed,
+and the return to a credential falls as employers learn ability over a career.
+\item \textbf{Data and estimators.} (i) Mincer wage regressions with degree dummies on top of years
+(Hungerford and Solon 1987); (ii) quasi-experiments that move the credential but not the skill:
+Tyler, Murnane and Willett (2000) compare GED candidates with the \emph{same} test score in states with
+different passing thresholds (difference-in-differences); (iii) employer learning: the return to
+schooling falls and to hard-to-observe ability rises with experience (Farber--Gibbons, Altonji--Pierret).
+\item \textbf{Threats.} Degree completion is endogenous (ability, persistence); years and degrees are
+collinear; reporting error in credentials; human capital and signaling both predict a positive
+return to schooling, so the level of the return alone identifies nothing.
+\end{itemize}
+\end{gradbox}
+\scopetag{} \scriptsize Papers cited for method only; details outside the course readings.
+\end{frame}
+
+% ---------------------------------------------------------------- 31
+\begin{frame}{Real exercise: finding a semi-separating equilibrium}
+\tiny
+\begin{exercisebox}{Mu\~noz-Garcia \& Toro-Gonzalez (2019), Ch.~9, Exercise 5 ``Finding Semi-Separating Equilibrium'', pp.~422--423 (PDF 431--432) $\cdot$ Answer in book: yes, pp.~423--432. Reproduced verbatim (``player makes his choice'' as printed); Fig.~9.46 redrawn.}
+Consider the sequential game with incomplete information depicted in Fig.~9.46. Two players are
+playing the following super-simple poker game. The first player gets his cards, and obviously he is
+the only one who can observe them. He can either get a High hand or a Low hand, with equal
+probabilities. After observing his hand, he must decide whether to Bet (let us imagine that he is
+betting a fixed amount of a dollar) or Resign from the game. If he resigns his payoff is $-1$,
+independent of whether he has a High or a Low hand, and player 2 gets a dollar.
+
+If he bets, player 2 must decide whether to Call or Fold from the game. Obviously, player makes his
+choice without being able to observe player 1's hands, but only observing that player 1 Bets.
+\begin{columns}[T]
+\begin{column}{0.52\linewidth}
+\begin{enumerate}
+\item[(a)] Show that no separating PBE can be sustained where player 1 chooses a pure strategy (i.e.,
+betting or resigning, given his cards, with 100\% probability).
+\item[(b)] Show that no pooling PBE can be sustained where player 1 chooses a pure strategy (i.e.,
+betting or resigning, given his cards, with 100\% probability).
+\item[(c)] Find a semi-separating PBE where player 1 chooses Bet or Resign in pure strategies when
+having a high hand, but randomizes between bet and resign when having a low hand.
+\end{enumerate}
+\end{column}
+\begin{column}{0.46\linewidth}
+\centering
+\begin{tikzpicture}[xscale=0.74,yscale=0.5]
+\node[nd,label=right:{\tiny Nature}] (n) at (0,0) {};
+\node[nd,label=above:{\tiny Player 1}] (h) at (0,1.3) {};
+\node[nd,label=below:{\tiny Player 1}] (l) at (0,-1.3) {};
+\draw (n) -- node[lab,left]{\tiny High hand $\tf12$} (h); \draw (n) -- node[lab,left]{\tiny Low hand $\tf12$} (l);
+\node[pay] at (-2.6,1.3) {$(-1,1)$}; \draw (h) -- node[lab,above]{Resign} (-2.1,1.3);
+\node[pay] at (-2.6,-1.3) {$(-1,1)$}; \draw (l) -- node[lab,below]{Resign} (-2.1,-1.3);
+\node[nd,label=below left:{\tiny $\mu$}] (a) at (2.2,1.3) {}; \draw (h) -- node[lab,above]{Bet} (a);
+\node[nd,label=above left:{\tiny $1-\mu$}] (b) at (2.2,-1.3) {}; \draw (l) -- node[lab,below]{Bet} (b);
+\draw[dashed] (a) -- node[lab,right]{\tiny Player 2} (b);
+\node[pay,anchor=west] at (3.55,2.0) {$(2,-2)$}; \draw (a) -- node[lab,above]{Call} (3.3,2.0);
+\node[pay,anchor=west] at (3.55,0.6) {$(1,-1)$}; \draw (a) -- node[lab,below]{Fold} (3.3,0.6);
+\node[pay,anchor=west] at (3.55,-0.6) {$(-2,2)$}; \draw (b) -- node[lab,above]{Call} (3.3,-0.6);
+\node[pay,anchor=west] at (3.55,-2.0) {$(1,-1)$}; \draw (b) -- node[lab,below]{Fold} (3.3,-2.0);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 32
+\begin{frame}{Solution: the poker game}
+\footnotesize
+\begin{solutionbox}
+Let $\mu=\Pr(\text{High}\mid\text{Bet})$. Player 2: Call gives $-2\mu+2(1-\mu)=2-4\mu$, Fold gives $-1$; Call iff
+$\mu\le\tf34$. Bet is strictly dominant for High (2 or 1 $>-1$).
+
+\textbf{(a)} (Bet, Resign): $\mu=1$, 2 folds, then Low bets ($1>-1$). (Resign, Bet): $\mu=0$, 2 calls, then
+High bets ($2>-1$). Neither is a PBE.
+
+\textbf{(b)} (Bet, Bet): $\mu=\tf12\le\tf34$, 2 calls (0 $>-1$), Low resigns ($-1>-2$). (Resign, Resign):
+High deviates to Bet whatever 2 does. Neither is a PBE.
+
+\textbf{(c)} High bets; Low bets with prob.\ $p_L$. Player 2 must mix (else (a)--(b) apply), so
+$\mu=\tf34$; Bayes: $\frac{1/2}{1/2+p_L/2}=\tf34\Rightarrow p_L=\tf13$. Low indifferent:
+$q(-2)+(1-q)\cdot1=-1\Rightarrow q=\tf23$ (Call). High: $\tf23\cdot2+\tf13\cdot1=\tf53>-1$ \checkmark.
+
+\textbf{PBE}: High bets, Low bets w.p.\ $\tf13$; 2 calls w.p.\ $\tf23$; $\mu=\tf34$.
+\end{solutionbox}
+\begin{pitfallbox}[: a misprint in the book's answer]
+Step i of the printed answer writes 2's Call payoff as $\mu(-1)+(1-\mu)\cdot2$; against a High hand a call
+pays $-2$. Solving the printed equation against Fold's $-1$ would give $\mu=1$; with $-2$ it gives the
+book's (correct) $\mu=\tf34$.
+\end{pitfallbox}
+\end{frame}
+
+% ---------------------------------------------------------------- 33
+\begin{frame}{Real exercise: Beer or Quiche?}
+\scriptsize
+\begin{exercisebox}{Tadelis (2013), Ch.~16, Exercise 16.8 ``Beer or Quiche?'', p.~338 (PDF 357) $\cdot$ Answer in book: no. Reproduced verbatim.}
+\textbf{16.8 Beer or Quiche?} Cho and Kreps (1987) introduced what is now a famous two-player
+signaling game. First, Nature selects player 1, who knows his type, to be either a wimp ($W$), with
+probability $p=0.1$, or surly ($S$), with probability $1-p=0.9$. Player 1 then chooses what to have for
+breakfast: beer ($B$) or quiche ($Q$). A surly type prefers beer while a wimp prefers quiche. Player
+1's preferred breakfast gives him a payoff of 1 while his less-preferred choice gives him 0. After
+breakfast player 2 observes what player 1 ate but does not know whether he is a wimp or surly. Player
+2 then chooses whether to duel ($D$) with player 1 or not to duel ($N$). Player 1, regardless of his
+type, prefers no duel, yielding him an extra payoff of 2, to a duel, which gives him 0. (For example,
+if player 1 eats his preferred breakfast and avoids a duel then his final payoff is 3, while if he
+eats his preferred breakfast and is forced into a duel then his final payoff is 1.) Player 2,
+however, prefers to duel if and only if player 1 is a wimp. If player 1 is surly then player 2's
+payoff is 0 from $D$ and 1 from $N$. If player 1 is a wimp then player 2's payoff is 2 from $D$ and 1
+from $N$.
+\begin{enumerate}
+\item[a.] Draw the extensive form of this game.
+\item[b.] What are the Bayesian Nash equilibria of this game?
+\item[c.] What are the perfect Bayesian equilibria?
+\item[d.] Of the equilibria you found in (c), which fail the intuitive criterion?
+\end{enumerate}
+\end{exercisebox}
+\end{frame}
+
+% ---------------------------------------------------------------- 34
+\begin{frame}{Solution: Beer or Quiche?}
+\scriptsize
+\begin{solutionbox}
+\textbf{(a)} Nature: $W$ (0.1) or $S$ (0.9); each type chooses $B$ or $Q$; player 2 has two information sets,
+$\{W\!B,S\!B\}$ and $\{W\!Q,S\!Q\}$, each with $D$/$N$. Player 1 gets (breakfast bonus) $+2$ if $N$; player 2
+gets 2/1 ($D$/$N$) against $W$ and 0/1 against $S$. So 2 duels iff $\mu(W)\ge\tf12$.
+
+\textbf{(b)} Pure strategies: 1 = (surly, wimp) breakfast, 2 = (reply to $B$, reply to $Q$). Separating
+profiles fail: in $(B,Q)$ the wimp is revealed and dueled (gets 1), so it copies beer (gets 2); in $(Q,B)$
+the wimp is dueled after beer (gets 0) and switches to quiche (gets 3). Pooling on $B$: $\mu(W\mid B)=0.1$, so $N$ after $B$; the wimp gets 2 and
+needs $D$ after $Q$ (else quiche gives 3). Pooling on $Q$: $N$ after $Q$; surly gets 2 and needs $D$
+after $B$. Pure BNE: $(BB;\,N,D)$ and $(QQ;\,D,N)$ (search in the check file).
+
+\textbf{(c)} Both are PBE with off-path beliefs that make $D$ optimal: $(BB;N,D)$ with
+$\mu(W\mid Q)\ge\tf12$; $(QQ;D,N)$ with $\mu(W\mid B)\ge\tf12$.
+
+\textbf{(d)} In $(QQ;D,N)$ the wimp gets 3, its maximum; beer gives it at most 2, so $B$ is
+equilibrium-dominated for $W$. Remove $W$: $\mu(W\mid B)=0$, player 2 plays $N$, surly gets $1+2=3>2$.
+\textbf{$(QQ;D,N)$ fails.} In $(BB;N,D)$ surly gets 3 (maximum), so quiche is dominated for $S$ only;
+the belief $\mu(W\mid Q)=1\ge\tf12$ is allowed and keeps $D$, so the wimp's deviation pays $1<2$. It \textbf{survives}.
+\end{solutionbox}
+\begin{intuitionbox}
+Quiche-eating ``proves'' only that you are a wimp, since a surly type who eats quiche throws away
+breakfast utility for nothing; beer is the convincing signal for the surly type.
+\end{intuitionbox}
+\end{frame}
+
+% ====================================================================
+\section{Takeaways and reading}
+
+% ---------------------------------------------------------------- 35
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}\setlength\itemsep{3pt}
+\item \textbf{Adverse selection} is a fixed-point problem: the price selects the pool and the pool sets
+the price. With $v^s_H$ above the pooled value, only the low quality trades, at $p^*\in[v^s_L,v^b_L]$.
+\item \textbf{Inefficiency} (MWG 13.B): too much or too little trade; the highest-wage equilibrium is still
+constrained-efficient: a planner who cannot see types cannot do better.
+\item \textbf{PBE} = strategies + beliefs: Bayes on path, anything off path, best replies everywhere. It kills
+$(OO,F)$ in the entry game; subgame perfection cannot.
+\item \textbf{Weak PBE vs.\ sequential}: consistency disciplines off-path beliefs (Nature's odds, independent
+trembles).
+\item \textbf{Signaling} works through single crossing; the slides' Spence model separates iff $c_H\le w\le
+c_L$, pools on $E$ iff $\PrH\ge w/\pi$ and $c_L\le w$, and mixes when $\PrH<w/\pi$, $c_L<w$.
+\item \textbf{Intuitive criterion}: delete types for which a deviation is equilibrium-dominated; with two
+types and continuous education it leaves only the Riley outcome, which need not be efficient.
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- 36
+\begin{frame}{Further reading (printed pages) and practice}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Books}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Tadelis: \S12.3 pp.~258--261; Ch.~15 pp.~303--317; Ch.~16 pp.~318--338 (Def.~16.1 p.~333)
+\item Gibbons: \S4.1 pp.~175--183; \S4.2 pp.~183--210; \S4.4 pp.~233--244
+\item MWG: \S9.C pp.~282--294; \S13.B pp.~437--450; \S13.C pp.~450--460; \S13.AA pp.~468--473
+\item M\&R: adverse selection p.~149; signaling and screening p.~154
+\end{itemize}
+\textbf{Original papers}: Akerlof (1970, QJE); Spence (1973, QJE); Kreps and Wilson (1982,
+Econometrica); Cho and Kreps (1987, QJE).
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Practice in this repo}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \texttt{Listas/lista-reais-lecture-07.pdf} (10 real items) + solutions
+\item \texttt{Listas/pratica-lecture-08.md} (PBE, signaling) and \texttt{pratica-lecture-07.md} items 13--14, 19--21
+\item Notes: \texttt{Notas/L07} (lemons), \texttt{Notas/L08} (PBE, signaling, intuitive criterion)
+\item Next: Lecture 8 deck (auctions), Lecture 9 deck (screening, the uninformed side moves first)
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

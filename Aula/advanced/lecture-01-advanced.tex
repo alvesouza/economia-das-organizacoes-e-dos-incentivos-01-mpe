@@ -1,0 +1,902 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+% Deck-local macros
+\newcommand{\Sm}{S_{-i}}
+\newcommand{\sm}{s_{-i}}
+\setbeamerfont{section in toc}{size=\small}
+\tcbset{advbase/.append style={fontupper=\footnotesize,top=0.5mm,bottom=0.5mm}}
+
+\title[Lecture 1 advanced]{Lecture 1 --- Static games I, advanced companion}
+\subtitle{Normal form, dominance, Pareto, iterated elimination, spatial competition}
+\author{Companion to Isabela Brand\~ao Furtado's \emph{Lecture 1} (EOI, MPE Insper)}
+\date{Detail + graduate layer \quad\textbar\quad follows Tadelis (2013) Ch.~3, \S4.1--4.2}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1em}
+  {\scriptsize\color{advgrey} Boxes: \textcolor{advblue}{definition} \textbullet{}
+  \textcolor{advgreen}{result} \textbullet{} intuition \textbullet{} \textcolor{advred}{common confusion}
+  \textbullet{} \textcolor{advpurple}{graduate layer} \textbullet{} \textcolor{advorange}{constructed example}
+  (numbers made up for teaching) \textbullet{} real exercise (verbatim, with source line).}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \begin{columns}[T]
+  \begin{column}{0.48\linewidth}\tableofcontents[sections={1-4}]\end{column}
+  \begin{column}{0.48\linewidth}\tableofcontents[sections={5-8}]\end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Where this sits}
+
+\begin{frame}{Where this sits: map to the professor's slides}
+\footnotesize
+\begin{tabular}{@{}p{0.22\linewidth}p{0.44\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Professor's slides & Topic & This deck \\
+\midrule
+2--4 & What is game theory; partnership, Cournot, second-price auction & \S2, \S4 (auction proof) \\
+10--12, 19 & Grade game: outcome matrix, payoffs, normal form & \S2 \\
+13--18 & $G=(I,\{S_i\},\{u_i\})$; static vs.\ dynamic; common knowledge; strategies; payoffs & \S2 \\
+21--22 & Solution concepts: existence, uniqueness, invariance & \S2 \\
+23--27 & Dominance; prisoner's dilemma; DSE (Prop.); Pareto; Example 3 & \S3 \\
+28--29 & IESDS, iterated-elimination equilibrium, Prop.\ (DSE survives) & \S4, \S6 \\
+31--33 & Mini case: pharmacies on a 7-block avenue & \S5 \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\lect{Lecture 1, frames 1--34} \quad The detailed layer re-derives every result on these slides; the
+graduate layer (\S6) adds formal statements and proofs the slides only state or omit.
+\end{frame}
+
+\begin{frame}{Readings and prerequisites}
+\footnotesize
+\textbf{Readings (printed pages).}
+\begin{itemize}
+  \item Tadelis (2013) Ch.~3, pp.~43--58: common knowledge Def.~3.1 p.~45; normal form Def.~3.3 p.~47;
+        Pareto Def.~3.5 p.~57. \S4.1--4.2, pp.~59--69: Defs.~4.1--4.3 and Prop.~4.1 pp.~60--62;
+        IESDS pp.~63--65 (the slides' Example~3 is matrix (4.1), p.~64); Cournot by IESDS pp.~65--66;
+        Prop.~4.2 p.~68.
+  \item Gibbons (1992) \S1.1.A--B, pp.~2--7.
+  \item MWG (1995) \S8.A--8.B, pp.~235--241 (Fig.~8.B.3 p.~238; order of deletion pp.~239--240).
+\end{itemize}
+\textbf{Prerequisites.}
+\begin{itemize}
+  \item Preferences and utility representation (Micro I): only the \emph{ranking} of outcomes matters for dominance.
+  \item Quantifiers: ``there exists one $s_i'$ such that for all $s_{-i}$'' vs.\ ``for all $s_{-i}$ there exists''.
+  \item Induction on a finite sequence (used in the IESDS proofs).
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer I: the model}
+
+\begin{frame}{Normal-form games: each component and why it is there}
+\footnotesize
+\begin{defbox}[\ (Tadelis Def.~3.3, p.~47; slides 13--14)]
+A normal-form game is $G=\langle I,\{S_i\}_{i\in I},\{u_i\}_{i\in I}\rangle$: players $I=\{1,\dots,n\}$; pure strategy
+sets $S_i$; payoffs $u_i:S_1\times\dots\times S_n\to\mathbb R$. Profile $s=(s_1,\dots,s_n)\in S$;
+$s_{-i}\in S_{-i}=\prod_{j\ne i}S_j$; $(s_i,s_{-i})$ the full profile.
+\end{defbox}
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\begin{itemize}
+  \item $u_i$ is defined on \emph{profiles}, not on $s_i$: this is the interdependence of slide 2.
+  \item $s_{-i}$ notation lets us hold the others fixed and vary only $s_i$ --- every definition today
+        (dominance, best response) is a statement ``for fixed $s_{-i}$''.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{pitfallbox}
+``Static'' means no player observes another's choice before choosing, not ``at the same instant''
+(Tadelis p.~44). Two students who study on different days without seeing each other's effort play a static game.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The grade game in normal form (slides 10--12, 19), solved}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.46\linewidth}
+Outcomes (You, Pair):\\[2pt]
+\begin{tabular}{c|cc}
+ & $\alpha$ & $\beta$\\\hline
+$\alpha$ & B$-$, B$-$ & A, C\\
+$\beta$ & C, A & B$+$, B$+$
+\end{tabular}
+\quad
+Payoffs:
+\begin{tabular}{c|cc}
+ & $\alpha$ & $\beta$\\\hline
+$\alpha$ & $0,0$ & $3,-1$\\
+$\beta$ & $-1,3$ & $1,1$
+\end{tabular}
+\medskip
+
+$I=\{1,2\}$, $S_1=S_2=\{\alpha,\beta\}$,\\
+$u_1(\alpha,\alpha)=0$, $u_1(\alpha,\beta)=3$, $u_1(\beta,\alpha)=-1$, $u_1(\beta,\beta)=1$, and
+$u_2(s_1,s_2)=u_1(s_2,s_1)$ (symmetric game).
+\end{column}
+\begin{column}{0.52\linewidth}
+\textbf{Step by step.} Fix the pair's letter.
+\begin{itemize}
+  \item Pair writes $\alpha$: $u_1(\alpha,\alpha)=0>-1=u_1(\beta,\alpha)$.
+  \item Pair writes $\beta$: $u_1(\alpha,\beta)=3>1=u_1(\beta,\beta)$.
+\end{itemize}
+So $\alpha$ is better against \emph{every} $s_2$: $\beta$ is strictly dominated, and by symmetry the
+same for the pair. Both write $\alpha$ and get B$-$, although both prefer B$+$.
+\begin{intuitionbox}
+The outcome matrix is not yet a game: the slide's question ``how does each person value their own grade, and the grade of others?''
+decides which game is played (next frame).
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Payoffs over outcomes change the game}
+\footnotesize
+\begin{constructedbox}[\ (constructed: guilt and envy in the grade game)]
+Keep the selfish values A $=3$, B$+=1$, B$-=0$, C $=-1$, and subtract $\theta\ge0$ whenever the two grades differ
+(guilt when ahead, envy when behind):
+\[
+\begin{array}{c|cc}
+ & \alpha & \beta\\\hline
+\alpha & 0,0 & 3-\theta,\,-1-\theta\\
+\beta & -1-\theta,\,3-\theta & 1,1
+\end{array}
+\]
+\begin{itemize}
+  \item Against $\alpha$: $u_1(\alpha,\alpha)=0>-1-\theta=u_1(\beta,\alpha)$ for every $\theta\ge0$.
+  \item Against $\beta$: $u_1(\beta,\beta)=1$ vs.\ $u_1(\alpha,\beta)=3-\theta$; $\beta$ is better iff $1>3-\theta$, i.e.\ $\theta>2$.
+\end{itemize}
+$\theta<2$: $\alpha$ strictly dominant (a prisoner's dilemma). $\theta>2$: no dominated strategy; $(\alpha,\alpha)$ and
+$(\beta,\beta)$ are both ``stable'' (a coordination game, Lecture~2). Threshold checked in \texttt{lecture-01\_check.py}.
+\end{constructedbox}
+\begin{pitfallbox}
+``Rational = selfish'' is wrong. Rationality only says the player maximizes \emph{her} $u_i$; what enters $u_i$ is part of the model, and here it flips the prediction.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Complete information, common knowledge, strategies}
+\footnotesize
+\begin{defbox}[\ (Tadelis Def.~3.1, p.~45; slide 16)]
+An event $E$ is common knowledge if everyone knows $E$, everyone knows that everyone knows $E$, and so on, ad infinitum.
+Complete information: $I$, $\{S_i\}$, $\{u_i\}$ (and rationality) are common knowledge.
+\end{defbox}
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Why each level is needed.} Round $k$ of IESDS (\S4) uses $k-1$ levels of ``knows that \dots\ is rational''.
+A finite level $K$ supports only $K+1$ rounds; a game needing more rounds (the 7-block avenue needs 3) can fail with mutual knowledge only.
+\medskip
+
+\textbf{Strategy = complete contingent plan} (slide 17): one action at every point where the player may have to move.
+If Pair \emph{saw} your letter first, Pair's strategies would be maps $\{\alpha,\beta\}\to\{\alpha,\beta\}$: $2^2=4$, not 2.
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{pitfallbox}
+Mutual knowledge (``everyone knows'') is not common knowledge. Writing a 2-column matrix when Pair observes your
+letter throws away the contingent plans: the 4 strategies ``always $\alpha$, always $\beta$, copy, opposite'' all matter.
+\end{pitfallbox}
+\begin{intuitionbox}
+Plans encode any dynamic game as a one-shot choice (slide 15); Lecture~3 does it for trees.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Judging solution concepts; what payoffs mean}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Three criteria} (slide 22; Tadelis pp.~55--56):
+\begin{itemize}
+  \item \emph{Existence}: strict dominant-strategy equilibrium fails it often (no dominant strategy in the 7-block game or in the slides' Example~3).
+  \item \emph{Uniqueness}: when it exists, a strict DSE is unique (Prop., next section).
+  \item \emph{Invariance}: strict dominance survives small payoff perturbations; weak dominance does not (a tie can be broken either way by $\varepsilon$).
+\end{itemize}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{resbox}[\ (ordinal content of dominance)]
+If $f_i:\mathbb R\to\mathbb R$ is strictly increasing, the games with $u_i$ and with $f_i\circ u_i$ have the same strictly dominated strategies.
+\end{resbox}
+\emph{Proof.} $u_i(s_i',\sm)>u_i(s_i,\sm)\iff f_i(u_i(s_i',\sm))>f_i(u_i(s_i,\sm))$, for each $\sm$; dominance is a list of such inequalities.\hfill$\square$
+\begin{pitfallbox}
+This fails for mixed strategies (Lecture~2): expected payoffs are preserved only by $f_i(x)=a+bx$, $b>0$.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer II: dominance and Pareto}
+
+\begin{frame}{Dominance: definitions and the order of quantifiers}
+\footnotesize
+\begin{defbox}[\ (slide 23; Tadelis Defs.~4.1--4.2, pp.~60--61)]
+$s_i$ is \textbf{strictly dominated} by $s_i'$ if $u_i(s_i',\sm)>u_i(s_i,\sm)$ for all $\sm\in\Sm$.
+$s_i$ is \textbf{weakly dominated} by $s_i'$ if $u_i(s_i',\sm)\ge u_i(s_i,\sm)$ for all $\sm$, with $>$ for at least one $\sm$.
+A strategy is strictly (weakly) \textbf{dominant} if it strictly (weakly) dominates every other strategy of that player.
+\end{defbox}
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\begin{constructedbox}[\ (quantifiers)]
+\begin{tabular}{c|cc}
+ & L & R\\\hline
+T & 3 & 0\\
+M & 1 & 1\\
+B & 0 & 3
+\end{tabular}\quad(player 1's payoffs)
+\smallskip
+
+Against L, T beats M; against R, B beats M. But neither T nor B beats M in \emph{both} columns: M is not
+dominated by a pure strategy. (It is dominated by $\tfrac12$T$+\tfrac12$B: $1.5>1$ --- \S6.)
+\end{constructedbox}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{pitfallbox}
+``For every $\sm$ something beats $s_i$'' ($\forall\exists$) is \emph{not} dominance ($\exists\forall$): one alternative must win against all $\sm$.
+\end{pitfallbox}
+\begin{pitfallbox}
+Tadelis's remark (p.~63) defines weak dominance with $\ge$ only; the slides add ``strict for some $\sm$''. Under the slides' definition a player has at most one weakly dominant strategy.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dominant-strategy equilibrium: uniqueness, proved}
+\footnotesize
+\begin{defbox}[\ (slide 25; Tadelis Def.~4.3, p.~61)]
+$s^D\in S$ is a strict dominant-strategy equilibrium (DSE) if $s_i^D$ is strictly dominant for every $i\in I$.
+\end{defbox}
+\begin{resbox}[\ (slide 25; Tadelis Prop.~4.1, pp.~61--62)]
+If $G$ has a strict DSE $s^D$, then $s^D$ is its unique DSE.
+\end{resbox}
+\textbf{Proof, step by step.}
+\begin{enumerate}
+  \item Suppose $\hat s\ne s^D$ is also a strict DSE. Then $\hat s_i\ne s_i^D$ for some $i$.
+  \item $s_i^D$ strictly dominant $\Rightarrow$ $u_i(s_i^D,\sm)>u_i(\hat s_i,\sm)$ for all $\sm$. \hfill (1)
+  \item $\hat s_i$ strictly dominant $\Rightarrow$ $u_i(\hat s_i,\sm)>u_i(s_i^D,\sm)$ for all $\sm$. \hfill (2)
+  \item Fix any $\sm$: (1) and (2) together give $u_i(s_i^D,\sm)>u_i(s_i^D,\sm)$, a contradiction.\hfill$\square$
+\end{enumerate}
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{intuitionbox}
+Two strategies cannot each be strictly better than the other.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+Weak version: with Tadelis's $\ge$-only definition, two identical rows are both ``weakly dominant'' --- uniqueness fails.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Prisoner's dilemma (slide 24): dominance step by step}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.42\linewidth}
+\begin{tabular}{c|cc}
+ & M & F\\\hline
+M & $-2,-2$ & $-5,-1$\\
+F & $-1,-5$ & $-4,-4$
+\end{tabular}
+\medskip
+
+Player 1, fix player 2's strategy:
+\begin{itemize}
+  \item 2 plays M: $u_1(F,M)=-1>-2=u_1(M,M)$.
+  \item 2 plays F: $u_1(F,F)=-4>-5=u_1(M,F)$.
+\end{itemize}
+F strictly dominates M; by symmetry for player 2. $(F,F)$ is the strict DSE, hence unique.
+\end{column}
+\begin{column}{0.55\linewidth}
+\begin{resbox}[\ (slide 25, Lesson 1)]
+A rational player never plays a strictly dominated strategy.
+\end{resbox}
+\textbf{Why each assumption is needed.}
+\begin{itemize}
+  \item \emph{Rationality} only: no knowledge about the other is used --- F wins whatever 2 does.
+  \item \emph{Strictness}: with a tie in one column, a rational player could pick M if certain of that column.
+  \item \emph{Static, one-shot}: with repetition, future punishment changes payoffs (Lectures 5--6).
+\end{itemize}
+\begin{pitfallbox}
+``The equilibrium is $(-4,-4)$'' is wrong: an equilibrium is a strategy profile, $(F,F)$; $(-4,-4)$ are its payoffs.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Pareto optimality and the social dilemma}
+\footnotesize
+\begin{defbox}[\ (slide 26; Tadelis Def.~3.5, p.~57)]
+$s$ Pareto dominates $s'$ if $u_i(s)\ge u_i(s')$ for all $i$ and $u_i(s)>u_i(s')$ for some $i$. $s$ is Pareto optimal if no profile Pareto dominates it.
+\end{defbox}
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{All four PD profiles, checked.}
+\begin{itemize}
+  \item $(M,M)=(-2,-2)$ Pareto dominates $(F,F)=(-4,-4)$: $(F,F)$ not optimal.
+  \item $(M,M)$: improving player 1 needs $(F,M)$, which hurts 2 ($-5<-2$): optimal.
+  \item $(F,M)$: only cell giving player 1 $-1$; optimal. $(M,F)$ symmetric.
+\end{itemize}
+Three of four profiles are Pareto optimal; the equilibrium is the only one that is not.
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{resbox}[\ (slide 26, Lesson 2)]
+Individually rational choices can lead to socially undesirable outcomes.
+\end{resbox}
+\begin{pitfallbox}
+Pareto optimal $\ne$ fair $\ne$ ``best'': $(F,M)$, with sentences $1$ and $5$, is Pareto optimal. Pareto only says
+``no waste'', and only with respect to the \emph{players'} payoffs.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The partnership of slide 4: when is shirking a dilemma?}
+\footnotesize
+$n$ partners; effort $E$ costs $c>0$; output $y$ per partner who exerts effort, split equally. With $k$ other partners working,
+\[
+u_i(E)=\frac{y(k+1)}{n}-c,\qquad u_i(S)=\frac{yk}{n}\quad\Rightarrow\quad u_i(E)-u_i(S)=\frac yn-c\quad\text{(independent of $k$).}
+\]
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\begin{itemize}
+  \item $c<y/n$: $E$ strictly dominant. $c>y/n$: $S$ strictly dominant.
+  \item All-$E$ gives each $y-c$; all-$S$ gives $0$; all-$E$ Pareto dominates all-$S$ iff $c<y$.
+  \item \textbf{Dilemma band}: $y/n<c<y$ --- shirking dominant, yet everyone prefers all-$E$.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{constructedbox}[\ (numbers)]
+$y=6$, $c=2.5$. $n=2$: $y/n=3>2.5$, effort dominant. $n=3$: $y/n=2<2.5<6$: a social dilemma. Raising team size alone creates the free-rider problem.
+\end{constructedbox}
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+Each partner bears the full cost $c$ but keeps only $1/n$ of the output she creates: the externality $(n-1)y/n$ is the wedge between $y/n$ and $y$.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Example 3 (slide 27 = Tadelis matrix (4.1), p.~64)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.36\linewidth}
+\begin{tabular}{c|ccc}
+ & L & C & R\\\hline
+U & $4,3$ & $5,1$ & $6,2$\\
+M & $2,1$ & $8,4$ & $3,6$\\
+D & $3,0$ & $9,6$ & $2,8$
+\end{tabular}
+\end{column}
+\begin{column}{0.62\linewidth}
+\textbf{Dominated strategies in the full game.}
+\begin{itemize}
+  \item Player 2: C vs.\ R: $1<2$ (U), $4<6$ (M), $6<8$ (D). \textbf{C strictly dominated by R.}
+  \item Player 2: L vs.\ R: $3>2$ (U) but $1<6$ (M): no dominance.
+  \item Player 1: U is best against L ($4>3>2$), D against C ($9$), U against R ($6$). No row is dominated:
+        M loses to D at C ($8<9$) but beats U there; M beats D at R ($3>2$).
+\end{itemize}
+\textbf{Dominant strategies?} None: player 1's best row changes with the column, player 2's best column changes with the row.
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+Checking dominance once and stopping: M and D are \emph{not} dominated here. They become dominated only after C is removed --- the iterative step of the next section.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer III: iterated elimination}
+
+\begin{frame}{IESDS: the recursion and Example 3 round by round}
+\footnotesize
+\begin{defbox}[\ (slide 29; Tadelis Def.~4.4, p.~65)]
+$S_i^0=S_i$; for $k\ge1$, $S_i^k=\{s_i\in S_i^{k-1}:\nexists\,s_i'\in S_i^{k-1}\text{ with }u_i(s_i',\sm)>u_i(s_i,\sm)\ \forall \sm\in S_{-i}^{k-1}\}$;
+$S_i^\infty=\bigcap_k S_i^k$. A profile in $S^\infty$ is an iterated-elimination equilibrium.
+\end{defbox}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Round & Removed & Inequalities (against survivors) & Knowledge needed\\
+\midrule
+1 & C (player 2) & R beats C: $2>1$, $6>4$, $8>6$ & 2 rational\\
+2 & M, D (player 1) & on $\{L,R\}$: U $(4,6)$ vs.\ M $(2,3)$, D $(3,2)$ & 1 rational, knows 2 rational\\
+3 & R (player 2) & on $\{U\}$: L $3>2$ R & 2 knows 1 knows 2 rational\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+$S^\infty=\{(U,L)\}$, payoffs $(4,3)$.
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{intuitionbox}
+Each round removes what is irrational \emph{given} that the opponents are known not to play what was removed before (slide 7 of Lecture~2: $S_i^k$ = rationality plus $k-1$ levels of belief in rationality).
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+A unique IESDS survivor need not be a DSE: here neither player has a dominant strategy, yet $(U,L)$ is the unique survivor.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A strict DSE is the unique IESDS survivor, proved}
+\footnotesize
+\begin{resbox}[\ (slide 29; Tadelis Prop.~4.2, p.~68)]
+If $s^D$ is a strict dominant-strategy equilibrium, then $s^D$ is the unique profile that survives IESDS.
+\end{resbox}
+\textbf{Proof, step by step.}
+\begin{enumerate}
+  \item Round 1: for each $i$ and each $s_i\ne s_i^D$, $u_i(s_i^D,\sm)>u_i(s_i,\sm)$ for all $\sm\in S_{-i}=S_{-i}^0$ (strict dominance).
+        So every $s_i\ne s_i^D$ is strictly dominated by $s_i^D\in S_i^0$, and is removed: $S_i^1\subseteq\{s_i^D\}$.
+  \item $s_i^D$ itself is not removed: a dominator $s_i'$ would need $u_i(s_i',\sm)>u_i(s_i^D,\sm)$ for all $\sm$, contradicting step 1 applied to $s_i'$.
+  \item Hence $S^1=\{s^D\}$; with one strategy each, nothing can be removed later: $S^\infty=\{s^D\}$.\hfill$\square$
+\end{enumerate}
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{intuitionbox}
+A DSE needs only rationality (one round); IESDS generalizes it by spending more knowledge about rationality.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+The converse is false (Example 3). And with only a \emph{weakly} dominant strategy, IESDS may remove nothing (weak dominance is not strict).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{IESDS in a continuous game: Cournot (Tadelis pp.~65--66)}
+\footnotesize
+$P=100-q_1-q_2$, $c=10$: $\pi_i=(90-q_i-q_j)q_i$. Best response $BR(q_j)=\max\{45-q_j/2,0\}$, decreasing; $q^m=45$.
+\begin{columns}[T]
+\begin{column}{0.53\linewidth}
+\textbf{Round 1.} For any $q_j\ge0$, $BR(q_j)\le45$. $\pi_i$ is strictly concave in $q_i$, so for $q_i>45$: $\pi_i(45,q_j)>\pi_i(q_i,q_j)$. All $q_i>45$ go: $S_i^1=[0,45]$.\\[3pt]
+\textbf{Round 2.} With $q_j\in[0,45]$, $BR(q_j)\ge BR(45)=22.5$; any $q_i<22.5$ is beaten by $22.5$ (profit increasing below the peak): $S_i^2=[22.5,45]$.\\[3pt]
+\textbf{Round $k+1$.} $[L_{k+1},U_{k+1}]=[BR(U_k),BR(L_k)]$; points inside are best responses to some survivor, so they stay.
+\end{column}
+\begin{column}{0.45\linewidth}
+\begin{tabular}{cc}
+\toprule
+$k$ & $S_i^k$\\
+\midrule
+1 & $[0,45]$\\
+2 & $[22.5,45]$\\
+3 & $[22.5,33.75]$\\
+$k\ge2$ & width $45/2^{k-1}$\\
+$\infty$ & $\{30\}$\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+Width: $U_{k+1}-L_{k+1}=\tfrac12(U_k-L_k)$ because $|BR'|=\tfrac12$.
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+IESDS never reaches 30 in finitely many rounds; $\{30\}$ is the intersection $\bigcap_k S_i^k$. With three firms it stops at $[0,45]$ (MWG 8.B.5(b), \S7).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Weak dominance: why the slides' IESDS uses strict dominance}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.28\linewidth}
+MWG Fig.~8.B.3, p.~238:\\[3pt]
+\begin{tabular}{c|cc}
+ & L & R\\\hline
+U & $5,1$ & $4,0$\\
+M & $6,0$ & $3,1$\\
+D & $6,4$ & $4,4$
+\end{tabular}
+\smallskip
+
+D weakly dominates U ($6>5$, $4=4$) and M ($6=6$, $4>3$).
+\end{column}
+\begin{column}{0.70\linewidth}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Order & Then player 2 & Then & End\\
+\midrule
+U first & R w.\ beats L ($1>0$, $4=4$) & D beats M at R & $(D,R)$\\
+M first & L w.\ beats R ($1>0$, $4=4$) & D beats U at L & $(D,L)$\\
+U and M & L, R tie against D & --- & $D\times\{L,R\}$\\
+\bottomrule
+\end{tabular}
+\medskip
+
+\begin{resbox}[\ (MWG pp.~239--240)]
+Iterated \emph{strict} elimination does not depend on the order; iterated \emph{weak} elimination can.
+\end{resbox}
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+Removing a weakly dominated strategy presumes the player puts positive probability on every rival strategy; iterating then assumes some rival strategies have probability zero. The two assumptions clash (MWG p.~240).
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Second-price auction (slide 4): truthful bidding is weakly dominant}
+\footnotesize
+$n\ge2$ bidders, value $v_i$; highest bid wins and pays the highest rival bid $m=\max_{j\ne i}b_j$; ties broken at random.
+\begin{columns}[T]
+\begin{column}{0.30\linewidth}
+\begin{resbox}
+Bidding $b_i=v_i$ weakly dominates every $b_i'\ne v_i$.
+\end{resbox}
+\end{column}
+\begin{column}{0.68\linewidth}
+\textbf{Proof} (underbid $b_i'<v_i$). Payoffs case by case in $m$:\\[2pt]
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & $b_i=v_i$ & $b_i'<v_i$\\
+\midrule
+$m<b_i'$ & wins, $v_i-m$ & wins, $v_i-m$ (same)\\
+$b_i'<m<v_i$ & wins, $v_i-m>0$ & loses, $0$ \quad(\textbf{strictly worse})\\
+$m>v_i$ & loses, $0$ & loses, $0$\\
+ties $m\in\{b_i',v_i\}$ & $\ge$ & $\le$\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\smallskip
+Never worse, strictly better for $m\in(b_i',v_i)$. Overbid $b_i'>v_i$: strictly worse when $m\in(v_i,b_i')$ (wins at a loss).\hfill$\square$
+\begin{pitfallbox}
+Only weakly dominant: for $m<\min\{b_i',v_i\}$ the two bids tie. With a positive bid increment it can fail (errata note on Tadelis 4.4(b)).
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Mini case: pharmacies on a 7-block avenue}
+
+\begin{frame}{(a) The normal form, with the payoff formula derived}
+\footnotesize
+Chains A, B pick blocks $s_A,s_B\in\{1,\dots,7\}$; one customer per block; nearest store; even split if equidistant (slide 32).
+\begin{columns}[T]
+\begin{column}{0.55\linewidth}
+\textbf{Case $s_A<s_B$.} Block $j$ goes to A iff $j-s_A<s_B-j$, i.e.\ $j<\tfrac{s_A+s_B}{2}$.
+\begin{itemize}
+  \item $s_A+s_B$ odd: A gets blocks $1,\dots,\tfrac{s_A+s_B-1}{2}$: $\tfrac{s_A+s_B-1}{2}$ customers.
+  \item $s_A+s_B$ even: blocks $1,\dots,\tfrac{s_A+s_B}{2}-1$ plus half of the midpoint: $\tfrac{s_A+s_B}{2}-1+\tfrac12=\tfrac{s_A+s_B-1}{2}$. Same formula.
+\end{itemize}
+\end{column}
+\begin{column}{0.43\linewidth}
+\[
+u_A=\begin{cases}\dfrac{s_A+s_B-1}{2} & s_A<s_B\\[4pt] \dfrac72 & s_A=s_B\\[4pt] 7-\dfrac{s_A+s_B-1}{2} & s_A>s_B\end{cases}
+\]
+Check: $u_A(2,5)=3$ (blocks 1--3).
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+$u_A+u_B=7$ in every cell: a constant-sum game. Every profile is Pareto optimal \emph{for the chains}; any inefficiency falls on customers, who are not players.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{(b)--(c) Dominance and IESDS, round by round}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$s_B$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$u_A(1,s_B)$ & 3.5 & 1 & 1.5 & 2 & 2.5 & 3 & 3.5\\
+$u_A(2,s_B)$ & 6 & 3.5 & 2 & 2.5 & 3 & 3.5 & 4\\
+difference & $+2.5$ & $+2.5$ & $+0.5$ & $+0.5$ & $+0.5$ & $+0.5$ & $+0.5$\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+Seven strict inequalities: block 1 is strictly dominated by 2 (and 7 by 6). \textbf{No dominant block}: against $s_B=1$ the unique best reply is 2 (6 vs.\ 5 at block 4); against $s_B=7$ it is 6.
+\medskip
+
+\begin{tabular}{@{}cll@{}}
+\toprule
+Round & Removed (each chain) & Why\\
+\midrule
+1 & 1, 7 & $2\succ1$, $6\succ7$ (table); 2 survives: it is the best reply to 1\\
+2 & 2, 6 & on $\{2,\dots,6\}$: $3\succ2$ ($5>3.5$, $3.5>2$, then $+0.5$)\\
+3 & 3, 5 & on $\{3,4,5\}$: $4\succ3$ ($4>3.5$, $3.5>3$, $4>3.5$)\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+$S^\infty=\{(4,4)\}$: both at the middle block, 3.5 customers each.
+\end{frame}
+
+\begin{frame}{(d)--(e) Welfare and the assumptions behind the prediction}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.47\linewidth}
+\textbf{(d) Walking.} $D(x,y)=\sum_{j=1}^7\min\{|j-x|,|j-y|\}$.
+\[
+D(4,4)=3+2+1+0+1+2+3=12.
+\]
+$D(2,5)=(1+0+1)+(1+0+1+2)=6$, the minimum; also reached at $\{2,6\}$, $\{3,6\}$. IESDS doubles customers' walking.
+\end{column}
+\begin{column}{0.51\linewidth}
+\textbf{(e) What drives the result} (Cabral \S14.2, pp.~358--360):
+\begin{itemize}
+  \item \emph{Fixed equal prices} (the main one): with price choice, clustering invites Bertrand pricing (Lecture 2); Hotelling gives $p=c+t$ (Cabral eq.~(14.5)).
+  \item Inelastic demand; two firms; uniform customers (else the \emph{median}, not the geometric middle, survives).
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``The pharmacies are inefficiently placed, so the chains are irrational.'' No: they maximize customers; the welfare loss is on people outside the game.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Generalization: $n$ blocks}
+\footnotesize
+\begin{constructedbox}[\ (constructed generalization; checked for $n=3,\dots,15$)]
+On an avenue of $n$ blocks with one customer each, IESDS leaves
+\[
+S_i^\infty=\begin{cases}\{\tfrac{n+1}{2}\} & n\text{ odd, after }\tfrac{n-1}{2}\text{ rounds},\\[2pt]
+\{\tfrac n2,\tfrac n2+1\} & n\text{ even.}\end{cases}
+\]
+\textbf{Why.} On a surviving interval $\{\ell,\dots,r\}$, moving from $\ell$ to $\ell+1$ keeps every customer to the left and gains half a block against any rival at $\ge\ell+2$; against a rival at $\ell$ or $\ell+1$ it gains strictly more. So the two edges go each round. With $n$ even, the two middle blocks are each the best reply to the other: neither is dominated.
+\end{constructedbox}
+\begin{gradbox}
+Non-uniform customers: the survivor is the (set of) median block(s) of the customer distribution --- the median voter logic of Tadelis \S5.2.5, p.~93 (Lecture 2 reading).
+\end{gradbox}
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{Formal statements \gradtag}
+\footnotesize
+\begin{gradbox}[\ (MWG \S8.B, pp.~236--241)]
+\begin{itemize}
+  \item $s_i$ is strictly dominated in $\Gamma_N=[I,\{S_i\},\{u_i(\cdot)\}]$ if $\exists s_i'\in S_i$ with $u_i(s_i',\sm)>u_i(s_i,\sm)$ $\forall \sm\in\Sm$.
+  \item Weakly dominated (Def.~8.B.3, p.~238): $\ge$ for all $\sm$, $>$ for some.
+  \item With mixed strategies $\sigma_i\in\Delta(S_i)$: $\sigma_i$ is strictly dominated iff some $\sigma_i'$ has $u_i(\sigma_i',\sm)>u_i(\sigma_i,\sm)$ for all \emph{pure} $\sm\in\Sm$ (Prop.~8.B.1, pp.~240--241): checking pure opponent profiles suffices, because $u_i(\cdot,\sigma_{-i})$ is an average of them.
+\end{itemize}
+\end{gradbox}
+\begin{gradbox}[\ (how results are stated)]
+``$s^D$ is a strict DSE $\iff$ $\forall i$, $\forall s_i\ne s_i^D$, $\forall \sm$: $u_i(s_i^D,\sm)>u_i(s_i,\sm)$.''\\
+``$s\in S^\infty$ $\iff$ $s_i\in S_i^k$ for all $k$ and $i$'' --- the predicted \emph{set}, not a point.
+\end{gradbox}
+\begin{pitfallbox}
+A pure strategy undominated by every pure strategy can be dominated by a mixture (frame ``Dominance: definitions''): the slides' IESDS uses pure dominators; Lecture~2 extends it.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Order independence of IESDS \gradtag}
+\footnotesize
+\begin{gradbox}[\ (Theorem; MWG pp.~239--240, proof = Exercise 8.B.4)]
+In a finite game, every elimination sequence that removes only strictly dominated strategies (relative to the current set) and stops only when nothing is dominated ends at the same set $S^\infty$.
+\end{gradbox}
+\textbf{Two facts drive the proof} (full proof: MWG 8.B.4 in \S7).
+\begin{enumerate}
+  \item \emph{Monotonicity.} If $s_i'$ beats $s_i$ against $X_{-i}$, it beats it against every $Y_{-i}\subseteq X_{-i}$.
+  \item \emph{Chain lemma.} If $s_i$ is removed at some step of a finite sequence ending at $X^T$, some $z\in X_i^T$ beats $s_i$ against $X^T_{-i}$. (Strict dominance against a fixed set is a strict partial order on a finite set, so a maximal dominator exists and is not removed at that step; continue.)
+\end{enumerate}
+\begin{columns}[T]
+\begin{column}{0.49\linewidth}
+\begin{pitfallbox}
+Fact 2 is what the MWG solutions manual assumes without proof (errata note): the dominator itself might be removed.
+\end{pitfallbox}
+\end{column}
+\begin{column}{0.49\linewidth}
+\begin{gradbox}[\scopetag]
+Infinite games: $S=[0,1)$, $u(s)=s$ --- every $s$ is dominated by $(s+1)/2$; nothing survives and order can matter (Dufwenberg and Stegeman, 2002).
+\end{gradbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Epistemic foundations: what IESDS assumes \gradtag}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\textbf{Formal setup.} Let $R_i$ = ``$i$ is rational'' (best-responds to some belief). Let $K^k$ denote $k$-th order mutual knowledge.
+\begin{itemize}
+  \item $S_i^1$ = strategies consistent with $R_i$.
+  \item $S_i^{k+1}$ = consistent with $R_i$ and $K^{k}(R)$.
+  \item $S_i^\infty$ = consistent with common knowledge (belief) of rationality.
+\end{itemize}
+\textbf{Nonemptiness} (finite games): a strategy that is a best reply to some surviving $\sm$ is never removed, and such a strategy always exists.
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{gradbox}[\scopetag]
+The exact equivalence ``common belief in rationality $\iff$ rationalizable strategies'' is Tan and Werlang (1988) and Bernheim (1984), Pearce (1984). With $\ge3$ players and independent beliefs, rationalizability is finer than IESDS (Lecture~2, graduate layer).
+\end{gradbox}
+\begin{intuitionbox}
+IESDS is a theory of what is \emph{ruled out} by reasoning; it makes no claim that players coordinate on anything. That is why it is often too weak (Battle of the Sexes: nothing is removed).
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{How IESDS is measured and tested \gradtag\ \scopetag}
+\footnotesize
+\textbf{The $p$-beauty contest} (Nagel, 1995): each of $N$ players picks $x_i\in[0,100]$; the winner is closest to $p\cdot\bar x$, $p=2/3$.
+\begin{itemize}
+  \item \emph{Prediction.} Any $x>100p$ is strictly dominated; iterating, $S^k=[0,100p^k]$, so $S^\infty=\{0\}$.
+  \item \emph{Data.} Laboratory choices, often in repeated rounds with feedback.
+  \item \emph{Estimator.} Level-$k$ model: level 0 anchors at 50; level $k$ best-responds to level $k-1$: $50\cdot(2/3)^k=33.3,\ 22.2,\dots$; estimate the share of each level by maximum likelihood on the choice distribution.
+  \item \emph{Testable prediction.} Spikes near $33$ and $22$ rather than mass at 0 in round 1; convergence toward 0 with repetition.
+  \item \emph{Threats to identification.} A player may be rational but believe others are not (choices reflect beliefs, not depth of reasoning); misunderstanding of instructions; low stakes; level 0 is not observed.
+\end{itemize}
+\begin{pitfallbox}
+Choosing 33 does not falsify rationality: it is a best reply to the belief that others choose 50. The data test \emph{common knowledge} of rationality, the extra assumption IESDS adds.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: Tadelis 4.5}
+\footnotesize
+\begin{exercisebox}{Tadelis (2013), Ch.~4, Exercise 4.5 ``Iterated Elimination'', p.~77 (PDF 96) \textperiodcentered{} Answer in book: no}
+\textbf{Iterated Elimination:} In the following normal-form game, which strategy profiles survive iterated elimination of strictly dominated strategies?
+\begin{center}
+\begin{tabular}{cc|ccc}
+ & & \multicolumn{3}{c}{Player 2}\\
+ & & $L$ & $C$ & $R$\\\hline
+ & $U$ & 6, 8 & 2, 6 & 8, 2\\
+Player 1 & $M$ & 8, 2 & 4, 4 & 9, 5\\
+ & $D$ & 8, 10 & 4, 6 & 6, 7
+\end{tabular}
+\end{center}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{Round 1.} Player 1: M vs.\ U: $8>6$, $4>2$, $9>8$ --- \textbf{U strictly dominated by M}. D vs.\ M: $8=8$ at $L$, no strict dominance; M vs.\ D: $6>9$ fails. Player 2: C vs.\ R at $U$: $6>2$; C vs.\ L at $M$: $4>2$; L vs.\ R at $M$: $2<5$, at $U$: $8>2$ --- nothing dominated. Remove U.\\[3pt]
+\textbf{Round 2.} On rows $\{M,D\}$: R vs.\ C: $5>4$, $7>6$ --- \textbf{C strictly dominated by R}. L vs.\ R: $2<5$, $10>7$ --- none. Player 1 against $\{L,C,R\}$: unchanged. Remove C.\\[3pt]
+\textbf{Round 3.} On $\{M,D\}\times\{L,R\}$: player 1: M $(8,9)$ vs.\ D $(8,6)$ --- tie at $L$, so M only \emph{weakly} dominates D: no strict elimination. Player 2: L $(2,10)$ vs.\ R $(5,7)$ --- no. Stop.
+\[
+S^\infty=\{M,D\}\times\{L,R\}=\{(M,L),(M,R),(D,L),(D,R)\}.
+\]
+\textbf{Beyond the question} (Lecture~2): of these, $(M,R)$ and $(D,L)$ are the pure Nash equilibria. Checked in \texttt{lecture-01\_check.py}.
+\end{solutionbox}
+\begin{pitfallbox}
+Deleting D because ``M is at least as good'' uses weak dominance and would change the answer.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: Tadelis 4.10}
+\footnotesize
+\begin{exercisebox}{Tadelis (2013), Ch.~4, Exercise 4.10 ``Popsicle Stands'', p.~78 (PDF 97) \textperiodcentered{} Answer in book: no}
+\textbf{Popsicle Stands:} Five lifeguard towers are lined up along a beach; the leftmost tower is number 1 and the rightmost tower is number 5. Two vendors, players 1 and 2, each have a popsicle stand that can be located next to one of five towers. There are 25 people located next to each tower, and each person will purchase a popsicle from the stand that is closest to him or her. That is, if player 1 locates his stand at tower 2 and player 2 at tower 3, then 50 people (at towers 1 and 2) will purchase from player 1, while 75 (from towers 3, 4, and 5) will purchase from vendor 2. Each purchase yields a profit of \textdollar 1.
+\begin{enumerate}[a.]
+  \item Specify the strategy set for each player. Are there any strictly dominated strategies?
+  \item Find the set of strategies that survive rationalizability.
+\end{enumerate}
+\end{exercisebox}
+\scriptsize\color{advgrey} The book states no tie rule; the solution assumes equidistant customers split evenly (as on the slides' avenue). Rationalizability is defined in Lecture~2 (Tadelis \S4.3, Def.~4.8, p.~73).
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+\footnotesize
+\begin{solutionbox}
+\begin{minipage}[t]{0.42\linewidth}
+\setlength{\tabcolsep}{2.5pt}
+\textbf{(a)} $S_1=S_2=\{1,2,3,4,5\}$. Player 1's profit $u_1(s_1,s_2)$ (rows $s_1$, columns $s_2$):\\[3pt]
+\scriptsize
+\begin{tabular}{@{}c|ccccc@{}}
+ & 1 & 2 & 3 & 4 & 5\\\hline
+1 & 62.5 & 25 & 37.5 & 50 & 62.5\\
+2 & 100 & 62.5 & 50 & 62.5 & 75\\
+3 & 87.5 & 75 & 62.5 & 75 & 87.5\\
+4 & 75 & 62.5 & 50 & 62.5 & 100\\
+5 & 62.5 & 50 & 37.5 & 25 & 62.5
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}
+Tower 2 beats tower 1 in every column ($+37.5,+37.5,+12.5,+12.5,+12.5$): \textbf{1 is strictly dominated}, and 5 by 4 (symmetry). Towers 2, 3, 4 are not: 2 is the unique best reply to $s_2=1$, 4 to $s_2=5$, 3 to $s_2=3$.\\[3pt]
+\textbf{(b)} Remove 1 and 5 (never best replies, being dominated). On $\{2,3,4\}$, row 3 $(75,62.5,75)$ beats row 2 $(62.5,50,62.5)$ and row 4 in every column: 2 and 4 are never best replies there. Second round leaves $\{3\}$; it is the best reply to 3.
+\textbf{Rationalizable set: $\{3\}$ for each vendor}; profile $(3,3)$, 62.5 each.\\[2pt]
+In two-player games rationalizability coincides with IESDS (Tadelis Prop.~6.2, p.~116); here pure-strategy reasoning already suffices.
+\end{minipage}
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: MWG 8.B.4}
+\footnotesize
+\begin{exercisebox}{MWG (1995), Ch.~8, Exercise 8.B.4$^{\mathrm C}$, p.~262 (PDF 142) \textperiodcentered{} Answer in book: no (MWG solutions manual covers it)}
+Show that the order of deletion does not matter for the set of strategies surviving a process of iterated deletion of strictly dominated strategies.
+\end{exercisebox}
+\textbf{Setting for the proof.} Finite game. An \emph{elimination sequence} is $S=X^0\supseteq X^1\supseteq\dots\supseteq X^T$, where each strategy in $X_i^{t-1}\setminus X_i^t$ is strictly dominated relative to $X^{t-1}$, i.e.\ by some $y\in X_i^{t-1}$ against all $\sm\in X_{-i}^{t-1}$, and $X^T$ is \emph{terminal}: no strategy is dominated relative to $X^T$. The maximal sequence (remove everything dominated each round) is one of them; its end is $S^\infty$.
+\medskip
+
+\textbf{Claim.} Any two elimination sequences end at the same set.
+\medskip
+
+{\scriptsize\color{advgrey} Errata note (\texttt{.agent/notes/errata-game-theory-books.md}): the MWG solutions manual assumes an undominated dominator exists; the proof below proves it (Lemma).}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution (1/2) --- the chain lemma}
+\footnotesize
+\begin{solutionbox}
+\textbf{Lemma (chain).} If $x$ is removed at step $t$ of a sequence ending at $X^T$, there is $z\in X_i^T$ with $u_i(z,\sm)>u_i(x,\sm)$ for all $\sm\in X_{-i}^T$.\\[2pt]
+\emph{Proof} by induction on $T-t$. Let $D=\{y\in X_i^{t-1}: y\text{ beats }x\text{ against }X_{-i}^{t-1}\}\ne\emptyset$. ``Beats against $X_{-i}^{t-1}$'' is irreflexive and transitive on the finite set $X_i^{t-1}$, so $D$ contains a $y^*$ that no element of $X_i^{t-1}$ beats (if $w$ beat $y^*$, then $w$ beats $x$ by transitivity, so $w\in D$; follow such a chain --- it cannot cycle and $D$ is finite). Then $y^*$ is not dominated relative to $X^{t-1}$, so it is not removed at step $t$: $y^*\in X_i^t$.
+\begin{itemize}
+  \item If $y^*\in X_i^T$: take $z=y^*$; since $X_{-i}^T\subseteq X_{-i}^{t-1}$, it beats $x$ there (monotonicity).
+  \item Otherwise $y^*$ is removed at a later step $t'>t$; by the induction hypothesis some $z\in X_i^T$ beats $y^*$ against $X_{-i}^T$, and $y^*$ beats $x$ against $X_{-i}^T\subseteq X_{-i}^{t-1}$; transitivity gives $z$ beats $x$.\hfill$\square$
+\end{itemize}
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution (2/2) --- the theorem}
+\footnotesize
+\begin{solutionbox}
+\textbf{Theorem.} Let $(X^t)_{t\le T}$ and $(Y^r)_{r\le R}$ be two elimination sequences. Then $X^T=Y^R$.\\[3pt]
+\emph{Step 1: $Y^R\subseteq X^t$ for every $t$} (induction on $t$). $t=0$: $Y^R\subseteq S$. Suppose $Y^R\subseteq X^{t-1}$ and some $x\in Y_i^R$ is removed at step $t$ of the $X$-sequence: some $y\in X_i^{t-1}$ beats $x$ against $X_{-i}^{t-1}\supseteq Y_{-i}^R$.
+\begin{itemize}
+  \item If $y\in Y_i^R$: $x$ is dominated relative to $Y^R$ --- contradicts terminality of $Y^R$.
+  \item If $y\notin Y_i^R$: $y$ was removed in the $Y$-sequence; by the Lemma (for that sequence) some $z\in Y_i^R$ beats $y$ against $Y_{-i}^R$; transitivity: $z$ beats $x$ against $Y_{-i}^R$ --- again contradicts terminality.
+\end{itemize}
+So $Y^R\subseteq X^T$.\\[3pt]
+\emph{Step 2: $X^T\subseteq Y^R$}: the same argument with the roles of the two sequences exchanged.\hfill$\square$\\[3pt]
+\textbf{Consequences.} (i) Removing ``all at once'' (the slides' $S_i^k$) or one at a time gives the same $S^\infty$. (ii) $S^\infty_i\ne\emptyset$: the maximal dominator never disappears. (iii) The proof used finiteness twice (maximal elements, finite sequences) and strictness (irreflexivity) --- with weak dominance transitivity holds but the terminal set is not unique (MWG Fig.~8.B.3). A random-order simulation on 400 random games agrees (\texttt{lecture-01\_check.py}).
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: MWG 8.B.5}
+\footnotesize
+\begin{exercisebox}{MWG (1995), Ch.~8, Exercise 8.B.5$^{\mathrm C}$, p.~262 (PDF 142) \textperiodcentered{} Answer in book: no (MWG solutions manual covers it)}
+Consider the Cournot duopoly model (discussed extensively in Chapter 12) in which two firms, 1 and 2, simultaneously choose the quantities they will sell on the market, $q_1$ and $q_2$. The price each receives for each unit given these quantities is $P(q_1,q_2)=a-b(q_1+q_2)$. Their costs are $c$ per unit sold.
+\begin{enumerate}[(a)]
+  \item Argue that successive elimination of strictly dominated strategies yields a unique prediction in this game.
+  \item Would this be true if there were three firms instead of two?
+\end{enumerate}
+\end{exercisebox}
+\textbf{Notation.} $q_i\ge0$; $a>c\ge0$, $b>0$; $\pi_i=(a-c-bQ)q_i$; $q^m=\frac{a-c}{2b}$ (monopoly output); $Q_{-i}=\sum_{j\ne i}q_j$.
+$BR_i(Q_{-i})=\max\{q^m-\tfrac12Q_{-i},\,0\}$, from $\partial\pi_i/\partial q_i=a-c-2bq_i-bQ_{-i}=0$.
+$\partial^2\pi_i/\partial q_i^2=-2b<0$: $\pi_i$ rises strictly below $BR_i$ and falls strictly above it.
+\end{frame}
+
+\begin{frame}{Real exercise 4: solution}
+\footnotesize
+\begin{solutionbox}
+\textbf{(a)} \emph{Round 1.} $BR_i(q_j)\le q^m$ for all $q_j\ge0$. For $q_i>q^m$: $BR_i(q_j)\le q^m<q_i$, and $\pi_i$ falls strictly above the peak, so $\pi_i(q^m,q_j)>\pi_i(q_i,q_j)$ for every $q_j$. Hence $S_i^1=[0,q^m]$ (every point in it is a best reply to some $q_j\in[0,2q^m]$, so it cannot be dominated).\\[2pt]
+\emph{Round $k+1$.} If $S_j^k=[L_k,U_k]$, best replies to survivors fill $[BR(U_k),BR(L_k)]$ ($BR$ decreasing). Any $q_i>BR(L_k)$ is beaten by $BR(L_k)$, any $q_i<BR(U_k)$ by $BR(U_k)$ (concavity), points inside are best replies. So
+\[
+L_{k+1}=q^m-\tfrac12U_k,\qquad U_{k+1}=q^m-\tfrac12L_k\ \Rightarrow\ U_{k+1}-L_{k+1}=\tfrac12(U_k-L_k)\to0.
+\]
+Both bounds converge to the fixed point of $q=q^m-q/2$: $\bigcap_kS_i^k=\{\tfrac23q^m\}=\{\tfrac{a-c}{3b}\}$, the Cournot--Nash output. Unique prediction (as a limit).\\[3pt]
+\textbf{(b)} No. Round 1 still gives $S_i^1=[0,q^m]$. Round 2: $Q_{-i}=q_j+q_k\in[0,2q^m]$, so $BR_i(Q_{-i})=q^m-\tfrac12Q_{-i}$ ranges over all of $[0,q^m]$ (at $Q_{-i}=2q^m$, $BR_i=0$). Every surviving $q_i$ is a best reply to some surviving profile, so nothing more is removed: $S^\infty=[0,q^m]^3$.
+\end{solutionbox}
+\emph{Intuition.} With two firms the rival's range halves each round; with three, the \emph{sum} of two ranges is twice as wide, exactly offsetting the slope $\tfrac12$. The Nash output $\frac{a-c}{4b}$ survives, but so does everything else.
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and further reading}
+
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}
+  \item A game is $(I,\{S_i\},\{u_i\})$ with $u_i$ on profiles; payoffs over \emph{outcomes} (guilt, envy) can change the game.
+  \item Dominance is ``$\exists$ one alternative, $\forall\sm$''; it is ordinal, needs only rationality, and a strict DSE is unique.
+  \item A dominant-strategy outcome can be Pareto dominated (PD, partnership band $y/n<c<y$): Lesson 2.
+  \item IESDS spends common knowledge of rationality one level per round; it is order independent for strict dominance in finite games (proved), not for weak dominance (MWG Fig.~8.B.3).
+  \item A strict DSE uniquely survives IESDS; the converse fails (Example 3).
+  \item In Cournot IESDS converges to $\tfrac{a-c}{3b}$ with two firms and stalls with three.
+  \item Spatial competition at fixed prices: the median block survives; customers walk twice the minimum.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading}
+\footnotesize
+\begin{itemize}
+  \item Tadelis (2013): Ch.~3 pp.~43--58; \S4.1--4.2 pp.~59--69; exercises pp.~76--78.
+  \item Gibbons (1992): \S1.1.A--B pp.~2--7; Problems 1.1--1.2 p.~48.
+  \item MWG (1995): \S8.A--8.B pp.~235--241; exercises 8.B.1--8.B.7 p.~262.
+  \item Mu\~noz-Garcia and Toro-Gonzalez (2019): Ch.~1 (worked dominance and IDSDS drills).
+  \item Cabral (2017): \S14.2 pp.~354, 358--360 (Hotelling with prices).
+  \item Project material: \texttt{Notas/L01/} (notes unit), \texttt{Listas/pratica-lecture-01.md}, \texttt{Resolucao/mini-case-lecture-01.pdf}.
+  \item \scopetag\ Nagel (1995, \emph{AER}) beauty contest; Tan and Werlang (1988, \emph{JET}); Dufwenberg and Stegeman (2002, \emph{Econometrica}) on infinite games.
+\end{itemize}
+\end{frame}
+
+\end{document}
