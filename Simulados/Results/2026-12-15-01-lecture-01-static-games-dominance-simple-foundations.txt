@@ -1,0 +1,25 @@
+{
+  "quiz": "2026-12-15 · 01 · Lecture 1 — Static games I: normal form, dominance and iterated elimination (simple foundations quiz, 10 questions: 9 foundations, 1 application)",
+  "date": "2026-12-18T16:16:19.294Z",
+  "total": 10,
+  "correct": 9,
+  "byTopic": {
+    "Foundations: formal setup, conditions, assumptions, formal results, empirics": {
+      "total": 9,
+      "correct": 8
+    },
+    "Application: moral hazard in a partnership": {
+      "total": 1,
+      "correct": 1
+    }
+  },
+  "wrong": [
+    {
+      "q": 6,
+      "topic": "Foundations: formal setup, conditions, assumptions, formal results, empirics",
+      "text": "Which statement about a strict dominant-strategy equilibrium $s^D$ matches the slides' propositions?",
+      "your": "C",
+      "correct": "B"
+    }
+  ]
+}

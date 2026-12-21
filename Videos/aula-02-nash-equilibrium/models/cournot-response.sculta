@@ -1,0 +1,32 @@
+# Firm 1's best response to firm 2's output, as two stacks of barrels between two factories.
+# Firm 2 (orange, right) raises its output q2 from 0 to 90; firm 1 (blue, left) answers with
+# q1 = 45 - q2 / 2, so its stack falls from 45 to 0. One barrel is 5 units of output.
+# Z is up. `time` (0 to 1) is set by the renderer for each frame. Built with X to the right
+# and Y away from the camera, then turned 45 degrees to face the iso view.
+
+q2 = 90 * time
+q1 = max(45 - q2 / 2, 0)
+u = 0.016                                   # metres per unit of output
+
+def _level(q, i) = clamp(q - 5 * i, 0.02, 5)            # how much of barrel i is there
+def _barrel(q, i) = cyl(0.36 - 0.04 * (i % 2), u * _level(q, i), segs=36, z0=u * min(5 * i, q))
+
+_tooth = extrude2d([(0, 0), (0.6, 0), (0, 0.26)], -0.4, 0.4) | rot(90, 0, 0)
+def _plant(x) = box(1.2, 0.8, 0.46, z0=0) | move(x, 0, 0)
+  | add(_tooth | move(x - 0.6, 0, 0.45))
+  | add(_tooth | move(x, 0, 0.45))
+  | add(cyl(0.09, 0.62, segs=20, z0=0.4) | move(x + 0.42, 0.22, 0))
+
+plant1 = _plant(-2.15) | mat("plant1", color=(0.5, 0.72, 0.95), metallic=0.2, roughness=0.6)
+  | rot(0, 0, 45)
+plant2 = _plant(2.15) | mat("plant2", color=(0.98, 0.7, 0.42), metallic=0.2, roughness=0.6)
+  | rot(0, 0, 45)
+
+pads = [box(1.0, 1.0, 0.04, z0=-0.04) | move(-0.75, 0, 0),
+        box(1.0, 1.0, 0.04, z0=-0.04) | move(0.75, 0, 0)]
+  | mat("pads", color=(0.55, 0.58, 0.66), metallic=0.1, roughness=0.8) | rot(0, 0, 45)
+
+stack1 = [_barrel(q1, i) for i in range(9)] | move(-0.75, 0, 0)
+  | mat("stack1", color=(0.25, 0.58, 1.0), metallic=0.5, roughness=0.35) | rot(0, 0, 45)
+stack2 = [_barrel(q2, i) for i in range(18)] | move(0.75, 0, 0)
+  | mat("stack2", color=(1.0, 0.52, 0.12), metallic=0.5, roughness=0.35) | rot(0, 0, 45)

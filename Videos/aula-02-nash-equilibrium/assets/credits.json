@@ -1,0 +1,32 @@
+{
+ "cournot": {
+  "file": "cournot.jpg",
+  "title": "File:Antoine Augustin Cournot.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Antoine_Augustin_Cournot.jpg",
+  "retrieved": "2026-12-21",
+  "credit": "Unknown author · Public domain · Wikimedia Commons"
+ },
+ "bertrand": {
+  "file": "bertrand.jpg",
+  "title": "File:Bertrand.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Bertrand.jpg",
+  "retrieved": "2026-12-21",
+  "credit": "Unknown author · Public domain · Wikimedia Commons"
+ },
+ "john-nash": {
+  "file": "john-nash.jpg",
+  "title": "File:John Forbes Nash (1928-2015) portrait.jpg",
+  "author": "Anonymous Unknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Forbes_Nash_(1928-2015)_portrait.jpg",
+  "retrieved": "2026-12-21",
+  "credit": "Anonymous Unknown author · Public domain · Wikimedia Commons"
+ }
+}

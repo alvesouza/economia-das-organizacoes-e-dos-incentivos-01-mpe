@@ -1,0 +1,42 @@
+{
+ "fremont-plant": {
+  "file": "fremont-plant.jpg",
+  "title": "File:NUMMIplantMissionPeakPanorama 3199.jpg",
+  "author": "Ellen Levy Finch ( Elf )",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NUMMIplantMissionPeakPanorama_3199.jpg",
+  "retrieved": "2026-12-21",
+  "credit": "Ellen Levy Finch ( Elf ) · CC BY-SA 3.0 · Wikimedia Commons"
+ },
+ "ford-line-1913": {
+  "file": "ford-line-1913.jpg",
+  "title": "File:Ford assembly line - 1913.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913.jpg",
+  "retrieved": "2026-12-21",
+  "credit": "Unknown author · Public domain · Wikimedia Commons"
+ },
+ "model-t-1908": {
+  "file": "model-t-1908.jpg",
+  "title": "File:Ford Model T fra 1908.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ford_Model_T_fra_1908.jpg",
+  "retrieved": "2026-12-21",
+  "credit": "Unknown author · Public domain · Wikimedia Commons"
+ },
+ "taiichi-ohno": {
+  "file": "taiichi-ohno.jpg",
+  "title": "File:Ohno-Taiichi-1.jpg",
+  "author": "トヨタ自動車工業株式会社社史編集委員会",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ohno-Taiichi-1.jpg",
+  "retrieved": "2026-12-21",
+  "credit": "トヨタ自動車工業株式会社社史編集委員会 · Public domain · Wikimedia Commons"
+ }
+}

@@ -11,6 +11,12 @@ compiled into a single video file.
 The output is **not** a recorded slide deck. A slide deck shows a finished figure and talks
 about it; this shows the figure being constructed, and the construction *is* the argument.
 
+**The screen shows the thing, not words about it.** The voice already says the words. What
+the picture owes the viewer is what a sentence cannot give: the factory and the line running
+through it, who pays whom, which cell of the game, the curve bending, the photograph of the
+place. Read *The picture rule* below before planning a single beat; it exists because three
+finished videos were narrated slides on a black screen.
+
 ## What gets produced
 
 One directory per video, `Videos/<slug>/`:
@@ -22,7 +28,11 @@ Videos/<slug>/
 ├── check_numbers.py     ← asserts every number the narration or the screen states
 ├── beats.json           ← the timing contract: beat id, text, audio, measured duration, word timings
 ├── scenes.py            ← one Manim Scene class per beat, run_time read from beats.json
+├── assets/              ← photographs fetched by explainer-art, and credits.json (versioned)
+├── models/              ← Sculta-Pipe scripts, one per 3D model (versioned)
 ├── audio/               ← one synthesised clip per beat, plus the padded WAVs
+├── build/storyboard/    ← one image per beat from layoutcheck: the picture after every step
+├── build/models/        ← turntable frames rendered from models/ by explainer-art (not versioned)
 ├── media/               ← Manim's render tree (gitignored)
 ├── companion.html       ← only if /companion was asked for; never auto-built
 ├── <slug>.mp4           ← THE DELIVERABLE: one file, video + narration (gitignored)
@@ -41,7 +51,11 @@ Do not re-derive these; do re-check them if a render fails.
 | LaTeX | MiKTeX (`latex`, `pdflatex`, `dvisvgm` present) — `MathTex` renders correctly |
 | Narration | `speechify-tts` (from `video_explainer`) — **verified live**: auth OK, 125 English voices |
 | Compile | `explainer-compile` (from `video_explainer`) — **verified**: 0.0 ms drift on 20 beats |
-| Scene kit | `video_explainer` — timing, screen slots, real tables, collision guard. **Imported, never vendored**; installed by `/manim-kit` |
+| Scene kit | `video_explainer` 0.4 — timing, screen slots, drawings (`icon`, `actor`, `flow`, `stream`, `photo`, `bars`, `PayoffMatrix`), real tables, collision guard. **Imported, never vendored**; installed by `/manim-kit` |
+| Walk | `layoutcheck` — every beat in 2–7 s, no frames encoded: collisions, frozen picture, empty screen, and a storyboard image per beat (2026-12-21) |
+| Picture gate | `stillcheck` — measures the RENDERED frames: how long the picture is frozen, how long it is empty, how much of the frame it uses (2026-12-21) |
+| Art | `explainer-art` — 5,303 bundled line drawings by name or tag; Wikimedia Commons search and download with the licence recorded (2026-12-21) |
+| 3D models | **Sculta** 0.4.7 (`sculta-3d` on npm, GPL-3.0-or-later; Node 24 present) — a headless 3D modelling engine for agents. `explainer-art model` renders a Sculta-Pipe script as a turntable of transparent frames; `model()` plays it (2026-12-21) |
 | Speechify API | `https://api.speechify.ai`, `Authorization: Bearer $SPEECHIFY_API_KEY` from `.env` |
 | Missing | ImageMagick and `sox` are **not** installed — never depend on them |
 
@@ -123,6 +137,222 @@ interplay between concreteness and abstraction."*
 > explicit scope line naming what belongs to the *other* videos, every beat adding one element
 > and nothing else, and a closing image the student should be able to redraw from memory. Read
 > one before planning.
+
+## The picture rule — the screen shows the thing, not words about it
+
+Three fifty-minute videos passed every gate this command had and were watched as *"a black
+screen for too long, and static as well"*. Measured on their rendered frames (2026-12-21,
+picture area only, captions not counted):
+
+| Video | Frozen | Longest still | Stills over 6 s | Picture area empty | First drawing of a typical beat |
+|---|---|---|---|---|---|
+| Econ Org, Lecture 1 | 96% | 60 s | 143 | 10.2 min | at 16.5 s |
+| Econ Org, Lecture 2 | 96% | 108 s | 151 | 9.0 min | at 16.2 s |
+| Finanças II, Topic 1 | 94% | 84 s | 181 | 9.1 min | at 10.8 s |
+
+The narration was sound. The screen showed a grey title, a caption that changed every eight
+seconds, and now and then a small table. Two causes, both in this command, both removed:
+
+1. **The pacing gate capped motion at 30 per cent of a beat**, so it guaranteed a picture
+   frozen for the other 70; and it counted a caption swap as a step. Nothing measured the
+   pixels.
+2. **Nothing made a drawing cheaper than a table**, and the model beat everybody copied was a
+   title, an equation, a caption and a table.
+
+The opening beat of Lecture 1, redrawn on the same narration with the rules below: frozen
+**98% → 28%**, longest still **40.8 s → 4.0 s**, first drawing at **41.2 s → 0.2 s**.
+
+### What goes on the screen
+
+Before writing a beat's scene, read its narration and list **what it names** and **what
+happens**. Each thing named gets a drawing; each thing that happens gets a motion.
+
+| The voice says | The screen shows | Kit |
+|---|---|---|
+| a firm, a bank, a worker, a regulator, a buyer | a line drawing with its name under it | `actor("building-bank", "a bank")` |
+| "the bank lends to the firm", "pays", "monitors", "reports to" | an arrow from one to the other, drawn as the verb is spoken | `flow(bank, firm, "a loan")` |
+| a flow that goes on: cash, cars down a line, orders | tokens that keep travelling along the arrow | `stream(loan, token=icon("coin", 0.5))` |
+| "the line stops", "the money dries up" | the tokens stop where they are | `Halt(tokens)` |
+| a place, a person, a machine, an event that existed | its photograph, with a slow push-in | `drift(photo("ford-line"))` |
+| an object whose shape is the point: a pie cut in slices, a die, a stack of coins | a 3D model built with Sculta, turning on its plate | `model("coins", width=4.5)` |
+| a thing DOING something: a chassis travelling down the line and picking up its wheels, a press coming down, a pie carved two ways | a 3D model animated in Sculta, played on the words that describe the motion | `Run(model("line", loop=False), 0, 0.4)` |
+| "thirty-one hours against nineteen" | two bars growing to those heights | `bars([31, 19], ["GM", "NUMMI"])` |
+| a share: "eighty-five per cent of the workforce" | a crowd of twenty figures, seventeen coloured | a grid of `icon("user")` |
+| a year, a price, a threshold: one number that matters | that number, large | `text("1982", NUMBER)` |
+| a game: players, strategies, payoffs | a board with one large cell per profile | `PayoffMatrix(...)`, `.mark()`, `.ring()` |
+| a function, a threshold, a comparative static | axes with the curve drawn, the point moving, the region shaded | `axes_panel`, `ax.plot`, `MoveAlongPath` |
+| algebra | the line rearranging itself beside the picture it describes | `TransformMatchingTex` in a `Later` |
+| a loop, a hierarchy, a sequence | the nodes placed first, then lit one by one as each is named | `actor` + `flow`, `FadeToColor` |
+
+Find a drawing with `explainer-art icons <words>` (names and tags: `factory`, `handshake`,
+`scale`, `contract`). Find a photograph with `explainer-art search "<words>"`.
+
+### The rules, all enforced
+
+1. **A beat opens on its drawing.** The first step draws something and has no cue, so it
+   starts at second 0. A title may arrive with it or after it, never instead of it. The kit
+   raises if the first drawing comes later than 2 s.
+2. **Something in the picture changes at least every 6 seconds**; every 12 with a stream or a
+   push-in running. In practice that is a step every 3 to 4 seconds: 25 to 40 steps in a
+   two-minute beat, most of them one line. The kit raises on a longer hold and quotes the
+   words spoken during it, which are the list of what to draw.
+3. **Words are not a picture.** A step that only swaps the title or the caption does not
+   reset that clock. Use at most one short caption at a time, for something that must be
+   READ: a number with its unit, a quoted phrase, a source. Never caption the sentence the
+   voice is saying.
+4. **The picture area is never empty for more than 3 seconds.** One small drawing alone on
+   black is empty. When a new picture replaces the old one, its first step brings enough of
+   it to fill the frame: all the actors in grey, say, to be lit as each is named.
+5. **The drawing uses the frame.** Place it in the `full` slot (the whole frame under the
+   title) unless a caption is needed; build figures 2 to 3 units tall, labels at `LABEL` (26)
+   or larger, numbers at `NUMBER` (72). The walk fails a beat that uses less than 40 per cent
+   of the picture area at the median.
+6. **A table is for a thing that is a table**: a payoff matrix, a balance sheet, a schedule of
+   numbers the voice reads across. Rows of phrases are a slide: draw what the phrases describe.
+   At most one table in any stretch of two minutes.
+7. **An equation never sits alone.** A derivation shares the frame with the picture it is
+   about (the curves, the board, the actors), and each line that lands is echoed on that
+   picture: the point it found, the region it bounds, the term it compares.
+8. **Motion means something.** A stream runs where something in the story really flows, a
+   push-in sits on a photograph being discussed, a highlight lands on the word that names its
+   object. Nothing pulses to pass a gate; Sanderson's line still rules: *every movement on
+   the screen should be deliberate, with an identifiable purpose.*
+9. **One picture carries about 20 to 40 seconds.** A two-minute beat is three to five
+   pictures, each built up step by step and then replaced. Do not rebuild the same frame five
+   times, and do not hold one frame for two minutes.
+
+### Photographs and drawings from the net
+
+- **Only through `explainer-art`**, which uses Wikimedia Commons because every file there has
+  a machine-readable licence. `explainer-art get "File:..." --into Videos/<slug> --name <stem>`
+  refuses anything that is not public domain, CC0, CC BY or CC BY-SA, saves the image under
+  `assets/` and records author, licence and source page in `assets/credits.json`.
+- **`photo("<stem>")` shows the credit under the picture**, read from that record. An image
+  without a record raises. Do not crop the credit out and do not shrink it below size 16.
+- **Use a photograph for what existed**: the plant, the assembly line, the person whose
+  result this is, the object. Give it 6 to 11 units of width and a `drift()`, and keep
+  drawing beside or under it. A photograph is one picture of a beat, not its wallpaper.
+- **A photograph must be of the thing.** A generic factory is not Highland Park, and a
+  stock portrait is not the author. If Commons has no picture of the actual subject, draw it
+  with `icon()` and say nothing false.
+- **No company logos and no trademarks.** The bundled set leaves brand marks out on purpose.
+  Name the company in text.
+- **Never fetch inside a scene file.** Scenes are rendered dozens of times; assets are
+  fetched once, by hand, and committed with their credits.
+
+### 3D models, with Sculta
+
+[Sculta](https://github.com/wrong-nebula/sculta) is a headless 3D modelling engine written
+for agents: a short script in its pipe language becomes a watertight solid in milliseconds,
+with no Blender and no GPU. Here it supplies the objects a flat pictogram cannot: the thing
+is seen from every side while the voice talks about it.
+
+```bash
+npx -y sculta-3d spec                         # the language, about 500 tokens: read it first
+npx -y sculta-3d render --scene --view iso --out build/models/try.png models/chassis.sculta
+explainer-art model models/chassis.sculta --into "Videos/<slug>"     # 120 turntable frames
+explainer-art model models --into "Videos/<slug>"                    # every script in models/
+```
+```python
+chassis = model("chassis", width=4.5, period=12)       # an image: FadeIn(chassis), place it
+```
+
+A script is a list of named parts. One that renders well on a black screen:
+
+```
+# models/coins.sculta — Z is up; `spin` (degrees) is set by the renderer for each frame
+def coin(z) = cyl(0.5, 0.08, segs=48, z0=z) | bevel(top_rim, 0.012) | bevel(bottom_rim, 0.012)
+stack = [coin(0.085 * i) for i in range(6)]
+  | mat("gold", color=(0.95, 0.76, 0.22), metallic=0.9, roughness=0.3) | rot(0, 0, spin)
+```
+
+- **Every named part ends with `| rot(0, 0, spin)`.** That is what makes it a turntable; a
+  script that never mentions `spin` is rendered once, as a still.
+- **Centre the model on the Z axis.** The renderer puts a dark plate under it, wide enough
+  for the farthest corner, so the camera does not zoom as the model turns; a model built off
+  to one side sits small on a large plate.
+- **Give every part a material with a light, saturated colour** (`mat("name", color=(r,g,b))`).
+  Unpainted grey and dark colours vanish on black. Helpers are prefixed `_` so they stay out
+  of the scene.
+- **Look before you render the turntable.** `sculta render --view iso` writes one preview in
+  under two seconds: read it, fix the script, repeat. Sculta refuses a non-watertight solid
+  (exit code 3) and says which part; overlap joined solids slightly and make cutters longer
+  than what they cut.
+- **Scripts are versioned in `models/`; frames are not.** They land in `build/models/<name>/`
+  (120 PNGs, a few megabytes) and are rebuilt with the second command above.
+- **Use it for an object, not for an idea.** A chassis on the line, a pie carved into debt and
+  equity, a die for a mixed strategy, a vault, a gear train: yes. "Governance", "incentives",
+  "equilibrium": no, those are actors, flows and boards. Two or three models carry a video;
+  ten make it a catalogue.
+- **A model is a picture like any other**: it appears on the words that name it, something
+  is drawn beside it, and it leaves when the narration moves on. While it turns it counts as
+  alive (the 12-second limit), which is honest only while the voice is still on that object.
+- Sculta is GPL-3.0-or-later and is **run, not bundled**: `explainer-art` installs the pinned
+  npm package into `~/.cache/video-explainer/sculta/` on first use. The models are this
+  project's own work and need no credit line. Its MCP server
+  (`npx -y -p sculta-3d sculta-mcp`) is an alternative for building a model interactively;
+  the scripts it produces go through the same `explainer-art model`.
+
+### Animating a 3D model
+
+A turntable shows an object. A **clip** shows it doing something, and that is where a 3D model
+earns its place: in Lecture 1 of Econ Org the chassis travels down the line past three
+standing workers and picks up its wheels, its engine and its body, while the voice says
+exactly that. The workflow, in order:
+
+1. **Take the motion from the narration.** Mark the phrase where the motion starts, the
+   phrase where each stage lands, and the phrase where it ends. If no sentence describes a
+   motion, the model is a turntable or a still, not a clip.
+2. **Write the script around `time`.** The renderer evaluates the whole script once per
+   frame with `time` running from 0 to 1 (and `spin` from 0 to 360). Whatever moves is an
+   expression of `time`:
+
+   ```
+   x = -2.6 + 5.2 * time                                        # the chassis travels
+   def mounted(at) = clamp((time - (at - 0.07)) / 0.14, 0, 1)   # 0 waiting, 1 on the chassis
+   k = mounted(0.5)                                             # the engine joins half-way
+   engine = box(0.36, 0.34, 0.26, z0=0) | mat("engine", color=(0.98, 0.55, 0.25))
+     | move((1 - k) * 0.0 + k * (x + 0.38), (1 - k) * -1.15, 0.08 + k * 0.28)
+   ```
+
+   | Motion | Idiom |
+   |---|---|
+   | travel | a coordinate linear in `time`: `move(-2.6 + 5.2 * time, 0, 0)` |
+   | a part that joins at a moment | blend its waiting place and its mounted place with a clamped ramp, as above |
+   | turning | `rot(0, 0, 360 * turns * time)`, with whole `turns` if the clip loops |
+   | growing, filling, opening | a dimension or an angle that is a function of `time` |
+   | two stages | two ramps: `a = clamp(time / 0.5, 0, 1)` and `b = clamp((time - 0.5) / 0.5, 0, 1)` |
+
+   Every part exists for the whole clip, so a part cannot appear from nothing: park it where
+   it reads as waiting (on a bench beside the line) and bring it in. The language has no
+   `if`, no nested comprehension and no list of lists: use `clamp`, `min`, `max`, write the
+   four wheels out, and join a figure's body and head with `add()`.
+3. **Render, and read the sheet.** `explainer-art model models/<name>.sculta --into .` writes
+   120 frames and `build/models/<name>/sheet.png`, eight of them from first to last. Check
+   that every stage is visible, nothing jumps, and the model is centred and large. A syntax
+   error names the script line; a solid that fails Sculta's watertight check names the part
+   and the frame it failed on. The camera is held fixed for the whole clip by a plate sized
+   to the farthest reach of any frame, so keep the action near the Z axis.
+4. **Play it on its words.**
+
+   ```python
+   line = model("assembly-line", width=11.0, loop=False)       # waits on its first frame
+   b.step(st.place("full", line) + [FadeIn(line)], t=1.0, cue="First small parts")
+   b.step([Run(line, 0.0, 0.36)], t=2.4, cue="carried along a line")
+   b.step([Run(line, 0.36, 0.64)], t=1.8, cue="each doing one small task")
+   b.step([Run(line, 0.64, 1.0)], t=2.2, cue="as it went by")
+   ```
+
+   `Run(model, start, end)` plays that stretch of the clip over the step, at constant speed.
+   A step is at most 3 seconds, so a long motion is cut into stretches on successive
+   phrases; between them the model holds, which is right: the voice is describing what just
+   happened. `Run(m, 1.0, 0.0)` plays backwards.
+5. **A motion that repeats** (meshing gears, a conveyor that never stops) is written so that
+   `time = 1` shows what `time = 0` shows, and is left on `model(name, period=6)`: it loops
+   while it is on screen and counts as alive.
+6. **Then the usual gates.** A `Run` is a change of picture like any other step, so the walk,
+   the storyboard and `stillcheck` treat it as one. For a 1080p60 master render the clip with
+   `--frames 240`, or the motion steps where the draft was smooth.
 
 ## Instructions
 
@@ -233,9 +463,17 @@ The plan contains:
   viewer should care, against Sanderson's **Motivation** criterion. Open on a concrete question
   or a picture that does not yet make sense — **never** on a definition or an outline ("never
   start with definitions"). Write the hook out and check it against the 30-second deadline.
-- **Beat sheet** — a table: beat id, what is on screen, what moves, the narration's job, the
-  seconds budgeted, and the book page it is anchored to. Budget from the length answer at the
-  voice's measured rate (**about 170 words per minute for `george`**, re-measured), plus each pause.
+- **Beat sheet** — a table: beat id, the narration's job, the seconds budgeted, the book page
+  it is anchored to, and **the pictures**: for each 20 to 40 seconds of the beat, what is
+  drawn (which actors, which chart, which photograph), what is on screen at second 0, and
+  what moves. A beat whose picture column reads "title + table" or "equation" is not planned
+  yet. Budget from the length answer at the voice's measured rate (**about 170 words per
+  minute for `george`**, re-measured), plus each pause.
+- **Assets** — the photographs the video needs (the place, the person, the object), each
+  with the Commons file it will come from, checked with `explainer-art search` while
+  planning. A photograph that does not exist is found out here, not at render time. And the
+  **3D models**: the two or three objects worth seeing in the round, each named with the
+  beat that shows it.
 - **The wrong first attempt**, where the topic has one. Showing a plausible approach failing,
   then fixing it, is the channel's most characteristic move and the hardest to fake. For a
   Solow video: assume the saving rate maximises consumption, discover it does not. For money:
@@ -278,6 +516,10 @@ Write `Videos/<slug>/script.md`: one block per beat, with the beat id as its hea
   voice says at that moment — "draw a concave utility function", "now the chord". The scene
   passes that phrase as `cue=`, so the step starts on the word. A step no sentence names is
   either decoration (delete it) or a sentence missing from the script.
+- **Write sentences the screen can draw.** "The bank lends to the firm, and the firm pays
+  interest back" is two arrows. "Financial intermediation matters" is nothing. When a
+  paragraph names no thing and no action for six seconds, the picture will freeze there:
+  rewrite it around who does what, or cut it.
 - **Write for the ear.** Sentences under about 25 words; no parenthetical asides (TTS reads
   them at the same pitch, so they lose their brackets); spell out abbreviations ("for example",
   not "e.g."); say "minus" and "over", never a symbol.
@@ -367,48 +609,68 @@ the decision can be revisited without re-researching it.
 `run_time` taken from `beats.json`.
 
 **Use the kit.** The `video_explainer` package (installed by `/manim-kit`, never vendored) exists so
-that three measured failures cannot recur. Import it rather than hand-rolling plumbing:
+that four measured failures cannot recur. Import it rather than hand-rolling plumbing:
 
 ```python
 """Scenes for <slug>. One Scene per beat; durations come from beats.json."""
 from manim import *
-from video_explainer import Beat, Stage, balance_sheet, note, title, axes_panel
+from video_explainer import LABEL, Beat, Stage, actor, flow, icon, stream, title
 
 class BeatOne(Scene):
+    """Narration: "A firm needs money today. Savers have it. A bank stands between them:
+    savers hand it deposits, and the bank lends to the firm. ..."""
+
     def construct(self):
         st, b = Stage(self), Beat(self, "BeatOne")
-        ax, panel = axes_panel([0, 5, 1], [0, 3, 1], x_label="trips per year")
-        curve = ax.plot(lambda x: 2 * x ** 0.5, color=BLUE)
-        b.step(st.show("title", title("Why hold money at all?")), t=0.6, hold=1)
-        b.step(st.show("main", panel), t=1.0, hold=2)
-        b.step([Create(curve)], t=1.2, hold=4)          # motion is fast; the hold carries the voice
-        b.step(st.show("note", note("more trips, smaller balances")), t=0.8, hold=3)
-        b.run()                                          # ends exactly on the narration's length
+        firm = actor("building-factory-2", "the firm", 2.6, BLUE)
+        bank = actor("building-bank", "a bank", 2.6, TEAL)
+        savers = actor("users", "savers", 2.6)
+        row = VGroup(savers, bank, firm).arrange(RIGHT, buff=2.2)
+        deposits, loan = flow(savers, bank, "deposits"), flow(bank, firm, "a loan", YELLOW)
+        scene_ = st.place("full", VGroup(row, deposits, loan))      # positioned once, whole
+        coins = stream(loan, token=icon("coin", 0.5, YELLOW))       # after placing: final spot
+
+        b.step(scene_ + [Create(firm.pic), FadeIn(firm.cap)], t=1.0)             # second 0
+        b.step([Create(savers.pic), FadeIn(savers.cap)], t=0.9, cue="Savers have it")
+        b.step([Create(bank.pic), FadeIn(bank.cap)], t=0.9, cue="A bank stands")
+        b.step([GrowArrow(deposits.arrow), FadeIn(deposits.cap)], t=0.8, cue="hand it deposits")
+        b.step([GrowArrow(loan.arrow), FadeIn(loan.cap)], t=0.8, cue="lends to the firm")
+        b.step(st.add_to("full", coins), t=0.5)            # the loan is now seen flowing
+        b.step(st.show("title", title("Finance moves money across time")), t=0.6,
+               cue="what finance is")                      # words: allowed, never counted
+        b.run()                                            # ends exactly on the narration
 ```
 
-### The pacing rule — the one that was got wrong
+A complete beat written this way (38 steps, five pictures, a photograph, two streams) is
+`BeatOpen` in `Videos/aula-01-does-organization-matter/scenes.py` of the Econ Org project.
 
-**Animations run at their own natural speed; the narration's slack is spent HOLDING a still
-frame.** Never stretch one animation across a whole paragraph of speech.
+### The pacing rule — fast gestures, and a picture that keeps changing
 
-This is not a matter of taste. The first cut of the Aula 7 video spread each beat's full
-duration across seven or eight animations and averaged **15.2 seconds per animation**, against
-an idiom of roughly **0.5 to 3 seconds**. Every movement crawled. The viewer's verdict was
-immediate: *"video movement is too slow."*
+**Animations run at their own natural speed, and there are enough of them that the picture
+is never left frozen.** Two failures bracket this rule, and both were shipped:
 
-- `t` (the motion) stays between **0.6 and 2.0 seconds**. The kit raises `ValueError` above 3.
-- `hold` is a relative weight for the still frame that follows, and that is where a
-  150-second narration actually goes.
-- **A long beat gets MORE steps, never slower ones.** Budget **12 to 20 steps per beat**.
-  Seven steps in a 150-second beat is the bug, not a style.
+- *Crawling.* The first cut of the Aula 7 video spread each beat across seven or eight
+  animations and averaged **15.2 seconds per animation**. Every movement crawled.
+- *Frozen.* The fix made the gestures quick and spent the rest of the narration on a held
+  still frame: three videos frozen for **94 to 96 per cent** of their length.
+
+So:
+
+- `t` (the motion) stays between **0.5 and 2.0 seconds**. The kit raises `ValueError` above 3.
+  A long beat gets MORE steps, never slower ones.
+- **No hold longer than 6 seconds**, or 12 while a `stream` or a `drift` is running. `Beat`
+  raises on a longer one and prints the words spoken during it. That is not an obstacle to
+  route around: those words are what the screen should be showing.
+- **Budget one step every 3 to 4 seconds**: 25 to 40 in a two-minute beat. Most are one line:
+  a part of the drawing appearing, an arrow growing, a bar rising, a highlight on the thing
+  just named (`Indicate`, `Circumscribe`, `FadeToColor`).
 - **Steps start on their words.** Pass `cue="..."` for every step the narration names;
-  `hold` weights only share the time *between* cues. Without cues, a step lands wherever its
-  weight puts it, and the voice can be a sentence ahead of the picture — which is the failure
-  "the voice says what the screen is doing" exists to forbid. The kit raises if a cue is not in
-  the narration or is out of order.
-- **No still frame over about 15 seconds** unless the voice is reading what is on it. A long
-  explanation over one picture gets a highlight, an arrow or an annotation per point it makes.
-- Reveal progressively: axes, then curve, then label, then annotation — four steps, not one.
+  `hold` weights only share the time *between* cues. The kit raises if a cue is not in the
+  narration or is out of order, or if a step is given less time than its motion needs.
+- **Reveal progressively**: axes, then curve, then label, then the point, then the region.
+  Place the whole drawing once with `st.place`, then reveal its parts, each on its cue.
+- **A caption swap is not a step.** `Stage` marks title and note changes as words, and
+  `Beat` does not count them towards the 6 seconds.
 
 ### The layout rule — nothing is drawn over anything
 
@@ -416,44 +678,65 @@ Free-floating labels placed with `next_to` collide, and the result is unreadable
 the first cut had *"lend, and deposits rise"* written straight across *"excess reserves,
 earning nothing"*.
 
-- **All text goes through `Stage`.** Slots are `title`, `main`, `left`, `right`, `aside`,
-  `note`, and each holds **one occupant**: `st.show("note", x)` removes what was there.
+- **All text goes through `Stage`.** Slots are `title`, `full`, `main`, `left`, `right`,
+  `aside`, `note`, and each holds **one occupant**: `st.show("note", x)` removes what was
+  there. `full` is the whole frame under the title and is where a drawing normally goes;
+  `main` leaves room for a caption in `note`.
+- **Set every label with `text()`**, never a bare `Text()`: Pango eats word spaces at small
+  sizes ("hours per car" was rendered as "hoursper car" in three videos), and `text()` lays
+  the label out large and scales it down.
 - A second idea in the same region **replaces** the first. It does not join it.
 - Labels bound to a chart are fine, because they belong to that mobject group — but two such
   labels must never share space either.
 
-### Tables have cells
+### Tables have cells, and are rare
 
 Three labels stacked inside one rectangle is not a table; it is three labels and a box, and it
 reads as a mistake. Use `table()` or `balance_sheet()` from the kit: real rules, one cell per
 value, one row per line item. A balance sheet with reserves, bonds and loans has **three rows**
 on the asset side, each in its own cell.
 
+And ask first whether it should be a table at all. Two numbers compared are `bars()`. A game
+is a `PayoffMatrix`. "Ford: one model, dedicated machines, narrow jobs" is three drawings in
+a row under the word Ford, not three cells of text. A table earns its place only when the
+viewer must read ACROSS it: several numbers in rows and columns that the voice walks through.
+
 ### Derivations are written out, line by line
 
 Only under the *Textbook derivation* answer from Step 0 — the other three settings forbid
-this. Here the algebra **is** the visual object, and the beat is the page of a book being
-written, not a picture being built.
+this. Here the algebra is the argument, and the beat is the page of a book being written
+**next to the picture it is about**: a derivation alone on a black screen is the failure the
+picture rule exists to end.
 
-- **One line per step.** Line appears, holds while the voice says what was done to it, next
-  line appears beneath. A `Beat` of 150 seconds carries roughly twelve to eighteen lines at
-  `t=0.6` with the slack in `hold` — the ordinary 12–20 steps per beat, spent on algebra.
+- **One line per step, and a second step on the picture.** A line appears on its cue; then,
+  while the voice says what it means, the picture answers it. A page of a dozen lines is
+  therefore twenty-five to thirty steps, which is what a two-minute beat needs anyway.
 - **Build the whole stack first, then reveal it line by line.** `Beat` collects every step
   before it plays any, so an animation is built against the object as it stands at the END of
   the declarations. Growing a `VGroup` step by step and handing it to `FadeIn` showed every
   line at the first step (14 beats of Econ Org aula-01). Instead: build all lines up front in
-  one `VGroup` (the `main` slot's one occupant), place it, set every line after the first to
-  `opacity 0`, and reveal line *k* at step *k* (`FadeIn(lines[k])`); recolour with
-  `FadeToColor`, not by mutating colours between declarations. The same holds for any object
-  an earlier step animates: never mutate it between `.step()` calls.
+  one `VGroup`, hand it to `st.place(...)` with the picture, and reveal line *k* at step *k*
+  (`Write(lines[k])`); recolour with `FadeToColor`, not by mutating colours between
+  declarations. The same holds for any object an earlier step animates: never mutate it
+  between `.step()` calls.
 - **The live line is `focus`; every line above it goes `muted`.** The viewer must know, at a
   glance, which line the voice is on. Recolour the previous line in the step that introduces
   the next one.
-- **Animate the manipulation, never the retype.** A term crossing the equals sign is a
-  `Transform` of the line into its successor; it is the one moment where the animation
-  outperforms the book, and re-typesetting it as a fresh line throws that away. Use a fresh
-  line for a genuinely new statement (substituting a second equation, imposing a condition),
-  and `Transform` for rearrangement of the line already on screen.
+- **Animate the manipulation, never the retype.** A term crossing the inequality sign is the
+  line morphing into its successor; it is the one moment where the animation outperforms the
+  book. Write each line as a `MathTex` with its terms as separate arguments, put the successor
+  at the same place, and morph with `TransformMatchingTex`, built when the step plays:
+
+  ```python
+  ineq2.move_to(ineq1)
+  b.step([Later(lambda: [TransformMatchingTex(ineq1, ineq2)])], t=1.4, cue="Move the costs")
+  ```
+
+  (`from video_explainer.manim_kit import Later`.) Use a fresh line for a genuinely new
+  statement: substituting a second equation, imposing a condition.
+- **The derivation shares the frame with its picture.** Curves on the left, algebra on the
+  right; when a line lands, the picture answers: the crossing point flashes, the threshold
+  drops to the axis, the region where the inequality holds fills in.
 - **Number the lines you refer back to** — `(1)`, `(2)`, in `muted` at the right margin,
   exactly as a book does — and say the number out loud when you use it later.
 - **Say what was done, not what is written.** "Divide both sides by $P$" while the division
@@ -486,9 +769,18 @@ Other scene rules:
   say which you are using in the first beat, exactly as a solution would.
 - **Scope guard.** The forbidden list comes from the project's `CLAUDE.md` and its
   course-programme rule file. Read it there; never carry another course's list over.
-- **Text is legible at 480p.** Nothing below `font_size` 22; prose labels in `WHITE` or
-  `GREY_A`, never mid-grey on black; axes carry their labels and units.
-- Keep a scene under ~60 lines. A beat that needs more is under-planned.
+- **Text is legible on a phone.** Nothing a viewer must read below `LABEL` (26); body text
+  at `BODY` (32); the number that matters at `NUMBER` (72). Prose labels in `WHITE`, `GREY_A`
+  or the colour of the thing they name, never mid-grey on black; axes carry their labels and
+  units. The only smaller text is a photograph's credit.
+- **`.animate` and fade-outs see the scene as it is when the step plays.** `Beat` collects
+  every step before playing any; the kit rebuilds each `.animate` target at play time and
+  fades out of a slot only what is on screen then. Anything else you construct from an
+  object's current state (a `Transform` to a copy, a `TransformMatchingTex`) goes in a
+  `Later(lambda: [...])` if an earlier step changes that object.
+- A beat is several pictures; give each its own block of the scene with a one-line comment
+  naming it. A two-minute beat runs 90 to 140 lines. That is the price of a picture that
+  keeps up with the voice, and most of the lines are single steps.
 
 ### Step 5b: Visual assets that did not come from Manim
 
@@ -497,15 +789,28 @@ the palette — within one hard constraint.
 
 **What you may bring in**
 
+- **Line drawings**, via `icon()` and `actor()`: 5,303 outline pictograms bundled with the
+  kit (Tabler Icons, MIT), drawn as strokes so `Create()` draws them by hand.
+  `explainer-art icons bank` lists the names matching a word.
+- **3D models built with Sculta**, via `explainer-art model` and `model()`: see *3D models,
+  with Sculta* above.
+- **Photographs and scans from Wikimedia Commons**, via `explainer-art get` and `photo()`:
+
+  ```bash
+  explainer-art search "Ford assembly line 1913"            # titles, licences, sizes
+  explainer-art get "File:Ford assembly line - 1913.jpg" --into "Videos/<slug>" --name ford-line
+  ```
+  ```python
+  line = drift(photo("ford-line", width=6.2))               # credit line drawn under it
+  ```
 - **matplotlib figures**, via `mpl_figure()`. The right tool for scatters, long time series,
   histograms, heatmaps, anything with many marks. The kit styles axes for a dark canvas and
   caches the PNG, so re-rendering a beat does not redraw the chart.
-- **Original vector art** you draw as SVG, via `svg_asset()`. Diagrams, schematics, icons.
-- **Generated images** — PIL or a procedural texture — for backgrounds and fills.
-- **Public-domain and openly licensed material**: Wikimedia Commons, the Internet Archive's
-  public-domain collections, NASA, and the statistical agencies and central banks whose charts
-  and photographs are public records (FRED, BLS, IBGE, BCB). CC0 needs nothing; CC-BY needs the
-  attribution actually written down.
+- **Original vector art** you draw as SVG, via `svg_asset()`.
+- **Other public-domain and openly licensed material**: the Internet Archive's public-domain
+  collections, NASA, and the statistical agencies and central banks whose charts and
+  photographs are public records (FRED, BLS, IBGE, BCB). Save it under `assets/`, add its
+  entry to `assets/credits.json` by hand in the same shape, and `photo()` will show it.
 
 **What you may not**
 
@@ -520,20 +825,41 @@ particular news segment — the honest options are to **link** to it beside the 
 a schematic of what happened, a quotation on screen with its source.
 
 **Provenance is part of the deliverable.** Every asset that did not originate in this project
-goes into `provenance.md` with its source URL, its licence, and the date it was retrieved —
-the same discipline the data series already follow. `image_asset()` refuses to load anything
-without a `credit`, deliberately.
+is in `assets/credits.json` with its author, licence, source page and the date it was
+retrieved, and `provenance.md` lists them — the same discipline the data series already
+follow. `photo()` refuses an image with no record, deliberately, and prints the credit on
+screen: a CC BY photograph whose attribution is only in a file nobody opens is not attributed.
 
-### Step 5c: Prove the layout before spending a render
+### Step 5c: Walk every beat, and LOOK at it, before spending a render
 
 ```bash
-layoutcheck "Videos/<slug>"        # every scene, no frames written, ~30 s a beat
+layoutcheck "Videos/<slug>"                      # every scene, no frames encoded, 2-7 s a beat
+layoutcheck "Videos/<slug>" --scene BeatOne      # one beat while you are writing it
 ```
 
-It runs each scene with Manim's own `skip_animations` and fails on any text drawn over other
-text or over a brace. Fix every collision before rendering. A covered glyph is a **wrong
-caption** -- beat 1 of aula-07 once read `.5 points` because a brace sat on the `1` -- and
-neither the renderer nor a glance at the file will tell you.
+It runs each scene with Manim's own fast-forward and fails a beat when:
+
+- text is drawn over other text or over a brace (a covered glyph is a **wrong caption**:
+  beat 1 of aula-07 once read `.5 points` because a brace sat on the `1`);
+- the picture does not change for more than 6 s (12 s with a stream running);
+- the beat opens on an empty screen, or the picture area is empty for more than 3 s;
+- the drawing uses less than 40 per cent of the picture area at the median.
+
+For every timing failure it quotes the narration spoken meanwhile:
+
+```
+BeatOpen: opens on an empty screen for 40.6s while the voice says: "Fremont, California. A
+car plant on the east side ... the very people GM had laid off."
+```
+
+Those words are the work order: draw the plant, the people, the lay-off.
+
+**Then open `build/storyboard/<Beat>.png`.** It is the picture after every step, stamped
+with the step number, the time and the share of the frame in use. A beat can pass every
+number and still be wrong in ways only an eye catches: a drawing crowded into one corner, a
+label too small, a colour that reverted, an arrow through a caption, a picture that does not
+match what the voice is saying at that second. Read every storyboard before rendering;
+the walk is cheap precisely so that this happens once per edit, not once per video.
 
 **A checker that flags everything is broken, not thorough.** The first version of this probe
 imitated Manim's staging instead of using it, re-added every faded-out mobject, and reported
@@ -552,7 +878,10 @@ for S in BeatOne BeatTwo ...; do python -m manim render -ql --media_dir "media" 
 - **Render at `-ql` (854×480, 15 fps) first — always, for every beat.** This is not a
   throwaway: the 480p pass gets compiled into a complete, watchable video, because the only
   reliable way to judge twenty minutes of pacing and composition is to watch twenty minutes of
-  it. Stills lie.
+  it. Stills lie. A two-minute beat with streams running renders in 20 to 40 seconds at `-ql`
+  (measured 2026-12-21), so re-rendering after an edit is not a cost worth avoiding.
+- **Motion at 15 fps is coarse.** Streams and push-ins that look smooth at `-qm` (30 fps)
+  step visibly at `-ql`. Judge composition and timing on the draft, smoothness at `-qm`.
 - **Then stop and ask** before rendering at `-qh`. See Step 7b.
 - `-qm` is 1280×720/30 for a quick look; `-qk` is 4K/60, worth it only when the source material
   genuinely resolves beyond 1080p.
@@ -599,16 +928,27 @@ Judging pacing by eye is how a 20-beat video shipped at **15.2 seconds per anima
 the gate instead:
 
 ```bash
-beatcheck "Videos/<slug>"                              # static: steps, motion share, max t
+beatcheck "Videos/<slug>"                              # static: steps, max t, cues, routing
 beatcheck "Videos/<slug>" --rendered                   # also ffprobe every beat
-beatcheck "Videos/<slug>" --rendered --quality 1080p60
+stillcheck "Videos/<slug>"                             # the rendered frames: frozen, empty, fill
+stillcheck "Videos/<slug>" --scene BeatOne --list 4    # one beat, with every still over 4 s
 ```
 
-It fails the build when a beat has too few steps for its length, when motion exceeds 30 per
-cent of the beat, when any single animation runs over 2 seconds, when a beat has fewer than one
-`cue=` per 30 seconds, when a scene never touches a `Stage` slot, or when a render's length
-disagrees with its narration by more than about half a second. Exit code 2 means fix the scene,
-not the gate.
+`beatcheck` fails the build when a beat has too few steps for its length, when any single
+animation runs over 2 seconds, when a beat has fewer than one `cue=` per 30 seconds, when a
+scene never touches a `Stage` slot, or when a render's length disagrees with its narration by
+more than about half a second.
+
+`stillcheck` is the gate that reads pixels. It samples each rendered beat four times a second,
+looks only at the picture area (the title row and the caption row are words), and fails a
+beat when the picture is unchanged for more than 6.5 s, frozen for more than 60 per cent of
+the beat, empty for more than 3 s, without a first drawing by 2 s, or using less than 40 per
+cent of the frame at the median. The walk predicts all of this from the scene; `stillcheck`
+measures it on what was actually rendered, and it is what is reported to the user.
+
+Exit code 2 means fix the scene, not the gate. In particular, do not answer a frozen stretch
+with a pulse, a wiggle or a new caption: answer it with the drawing the narration is asking
+for in that stretch.
 
 **A tool a step names must exist and must run.** A plan that cites a gate like `beatcheck` before
 anyone has written it is not a plan, it is a wish — and the first sign of it is a bare
@@ -664,21 +1004,24 @@ renders and give the user the file:
 explainer-compile "Videos/<slug>" --name "<slug>-480p"
 ```
 
-**Look at it before handing it over.** Stills lie about pacing, but they do not lie about
-layout. Pull one frame every 20 seconds into contact sheets and read every sheet:
+**Measure it and look at it before handing it over.**
 
 ```bash
+stillcheck "Videos/<slug>"                       # must print "all pass"
 ffmpeg -v error -i "Videos/<slug>/<slug>-480p.mp4" -vf "fps=1/20,scale=427:-1,tile=4x3" \
        "Videos/<slug>/build/sheet_%02d.png"
 ```
 
-Fix before reporting: a frame that is empty or unchanged across three tiles, text too small or
-too dim to read, axes without labels, anything drawn over anything, a title that contradicts
-the narration. Then spot-check three cues: extract the frame half a second after each cue time
-(`cue_times`) and confirm the named object is on screen.
+Read every contact sheet. Fix before reporting: a tile that is mostly black, the same tile
+three times in a row, a frame that is a table or a block of text, text too small or too dim
+to read, axes without labels, anything drawn over anything, a picture that does not show what
+its beat is about. Then spot-check three cues: extract the frame half a second after each cue
+time (`cue_times`) and confirm the named object is on screen.
 
-Report its duration, size and measured drift, and say plainly what it is: the whole video at
-854x480 - correct in content and timing, low in resolution.
+Report its duration, size and measured drift, **and the picture numbers from `stillcheck`**:
+the share of the video that is frozen, the longest still, and the minutes of empty picture.
+Say plainly what the file is: the whole video at 854x480 — correct in content and timing,
+low in resolution. If nobody has watched it end to end, say that too.
 
 **Then ask, and wait.** Never start the high-quality render on your own initiative:
 
@@ -738,10 +1081,16 @@ deliberately left out and where it belongs; and anything that could not be verif
   `ffprobe` on real audio.
 - **Never print or commit the API key.** It lives in the gitignored `.env`; the client reads
   it from the environment. `provenance.md` records the voice, not the credential.
-- **One visual object per beat, one meaning per colour, one thesis per video.** These three
-  are what separate an explainer from an animated slide deck.
-- **Motion is fast and holds are long.** 12 to 20 steps a beat, each under 3 seconds. The
-  measured failure was 15.2 seconds per animation; do not repeat it.
+- **One idea per beat, one meaning per colour, one thesis per video.** These three are what
+  separate an explainer from an animated slide deck.
+- **The screen shows the thing.** Every beat opens on a drawing at second 0; every named
+  actor is drawn, every action moves, every comparison is bars, every place and person that
+  existed is a photograph with its credit. A title, a caption and a table are not a picture.
+- **Motion is fast and the picture keeps changing.** Each step under 3 seconds, a step every
+  3 to 4 seconds, no hold over 6. The two measured failures were 15.2 seconds per animation
+  and a picture frozen 96 per cent of the time; do not repeat either.
+- **Walk, look, render, measure.** `layoutcheck` and its storyboards before a render;
+  `stillcheck` on the render; contact sheets before handing over.
 - **Steps start on their words.** Every step the narration names carries `cue=`; pauses are
   real silence in the audio, never extra frames bolted onto the beat.
 - **Nothing is ever drawn over anything.** Every piece of text goes through a `Stage` slot,
