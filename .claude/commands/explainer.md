@@ -19,13 +19,14 @@ One directory per video, `Videos/<slug>/`:
 Videos/<slug>/
 ├── plan.md              ← thesis, beat sheet, scope, what is deliberately left out
 ├── script.md            ← the narration, beat by beat, human-readable
-├── beats.json           ← the timing contract: beat id, text, audio file, measured duration
+├── check_numbers.py     ← asserts every number the narration or the screen states
+├── beats.json           ← the timing contract: beat id, text, audio, measured duration, word timings
 ├── scenes.py            ← one Manim Scene class per beat, run_time read from beats.json
 ├── audio/               ← one synthesised clip per beat, plus the padded WAVs
 ├── media/               ← Manim's render tree (gitignored)
 ├── companion.html       ← only if /companion was asked for; never auto-built
 ├── <slug>.mp4           ← THE DELIVERABLE: one file, video + narration (gitignored)
-├── <slug>.srt           ← subtitles, generated from beats.json
+├── <slug>.srt           ← subtitles, written by explainer-compile: short word-timed cues
 └── provenance.md        ← sources cited, voice used, versions, render settings, checksums
 ```
 
@@ -48,9 +49,16 @@ Speechify facts that constrain the script, all verified live:
 
 - `POST /v1/audio/speech` returns **JSON with base64 `audio_data`**, not binary, and caps
   `input` at **2000 characters** (2001 → HTTP 400). The client chunks on sentence boundaries.
-- `speech_marks` are **word level, in milliseconds** — so a beat can be synced to a word, not
-  just to a clip. But they under-report length (1750 ms of marks vs 1800 ms of file), so clip
-  duration always comes from `ffprobe`.
+- `speech_marks` are **word level, in milliseconds**. The client flattens them into each beat's
+  `words` (`[start_s, end_s, word]` on the finished clip's timeline, chunks and pauses offset),
+  which is what `Beat.step(..., cue=...)` and the subtitles read. They under-report length
+  (1750 ms of marks vs 1800 ms of file), so clip duration always comes from `ffprobe`.
+- **Speaking rate: `george` runs at 192–197 words per minute**, measured over three Macro videos.
+  Budget scripts at **195 wpm**, not the textbook 150 — at 150 every script comes out a quarter
+  short of its plan.
+- **Speechify ignores ellipses and blank lines**, so a pause cannot be written into the text.
+  `[pause]` markers are cut out by the client and replaced with real silence (1.2 s default,
+  `[pause 2]` for two seconds) spliced into the clip.
 - Models are at `/v1/audio/models`: **`simba-3.0`** (default, multilingual, includes `pt-BR`)
   and **`simba-3.2`** (recommended, English only). Use 3.0 when `--lang pt-BR`.
 - Default voice `george` (en-US, warm, e-learning + audiobook tagged). `--list-voices` shows
@@ -93,7 +101,7 @@ minute view."* A 20-minute video whose point only lands at minute 18 has failed 
 His MIT colloquium names the three pillars as *"the role of visualization, narrative, and the
 interplay between concreteness and abstraction."*
 
-**What this means for this course, concretely:**
+**What this means in practice** (examples from the Macro course; translate them to yours):
 
 - *Concrete before abstract* → open Lista 6 Q2 on the arithmetic (a 2% target, 3% growth, and a
   central bank that misses by 1.5 points) and arrive at $\pi=\mu-\eta g$ as the explanation of
@@ -108,11 +116,11 @@ interplay between concreteness and abstraction."*
   steady state marked strictly left of the peak, both conditions written underneath. That single
   image is the whole lecture.
 
-> **Where the project already encodes this.** The `NotebookLM/video/*.md` prompts were written
-> against the same discipline and are the closest in-house model: one visual object per video,
-> a stated thesis, an explicit scope line naming what belongs to the *other* videos, every beat
-> adding one element and nothing else, and a closing image the student should be able to redraw
-> from memory. Read one before planning — `aula-06-video-3-diagrama-de-fase.md` is the clearest.
+> **Where a project already encodes this.** `NotebookLM/video/*.md` prompts, where they exist,
+> were written against the same discipline: one visual object per video, a stated thesis, an
+> explicit scope line naming what belongs to the *other* videos, every beat adding one element
+> and nothing else, and a closing image the student should be able to redraw from memory. Read
+> one before planning.
 
 ## Instructions
 
@@ -138,6 +146,11 @@ Ask exactly these four:
    - *8–12 min*, three to five beats, one model start to finish. **Recommended default.**
    - *15–25 min*, full 3blue1brown scale: motivation, construction, a wrong first attempt,
      the fix, the consequence. Expensive — be sure the topic carries it.
+   - *Full lecture, 40–50 min* — the whole class as one file. This is what most videos so far
+     have been (6.5–9.5 thousand words each), so it gets its own rules: it is built as **acts of
+     8–12 minutes**, each with its own question in its first 30 seconds and a one-sentence
+     recap at its end, and the thesis must be visible by minute 10 (Sanderson's "5–10 minute
+     view"). If an act cannot state its own question, merge it into its neighbour.
    - *A series of shorts* — several 3-minute videos, one mechanism each, sharing a palette.
 3. **Math demonstrations** — does the video derive anything on screen, and how far? Ask it
    as its own question; never infer it from the purpose. A review video can want every step,
@@ -163,8 +176,9 @@ Ask exactly these four:
    own, and the 3–5 minute length will not hold one.
 4. **Examples** — what anchors the abstraction? (multi-select)
    - *A calibrated numerical case* — real numbers through the model, arithmetic on screen.
-   - *A Brazilian data example* — IPCA, Selic, monetary aggregates. Needs `/lab-data`; say so.
-   - *The course's own exercise* — the Kurlat item or lista question, by number and page.
+   - *A real-data example* — a series from the course's context (IPCA, Selic, B3 data…). Needs
+     `/lab-data`; say so.
+   - *The course's own exercise* — the book item or lista question, by number and page.
    - *No example* — pure mechanism. Defensible for a "one stuck point" video; rarely else.
 
 Everything else is settled by rule, not by asking:
@@ -175,7 +189,7 @@ Everything else is settled by rule, not by asking:
   Portuguese breaks TTS at the level of meaning.
 - **Voice**: from `SPEECHIFY_API_KEY` in `.env`. `--no-voice` renders silent with subtitles
   and leaves each beat's gap intact so the user can record over it.
-- **Companion page**: built unless `--no-companion`.
+- **Companion page**: never built by this command; offered in one line at Step 8.
 - If an answer implies an uneven split (four beats across a 3-minute budget), **state the
   allocation and proceed** — do not open a second round.
 
@@ -183,21 +197,22 @@ Everything else is settled by rule, not by asking:
 
 Never plan a video about a topic you have not read in this session.
 
-1. `CLAUDE.md` — scope, notation, the code language, and the "NÃO extrapolar" guard.
+1. `CLAUDE.md` — scope, notation, the code language, and the scope guard ("do not
+   extrapolate").
 2. The topic's `rules/*.md` file — formulas, the signed comparative statics, and the
-   **"Armadilhas frequentes"** list. That list is the richest source of beats there is: every
-   trap is a moment where a competent viewer goes wrong, which is exactly what a video beat
-   should dramatise.
-3. `Map/books-index.md` — the Kurlat section and **printed page** for every claim. Kurlat's
-   offset is 0, so printed page = PDF page. Benigno is paginated 503–524 (`pdf = printed − 502`).
-4. `Map/topics-index.md` and any reading map for the lecture — prerequisites and what the
-   topic connects to, so the video can say what it assumes and what it sets up.
-5. The lecture's own material in `Aula/` and the lista in `Listas/`. Slide PDFs converted by
-   markitdown scramble two-column algebra — **read the PDF for any derivation you will animate.**
-6. `Resolucao/kurlat_ch*_codigo/*_figuras.py` — figures for this chapter may already exist in
-   matplotlib. **Reuse their geometry, calibration and axis ranges**; do not re-derive a curve
-   that was already verified. Also read `estilo_mpl.py` for why the project cares about fonts.
-7. `NotebookLM/video/*.md` — the house beat discipline, already written down. Inherit it:
+   pitfalls list ("Armadilhas frequentes", "Common pitfalls"). That list is the richest source
+   of beats there is: every trap is a moment where a competent viewer goes wrong, which is
+   exactly what a video beat should dramatise.
+3. `Map/` (books index, study guide) — the main book's section and **printed page** for every
+   claim, with the PDF offset the project records. Never carry one course's offsets into another.
+4. The topics index and any reading map for the lecture — prerequisites and what the topic
+   connects to, so the video can say what it assumes and what it sets up.
+5. The lecture's own material in `Aula/` (including any `Aula/advanced/` companion deck) and the
+   lista in `Listas/`. Slide PDFs converted by markitdown scramble two-column algebra — **read
+   the PDF for any derivation you will animate.**
+6. Existing figure code (`Resolucao/**/*_figuras.py`, notebooks, deck check scripts) — **reuse
+   its geometry, calibration and axis ranges**; do not re-derive a curve that was already verified.
+7. `NotebookLM/video/*.md`, if present — the house beat discipline, already written down. Inherit it:
    > one visual object per video · every beat adds one element and nothing else · a stated
    > thesis the whole video serves · an explicit scope line naming what belongs to other
    > videos · a **closing image the student should be able to redraw from memory**
@@ -217,8 +232,8 @@ The plan contains:
   or a picture that does not yet make sense — **never** on a definition or an outline ("never
   start with definitions"). Write the hook out and check it against the 30-second deadline.
 - **Beat sheet** — a table: beat id, what is on screen, what moves, the narration's job, the
-  seconds budgeted, and the Kurlat page it is anchored to. Budget from the length answer at
-  **roughly 150 spoken words per minute**.
+  seconds budgeted, and the book page it is anchored to. Budget from the length answer at the
+  voice's measured rate, **195 words per minute for `george`**, plus each pause.
 - **The wrong first attempt**, where the topic has one. Showing a plausible approach failing,
   then fixing it, is the channel's most characteristic move and the hardest to fake. For a
   Solow video: assume the saving rate maximises consumption, discover it does not. For money:
@@ -236,6 +251,7 @@ Beat-count discipline, from the length answer:
 | 3–5 min | 3–4 | 45–90 |
 | 8–12 min | 4–6 | 90–150 |
 | 15–25 min | 6–9 | 120–180 |
+| 40–50 min | 20–30, in acts of 4–6 | 80–150 |
 
 A derivation beat is the one exception to the sub-point cap: its lines are one argument, not
 a list, so twelve of them are still one beat — budget it in lines and split only when the
@@ -252,14 +268,34 @@ Write `Videos/<slug>/script.md`: one block per beat, with the beat id as its hea
   apply in full; this command is that command's spoken register applied to animation.
 - **The voice says what the screen is doing.** At every beat, narration and image refer to the
   same object at the same instant. If the narration is ahead of the drawing, the beat is wrong.
-- **Silence is a tool.** After a result lands, budget a beat of quiet while the image holds.
-  Write it into the script as an explicit pause, because the TTS will not invent one.
+- **Silence is a tool, now a real one.** After a result lands, write `[pause]` (1.2 s) or
+  `[pause 2]`; the client splices true silence into the audio there, and the picture holds on
+  the result while it plays. Use it after results, not between every paragraph: aula-01 of
+  Finanças II carried 106 pauses.
+- **Write a cue for every step.** Each thing that appears on screen is named by a phrase the
+  voice says at that moment — "draw a concave utility function", "now the chord". The scene
+  passes that phrase as `cue=`, so the step starts on the word. A step no sentence names is
+  either decoration (delete it) or a sentence missing from the script.
+- **Write for the ear.** Sentences under about 25 words; no parenthetical asides (TTS reads
+  them at the same pitch, so they lose their brackets); spell out abbreviations ("for example",
+  not "e.g."); say "minus" and "over", never a symbol.
+- **Signpost the structure.** Each act opens on its question and closes on a one-sentence
+  answer; the last beat restates the thesis over the closing image.
 - **Numbers are spoken only when they carry a conclusion.** "Two percent target, three percent
   growth, so money grows at three and a half" earns its place; a five-step conversion read
   aloud does not.
 - **Every number traces to a source** — `rules/`, the lista, or a `/lab-data` series. Never
-  round or improve a figure while re-voicing it.
-- Keep each beat's text inside its budget: words ÷ 150 ≈ minutes. Check, do not estimate.
+  round or improve a figure while re-voicing it. Every **computed** number (a threshold, a
+  present value, a rent) is asserted in `check_numbers.py`, run before synthesis.
+- Keep each beat's text inside its budget, and check it with the shipped tool rather than a
+  copy written for this video (five videos each carried their own `build_beats.py`):
+
+  ```bash
+  speechify-tts --from-script "Videos/<slug>/script.md"   # writes beats.json, prints the budget
+  ```
+
+  Headings are `## BeatId — 90 s`. It flags any beat over 112 % or under 80 % of its budget,
+  keeps every measured field of a beat whose text did not change, and never calls the API.
 
 ### Step 4: Synthesise the narration and measure it
 
@@ -287,12 +323,16 @@ speechify-tts --script "Videos/<slug>/beats.json"
 Rules:
 
 - `seconds` is measured with `ffprobe`, never taken from the API's estimate.
-- `--no-voice`: still write `beats.json`, with `seconds` estimated at 150 wpm, and mark the
-  file `"voice": null` so the compile step knows to skip the audio track.
+- `--no-voice`: still write `beats.json` (`--from-script` estimates `seconds` at 195 wpm plus
+  pauses), and keep `"voice": null` so the compile step knows to skip the audio track.
+- Each beat comes back with `words`, its word timings, which the scenes' cues read. Pauses
+  are real silence inside the clip, so a beat's `seconds` already includes them; never add
+  pause time to `seconds` by hand.
 - The key is read from `.env` by the client. **Never inline the key into a scene file, a
   notebook, a command line that gets logged, or `provenance.md`.**
 - TTS is billable. Do not re-synthesise a beat whose text has not changed — the client skips
-  a beat when the cached audio matches the text hash.
+  a beat when the cached audio matches the text hash. The hash covers the pause markers too,
+  so settle the pauses before synthesising.
 
 #### Why a manifest instead of the manim-voiceover plugin
 
@@ -359,6 +399,13 @@ immediate: *"video movement is too slow."*
   150-second narration actually goes.
 - **A long beat gets MORE steps, never slower ones.** Budget **12 to 20 steps per beat**.
   Seven steps in a 150-second beat is the bug, not a style.
+- **Steps start on their words.** Pass `cue="..."` for every step the narration names;
+  `hold` weights only share the time *between* cues. Without cues, a step lands wherever its
+  weight puts it, and the voice can be a sentence ahead of the picture — which is the failure
+  "the voice says what the screen is doing" exists to forbid. The kit raises if a cue is not in
+  the narration or is out of order.
+- **No still frame over about 15 seconds** unless the voice is reading what is on it. A long
+  explanation over one picture gets a highlight, an arrow or an annotation per point it makes.
 - Reveal progressively: axes, then curve, then label, then annotation — four steps, not one.
 
 ### The layout rule — nothing is drawn over anything
@@ -429,12 +476,12 @@ Other scene rules:
   write the mapping into `plan.md` — e.g. `BLUE` the function, `YELLOW` the object of
   attention, `RED` the thing that breaks, `GREY` what is background. A colour that means two
   things means nothing. Use Manim's named constants, not raw hex, so the palette stays coherent.
-- **Notation follows Kurlat.** Where the lecture slides diverge from the book, say which you
-  are using in the first beat, exactly as a solution would.
-- **Scope guard.** The forbidden list, from `CLAUDE.md`: no stochastic DSGE, no Bellman or
-  dynamic programming, no stochastic RBC, no time-series econometrics, no canonical
-  log-linearised Calvo NKPC, no Kurlat ch. 8, nothing from chs. 12–15, nothing from
-  Ljungqvist & Sargent. Kurlat's Cagan money demand (exercise 11.6) **is** in scope.
+- **Notation follows the course's main book.** Where the lecture slides diverge from the book,
+  say which you are using in the first beat, exactly as a solution would.
+- **Scope guard.** The forbidden list comes from the project's `CLAUDE.md` and its
+  course-programme rule file. Read it there; never carry another course's list over.
+- **Text is legible at 480p.** Nothing below `font_size` 22; prose labels in `WHITE` or
+  `GREY_A`, never mid-grey on black; axes carry their labels and units.
 - Keep a scene under ~60 lines. A beat that needs more is under-planned.
 
 ### Step 5b: Visual assets that did not come from Manim
@@ -549,9 +596,10 @@ beatcheck "Videos/<slug>" --rendered --quality 1080p60
 ```
 
 It fails the build when a beat has too few steps for its length, when motion exceeds 30 per
-cent of the beat, when any single animation runs over 2 seconds, when a scene never touches a
-`Stage` slot, or when a render's length disagrees with its narration by more than about half a
-second. Exit code 2 means fix the scene, not the gate.
+cent of the beat, when any single animation runs over 2 seconds, when a beat has fewer than one
+`cue=` per 30 seconds, when a scene never touches a `Stage` slot, or when a render's length
+disagrees with its narration by more than about half a second. Exit code 2 means fix the scene,
+not the gate.
 
 **A tool a step names must exist and must run.** A plan that cites a gate like `beatcheck` before
 anyone has written it is not a plan, it is a wish — and the first sign of it is a bare
@@ -593,8 +641,10 @@ exceeds one frame** (default tolerance 40 ms). Measured on the reference two-bea
 Never paper over drift with `-shortest` — it hides the problem by truncating whichever stream
 is longer, which is exactly the speech you wrote.
 
-Generate `<slug>.srt` from `beats.json` by accumulating the measured durations — the
-subtitles then cannot drift from the audio, because both came from the same measurements.
+The compile also writes `<slug>.srt`: cues of at most two 42-character lines and 6 seconds,
+timed from each beat's measured words and placed on the **real slot starts** (a slot is
+`max(video, audio)`, so summing narration lengths would drift). The old one-cue-per-beat file
+put about 300 words on screen for two minutes; do not write subtitles by hand.
 
 ### Step 7b: Compile the draft, hand it over, and ask before going high
 
@@ -604,6 +654,19 @@ renders and give the user the file:
 ```bash
 explainer-compile "Videos/<slug>" --name "<slug>-480p"
 ```
+
+**Look at it before handing it over.** Stills lie about pacing, but they do not lie about
+layout. Pull one frame every 20 seconds into contact sheets and read every sheet:
+
+```bash
+ffmpeg -v error -i "Videos/<slug>/<slug>-480p.mp4" -vf "fps=1/20,scale=427:-1,tile=4x3" \
+       "Videos/<slug>/build/sheet_%02d.png"
+```
+
+Fix before reporting: a frame that is empty or unchanged across three tiles, text too small or
+too dim to read, axes without labels, anything drawn over anything, a title that contradicts
+the narration. Then spot-check three cues: extract the frame half a second after each cue time
+(`cue_times`) and confirm the named object is on screen.
 
 Report its duration, size and measured drift, and say plainly what it is: the whole video at
 854x480 - correct in content and timing, low in resolution.
@@ -670,6 +733,8 @@ deliberately left out and where it belongs; and anything that could not be verif
   are what separate an explainer from an animated slide deck.
 - **Motion is fast and holds are long.** 12 to 20 steps a beat, each under 3 seconds. The
   measured failure was 15.2 seconds per animation; do not repeat it.
+- **Steps start on their words.** Every step the narration names carries `cue=`; pauses are
+  real silence in the audio, never extra frames bolted onto the beat.
 - **Nothing is ever drawn over anything.** Every piece of text goes through a `Stage` slot,
   one occupant each.
 - **Tables have cells.** One row per line item, real rules. Never labels stacked in a box.
@@ -680,8 +745,10 @@ deliberately left out and where it belongs; and anything that could not be verif
 - **Do not build a companion unasked.** Offer it; `/companion` builds it.
 - **Scope guard holds inside animations too.** A pretty visualisation of an out-of-scope model
   is still out of scope.
-- **Do not animate exercise statements** from a textbook — reference them by number and page,
-  the same rule `/exercise-plan` and `/speechify` follow.
+- **Exercise statements on screen:** in a *lista walkthrough*, show the course's own lista item
+  with its source line and every given the solution uses (numbers, conditions, the table it
+  reads). For a textbook exercise, show the source line (book, chapter, number, printed page)
+  and the givens, not a full page of the book's prose.
 - **Every generated `.mp4` stays out of git — the final `<slug>.mp4` included.** It is
   rebuilt from versioned sources, so `.gitignore` must carry `Videos/*/media*/` (any
   `--media_dir` variant, e.g. `media_nocache/`), `Videos/*/audio/`, `Videos/*/build/`,
@@ -707,7 +774,7 @@ deliberately left out and where it belongs; and anything that could not be verif
 - `/lab-data` → any real data series a beat plots, with provenance; `/lab` for the simulation
   behind a calibrated example. Never fetch data inside a scene file.
 - `/intake` → the front door that decides a topic deserves a video in the first place.
-- `Resolucao/kurlat_ch*_codigo/*_figuras.py` → existing verified figure geometry. Reuse it.
+- Existing figure code in the project (`Resolucao/**/*_figuras.py`, notebooks) → verified geometry. Reuse it.
 - `/setup-study` copies this command into new study projects.
 
 ## Sources

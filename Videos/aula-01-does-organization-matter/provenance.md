@@ -50,14 +50,51 @@ recomputes every one and **passes**.
 
 ## Production
 
+Re-built 2026-12-21 on the upgraded pipeline (`video_explainer` 0.3.0): narration synthesised,
+`[pause]` markers spliced in as real 1.2 s silences (71 in the script), every step started on a
+`cue=` phrase timed from the measured word marks.
+
 | Item | Value |
 |---|---|
-| Voice | `george` planned; **not yet synthesised**: Speechify returned HTTP 402 *Insufficient Credits* on 2026-10-09 |
-| Durations | estimated at 197 wpm (`fill_durations.py`), every beat flagged `estimated`; scripted pauses add 2.5 s each (71) |
-| Manim | Community Edition 0.21.0; kit `video_explainer` (editable install from `../Video explainer`) |
-| Draft | `aula-01-does-organization-matter-480p.mp4`: 854×480, 15 fps, **silent**, 2,659.2 s (44.3 min), 18.45 MB |
-| Drift | **0.0 ms** (explainer-compile, tolerance 40 ms) |
-| Gates | `beatcheck`: steps, motion share and max t pass for all 25 beats; its render-length "gap" equals the scripted pauses (n × 2.5 s) in every beat. `layoutcheck`: 25/25 clean, and verified to catch a planted collision |
-| Frames inspected | 20 of 25 beats by eye (all derivation and cube beats); two defects found and fixed (labels hidden by a second `.animate`; arrow/paths built before the cube was placed) |
+| Voice | `george` (en-US), model **`simba-3.2`**, mp3; `loudness_normalization` on (client default) |
+| Synthesis | `speechify-tts --script beats.json`, 25/25 beats, **43,748 characters billed**, 0 reused |
+| Narration | 2,992.080 s measured by the client (ffprobe per clip); 2,993.372 s as summed by `explainer-compile` |
+| Manim | Community Edition 0.21.0; kit `video_explainer` 0.3.0 (`__version__`; pip metadata of the editable install still reads 0.2.0), editable from `../Video explainer` |
+| ffmpeg | 8.1.1 (gyan.dev full build) |
+| Render | `-ql`, 854×480, 15 fps, all 25 beats |
+| Draft | `aula-01-does-organization-matter-480p.mp4`: h264 + aac, **2,993.391 s (49.9 min)**, 85.91 MB |
+| SHA-256 | `796f7cfc97ea4cce23dfa252af0a746f8cc7d5f968ba54a856acf04e46e54090` |
+| Drift | **18.4 ms** (explainer-compile, tolerance 40 ms) |
+| Subtitles | `aula-01-does-organization-matter-480p.srt`, written by `explainer-compile` from the word marks |
+| Gates | `beatcheck . --rendered`: all 25 pass (367 steps, 359 of them cued); `layoutcheck .`: 25/25 clean; `check_numbers.py`: pass |
+
+| Beat | Narration (s) | Render (s) | Slot (s) |
+|---|---|---|---|
+| `BeatOpen` | 82.608 | 82.666 | 82.666 |
+| `BeatFordFacts` | 104.472 | 104.533 | 104.533 |
+| `BeatScale` | 123.216 | 123.266 | 123.266 |
+| `BeatFiveDollar` | 144.432 | 144.600 | 144.600 |
+| `BeatFordSystem` | 116.472 | 116.533 | 116.533 |
+| `BeatGMFacts` | 116.616 | 116.667 | 116.667 |
+| `BeatVariety` | 127.464 | 127.466 | 127.466 |
+| `BeatVarietyStatics` | 118.368 | 118.466 | 118.466 |
+| `BeatMForm` | 136.488 | 136.533 | 136.533 |
+| `BeatToyota` | 129.096 | 129.133 | 129.133 |
+| `BeatTwoProblems` | 120.600 | 120.600 | 120.600 |
+| `BeatThreeSystems` | 97.368 | 97.400 | 97.400 |
+| `BeatWrongAttempt` | 104.184 | 104.200 | 104.200 |
+| `BeatIncreasingDiff` | 130.200 | 130.266 | 130.266 |
+| `BeatCrossPartial` | 105.336 | 105.400 | 105.400 |
+| `BeatSubstitutes` | 119.520 | 119.600 | 119.600 |
+| `BeatTopkis` | 124.368 | 124.400 | 124.400 |
+| `BeatTwoChoices` | 127.656 | 127.666 | 127.666 |
+| `BeatMultiplier` | 129.096 | 129.133 | 129.133 |
+| `BeatEvidence` | 118.656 | 118.799 | 118.799 |
+| `BeatCube` | 146.688 | 146.733 | 146.733 |
+| `BeatValley` | 112.344 | 112.400 | 112.400 |
+| `BeatTwoPeaks` | 115.248 | 115.200 | 115.248 |
+| `BeatNUMMI` | 122.400 | 122.466 | 122.466 |
+| `BeatClose` | 119.184 | 119.200 | 119.200 |
+| **TOTAL** | 2993.372 | 2993.391 | 2993.391 |
 
 The API key lives in the gitignored `.env` and is never recorded here.

@@ -178,10 +178,12 @@ experiment the industry ever ran: the same workers, in the same plant, under two
 
 ## Build order
 
-1. `script.md` → `check_script.py` (word budget) → `build_beats.py` → `beats.json`.
+1. `script.md` → `speechify-tts --from-script script.md` (word budget at 195 wpm) → `beats.json`.
 2. **Stop: show this plan; synthesise only on approval** (TTS is billable; the Macro run ran out
    of credits mid-way).
-3. `speechify-tts --check`, then synthesis → `fill_durations.py`.
-4. `scenes.py` with the fixed-grid `Stack` carried from the Macro videos; `check_numbers.py`.
+3. `speechify-tts --check`, then `speechify-tts --script beats.json` (measured seconds, word
+   timings, `[pause]` spliced in as real silence).
+4. `scenes.py` with the fixed-grid `Stack` carried from the Macro videos, a `cue=` on every
+   step the narration names; `check_numbers.py`.
 5. `layoutcheck`, `beatcheck`, render `-ql`, pull one frame per derivation beat and look at it,
    compile the 480p draft, hand it over, ask before 1080p.

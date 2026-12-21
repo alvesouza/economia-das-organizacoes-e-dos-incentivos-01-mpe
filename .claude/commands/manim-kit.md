@@ -87,8 +87,9 @@ from video_explainer import (Beat, Stage, palette, title, note, eq, bullets,
 | Call | Contract |
 |---|---|
 | `Beat(scene, beat_id, beats=None)` | Reads the **measured** narration length for `beat_id`. `beats` overrides the lookup; otherwise `load_beats()` reads `beats.json` from the working directory, falling back to the kit's own directory. |
-| `.step(anims, t=NORMAL, hold=1.0)` | One visual event. `anims` is a **list** of Animations, or `None` for a pure pause of length `t`. `t` is the motion's own duration. `hold` is a **relative weight**, not seconds. Returns `self`, so steps chain. |
-| `.run()` | Executes every step. Motion time plus hold time equals the narration length **exactly**. |
+| `.step(anims, t=NORMAL, hold=1.0, cue=None)` | One visual event. `anims` is a **list** of Animations, or `None` for a pure pause of length `t`. `t` is the motion's own duration. `hold` is a **relative weight**, not seconds. `cue` is a phrase from the beat's narration: the step **starts when the voice says it**, timed from the measured word marks in `beats.json` (estimated from word position before synthesis). Returns `self`, so steps chain. |
+| `.run()` | Executes every step. Cued steps start on their words; uncued steps share the time between cues by `hold`. Total length equals the narration length **exactly**. |
+| `cue_times(beat_id, phrases)` | The seconds at which the narration starts each phrase, in order — for checking a cue before rendering. |
 | `.events` | Number of steps declared — what the pacing audit counts. |
 | `FAST, NORMAL, SLOW` | `0.6`, `1.0`, `1.8`. `MAX_RUN_TIME` is `3.0`. |
 | `load_beats(path=None)` | `{beat_id: seconds}`. |
@@ -96,13 +97,25 @@ from video_explainer import (Beat, Stage, palette, title, note, eq, bullets,
 Two errors it raises on purpose, both of which mean the beat sheet is wrong rather than the code:
 
 - `t` above `3.0` → *"Long beats get MORE steps, not slower ones."*
-- total motion above the narration length → remove steps or shorten them; the kit will not
-  silently compress your animation to fit the voice.
+- total motion above the narration length — or above the gap between two cues → remove steps,
+  shorten them or move a cue; the kit will not silently compress your animation to fit the voice.
+- a `cue` phrase that is not in the narration, or comes before the previous cue → the screen is
+  about to show something the voice is not saying. Fix the script or the cue.
 
 How the arithmetic actually lands: a 148-second beat with 16 steps at `t=1.0` spends 16 seconds
 in motion and distributes 132 seconds of **hold** across the steps by weight. The holds are not
 dead time — they are the frames in which the viewer reads what just appeared while the narration
 keeps talking. Give the long weight to the step whose sentence is long.
+
+**Weights alone cannot keep picture and voice together.** A weight says "about a third of the
+way through", and the voice reaches the matching sentence when it reaches it. Cue every step
+that the narration names — the new curve, the term that moves, the number that lands — and let
+weights fill only the gaps between cues. `beatcheck` requires one cue per 30 seconds of beat;
+aim for most steps.
+
+```python
+b.step([Create(chord)], t=1.0, hold=2, cue="connect them with a chord")
+```
 
 ### Layout
 
@@ -228,6 +241,8 @@ hour gets wasted twice.
 - **12 to 20 `.step()` calls per beat.** A 150-second beat with 7 steps is the bug being fixed.
 - **`t` between 0.6 and 2.0** for almost everything; never above 3.0 (the kit enforces the cap).
 - **`hold` is a relative weight.** The long weight goes to the step whose narration is long.
+- **Cue every step the voice names** (`cue="the steady state"`). At least one cue per 30 s of
+  beat; the gate counts them.
 - **Reveal progressively: one element per step.** A chart is axes, then curve, then label, then
   annotation — four steps, not one.
 - **Animate transformation, not replacement.** `Transform` an equation into its rearrangement.
@@ -327,8 +342,9 @@ cp ~/.claude/commands/templates/manim_kit.py "<video-dir>/manim_kit.py"
 ### Step 3: Take the timing from `beats.json`, never from a guess
 
 The kit reads `{id: seconds}`. Those seconds are **measured with `ffprobe` on real audio** by
-`/explainer` Step 4, or estimated at 150 words per minute when there is no voice. A scene file
-that contains a bare number of seconds has broken the contract.
+`/explainer` Step 4, or, before synthesis, estimated by `speechify-tts --from-script` at the
+voice's measured rate (`george`: ~195 words per minute, not 150) plus every `[pause]`. A scene
+file that contains a bare number of seconds has broken the contract.
 
 ```bash
 python -c "import json;d=json.load(open('beats.json',encoding='utf-8'));print(len(d['beats']),'beats,',round(d['total_seconds']/60,1),'min')"
@@ -475,7 +491,7 @@ rules are not.**
 |---|---|
 | **Colour roles** | Keep five roles and one meaning each, but re-map the meanings to that subject. `demand` is meaningless outside a money video; the role it plays ("the object the argument is about") is not. Write the mapping into the video's `plan.md` and into the scene file's docstring. |
 | **Source citations** | Every claim, number and calibration names its chapter, section and **printed page** in *that* project's bibliography, using *that* project's page offsets. Never carry a Kurlat page into another course. |
-| **Scope guard** | Read the target project's own `CLAUDE.md` and obey its exclusions. In this project the forbidden list is Kurlat ch. 8 and chs. 12–15, Bellman and dynamic programming, stochastic DSGE and RBC, Calvo pricing, and time-series econometrics. Another project's list is different and equally binding. A beautiful animation of an out-of-scope model is still out of scope. |
+| **Scope guard** | Read the target project's own `CLAUDE.md` and course-programme rule file and obey their exclusions. Each project's list is different and equally binding (Macro's, for example, forbids Kurlat ch. 8 and chs. 12–15, Bellman equations and stochastic DSGE). A beautiful animation of an out-of-scope model is still out of scope. |
 | **Data** | The cache path and the provenance registry belong to the target project (`/lab-data`). A scene file never fetches; it reads a CSV that something else vouched for. |
 | **Slot geometry** | Only if the target renders at a different aspect ratio. Edit `SLOTS` in the copied kit, re-run the smoke test, and push the change back to the template if it is general. |
 | **Language** | On-screen labels follow the narration language. This project narrates in English per the global rule, even though the course runs in Portuguese. |
@@ -484,7 +500,7 @@ rules are not.**
 
 | What | Why it is fixed |
 |---|---|
-| **The timing contract** | Durations come from measured audio in `beats.json`; motion plus holds equals the narration exactly. Hard-coded seconds desynchronise silently, which is the one defect a render cannot report. |
+| **The timing contract** | Durations and word timings come from measured audio in `beats.json`; steps start on their `cue` words and the beat ends exactly on the narration. Hard-coded seconds desynchronise silently, which is the one defect a render cannot report. |
 | **`MAX_RUN_TIME = 3.0`** | The cap is the anti-glacial mechanism. Raising it re-creates the 15.2-second average it was written to kill. |
 | **One occupant per slot** | The overlap failure was invisible to the renderer and obvious to the viewer. Remove the discipline and it comes straight back. |
 | **Real cells for tabular data** | `table()` and `balance_sheet()` or no table. Labels in a box are a drawing of a table, and a drawing of a table explains nothing. |

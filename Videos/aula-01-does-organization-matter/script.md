@@ -6,8 +6,8 @@ slug: aula-01-does-organization-matter
 
 # Narration — Aula 1: Does Organization Matter? Ford × GM × Toyota
 
-Spoken register: every symbol said in words. `[pause]` marks a silence realised as held frame
-time in `scenes.py` (Speechify ignores intra-clip silence). Every historical number is sourced in
+Spoken register: every symbol said in words. `[pause]` is a real 1.2 s silence that
+`speechify-tts` splices into the clip (`[pause 2]` for two seconds). Every historical number is sourced in
 `provenance.md`; every stylized number is recomputed by `check_numbers.py`.
 
 ---
