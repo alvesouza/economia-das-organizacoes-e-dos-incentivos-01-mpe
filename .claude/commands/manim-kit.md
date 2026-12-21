@@ -243,6 +243,10 @@ hour gets wasted twice.
 - **`hold` is a relative weight.** The long weight goes to the step whose narration is long.
 - **Cue every step the voice names** (`cue="the steady state"`). At least one cue per 30 s of
   beat; the gate counts them.
+- **Steps are declared first and played later.** `run()` plays them only after every
+  `.step()` call, so an animation sees its mobject as it is at the end of the declarations.
+  Never mutate an object between steps (growing a `VGroup`, recolouring); build it whole and
+  reveal its parts (`FadeIn(part)`, `FadeToColor`).
 - **Reveal progressively: one element per step.** A chart is axes, then curve, then label, then
   annotation — four steps, not one.
 - **Animate transformation, not replacement.** `Transform` an equation into its rearrangement.
@@ -343,7 +347,7 @@ cp ~/.claude/commands/templates/manim_kit.py "<video-dir>/manim_kit.py"
 
 The kit reads `{id: seconds}`. Those seconds are **measured with `ffprobe` on real audio** by
 `/explainer` Step 4, or, before synthesis, estimated by `speechify-tts --from-script` at the
-voice's measured rate (`george`: ~195 words per minute, not 150) plus every `[pause]`. A scene
+voice's measured rate (`george`: ~170 words per minute, re-measured per run) plus every `[pause]`. A scene
 file that contains a bare number of seconds has broken the contract.
 
 ```bash

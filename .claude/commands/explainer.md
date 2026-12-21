@@ -53,9 +53,11 @@ Speechify facts that constrain the script, all verified live:
   `words` (`[start_s, end_s, word]` on the finished clip's timeline, chunks and pauses offset),
   which is what `Beat.step(..., cue=...)` and the subtitles read. They under-report length
   (1750 ms of marks vs 1800 ms of file), so clip duration always comes from `ffprobe`.
-- **Speaking rate: `george` runs at 192–197 words per minute**, measured over three Macro videos.
-  Budget scripts at **195 wpm**, not the textbook 150 — at 150 every script comes out a quarter
-  short of its plan.
+- **Speaking rate: `george` on `simba-3.2` runs at 168–169 words per minute** (three videos,
+  December 2026). The same voice and model ran at 192–197 in September, so the rate drifts with
+  the service: **re-measure it from the first synthesised beat** (words ÷ minutes) and pass it
+  as `--wpm` before trusting a budget. At the stale 195, Lecture 2 of Econ Org came out at 54.5
+  minutes against a 47-minute plan.
 - **Speechify ignores ellipses and blank lines**, so a pause cannot be written into the text.
   `[pause]` markers are cut out by the client and replaced with real silence (1.2 s default,
   `[pause 2]` for two seconds) spliced into the clip.
@@ -233,7 +235,7 @@ The plan contains:
   start with definitions"). Write the hook out and check it against the 30-second deadline.
 - **Beat sheet** — a table: beat id, what is on screen, what moves, the narration's job, the
   seconds budgeted, and the book page it is anchored to. Budget from the length answer at the
-  voice's measured rate, **195 words per minute for `george`**, plus each pause.
+  voice's measured rate (**about 170 words per minute for `george`**, re-measured), plus each pause.
 - **The wrong first attempt**, where the topic has one. Showing a plausible approach failing,
   then fixing it, is the channel's most characteristic move and the hardest to fake. For a
   Solow video: assume the saving rate maximises consumption, discover it does not. For money:
@@ -323,7 +325,7 @@ speechify-tts --script "Videos/<slug>/beats.json"
 Rules:
 
 - `seconds` is measured with `ffprobe`, never taken from the API's estimate.
-- `--no-voice`: still write `beats.json` (`--from-script` estimates `seconds` at 195 wpm plus
+- `--no-voice`: still write `beats.json` (`--from-script` estimates `seconds` at 170 wpm plus
   pauses), and keep `"voice": null` so the compile step knows to skip the audio track.
 - Each beat comes back with `words`, its word timings, which the scenes' cues read. Pauses
   are real silence inside the clip, so a beat's `seconds` already includes them; never add
@@ -436,10 +438,14 @@ written, not a picture being built.
 - **One line per step.** Line appears, holds while the voice says what was done to it, next
   line appears beneath. A `Beat` of 150 seconds carries roughly twelve to eighteen lines at
   `t=0.6` with the slack in `hold` — the ordinary 12–20 steps per beat, spent on algebra.
-- **Keep the derivation as one `VGroup` and grow it.** The `main` slot holds one occupant, so
-  the occupant is the whole stack: append the new `eq()` below the last, and in the same step
-  shift the group up when it reaches the bottom of the slot. The shift is the same object
-  moving, so it is still one new element per step.
+- **Build the whole stack first, then reveal it line by line.** `Beat` collects every step
+  before it plays any, so an animation is built against the object as it stands at the END of
+  the declarations. Growing a `VGroup` step by step and handing it to `FadeIn` showed every
+  line at the first step (14 beats of Econ Org aula-01). Instead: build all lines up front in
+  one `VGroup` (the `main` slot's one occupant), place it, set every line after the first to
+  `opacity 0`, and reveal line *k* at step *k* (`FadeIn(lines[k])`); recolour with
+  `FadeToColor`, not by mutating colours between declarations. The same holds for any object
+  an earlier step animates: never mutate it between `.step()` calls.
 - **The live line is `focus`; every line above it goes `muted`.** The viewer must know, at a
   glance, which line the voice is on. Recolour the previous line in the step that introduces
   the next one.
@@ -557,6 +563,9 @@ for S in BeatOne BeatTwo ...; do python -m manim render -ql --media_dir "media" 
   render.** If a `MathTex` beat stalls, run that beat once interactively to let MiKTeX fetch
   the package, or set MiKTeX to install missing packages automatically, then re-run.
 - A beat whose render fails is a blocker — never compile a partial video and report success.
+- **Re-render an edited beat with `--disable_caching`.** Manim's partial-movie cache can reuse
+  stale segments: a re-rendered BeatBanksVsMarkets (Finanças II, aula-01) came out 0.1 s short
+  and the compile failed at 32 ms drift; the uncached render was exact.
 
 ### Nothing may share pixels — not text, and not a chart with a table
 

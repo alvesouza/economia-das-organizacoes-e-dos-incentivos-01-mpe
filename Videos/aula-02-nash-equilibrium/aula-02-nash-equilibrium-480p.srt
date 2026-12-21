@@ -1,0 +1,4031 @@
+1
+00:00:00,000 --> 00:00:05,461
+In September twenty twenty-five, a large
+Brazilian bank, Itaú, dismissed employees
+
+2
+00:00:05,461 --> 00:00:09,856
+who were working from home. Its monitoring
+software had found that their clock-in
+
+3
+00:00:09,856 --> 00:00:13,141
+records did not match the
+activity on their computers.
+
+4
+00:00:13,141 --> 00:00:16,725
+The bank workers' union estimated
+about a thousand dismissals.
+
+5
+00:00:16,725 --> 00:00:19,499
+Here is a question about
+that kind of policy.
+
+6
+00:00:19,499 --> 00:00:22,665
+Suppose monitoring software gets cheaper.
+
+7
+00:00:22,665 --> 00:00:25,993
+Half the price. Does the
+bank now monitor more?
+
+8
+00:00:25,993 --> 00:00:27,913
+It seems obvious that it should.
+
+9
+00:00:27,913 --> 00:00:29,961
+Cheaper checking, more checking.
+
+10
+00:00:29,961 --> 00:00:35,166
+But in equilibrium, the bank monitors
+exactly as often as before, one time in
+
+11
+00:00:35,166 --> 00:00:40,798
+five. What falls is shirking, from
+one worker in ten to one in twenty.
+
+12
+00:00:40,798 --> 00:00:44,596
+By the end of this lecture you will derive
+that in four lines, and you will see why
+
+13
+00:00:44,596 --> 00:00:45,744
+it has to be so.
+
+14
+00:00:47,016 --> 00:00:50,045
+Last class ended on a cube with two peaks.
+
+15
+00:00:50,045 --> 00:00:54,013
+Ford's system sat on one peak
+and Toyota's on the other.
+
+16
+00:00:54,013 --> 00:00:58,067
+General Motors could see the better peak
+every day, and still could not walk there
+
+17
+00:00:58,067 --> 00:01:02,589
+one practice at a time. That was
+one firm making many choices.
+
+18
+00:01:02,589 --> 00:01:05,149
+Today the choices belong
+to different people.
+
+19
+00:01:05,149 --> 00:01:07,197
+The worker decides whether to work.
+
+20
+00:01:07,197 --> 00:01:09,416
+The manager decides whether to check.
+
+21
+00:01:09,416 --> 00:01:13,427
+Each one is guessing what the other will
+do, and each guess changes the best thing
+
+22
+00:01:13,427 --> 00:01:18,252
+to do. To predict anything in
+that world we need one new idea.
+
+23
+00:01:18,252 --> 00:01:20,769
+Here it is, and the
+whole lecture serves it.
+
+24
+00:01:20,769 --> 00:01:24,396
+A Nash equilibrium is where
+the best responses cross.
+
+25
+00:01:24,396 --> 00:01:28,876
+Everyone is right about everyone
+else, so nobody gains by moving alone.
+
+26
+00:01:28,876 --> 00:01:33,996
+And when no such crossing exists in
+plain actions, the players mix, and each
+
+27
+00:01:33,996 --> 00:01:37,324
+player's mix is set by the
+other player's payoffs.
+
+28
+00:01:37,324 --> 00:01:43,301
+Here is the road. First, what
+rationality alone can and cannot predict.
+
+29
+00:01:43,301 --> 00:01:46,159
+Then Nash's idea, and what it delivers.
+
+30
+00:01:46,159 --> 00:01:50,426
+Then firms that choose quantities,
+and firms that choose prices.
+
+31
+00:01:50,426 --> 00:01:54,606
+Then players who randomise.
+And finally, back to the bank.
+
+32
+00:01:55,933 --> 00:01:57,938
+Start with what we already have.
+
+33
+00:01:57,938 --> 00:02:00,541
+A game in normal form
+has three ingredients.
+
+34
+00:02:00,541 --> 00:02:04,936
+A set of players, a set of strategies for
+each player, and a payoff function for
+
+35
+00:02:04,936 --> 00:02:10,141
+each player. We write it as G,
+made of I, the S i, and the u i.
+
+36
+00:02:10,141 --> 00:02:12,616
+The payoff function is the key piece.
+
+37
+00:02:12,616 --> 00:02:17,181
+It takes a whole profile, one strategy
+for every player, and returns a number for
+
+38
+00:02:17,181 --> 00:02:22,133
+player i. So my payoff depends on
+what everybody does, not only on me.
+
+39
+00:02:22,133 --> 00:02:26,272
+That is what makes it a game. The
+prisoner's dilemma is the standard example.
+
+40
+00:02:26,272 --> 00:02:28,746
+Two suspects are questioned
+in separate rooms.
+
+41
+00:02:28,746 --> 00:02:31,306
+Each can stay mum, or fink on the other.
+
+42
+00:02:31,306 --> 00:02:34,549
+Player one picks the row and
+player two picks the column.
+
+43
+00:02:34,549 --> 00:02:38,005
+Payoffs are years in prison,
+written as negative numbers.
+
+44
+00:02:38,005 --> 00:02:43,082
+Look at player one. If player two stays
+mum, finking gives minus one instead of
+
+45
+00:02:43,082 --> 00:02:48,668
+minus two. If player two finks, finking
+gives minus four instead of minus five.
+
+46
+00:02:48,668 --> 00:02:51,570
+So fink is better whatever
+the other suspect does.
+
+47
+00:02:51,570 --> 00:02:55,708
+Fink strictly dominates mum.
+The same is true for player two.
+
+48
+00:02:55,708 --> 00:03:00,615
+So both fink, and that profile is a
+strict dominant strategy equilibrium.
+
+49
+00:03:00,615 --> 00:03:05,693
+Lesson one: a rational player never
+plays a strictly dominated strategy.
+
+50
+00:03:06,949 --> 00:03:12,496
+But compare the cells. If both stayed mum,
+each would get minus two, better than
+
+51
+00:03:12,496 --> 00:03:17,189
+minus four for both. Mum, mum
+Pareto dominates the equilibrium.
+
+52
+00:03:17,189 --> 00:03:22,096
+Lesson two: individually rational choices
+can produce a socially bad outcome.
+
+53
+00:03:22,096 --> 00:03:27,386
+Then we iterated. If rationality is common
+knowledge, dominated strategies can be
+
+54
+00:03:27,386 --> 00:03:31,824
+removed round after round. The strategies
+left after k rounds are those compatible
+
+55
+00:03:31,824 --> 00:03:36,009
+with rationality and k minus one
+levels of belief in rationality.
+
+56
+00:03:36,009 --> 00:03:39,294
+Common knowledge is stronger
+than everyone being rational.
+
+57
+00:03:39,294 --> 00:03:43,774
+It means everyone is rational, everyone
+knows that, everyone knows that everyone
+
+58
+00:03:43,774 --> 00:03:46,420
+knows it, and so on without end.
+
+59
+00:03:46,420 --> 00:03:50,473
+Each round of elimination uses
+one more layer of that tower.
+
+60
+00:03:50,473 --> 00:03:55,465
+In the pharmacy game, three rounds left a
+single block, block four, for both chains.
+
+61
+00:03:55,465 --> 00:04:00,244
+Each round needed one more level of I
+know that you know that I am rational.
+
+62
+00:04:00,244 --> 00:04:04,346
+Why did that work? Because the end
+blocks were dominated outright.
+
+63
+00:04:04,346 --> 00:04:08,783
+A pharmacy on the edge of town loses customers
+to a neighbour one block in, whatever
+
+64
+00:04:08,783 --> 00:04:13,860
+the rival does. Remove those, and the
+next blocks in become the new edges.
+
+65
+00:04:13,860 --> 00:04:19,364
+So far every prediction came from one source:
+what a rational player would never do.
+
+66
+00:04:19,364 --> 00:04:21,796
+Which raises the question for this act.
+
+67
+00:04:21,796 --> 00:04:23,799
+What if nothing is ever dominated?
+
+68
+00:04:23,932 --> 00:04:25,809
+Here is a game where that happens.
+
+69
+00:04:25,809 --> 00:04:29,521
+Alex and Chris want to meet tonight,
+but they cannot talk first.
+
+70
+00:04:29,521 --> 00:04:33,020
+Alex prefers the opera. Chris
+prefers the football game.
+
+71
+00:04:33,020 --> 00:04:35,367
+Above all, both want to be together.
+
+72
+00:04:35,367 --> 00:04:37,927
+Alex picks the row, Chris the column.
+
+73
+00:04:37,927 --> 00:04:40,785
+Both at the opera gives
+Alex two and Chris one.
+
+74
+00:04:40,785 --> 00:04:44,113
+Both at the football gives
+Alex one and Chris two.
+
+75
+00:04:44,113 --> 00:04:46,632
+If they end up apart, each gets zero.
+
+76
+00:04:46,632 --> 00:04:49,149
+Is anything dominated? Take Alex.
+
+77
+00:04:49,149 --> 00:04:53,672
+If Chris goes to the opera, opera is
+better for Alex, two against zero.
+
+78
+00:04:53,672 --> 00:04:57,171
+If Chris goes to the football,
+football is better, one against zero.
+
+79
+00:04:57,171 --> 00:04:59,859
+So neither strategy beats
+the other everywhere.
+
+80
+00:04:59,859 --> 00:05:04,302
+The same holds for Chris. Iterated
+elimination removes nothing at all.
+
+81
+00:05:05,572 --> 00:05:07,833
+So here is a tempting first answer.
+
+82
+00:05:07,833 --> 00:05:11,716
+Each player is rational, so each
+simply goes where they like best.
+
+83
+00:05:11,716 --> 00:05:14,532
+Alex goes to the opera.
+Chris goes to the football.
+
+84
+00:05:14,532 --> 00:05:18,329
+Look where that lands them. Opera
+for Alex, football for Chris.
+
+85
+00:05:18,329 --> 00:05:20,463
+The top right cell of the matrix.
+
+86
+00:05:20,463 --> 00:05:23,364
+Zero for both. The worst cell in the game.
+
+87
+00:05:23,364 --> 00:05:27,759
+And notice what went wrong.
+Neither player was irrational.
+
+88
+00:05:27,759 --> 00:05:32,372
+Alex chose the best action given a belief,
+that Chris would come to the opera.
+
+89
+00:05:32,372 --> 00:05:34,804
+Chris did the same, with
+the opposite belief.
+
+90
+00:05:34,804 --> 00:05:39,497
+Both beliefs were wrong, and wrong in
+a way each of them could have foreseen.
+
+91
+00:05:39,497 --> 00:05:44,404
+Now try the polite version. Alex, knowing
+Chris loves football, decides to be
+
+92
+00:05:44,404 --> 00:05:46,495
+generous and goes to the football.
+
+93
+00:05:46,495 --> 00:05:49,268
+Chris, equally generous,
+goes to the opera.
+
+94
+00:05:49,268 --> 00:05:51,401
+They land in the bottom left cell.
+
+95
+00:05:51,401 --> 00:05:54,985
+Zero again. Kindness
+does not fix it either.
+
+96
+00:05:54,985 --> 00:05:57,202
+What is missing is not good will.
+
+97
+00:05:57,202 --> 00:06:00,152
+It is agreement about
+what the other will do.
+
+98
+00:06:01,420 --> 00:06:04,108
+That is the whole problem of
+this lecture in one cell.
+
+99
+00:06:04,108 --> 00:06:07,991
+Rationality tells us what a
+player does given a belief.
+
+100
+00:06:07,991 --> 00:06:10,337
+It does not tell us which belief is right.
+
+101
+00:06:10,337 --> 00:06:13,964
+A preference for the opera is
+not a prediction about Chris.
+
+102
+00:06:13,964 --> 00:06:18,401
+To predict, we need a theory of beliefs,
+and that is what the rest of this act and
+
+103
+00:06:18,401 --> 00:06:19,732
+the next one build.
+
+104
+00:06:19,865 --> 00:06:23,620
+First, make the idea of
+acting on a belief precise.
+
+105
+00:06:23,620 --> 00:06:26,862
+Fix what the others do,
+and call it s minus i.
+
+106
+00:06:26,862 --> 00:06:32,153
+A strategy s i is a best response to s
+minus i if it pays at least as much as every
+
+107
+00:06:32,153 --> 00:06:35,609
+other strategy of player
+i against s minus i.
+
+108
+00:06:35,609 --> 00:06:38,385
+On the next line,
+written as an inequality.
+
+109
+00:06:38,385 --> 00:06:44,102
+u i of s i and s minus i is greater
+than or equal to u i of s i prime and
+
+110
+00:06:44,102 --> 00:06:47,857
+s minus i, for every s i prime in S i.
+
+111
+00:06:47,857 --> 00:06:51,910
+There may be more than one best
+response, so we collect them.
+
+112
+00:06:51,910 --> 00:06:57,073
+The best response correspondence, BR
+i of s minus i, is the set of all best
+
+113
+00:06:57,073 --> 00:07:00,102
+responses of player i to s minus i.
+
+114
+00:07:00,102 --> 00:07:04,710
+And a strategy that is never in that set,
+whatever the belief, is called never a
+
+115
+00:07:04,710 --> 00:07:08,510
+best response. Why a
+correspondence and not a function?
+
+116
+00:07:08,510 --> 00:07:14,014
+Because of ties. If two strategies pay
+the same against s minus i, both are best
+
+117
+00:07:14,014 --> 00:07:16,788
+responses, and the set has two elements.
+
+118
+00:07:16,788 --> 00:07:19,348
+We will meet a case
+where it has none at all.
+
+119
+00:07:19,348 --> 00:07:21,908
+Now mark the best responses in the matrix.
+
+120
+00:07:21,908 --> 00:07:25,236
+A blue box for Alex, an
+orange box for Chris.
+
+121
+00:07:25,236 --> 00:07:29,118
+If Chris goes to the opera,
+Alex's best response is opera.
+
+122
+00:07:29,118 --> 00:07:34,025
+Box it. If Chris goes to the football,
+Alex's best response is football.
+
+123
+00:07:34,025 --> 00:07:39,529
+Box it. Now Chris. If Alex goes to the
+opera, Chris's best response is opera.
+
+124
+00:07:39,529 --> 00:07:43,668
+If Alex goes to the football,
+Chris's best response is football.
+
+125
+00:07:44,921 --> 00:07:49,614
+A rational player only plays strategies
+that are a best response to some belief.
+
+126
+00:07:49,614 --> 00:07:54,308
+And with common knowledge of rationality
+we can iterate, removing every strategy
+
+127
+00:07:54,308 --> 00:07:57,892
+that is never a best
+response, again and again.
+
+128
+00:07:57,892 --> 00:08:00,878
+What survives are the
+rationalizable strategies.
+
+129
+00:08:00,878 --> 00:08:04,974
+In this game, every strategy is
+a best response to something.
+
+130
+00:08:04,974 --> 00:08:10,222
+So every strategy is rationalizable, and
+rationalizability, like dominance, says
+
+131
+00:08:10,222 --> 00:08:13,300
+anything can happen.
+Check it for Alex's opera.
+
+132
+00:08:13,300 --> 00:08:16,970
+It is a best response to the belief
+that Chris goes to the opera.
+
+133
+00:08:16,970 --> 00:08:21,492
+And Chris going to the opera is itself a
+best response to Alex going to the opera.
+
+134
+00:08:21,492 --> 00:08:24,564
+So the chain of beliefs
+supporting opera never breaks.
+
+135
+00:08:24,564 --> 00:08:27,466
+The same holds for
+football, for both players.
+
+136
+00:08:27,466 --> 00:08:29,983
+One proposition connects
+this to last week.
+
+137
+00:08:29,983 --> 00:08:34,890
+If a profile is the unique survivor of
+iterated elimination, each strategy in it is
+
+138
+00:08:34,890 --> 00:08:38,729
+a best response to the others.
+So the act's answer is this.
+
+139
+00:08:38,729 --> 00:08:43,892
+Rationality alone predicts only when the
+game happens to be dominance solvable.
+
+140
+00:08:43,892 --> 00:08:47,132
+In the Battle of the Sexes,
+it predicts nothing.
+
+141
+00:08:48,465 --> 00:08:51,665
+So what extra assumption
+would pin down a prediction?
+
+142
+00:08:51,665 --> 00:08:56,188
+Nash's answer is one demand.
+The beliefs must be correct.
+
+143
+00:08:56,188 --> 00:09:01,478
+Here is the definition. A Nash equilibrium
+is a profile s star such that, for every
+
+144
+00:09:01,478 --> 00:09:07,025
+player i, and every strategy s i in
+S i, u i of s i star and s minus i
+
+145
+00:09:07,025 --> 00:09:11,036
+star is at least u i of
+s i and s minus i star.
+
+146
+00:09:11,036 --> 00:09:16,038
+Read it slowly. Each player's equilibrium
+strategy is a best response to the others'
+
+147
+00:09:16,038 --> 00:09:20,732
+equilibrium strategies. Nobody
+gains from a unilateral deviation.
+
+148
+00:09:20,732 --> 00:09:25,681
+Unilateral matters. The test moves one
+player at a time and holds everyone else
+
+149
+00:09:25,681 --> 00:09:29,094
+fixed. In the matrix, that is easy to see.
+
+150
+00:09:29,094 --> 00:09:32,550
+A Nash equilibrium is a
+cell with both boxes in it.
+
+151
+00:09:32,550 --> 00:09:36,265
+Opera, opera has both. So
+does football, football.
+
+152
+00:09:36,265 --> 00:09:41,428
+Those two cells turn green. The Battle
+of the Sexes has two Nash equilibria.
+
+153
+00:09:41,428 --> 00:09:45,865
+Check one of them out loud. At opera,
+opera, suppose Alex alone switches to
+
+154
+00:09:45,865 --> 00:09:48,510
+football. She gets zero instead of two.
+
+155
+00:09:48,510 --> 00:09:52,137
+Suppose Chris alone switches.
+He gets zero instead of one.
+
+156
+00:09:52,137 --> 00:09:55,165
+Neither gains, so the profile holds.
+
+157
+00:09:56,433 --> 00:10:00,742
+And the cell where our tempting answer
+landed, opera for Alex and football for
+
+158
+00:10:00,742 --> 00:10:05,350
+Chris? It is rationalizable. But
+it is not a Nash equilibrium.
+
+159
+00:10:05,350 --> 00:10:10,001
+At that cell, Alex would rather switch to
+football, and Chris would rather switch to
+
+160
+00:10:10,001 --> 00:10:14,396
+the opera. Each player best
+responds to a belief that is false.
+
+161
+00:10:14,396 --> 00:10:18,583
+This also gives a practical recipe,
+sometimes called the underline method.
+
+162
+00:10:18,583 --> 00:10:21,783
+In each column, mark the
+row player's best payoff.
+
+163
+00:10:21,783 --> 00:10:24,898
+In each row, mark the column
+player's best payoff.
+
+164
+00:10:24,898 --> 00:10:28,524
+The cells with two marks are
+the pure Nash equilibria.
+
+165
+00:10:28,524 --> 00:10:32,876
+So iterated elimination and
+rationalizability are about knowledge.
+
+166
+00:10:32,876 --> 00:10:35,735
+They follow from common
+knowledge of rationality.
+
+167
+00:10:35,735 --> 00:10:38,167
+Nash equilibrium is about stability.
+
+168
+00:10:38,167 --> 00:10:41,580
+It asks for a profile where
+beliefs and actions agree.
+
+169
+00:10:41,580 --> 00:10:45,766
+That is a strong demand. Where
+would correct beliefs come from?
+
+170
+00:10:45,766 --> 00:10:50,332
+From experience of playing before, from
+talking beforehand, or from a convention
+
+171
+00:10:50,332 --> 00:10:53,446
+everyone has learned. The
+definition does not say which.
+
+172
+00:10:53,446 --> 00:10:56,646
+It only says what must hold
+once beliefs are right.
+
+173
+00:10:56,646 --> 00:10:58,780
+There are three ways to
+read that stability.
+
+174
+00:10:58,780 --> 00:11:04,241
+Self-fulfilling expectations: if everyone
+expects the profile, everyone plays it.
+
+175
+00:11:04,241 --> 00:11:08,678
+A self-enforcing agreement: if the players
+had agreed on it, nobody would want to
+
+176
+00:11:08,678 --> 00:11:13,840
+break it. And a social convention: a rule
+everyone follows because everyone else
+
+177
+00:11:13,840 --> 00:11:17,339
+does. None of these says
+how the players got there.
+
+178
+00:11:17,339 --> 00:11:21,947
+Nash equilibrium is a prediction about
+where play can rest, not about the road that
+
+179
+00:11:21,947 --> 00:11:22,933
+leads there.
+
+180
+00:11:23,064 --> 00:11:26,136
+How does this new idea
+relate to the old one?
+
+181
+00:11:26,136 --> 00:11:31,299
+Two propositions, and the first has a
+proof worth writing out, line by line.
+
+182
+00:11:31,299 --> 00:11:36,973
+Proposition one. If s star is a Nash
+equilibrium, then s star survives iterated
+
+183
+00:11:36,973 --> 00:11:39,960
+elimination of strictly
+dominated strategies.
+
+184
+00:11:39,960 --> 00:11:42,904
+Proof by contradiction. Suppose not.
+
+185
+00:11:42,904 --> 00:11:47,384
+Then some part of s star is eliminated,
+and we take the first round k in which that
+
+186
+00:11:47,384 --> 00:11:50,114
+happens, say to the strategy s i star.
+
+187
+00:11:50,114 --> 00:11:55,661
+Being eliminated in round k means s i star
+is strictly dominated by some s i prime,
+
+188
+00:11:55,661 --> 00:11:59,757
+against every profile of the others
+still alive at round k minus one.
+
+189
+00:11:59,757 --> 00:12:03,853
+Now the key step. Nothing in s star
+was eliminated before round k.
+
+190
+00:12:03,853 --> 00:12:05,389
+That is why we took the first round.
+
+191
+00:12:05,389 --> 00:12:08,546
+So s minus i star is
+still alive at that point.
+
+192
+00:12:08,546 --> 00:12:11,106
+Apply the domination to
+that particular profile.
+
+193
+00:12:11,106 --> 00:12:16,866
+u i of s i prime and s minus i star is
+strictly greater than u i of s i star and s
+
+194
+00:12:16,866 --> 00:12:22,581
+minus i star. But then s i star is
+not a best response to s minus i star.
+
+195
+00:12:22,581 --> 00:12:26,123
+That contradicts s star
+being a Nash equilibrium.
+
+196
+00:12:26,123 --> 00:12:28,811
+So no part of s star is ever eliminated.
+
+197
+00:12:28,811 --> 00:12:31,243
+Why does the proof need strict domination?
+
+198
+00:12:31,243 --> 00:12:35,381
+Because a strict inequality against
+every surviving profile is what makes the
+
+199
+00:12:35,381 --> 00:12:39,179
+deviation strictly profitable
+at s minus i star.
+
+200
+00:12:39,179 --> 00:12:41,192
+A tie would prove nothing.
+
+201
+00:12:42,456 --> 00:12:45,656
+Proposition two goes the
+other way, under a condition.
+
+202
+00:12:45,656 --> 00:12:50,733
+In a finite game, if a single profile survives
+iterated elimination, that profile is
+
+203
+00:12:50,733 --> 00:12:55,000
+a Nash equilibrium, and by
+proposition one, the only one.
+
+204
+00:12:55,000 --> 00:12:59,224
+The proof follows the chain of strategies
+that eliminated each deviation, and
+
+205
+00:12:59,224 --> 00:13:02,765
+finiteness makes the chain
+end at the survivor itself.
+
+206
+00:13:02,765 --> 00:13:04,899
+The prisoner's dilemma is the example.
+
+207
+00:13:04,899 --> 00:13:10,232
+Iterated elimination leaves only fink,
+fink, and fink, fink is the unique Nash
+
+208
+00:13:10,232 --> 00:13:14,631
+equilibrium. The two theories agree
+whenever elimination is decisive.
+
+209
+00:13:14,631 --> 00:13:16,935
+So we have a chain of inclusions.
+
+210
+00:13:16,935 --> 00:13:21,586
+Nash equilibria sit inside the rationalizable
+profiles, which sit inside the
+
+211
+00:13:21,586 --> 00:13:23,762
+survivors of iterated elimination.
+
+212
+00:13:23,762 --> 00:13:26,194
+The inclusions run one way only.
+
+213
+00:13:26,194 --> 00:13:30,546
+The Battle of the Sexes showed a
+rationalizable profile that is not Nash.
+
+214
+00:13:30,546 --> 00:13:35,495
+One caution. The proof only rules
+out strictly dominated strategies.
+
+215
+00:13:35,495 --> 00:13:38,906
+A Nash equilibrium can use
+a weakly dominated strategy.
+
+216
+00:13:38,906 --> 00:13:43,471
+We will meet one in the Bertrand model,
+and such equilibria are often considered
+
+217
+00:13:43,471 --> 00:13:44,706
+less plausible.
+
+218
+00:13:44,797 --> 00:13:48,765
+Two small games show what this
+concept does and does not deliver.
+
+219
+00:13:48,765 --> 00:13:51,112
+First, which side of the road to drive on.
+
+220
+00:13:51,112 --> 00:13:53,672
+Each driver chooses left or right.
+
+221
+00:13:53,672 --> 00:13:57,384
+Both left, or both right,
+gives each a payoff of one.
+
+222
+00:13:57,384 --> 00:14:02,120
+A mismatch gives zero. Iterated
+elimination removes nothing here.
+
+223
+00:14:02,120 --> 00:14:06,258
+But mark the best responses,
+and two cells get both boxes.
+
+224
+00:14:06,258 --> 00:14:11,677
+Left, left and right, right. Two
+Nash equilibria, two conventions.
+
+225
+00:14:11,677 --> 00:14:15,901
+Nash equilibrium does not tell us
+which country drives on which side.
+
+226
+00:14:15,901 --> 00:14:19,954
+It tells us that each convention,
+once in place, holds itself up.
+
+227
+00:14:19,954 --> 00:14:22,941
+Nobody wants to be the only
+driver on the other side.
+
+228
+00:14:22,941 --> 00:14:26,824
+Notice too that the two equilibria
+give exactly the same payoffs.
+
+229
+00:14:26,824 --> 00:14:29,896
+Nothing in the game itself
+prefers one side of the road.
+
+230
+00:14:29,896 --> 00:14:32,797
+This is last class's lesson in a new form.
+
+231
+00:14:32,797 --> 00:14:36,048
+Lecture one had two peaks inside one firm.
+
+232
+00:14:36,048 --> 00:14:40,656
+Here the two peaks are between people, and
+no single driver can move a country from
+
+233
+00:14:40,656 --> 00:14:44,795
+one to the other. Changing a
+convention takes everyone at once.
+
+234
+00:14:44,795 --> 00:14:49,360
+A common confusion is that the best
+equilibrium for everyone will be played.
+
+235
+00:14:49,360 --> 00:14:51,493
+Nothing in the definition says so.
+
+236
+00:14:51,493 --> 00:14:56,400
+If a game had a good equilibrium and a
+bad one, both would pass the same test.
+
+237
+00:14:56,400 --> 00:15:00,590
+So how do people pick one? Often
+by something outside the game.
+
+238
+00:15:00,590 --> 00:15:05,582
+History, a law, a salient
+landmark, a habit everyone knows.
+
+239
+00:15:05,582 --> 00:15:10,830
+These are called focal points. Nash
+equilibrium tells us which profiles can be
+
+240
+00:15:10,830 --> 00:15:13,990
+focal. It does not tell
+us which one will be.
+
+241
+00:15:15,253 --> 00:15:17,728
+Second, the prisoner's dilemma again.
+
+242
+00:15:17,728 --> 00:15:22,037
+Mark the best responses. For
+player one, fink in both columns.
+
+243
+00:15:22,037 --> 00:15:24,725
+For player two, fink in both rows.
+
+244
+00:15:24,725 --> 00:15:30,144
+Only one cell has both boxes. Fink,
+fink is the unique Nash equilibrium.
+
+245
+00:15:30,144 --> 00:15:33,429
+And mum, mum still sits
+there, better for both.
+
+246
+00:15:33,429 --> 00:15:36,160
+So a Nash equilibrium
+need not be efficient.
+
+247
+00:15:36,160 --> 00:15:41,237
+Mum, mum fails the test because each
+suspect, alone, gains by finking.
+
+248
+00:15:41,237 --> 00:15:45,930
+Stability and efficiency are different
+questions, and much of this course lives in
+
+249
+00:15:45,930 --> 00:15:49,386
+the gap between them.
+Keep the two tests apart.
+
+250
+00:15:49,386 --> 00:15:52,842
+Pareto asks whether everyone
+could be better off together.
+
+251
+00:15:52,842 --> 00:15:56,087
+Nash asks whether anyone
+could be better off alone.
+
+252
+00:15:56,196 --> 00:15:58,628
+Here is a game inside an organisation.
+
+253
+00:15:58,628 --> 00:16:03,833
+It is Tadelis exercise five point ten,
+on page ninety-seven, and we solve it on
+
+254
+00:16:03,833 --> 00:16:08,740
+screen. Two division managers can each
+invest effort, e i, in a better working
+
+255
+00:16:08,740 --> 00:16:13,604
+relationship. Investing is costly to each
+of them, but each manager gains more from
+
+256
+00:16:13,604 --> 00:16:16,335
+his own effort when
+the other invests more.
+
+257
+00:16:16,335 --> 00:16:21,716
+Manager i's payoff is a plus e
+j, times e i, minus e i squared.
+
+258
+00:16:21,716 --> 00:16:24,105
+Find manager i's best response.
+
+259
+00:16:24,105 --> 00:16:27,561
+Hold e j fixed and differentiate
+with respect to e i.
+
+260
+00:16:27,561 --> 00:16:32,212
+The first order condition is a plus
+e j minus two e i equals zero.
+
+261
+00:16:32,212 --> 00:16:35,753
+The second derivative is minus
+two, so this is a maximum.
+
+262
+00:16:35,753 --> 00:16:41,087
+Solve for e i. The best response is
+e i equals a plus e j, over two.
+
+263
+00:16:41,087 --> 00:16:43,604
+Notice the slope. It is positive.
+
+264
+00:16:43,604 --> 00:16:46,806
+The more the other manager invests,
+the more I want to invest.
+
+265
+00:16:46,806 --> 00:16:51,755
+The efforts are complements, the same
+idea as last class, but now each manager
+
+266
+00:16:51,755 --> 00:16:56,662
+chooses only his own. The Nash equilibrium
+is the crossing of the two best
+
+267
+00:16:56,662 --> 00:17:01,654
+responses. By symmetry, set
+e i equal to e j equal to e.
+
+268
+00:17:01,654 --> 00:17:04,811
+Then e equals a plus e, over two.
+
+269
+00:17:04,811 --> 00:17:10,614
+So e equals a. And since each line has
+slope one half, they cross exactly once.
+
+270
+00:17:10,614 --> 00:17:12,542
+The equilibrium is unique.
+
+271
+00:17:13,812 --> 00:17:17,951
+Put a number on it. Take a equal
+to two, a value chosen here.
+
+272
+00:17:17,951 --> 00:17:20,639
+Each manager invests two and earns four.
+
+273
+00:17:20,639 --> 00:17:24,009
+If both invested three
+instead, each would earn six.
+
+274
+00:17:24,009 --> 00:17:28,660
+But if one manager alone moves to
+three, he earns three, less than four.
+
+275
+00:17:28,660 --> 00:17:34,121
+Check that number. With the other at two,
+his return is a plus two, which is four,
+
+276
+00:17:34,121 --> 00:17:39,199
+per unit of effort. Four times three is
+twelve, minus nine for the cost, leaves
+
+277
+00:17:39,199 --> 00:17:43,602
+three. So both would gain from more effort
+together, and neither gains from more
+
+278
+00:17:43,602 --> 00:17:48,040
+effort alone. Each manager ignores the
+benefit his effort gives the other.
+
+279
+00:17:48,040 --> 00:17:50,685
+That is the general
+pattern behind team effort.
+
+280
+00:17:50,685 --> 00:17:55,208
+Whenever my action helps you, and I am paid
+only for my own outcome, I do less than
+
+281
+00:17:55,208 --> 00:17:59,773
+we would agree on together. Later lectures
+ask what repeated relationships can do
+
+282
+00:17:59,773 --> 00:18:04,381
+about it. Equilibrium is the crossing of
+best responses, and the crossing need not
+
+283
+00:18:04,381 --> 00:18:05,922
+be good for the players.
+
+284
+00:18:07,195 --> 00:18:12,230
+Now strategies become numbers. Where do
+two firms that choose quantities end up?
+
+285
+00:18:12,230 --> 00:18:16,283
+Two firms produce the same good and
+choose outputs at the same time.
+
+286
+00:18:16,283 --> 00:18:21,659
+The inverse demand is P of Q equals
+one hundred minus Q, where Q is total
+
+287
+00:18:21,659 --> 00:18:24,902
+output. Each firm has
+a marginal cost of ten.
+
+288
+00:18:24,902 --> 00:18:27,760
+Three assumptions are
+hiding in that sentence.
+
+289
+00:18:27,760 --> 00:18:32,155
+The good is homogeneous, so
+buyers care only about the price.
+
+290
+00:18:32,155 --> 00:18:33,947
+The firms move at the same time.
+
+291
+00:18:33,947 --> 00:18:37,872
+And the price is whatever clears the
+market once total output is known.
+
+292
+00:18:37,872 --> 00:18:41,371
+The normal form is short. The
+players are the two firms.
+
+293
+00:18:41,371 --> 00:18:45,382
+A strategy is any output q i
+greater than or equal to zero.
+
+294
+00:18:45,382 --> 00:18:50,715
+And the payoff is profit. Firm i earns
+the price minus ten, times its own output.
+
+295
+00:18:50,715 --> 00:18:56,390
+Written out, one hundred minus q i
+minus q j, times q i, minus ten q i.
+
+296
+00:18:56,390 --> 00:18:58,315
+Notice where the interaction sits.
+
+297
+00:18:58,315 --> 00:19:02,624
+Firm j's output enters firm i's
+profit only through the price.
+
+298
+00:19:02,624 --> 00:19:06,592
+Every unit my rival sells
+pushes my price down by one.
+
+299
+00:19:06,592 --> 00:19:08,555
+Two benchmarks frame the answer.
+
+300
+00:19:08,555 --> 00:19:13,931
+A monopolist sets marginal revenue equal
+to marginal cost, and produces forty-five.
+
+301
+00:19:13,931 --> 00:19:19,392
+Perfect competition drives the price down
+to marginal cost, ten, so total output is
+
+302
+00:19:19,392 --> 00:19:22,005
+ninety. Twice the monopoly output.
+
+303
+00:19:22,005 --> 00:19:23,840
+Where does forty-five come from?
+
+304
+00:19:23,840 --> 00:19:27,210
+Revenue is one hundred minus Q, times Q.
+
+305
+00:19:27,210 --> 00:19:30,026
+Marginal revenue is one
+hundred minus two Q.
+
+306
+00:19:30,026 --> 00:19:34,805
+Set it equal to ten, and Q is
+forty-five, at a price of fifty-five.
+
+307
+00:19:36,067 --> 00:19:39,864
+So where does a duopoly fall?
+Here is a tempting first answer.
+
+308
+00:19:39,864 --> 00:19:43,064
+The two firms are identical
+and they are not stupid.
+
+309
+00:19:43,064 --> 00:19:46,819
+They see that the monopoly
+output maximises total profit.
+
+310
+00:19:46,819 --> 00:19:50,062
+So each produces half of
+it, twenty-two and a half.
+
+311
+00:19:50,062 --> 00:19:53,777
+Keep that guess in mind. We will
+test it against the definition.
+
+312
+00:19:53,861 --> 00:19:57,829
+To find the equilibrium, first
+find each firm's best response.
+
+313
+00:19:57,829 --> 00:20:03,376
+Write the general case, with inverse
+demand a minus b Q and marginal cost c.
+
+314
+00:20:03,376 --> 00:20:09,136
+Given q j, firm i chooses q i to
+maximise a minus c minus b times q i
+
+315
+00:20:09,136 --> 00:20:14,853
+plus q j, all times q i. Differentiate
+with respect to q i and set it to zero.
+
+316
+00:20:14,853 --> 00:20:20,661
+The first order condition is a minus c,
+minus two b q i, minus b q j, equals zero.
+
+317
+00:20:20,661 --> 00:20:25,013
+The second derivative is minus two b,
+which is negative, so the condition finds a
+
+318
+00:20:25,013 --> 00:20:30,901
+maximum. Solve for q i. q i equals
+a minus c over two b, minus one
+
+319
+00:20:30,901 --> 00:20:36,448
+half of q j. And a minus c over two
+b is exactly the monopoly output, q
+
+320
+00:20:36,448 --> 00:20:40,842
+m. So the best response
+is q m minus half of q j.
+
+321
+00:20:40,842 --> 00:20:45,578
+A firm facing a rival acts like a monopolist
+on the demand the rival leaves over.
+
+322
+00:20:45,578 --> 00:20:51,251
+In our example, the condition reads ninety
+minus two q i minus q j equals zero.
+
+323
+00:20:51,251 --> 00:20:55,475
+So firm one's best response is
+forty-five minus half of q two.
+
+324
+00:20:55,475 --> 00:21:00,424
+Check the two ends. If firm two produces
+nothing, firm one's best response is
+
+325
+00:21:00,424 --> 00:21:02,856
+forty-five, the monopoly output.
+
+326
+00:21:02,856 --> 00:21:06,995
+Of course. With no rival,
+firm one is a monopolist.
+
+327
+00:21:06,995 --> 00:21:12,542
+If firm two produces sixty, firm one's
+best response is forty-five minus thirty,
+
+328
+00:21:12,542 --> 00:21:13,481
+fifteen.
+
+329
+00:21:14,741 --> 00:21:19,477
+Output cannot be negative. Once the rival
+produces ninety or more, the formula would
+
+330
+00:21:19,477 --> 00:21:22,933
+go below zero, so the best
+response is the corner, zero.
+
+331
+00:21:22,933 --> 00:21:28,309
+Now draw it. Firm one's output on the
+horizontal axis, firm two's on the vertical.
+
+332
+00:21:28,309 --> 00:21:33,045
+Firm one's best response starts at forty-five
+when firm two produces nothing, and
+
+333
+00:21:33,045 --> 00:21:35,861
+falls to zero when firm
+two produces ninety.
+
+334
+00:21:35,861 --> 00:21:40,768
+The slope is negative. The more my rival
+produces, the less I want to produce.
+
+335
+00:21:40,768 --> 00:21:45,248
+Compare the two managers a minute
+ago, whose best responses sloped up.
+
+336
+00:21:45,248 --> 00:21:47,936
+Quantities here are strategic substitutes.
+
+337
+00:21:47,936 --> 00:21:50,751
+Their efforts were strategic complements.
+
+338
+00:21:50,861 --> 00:21:55,170
+Now draw firm two's best
+response, the mirror image.
+
+339
+00:21:55,170 --> 00:21:58,498
+Firm two produces forty-five
+minus half of q one.
+
+340
+00:21:58,498 --> 00:22:02,210
+A Nash equilibrium is a pair
+of mutual best responses.
+
+341
+00:22:02,210 --> 00:22:05,069
+On the graph, it is where
+the two lines cross.
+
+342
+00:22:05,069 --> 00:22:09,336
+Anywhere else, at least one firm is
+off its own line, so it wants to move.
+
+343
+00:22:09,336 --> 00:22:13,730
+Write the two conditions. q one equals
+forty-five minus half of q two.
+
+344
+00:22:13,730 --> 00:22:17,485
+q two equals forty-five
+minus half of q one.
+
+345
+00:22:17,485 --> 00:22:20,770
+By symmetry, both outputs
+are equal at the crossing.
+
+346
+00:22:20,770 --> 00:22:25,890
+Call the common value q. Then q
+equals forty-five minus half of q.
+
+347
+00:22:25,890 --> 00:22:30,669
+Add half of q to both sides. Three
+halves of q equals forty-five.
+
+348
+00:22:30,669 --> 00:22:35,660
+So q equals thirty. In general,
+two thirds of the monopoly output.
+
+349
+00:22:36,917 --> 00:22:42,378
+Check it. If firm two produces thirty, firm
+one's best response is forty-five minus
+
+350
+00:22:42,378 --> 00:22:45,578
+fifteen, which is thirty.
+It is a fixed point.
+
+351
+00:22:45,578 --> 00:22:48,778
+Read off the market.
+Total output is sixty.
+
+352
+00:22:48,778 --> 00:22:51,338
+The price is one hundred
+minus sixty, forty.
+
+353
+00:22:51,338 --> 00:22:55,178
+Each firm earns forty minus ten,
+times thirty, which is nine hundred.
+
+354
+00:22:55,178 --> 00:22:57,354
+And sixty sits between the benchmarks.
+
+355
+00:22:57,354 --> 00:23:01,237
+More than the monopoly's forty-five,
+less than competition's ninety.
+
+356
+00:23:01,237 --> 00:23:03,413
+There is a second road to the same point.
+
+357
+00:23:03,413 --> 00:23:06,058
+Use iterated elimination on outputs.
+
+358
+00:23:06,058 --> 00:23:10,794
+No firm ever produces more than forty-five,
+because forty-five is the best response
+
+359
+00:23:10,794 --> 00:23:13,056
+even to a rival who produces nothing.
+
+360
+00:23:13,056 --> 00:23:16,426
+So the box shrinks to
+between zero and forty-five.
+
+361
+00:23:16,426 --> 00:23:21,333
+Knowing that, no firm produces less than
+twenty-two and a half, the best response to
+
+362
+00:23:21,333 --> 00:23:25,007
+forty-five. Then no more than
+thirty-three and three quarters.
+
+363
+00:23:25,007 --> 00:23:27,738
+Then no less than
+twenty-eight and one eighth.
+
+364
+00:23:27,738 --> 00:23:31,450
+The boxes close in, one
+round at a time, on thirty.
+
+365
+00:23:31,450 --> 00:23:34,010
+So in this game the two theories agree.
+
+366
+00:23:34,010 --> 00:23:39,215
+The rationalizable outputs and the Nash
+equilibrium are the same point, thirty each.
+
+367
+00:23:39,215 --> 00:23:43,012
+Why did elimination work here and
+fail in the Battle of the Sexes?
+
+368
+00:23:43,012 --> 00:23:46,383
+Because each round here cuts
+the box by half its width.
+
+369
+00:23:46,383 --> 00:23:51,507
+The best responses are flat enough that
+beliefs get squeezed toward one point.
+
+370
+00:23:51,594 --> 00:23:56,373
+Now test the tempting answer. Suppose the
+two firms form a cartel and each produces
+
+371
+00:23:56,373 --> 00:23:59,530
+half the monopoly output,
+twenty-two and a half.
+
+372
+00:23:59,530 --> 00:24:03,498
+Total output is forty-five
+and the price is fifty-five.
+
+373
+00:24:03,498 --> 00:24:07,850
+Each firm earns forty-five times twenty-two
+and a half, one thousand and twelve and
+
+374
+00:24:07,850 --> 00:24:11,562
+a half. That beats the nine
+hundred of the Nash equilibrium.
+
+375
+00:24:11,562 --> 00:24:16,296
+But is it self-enforcing? Ask what firm
+one's best response to twenty-two and a half
+
+376
+00:24:16,296 --> 00:24:21,203
+is. It is forty-five minus half of twenty-two
+and a half, which is thirty-three and
+
+377
+00:24:21,203 --> 00:24:26,067
+three quarters. At that output the price
+falls to forty-three and three quarters.
+
+378
+00:24:26,067 --> 00:24:29,693
+The deviator earns about one thousand
+one hundred and thirty-nine.
+
+379
+00:24:29,693 --> 00:24:32,723
+The loyal firm drops to about
+seven hundred and fifty-nine.
+
+380
+00:24:32,723 --> 00:24:34,014
+Think it through for the deviator.
+
+381
+00:24:34,014 --> 00:24:39,091
+Its margin is forty-three and three quarters
+minus ten, which is thirty-three and
+
+382
+00:24:39,091 --> 00:24:43,742
+three quarters. Times its output, thirty-three
+and three quarters, that is about
+
+383
+00:24:43,742 --> 00:24:45,924
+eleven hundred and thirty-nine.
+
+384
+00:24:47,178 --> 00:24:50,933
+So the cartel split is not
+a mutual best response.
+
+385
+00:24:50,933 --> 00:24:54,047
+Our tempting answer fails the definition.
+
+386
+00:24:54,047 --> 00:24:56,693
+Now shrink the game to two choices.
+
+387
+00:24:56,693 --> 00:25:01,130
+Each firm can produce the cartel share,
+twenty-two and a half, or the Cournot
+
+388
+00:25:01,130 --> 00:25:04,501
+output, thirty. Fill in the four cells.
+
+389
+00:25:04,501 --> 00:25:08,511
+Both at the cartel share, a thousand
+and twelve and a half each.
+
+390
+00:25:08,511 --> 00:25:10,788
+Both at thirty, nine hundred each.
+
+391
+00:25:10,788 --> 00:25:15,481
+One at thirty against a loyal rival, eleven
+hundred and twenty-five, while the loyal
+
+392
+00:25:15,481 --> 00:25:19,065
+rival gets eight hundred and
+forty-three and three quarters.
+
+393
+00:25:19,065 --> 00:25:21,583
+Thirty is better whatever the rival does.
+
+394
+00:25:21,583 --> 00:25:25,636
+It is the prisoner's dilemma again,
+with firms instead of suspects.
+
+395
+00:25:25,636 --> 00:25:30,799
+Gibbons problem one point five, on page
+forty-nine, asks you to build exactly this
+
+396
+00:25:30,799 --> 00:25:34,596
+game. In a game played
+once, the cartel collapses.
+
+397
+00:25:34,596 --> 00:25:38,735
+Whether repetition can hold it together is
+a question for the lectures on repeated
+
+398
+00:25:38,735 --> 00:25:39,586
+games.
+
+399
+00:25:39,660 --> 00:25:43,244
+What happens with more firms?
+Take n identical firms.
+
+400
+00:25:43,244 --> 00:25:48,449
+Each firm's best response is q m minus
+half of the sum of all the other firms'
+
+401
+00:25:48,449 --> 00:25:51,905
+outputs. In equilibrium
+that holds for every firm.
+
+402
+00:25:51,905 --> 00:25:57,196
+Now a small trick. Add half of q i
+to both sides, and multiply by two.
+
+403
+00:25:57,196 --> 00:26:01,463
+q i equals two q m minus the
+sum of the others, minus q i.
+
+404
+00:26:01,463 --> 00:26:05,730
+That is, q i equals two
+q m minus total output Q.
+
+405
+00:26:05,730 --> 00:26:08,375
+Now add this up over all n firms.
+
+406
+00:26:08,375 --> 00:26:14,135
+The left side becomes Q. The right
+side becomes two n q m minus n Q.
+
+407
+00:26:14,135 --> 00:26:19,170
+Solve. Q equals two n over
+n plus one, times q m.
+
+408
+00:26:19,170 --> 00:26:22,840
+And each firm produces
+two q m over n plus one.
+
+409
+00:26:24,108 --> 00:26:27,607
+Put in our numbers, with
+q m equal to forty-five.
+
+410
+00:26:27,607 --> 00:26:30,465
+One firm produces
+forty-five, the monopoly.
+
+411
+00:26:30,465 --> 00:26:34,561
+Two firms produce sixty in
+total, the duopoly we found.
+
+412
+00:26:34,561 --> 00:26:37,079
+Three firms produce
+sixty-seven and a half.
+
+413
+00:26:37,079 --> 00:26:41,815
+Nine firms produce eighty-one. Check
+the formula against the duopoly.
+
+414
+00:26:41,815 --> 00:26:45,740
+Two times two over three,
+times forty-five, is sixty.
+
+415
+00:26:45,740 --> 00:26:51,253
+It matches. As n grows, total output
+approaches ninety, the competitive output, and
+
+416
+00:26:51,253 --> 00:26:53,642
+the price approaches marginal cost.
+
+417
+00:26:53,642 --> 00:26:57,951
+With many firms, Cournot competition
+becomes perfect competition.
+
+418
+00:26:57,951 --> 00:27:01,791
+Tadelis exercise five point eight
+asks for exactly this limit.
+
+419
+00:27:01,791 --> 00:27:06,527
+The reason is simple. Each firm worries only
+about the price drop on its own output.
+
+420
+00:27:06,527 --> 00:27:11,519
+With many firms, each one's output is small,
+so that worry almost vanishes, and each
+
+421
+00:27:11,519 --> 00:27:13,608
+firm behaves almost like a price taker.
+
+422
+00:27:13,608 --> 00:27:16,125
+The act's answer is now complete.
+
+423
+00:27:16,125 --> 00:27:20,989
+With quantities as strategies, equilibrium
+is the crossing of best response lines,
+
+424
+00:27:20,989 --> 00:27:23,805
+and it sits between
+monopoly and competition.
+
+425
+00:27:25,126 --> 00:27:28,027
+In many markets firms do
+not choose quantities.
+
+426
+00:27:28,027 --> 00:27:31,227
+They choose prices. Does
+that change the answer?
+
+427
+00:27:31,227 --> 00:27:36,433
+Keep the same market. Demand at price p is
+one hundred minus p, and both firms have
+
+428
+00:27:36,433 --> 00:27:41,041
+marginal cost ten. Now each firm
+names a price, at the same time.
+
+429
+00:27:41,041 --> 00:27:45,009
+Consumers care only about price,
+so they buy from the cheaper firm.
+
+430
+00:27:45,009 --> 00:27:48,596
+If the two prices are equal, the
+firms split the market in half.
+
+431
+00:27:48,596 --> 00:27:50,943
+The firm with the higher
+price sells nothing.
+
+432
+00:27:50,943 --> 00:27:54,612
+And each firm can serve the whole
+market at the price it names.
+
+433
+00:27:54,612 --> 00:27:57,087
+The even split is a convenient assumption.
+
+434
+00:27:57,087 --> 00:28:01,737
+Nothing important hangs on the exact share,
+as long as each firm gets less than the
+
+435
+00:28:01,737 --> 00:28:06,559
+whole market at a tie. A monopolist here
+would charge the price that maximises p
+
+436
+00:28:06,559 --> 00:28:09,375
+minus ten, times one hundred minus p.
+
+437
+00:28:09,375 --> 00:28:13,812
+That is fifty-five, which sells forty-five
+units and earns two thousand and
+
+438
+00:28:13,812 --> 00:28:17,913
+twenty-five. The same forty-five
+as before, as it must be.
+
+439
+00:28:17,913 --> 00:28:21,369
+To see where fifty-five
+comes from, differentiate.
+
+440
+00:28:21,369 --> 00:28:27,001
+The derivative of p minus ten, times one
+hundred minus p, is one hundred and ten
+
+441
+00:28:27,001 --> 00:28:30,506
+minus two p. It is zero at fifty-five.
+
+442
+00:28:31,774 --> 00:28:36,979
+Now draw firm i's payoff as a function of
+its own price, holding the rival's price
+
+443
+00:28:36,979 --> 00:28:42,313
+fixed at forty. Below forty, firm i takes
+the whole market, so it earns the full
+
+444
+00:28:42,313 --> 00:28:46,835
+profit curve. That curve rises all the
+way up to forty, where it would reach one
+
+445
+00:28:46,835 --> 00:28:51,870
+thousand eight hundred. Exactly at forty,
+the firms tie and split the market.
+
+446
+00:28:51,870 --> 00:28:54,652
+Firm i earns half of that, nine hundred.
+
+447
+00:28:54,652 --> 00:28:58,833
+That is a single point. Above
+forty, firm i sells nothing.
+
+448
+00:28:58,833 --> 00:29:01,521
+Its profit drops to zero and stays there.
+
+449
+00:29:01,521 --> 00:29:05,276
+So the payoff has a cliff,
+exactly at the rival's price.
+
+450
+00:29:05,276 --> 00:29:07,580
+A tiny price cut wins the whole market.
+
+451
+00:29:07,580 --> 00:29:12,145
+Compare it with Cournot. There, profit
+changed smoothly when the rival's output
+
+452
+00:29:12,145 --> 00:29:14,193
+changed, so we could differentiate.
+
+453
+00:29:14,193 --> 00:29:17,992
+Here, profit jumps. Calculus
+will not find the answer.
+
+454
+00:29:17,992 --> 00:29:22,779
+We have to reason with cases. Everything
+in this act comes from that cliff.
+
+455
+00:29:22,859 --> 00:29:26,784
+Read firm i's best response off
+the cliff, one case at a time.
+
+456
+00:29:26,784 --> 00:29:30,155
+Case one. The rival
+charges a price below cost.
+
+457
+00:29:30,155 --> 00:29:33,824
+Then any price that matches or
+undercuts it sells at a loss.
+
+458
+00:29:33,824 --> 00:29:37,536
+Firm i is better off pricing above
+the rival and selling nothing.
+
+459
+00:29:37,536 --> 00:29:40,694
+So every price above the
+rival's is a best response.
+
+460
+00:29:40,694 --> 00:29:42,059
+Think it through with a number.
+
+461
+00:29:42,059 --> 00:29:47,348
+The rival charges five. If firm i also
+charges five or less, it sells at a loss of
+
+462
+00:29:47,348 --> 00:29:52,170
+at least five per unit. If it charges
+anything above five, it sells nothing and
+
+463
+00:29:52,170 --> 00:29:54,900
+loses nothing. Zero beats a loss.
+
+464
+00:29:54,900 --> 00:29:58,740
+Case two. The rival
+charges exactly cost, ten.
+
+465
+00:29:58,740 --> 00:30:02,879
+Undercutting means a loss. Matching
+or pricing above earns zero.
+
+466
+00:30:02,879 --> 00:30:06,079
+So every price of ten or
+more is a best response.
+
+467
+00:30:07,331 --> 00:30:12,963
+Case three, the strange one. The rival
+charges a price between cost and the monopoly
+
+468
+00:30:12,963 --> 00:30:17,486
+price, like forty. Firm i wants to
+undercut, and to undercut by as little as
+
+469
+00:30:17,486 --> 00:30:20,771
+possible. Thirty-nine earns
+more than thirty-eight.
+
+470
+00:30:20,771 --> 00:30:23,416
+Thirty-nine point nine
+earns more than thirty-nine.
+
+471
+00:30:23,416 --> 00:30:27,299
+There is always a higher price,
+still below forty, that earns more.
+
+472
+00:30:27,299 --> 00:30:31,139
+So the profit gets closer and closer to
+one thousand eight hundred, and never
+
+473
+00:30:31,139 --> 00:30:33,833
+reaches it. There is no
+best response at all.
+
+474
+00:30:33,833 --> 00:30:36,649
+The best response correspondence is empty.
+
+475
+00:30:36,649 --> 00:30:41,172
+Case four. The rival charges more
+than the monopoly price, say seventy.
+
+476
+00:30:41,172 --> 00:30:46,377
+Now firm i can charge the monopoly price
+itself, fifty-five, and still undercut.
+
+477
+00:30:46,377 --> 00:30:49,492
+So the unique best response is fifty-five.
+
+478
+00:30:49,492 --> 00:30:51,881
+Notice how different this is from Cournot.
+
+479
+00:30:51,881 --> 00:30:56,451
+There, a small change in the rival's
+choice moved my best response a little.
+
+480
+00:30:56,451 --> 00:31:02,040
+Here, a rival price of forty and a rival
+price of forty point one lead to the same
+
+481
+00:31:02,040 --> 00:31:07,160
+answer, just below it, and a rival
+price at cost changes everything.
+
+482
+00:31:08,411 --> 00:31:13,744
+So best responses need not be unique,
+as in case two, and they need not even
+
+483
+00:31:13,744 --> 00:31:19,078
+exist, as in case three. A best
+response is a set, and the set can be
+
+484
+00:31:19,078 --> 00:31:23,814
+empty. That is why we cannot draw two
+lines and look for a crossing here.
+
+485
+00:31:23,814 --> 00:31:26,081
+We have to reason case by case.
+
+486
+00:31:26,192 --> 00:31:28,368
+Now look for the Nash equilibrium.
+
+487
+00:31:28,368 --> 00:31:32,592
+Start with a candidate. Both
+firms charge marginal cost, ten.
+
+488
+00:31:32,592 --> 00:31:38,309
+Suppose firm two charges ten. By case
+two, any price of ten or more is a best
+
+489
+00:31:38,309 --> 00:31:41,723
+response for firm one.
+In particular, ten is.
+
+490
+00:31:41,723 --> 00:31:44,069
+The same argument holds for firm two.
+
+491
+00:31:44,069 --> 00:31:47,013
+So ten, ten is a Nash equilibrium.
+
+492
+00:31:47,013 --> 00:31:49,744
+Each firm earns zero. Notice something.
+
+493
+00:31:49,744 --> 00:31:52,222
+Pricing at cost is weakly dominated.
+
+494
+00:31:52,222 --> 00:31:56,446
+Any higher price at which demand is positive
+does at least as well against every
+
+495
+00:31:56,446 --> 00:31:59,305
+rival price, and strictly
+better against some.
+
+496
+00:31:59,305 --> 00:32:02,974
+So this is the weakly dominated
+equilibrium promised earlier.
+
+497
+00:32:02,974 --> 00:32:05,662
+Is it the only one? The
+proof has two steps.
+
+498
+00:32:05,662 --> 00:32:09,374
+Step one. In any equilibrium,
+the two prices are equal.
+
+499
+00:32:09,374 --> 00:32:12,019
+Suppose firm one charges
+more than firm two.
+
+500
+00:32:12,019 --> 00:32:17,011
+If firm two's price is below cost, firm
+two makes a loss, and could earn zero by
+
+501
+00:32:17,011 --> 00:32:22,046
+pricing above firm one. If firm two prices
+at cost, it earns zero, and could earn a
+
+502
+00:32:22,046 --> 00:32:27,934
+profit by matching firm one. If firm two
+prices above cost, firm one sells nothing,
+
+503
+00:32:27,934 --> 00:32:32,073
+and could earn a profit by pricing
+between cost and firm two's price.
+
+504
+00:32:32,073 --> 00:32:36,468
+Put numbers on the last case. Firm
+one at fifty, firm two at forty.
+
+505
+00:32:36,468 --> 00:32:41,374
+Firm one sells nothing. If it moved to
+thirty-nine, it would sell sixty-one units at
+
+506
+00:32:41,374 --> 00:32:44,237
+a margin of twenty-nine,
+a positive profit.
+
+507
+00:32:44,237 --> 00:32:47,479
+So fifty, forty cannot be an equilibrium.
+
+508
+00:32:48,728 --> 00:32:51,715
+Step two. The common price equals cost.
+
+509
+00:32:51,715 --> 00:32:56,536
+If both charge the same price above cost,
+firm one could shade its price just below
+
+510
+00:32:56,536 --> 00:32:58,755
+and take the whole market instead of half.
+
+511
+00:32:58,755 --> 00:33:03,277
+If both charge below cost, both lose money,
+and each would rather price higher and
+
+512
+00:33:03,277 --> 00:33:05,197
+sell nothing. With numbers again.
+
+513
+00:33:05,197 --> 00:33:08,525
+Both at forty, each sells
+thirty and earns nine hundred.
+
+514
+00:33:08,525 --> 00:33:13,048
+Firm one moves to thirty-nine point nine
+nine, sells about sixty, and earns almost
+
+515
+00:33:13,048 --> 00:33:15,485
+eighteen hundred. Nearly double.
+
+516
+00:33:15,485 --> 00:33:20,008
+So any common price above cost is undercut,
+and the undercutting only stops where
+
+517
+00:33:20,008 --> 00:33:21,928
+there is no margin left to win.
+
+518
+00:33:21,928 --> 00:33:25,213
+So ten, ten is the
+unique Nash equilibrium.
+
+519
+00:33:25,213 --> 00:33:28,072
+Two firms are enough to produce
+the competitive outcome.
+
+520
+00:33:28,072 --> 00:33:31,784
+Price equals marginal
+cost, and profits are zero.
+
+521
+00:33:33,032 --> 00:33:36,659
+This is the Bertrand paradox.
+Three assumptions carry it.
+
+522
+00:33:36,659 --> 00:33:40,456
+The products are identical.
+The choices are simultaneous.
+
+523
+00:33:40,456 --> 00:33:43,059
+And each firm can serve the whole market.
+
+524
+00:33:43,059 --> 00:33:46,856
+Relax any one of them, and
+prices rise above cost.
+
+525
+00:33:46,856 --> 00:33:51,720
+Think about the last one. If a firm can
+serve only part of the market, undercutting
+
+526
+00:33:51,720 --> 00:33:56,157
+no longer wins everything. The rival
+keeps the customers the cheap firm cannot
+
+527
+00:33:56,157 --> 00:33:59,482
+serve, so the price war stops before cost.
+
+528
+00:33:59,482 --> 00:34:04,687
+Gibbons problem one point seven, on pages
+forty-nine and fifty, asks you to prove
+
+529
+00:34:04,687 --> 00:34:10,234
+this uniqueness yourself. In real markets,
+two firms usually do earn profits.
+
+530
+00:34:10,234 --> 00:34:14,074
+The paradox is a lesson about
+assumptions, not a forecast.
+
+531
+00:34:14,074 --> 00:34:18,469
+When you see positive margins in a duopoly,
+ask which of the three assumptions has
+
+532
+00:34:18,469 --> 00:34:19,042
+failed.
+
+533
+00:34:19,125 --> 00:34:22,325
+Put the two models side by
+side, in the same market.
+
+534
+00:34:22,325 --> 00:34:27,829
+A monopoly, or a perfect cartel, charges
+fifty-five, sells forty-five, and earns two
+
+535
+00:34:27,829 --> 00:34:33,120
+thousand and twenty-five. Cournot duopoly
+charges forty, sells sixty, and each firm
+
+536
+00:34:33,120 --> 00:34:38,496
+earns nine hundred. Bertrand duopoly charges
+ten, sells ninety, and each firm earns
+
+537
+00:34:38,496 --> 00:34:41,485
+zero. Exactly the competitive outcome.
+
+538
+00:34:42,741 --> 00:34:45,216
+These are not two solution concepts.
+
+539
+00:34:45,216 --> 00:34:50,634
+Both are Nash equilibria. What differs is
+the game, and in particular, the variable
+
+540
+00:34:50,634 --> 00:34:56,010
+each firm commits to. A common confusion
+is to speak of a Cournot equilibrium and a
+
+541
+00:34:56,010 --> 00:34:59,381
+Bertrand equilibrium as if
+they were different ideas.
+
+542
+00:34:59,381 --> 00:35:02,240
+They are one idea, applied to two games.
+
+543
+00:35:02,240 --> 00:35:08,136
+And the slopes differ too. A Cournot best
+response falls as the rival produces more.
+
+544
+00:35:08,136 --> 00:35:12,957
+A Bertrand best response, where it
+exists, rises as the rival charges more.
+
+545
+00:35:12,957 --> 00:35:17,309
+So which model fits a market? It
+depends on what is harder to adjust.
+
+546
+00:35:17,309 --> 00:35:21,405
+When capacity is hard to change and the
+price adjusts to fill it, as with cars,
+
+547
+00:35:21,405 --> 00:35:25,672
+cement, steel or commodities,
+quantity is the strategic choice.
+
+548
+00:35:25,672 --> 00:35:30,493
+That is Cournot. When output can expand
+at almost no cost, as with software and
+
+549
+00:35:30,493 --> 00:35:34,036
+other digital goods, the
+price is the strategic choice.
+
+550
+00:35:34,036 --> 00:35:36,895
+That is Bertrand. Cournot
+hides a step here.
+
+551
+00:35:36,895 --> 00:35:40,948
+Firms commit to quantities, and then
+the price is whatever sells that output.
+
+552
+00:35:40,948 --> 00:35:45,940
+Bertrand has no such step. Firms commit
+to prices, and then serve whoever comes.
+
+553
+00:35:45,940 --> 00:35:49,993
+In both models, the Nash equilibrium
+produces more than a cartel would.
+
+554
+00:35:49,993 --> 00:35:52,852
+But the Bertrand prediction
+is far more extreme.
+
+555
+00:35:52,852 --> 00:35:54,986
+Read the table down the price column.
+
+556
+00:35:54,986 --> 00:36:00,746
+Fifty-five, forty, ten. Each step down is
+a step away from the cartel, and the only
+
+557
+00:36:00,746 --> 00:36:05,311
+thing that changed between the last two
+rows is the variable the firms choose.
+
+558
+00:36:05,311 --> 00:36:09,834
+And remember the cartel row. Both models
+start from the same temptation as the
+
+559
+00:36:09,834 --> 00:36:14,997
+prisoner's dilemma. Each firm would like
+the cartel to hold, and each, alone, gains
+
+560
+00:36:14,997 --> 00:36:18,111
+by breaking it. So the
+act's answer is this.
+
+561
+00:36:18,111 --> 00:36:21,496
+Same concept, different
+game, very different market.
+
+562
+00:36:22,792 --> 00:36:28,083
+Back to Alex and Chris. They had two
+equilibria, but in both, each player knows
+
+563
+00:36:28,083 --> 00:36:32,861
+exactly what the other does. Is there
+an equilibrium where nobody is sure?
+
+564
+00:36:32,861 --> 00:36:35,720
+To ask that, we let players randomise.
+
+565
+00:36:35,720 --> 00:36:40,072
+A mixed strategy for player i is a
+probability distribution over the pure
+
+566
+00:36:40,072 --> 00:36:43,613
+strategies, S i. We write it sigma i.
+
+567
+00:36:43,613 --> 00:36:46,429
+The set of all of them
+is called delta of S i.
+
+568
+00:36:46,429 --> 00:36:51,251
+A pure strategy is just the special mix
+that puts probability one on a single
+
+569
+00:36:51,251 --> 00:36:55,905
+action. So everything we did with pure
+strategies is still here, as a corner of
+
+570
+00:36:55,905 --> 00:36:58,721
+something larger. Why
+would anyone randomise?
+
+571
+00:36:58,721 --> 00:37:03,542
+To avoid being predictable. A goalkeeper
+who always dives left is easy to beat, and
+
+572
+00:37:03,542 --> 00:37:06,102
+so is a manager who
+always checks on Mondays.
+
+573
+00:37:06,102 --> 00:37:09,345
+With mixed strategies, players
+care about expected payoffs.
+
+574
+00:37:09,345 --> 00:37:13,569
+Each pure profile is weighted by
+the probability that it happens.
+
+575
+00:37:13,569 --> 00:37:18,561
+In symbols, player i's payoff from a
+mixed profile is a sum over all pure
+
+576
+00:37:18,561 --> 00:37:23,472
+profiles. Each term is the product of the
+probabilities that each player plays their
+
+577
+00:37:23,472 --> 00:37:26,843
+part, times u i of that pure profile.
+
+578
+00:37:26,843 --> 00:37:31,072
+Players randomise independently,
+so the probabilities multiply.
+
+579
+00:37:32,320 --> 00:37:37,312
+Make it concrete. Let Chris go to the opera
+with probability q, and to the football
+
+580
+00:37:37,312 --> 00:37:42,219
+with probability one minus q. If Alex goes
+to the opera, she gets two when Chris is
+
+581
+00:37:42,219 --> 00:37:46,528
+there, and zero otherwise.
+Her expected payoff is two q.
+
+582
+00:37:46,528 --> 00:37:50,880
+If Alex goes to the football, she gets zero
+when Chris is at the opera, and one when
+
+583
+00:37:50,880 --> 00:37:54,720
+Chris is at the football. Her
+expected payoff is one minus q.
+
+584
+00:37:54,720 --> 00:37:58,920
+Two straight lines in q. Their
+crossing decides everything Alex does.
+
+585
+00:37:58,920 --> 00:38:04,680
+Try one value. If q is one half, the opera
+gives Alex one, and the football gives
+
+586
+00:38:04,680 --> 00:38:08,955
+one half. So against a fair
+coin, Alex goes to the opera.
+
+587
+00:38:09,058 --> 00:38:14,861
+Draw them. The probability q runs along
+the horizontal axis, from zero to one.
+
+588
+00:38:14,861 --> 00:38:17,677
+Expected payoff goes up the vertical axis.
+
+589
+00:38:17,677 --> 00:38:21,474
+The opera line, two q, starts
+at zero and rises to two.
+
+590
+00:38:21,474 --> 00:38:25,783
+The football line, one minus q,
+starts at one and falls to zero.
+
+591
+00:38:25,783 --> 00:38:29,367
+Where do they cross? Set
+two q equal to one minus q.
+
+592
+00:38:29,367 --> 00:38:32,688
+Add q to both sides. Three q equals one.
+
+593
+00:38:32,688 --> 00:38:37,168
+So q equals one third. At that
+point both lines give two thirds.
+
+594
+00:38:37,168 --> 00:38:39,941
+Check it. Two times one
+third is two thirds.
+
+595
+00:38:39,941 --> 00:38:42,075
+One minus one third is two thirds.
+
+596
+00:38:42,075 --> 00:38:43,438
+The lines meet.
+
+597
+00:38:44,698 --> 00:38:46,959
+Read the best response off the picture.
+
+598
+00:38:46,959 --> 00:38:51,951
+If q is below one third, the football line
+is higher, so Alex goes to the football.
+
+599
+00:38:51,951 --> 00:38:56,943
+If q is above one third, the opera line
+is higher, so Alex goes to the opera.
+
+600
+00:38:56,943 --> 00:39:02,618
+And exactly at one third, both actions pay
+the same, so any mix is a best response.
+
+601
+00:39:02,618 --> 00:39:06,714
+Now let p be the probability that Alex
+goes to the opera, and draw Alex's best
+
+602
+00:39:06,714 --> 00:39:10,129
+response in a new square. q across, p up.
+
+603
+00:39:10,129 --> 00:39:12,945
+For q below one third, p equals zero.
+
+604
+00:39:12,945 --> 00:39:17,895
+That is the bottom edge. At q equal to
+one third, p can be anything from zero to
+
+605
+00:39:17,895 --> 00:39:19,985
+one. That is a vertical segment.
+
+606
+00:39:19,985 --> 00:39:22,631
+For q above one third, p equals one.
+
+607
+00:39:22,631 --> 00:39:26,855
+That is the top edge. This is a
+correspondence again, drawn as a picture.
+
+608
+00:39:26,855 --> 00:39:29,838
+At every q but one, it has a single value.
+
+609
+00:39:29,838 --> 00:39:34,753
+At q equal to one third, it is the
+whole interval from zero to one.
+
+610
+00:39:36,010 --> 00:39:40,703
+So Alex's best response is a staircase in
+the square, with its one vertical step at
+
+611
+00:39:40,703 --> 00:39:44,501
+q equal to one third. Remember
+where that third came from.
+
+612
+00:39:44,501 --> 00:39:48,767
+It came from Alex's payoffs, and
+it describes Chris's behaviour.
+
+613
+00:39:48,767 --> 00:39:51,583
+This is the point students
+most often get backwards.
+
+614
+00:39:51,583 --> 00:39:56,280
+The step in Alex's best response sits
+at a probability chosen by Chris.
+
+615
+00:39:56,391 --> 00:40:00,572
+Before drawing Chris, state the rule
+that makes mixed equilibria computable.
+
+616
+00:40:00,572 --> 00:40:03,303
+It is called the
+principle of indifference.
+
+617
+00:40:03,303 --> 00:40:08,807
+First, a name. The support of sigma i is
+the set of pure strategies that sigma i
+
+618
+00:40:08,807 --> 00:40:10,727
+plays with positive probability.
+
+619
+00:40:10,727 --> 00:40:16,530
+Now the statement. A mixed profile sigma
+star is a Nash equilibrium if and only if,
+
+620
+00:40:16,530 --> 00:40:19,181
+for every player, two conditions hold.
+
+621
+00:40:19,181 --> 00:40:24,685
+Condition one. Every pure strategy in the
+support earns the same expected payoff,
+
+622
+00:40:24,685 --> 00:40:27,160
+equal to the player's equilibrium payoff.
+
+623
+00:40:27,160 --> 00:40:32,373
+Condition two. No pure strategy
+outside the support earns more.
+
+624
+00:40:33,639 --> 00:40:36,114
+The proof runs in both directions.
+
+625
+00:40:36,114 --> 00:40:38,887
+First, indifference implies Nash.
+
+626
+00:40:38,887 --> 00:40:43,879
+Take any mix sigma i prime. Its payoff
+is an average of pure strategy payoffs,
+
+627
+00:40:43,879 --> 00:40:48,956
+weighted by sigma i prime. By conditions
+one and two, each of those pure payoffs is
+
+628
+00:40:48,956 --> 00:40:50,962
+at most the equilibrium payoff.
+
+629
+00:40:50,962 --> 00:40:54,204
+So the average is at most
+the equilibrium payoff too.
+
+630
+00:40:54,204 --> 00:40:57,409
+No mix does better. That
+is a Nash equilibrium.
+
+631
+00:40:57,409 --> 00:41:01,846
+Now Nash implies indifference.
+Suppose condition one fails.
+
+632
+00:41:01,846 --> 00:41:05,089
+Then two strategies in the
+support earn different payoffs.
+
+633
+00:41:05,089 --> 00:41:08,502
+Take the probability on the worse
+one and move it onto the better one.
+
+634
+00:41:08,502 --> 00:41:11,745
+That new mix earns strictly
+more than sigma i star.
+
+635
+00:41:11,745 --> 00:41:15,542
+So sigma i star was not a best
+response, a contradiction.
+
+636
+00:41:15,542 --> 00:41:17,804
+Condition two follows the same way.
+
+637
+00:41:17,804 --> 00:41:22,668
+Condition two matters too. A player who
+is indifferent between two actions is not
+
+638
+00:41:22,668 --> 00:41:28,258
+yet in equilibrium if a third action,
+outside the mix, pays strictly more.
+
+639
+00:41:28,258 --> 00:41:31,289
+Then the whole mix should
+move to that third action.
+
+640
+00:41:32,559 --> 00:41:36,399
+Here is the practical consequence,
+and the most common mistake.
+
+641
+00:41:36,399 --> 00:41:40,922
+If a player mixes in equilibrium, he must
+be indifferent between the actions he
+
+642
+00:41:40,922 --> 00:41:45,487
+mixes over. And what makes him
+indifferent is the other player's mix.
+
+643
+00:41:45,487 --> 00:41:49,583
+So my probabilities are chosen
+to make you indifferent, not me.
+
+644
+00:41:49,583 --> 00:41:51,930
+Check it on the Battle of the Sexes.
+
+645
+00:41:51,930 --> 00:41:57,007
+When Chris plays the opera with probability
+one third, Alex's opera pays two thirds
+
+646
+00:41:57,007 --> 00:41:59,189
+and her football pays two thirds.
+
+647
+00:41:59,189 --> 00:42:03,797
+So any mix is a best response for Alex,
+including the one that keeps Chris
+
+648
+00:42:03,797 --> 00:42:04,779
+indifferent.
+
+649
+00:42:04,857 --> 00:42:08,782
+Now Chris. Let Alex go to
+the opera with probability p.
+
+650
+00:42:08,782 --> 00:42:13,092
+If Chris goes to the opera, he gets one
+when Alex is there, and zero otherwise.
+
+651
+00:42:13,092 --> 00:42:17,657
+His expected payoff is p. If Chris goes to
+the football, he gets zero when Alex is
+
+652
+00:42:17,657 --> 00:42:20,430
+at the opera, and two when
+Alex is at the football.
+
+653
+00:42:20,430 --> 00:42:23,758
+His expected payoff is
+two times one minus p.
+
+654
+00:42:23,758 --> 00:42:26,830
+Chris is indifferent when
+p equals two minus two p.
+
+655
+00:42:26,830 --> 00:42:31,057
+Add two p to both sides.
+Three p equals two.
+
+656
+00:42:31,057 --> 00:42:33,147
+So p equals two thirds.
+
+657
+00:42:34,401 --> 00:42:37,388
+Draw Chris's best response
+in the same square.
+
+658
+00:42:37,388 --> 00:42:42,124
+For p below two thirds, Chris goes
+to the football, so q equals zero.
+
+659
+00:42:42,124 --> 00:42:46,134
+That is the left edge. At p
+equal to two thirds, any q.
+
+660
+00:42:46,134 --> 00:42:51,681
+That is a horizontal segment. Above two
+thirds, q equals one, the right edge.
+
+661
+00:42:51,681 --> 00:42:54,156
+Now look for crossings. There are three.
+
+662
+00:42:54,156 --> 00:42:57,401
+The bottom left corner.
+Both go to the football.
+
+663
+00:42:57,401 --> 00:43:00,046
+The top right corner.
+Both go to the opera.
+
+664
+00:43:00,046 --> 00:43:02,990
+These are the two pure
+equilibria we already had.
+
+665
+00:43:02,990 --> 00:43:08,068
+And one more, in the middle. Alex goes to
+the opera with probability two thirds, and
+
+666
+00:43:08,068 --> 00:43:10,286
+Chris with probability one third.
+
+667
+00:43:10,286 --> 00:43:11,694
+A mixed equilibrium.
+
+668
+00:43:12,945 --> 00:43:18,321
+Notice the pattern. Alex's probability,
+two thirds, came from Chris's indifference,
+
+669
+00:43:18,321 --> 00:43:20,625
+which is built from Chris's payoffs.
+
+670
+00:43:20,625 --> 00:43:23,398
+And Chris's one third
+came from Alex's payoffs.
+
+671
+00:43:23,398 --> 00:43:25,617
+How good is this third equilibrium?
+
+672
+00:43:25,617 --> 00:43:27,878
+Each player expects two thirds.
+
+673
+00:43:27,878 --> 00:43:31,718
+That is less than either player
+gets in either pure equilibrium.
+
+674
+00:43:31,718 --> 00:43:34,748
+They end up apart with
+probability five ninths.
+
+675
+00:43:34,748 --> 00:43:39,962
+Check that number. Opera for Alex and
+football for Chris happens with probability
+
+676
+00:43:39,962 --> 00:43:42,863
+two thirds times two thirds, four ninths.
+
+677
+00:43:42,863 --> 00:43:48,111
+Football for Alex and opera for Chris,
+one third times one third, one ninth.
+
+678
+00:43:48,111 --> 00:43:52,378
+Together, five ninths. So randomising
+here is not a clever plan.
+
+679
+00:43:52,378 --> 00:43:55,364
+It is what happens when neither
+player can count on the other.
+
+680
+00:43:55,364 --> 00:43:59,717
+The mixed equilibrium is stable, but
+it wastes more than half the evenings.
+
+681
+00:43:59,717 --> 00:44:04,709
+Tadelis exercise six point one, on page
+one hundred and twenty-three, asks for
+
+682
+00:44:04,709 --> 00:44:06,797
+exactly this analysis.
+
+683
+00:44:06,857 --> 00:44:10,697
+What does it mean to mix? There
+are three common readings.
+
+684
+00:44:10,697 --> 00:44:16,457
+Beliefs. Sigma minus i describes what
+player i believes the others will do, not a
+
+685
+00:44:16,457 --> 00:44:19,444
+coin anyone flips. Frequencies.
+
+686
+00:44:19,444 --> 00:44:24,009
+In repeated interactions, the mix is how
+often each action is chosen in the long
+
+687
+00:44:24,009 --> 00:44:29,735
+run. Populations. The mix is the share of
+a large population that uses each action.
+
+688
+00:44:31,001 --> 00:44:33,774
+Mixing also settles a question
+we have been avoiding.
+
+689
+00:44:33,774 --> 00:44:36,036
+Does every game have an equilibrium?
+
+690
+00:44:36,036 --> 00:44:40,516
+Nash proved in nineteen fifty that
+every finite normal form game has a Nash
+
+691
+00:44:40,516 --> 00:44:42,649
+equilibrium in mixed strategies.
+
+692
+00:44:42,649 --> 00:44:47,129
+Since a pure profile is just a degenerate
+mixed profile, the equilibrium might be
+
+693
+00:44:47,129 --> 00:44:52,420
+pure. But it always exists. The
+theorem is sufficient, not necessary.
+
+694
+00:44:52,420 --> 00:44:56,811
+Cournot has infinitely many strategies
+and still a pure equilibrium.
+
+695
+00:44:56,811 --> 00:45:01,462
+Why does mixing help? With probabilities,
+a best response has no gaps.
+
+696
+00:45:01,462 --> 00:45:05,942
+At the point of indifference the staircase
+climbs straight up, so two staircases in
+
+697
+00:45:05,942 --> 00:45:08,374
+a square cannot slip past each other.
+
+698
+00:45:08,374 --> 00:45:12,043
+Pure strategies alone can miss,
+as the bank is about to show.
+
+699
+00:45:12,043 --> 00:45:17,163
+So the act's answer is yes. A rational
+player can be unpredictable, and in a finite
+
+700
+00:45:17,163 --> 00:45:22,281
+game, some crossing of best responses
+always exists, possibly a mixed one.
+
+701
+00:45:23,590 --> 00:45:27,686
+Now back to the bank. How much should a
+firm monitor, and how much shirking should
+
+702
+00:45:27,686 --> 00:45:31,995
+it expect? A remote employee
+chooses to work or to shirk.
+
+703
+00:45:31,995 --> 00:45:35,793
+At the same time, the manager
+chooses to monitor or not.
+
+704
+00:45:35,793 --> 00:45:38,481
+A shirker who is caught loses the wage.
+
+705
+00:45:38,481 --> 00:45:40,870
+The parameters are the ones from class.
+
+706
+00:45:40,870 --> 00:45:45,734
+The wage w is ten. The employee's
+cost of effort, g, is two.
+
+707
+00:45:45,734 --> 00:45:49,920
+The value of the employee's
+output to the firm, v, is twenty.
+
+708
+00:45:49,920 --> 00:45:52,651
+And the cost of monitoring, h, is one.
+
+709
+00:45:52,651 --> 00:45:55,253
+The story behind these numbers is simple.
+
+710
+00:45:55,253 --> 00:45:59,307
+The firm values the employee's work
+at twenty and pays ten for it.
+
+711
+00:45:59,307 --> 00:46:03,744
+Effort costs the employee two. Checking
+costs the manager one, whether or not
+
+712
+00:46:03,744 --> 00:46:06,347
+anything is found. Fill in the matrix.
+
+713
+00:46:06,347 --> 00:46:09,077
+The employee picks the row,
+the manager the column.
+
+714
+00:46:09,077 --> 00:46:14,581
+If the employee works, she earns the wage
+minus effort, eight, whether monitored or
+
+715
+00:46:14,581 --> 00:46:18,932
+not. The manager gets twenty minus
+ten, minus one if he monitors.
+
+716
+00:46:18,932 --> 00:46:21,321
+Nine with monitoring, ten without.
+
+717
+00:46:21,321 --> 00:46:25,801
+If the employee shirks and is caught, she
+earns zero and the manager pays one for
+
+718
+00:46:25,801 --> 00:46:31,263
+monitoring. If she shirks and is not caught,
+she keeps the wage, ten, and the firm
+
+719
+00:46:31,263 --> 00:46:32,420
+loses ten.
+
+720
+00:46:33,670 --> 00:46:36,955
+Is there a Nash equilibrium
+in pure strategies?
+
+721
+00:46:36,955 --> 00:46:39,643
+Follow the best responses
+around the matrix.
+
+722
+00:46:39,643 --> 00:46:43,355
+If the employee works, the
+manager prefers not to monitor.
+
+723
+00:46:43,355 --> 00:46:47,366
+If the manager does not monitor,
+the employee prefers to shirk.
+
+724
+00:46:47,366 --> 00:46:51,206
+If the employee shirks, the
+manager prefers to monitor.
+
+725
+00:46:51,206 --> 00:46:55,302
+And if the manager monitors,
+the employee prefers to work.
+
+726
+00:46:55,302 --> 00:47:00,209
+Check one arrow. If the manager does not
+monitor, working pays eight and shirking
+
+727
+00:47:00,209 --> 00:47:02,855
+pays ten. So the employee shirks.
+
+728
+00:47:02,855 --> 00:47:07,463
+Each of the four arrows is a comparison
+of two numbers in one row or one column.
+
+729
+00:47:07,463 --> 00:47:09,511
+The arrows chase each other in a circle.
+
+730
+00:47:09,511 --> 00:47:12,113
+No cell is a mutual best response.
+
+731
+00:47:12,113 --> 00:47:14,545
+So the only equilibrium is mixed.
+
+732
+00:47:14,545 --> 00:47:19,025
+Notice what the circle means. Whatever
+one player is expected to do for sure, the
+
+733
+00:47:19,025 --> 00:47:23,593
+other exploits it. A predictable manager
+invites shirking, and a predictable worker
+
+734
+00:47:23,593 --> 00:47:25,940
+invites a manager who never checks.
+
+735
+00:47:25,940 --> 00:47:29,311
+The book has the same game
+in a different calibration.
+
+736
+00:47:29,311 --> 00:47:34,089
+Tadelis exercise six point four, on pages
+one hundred and twenty-three and one
+
+737
+00:47:34,089 --> 00:47:38,356
+hundred and twenty-four, calls it
+monitoring, and asks you to draw both best
+
+738
+00:47:38,356 --> 00:47:39,380
+responses.
+
+739
+00:47:39,456 --> 00:47:42,912
+Use the principle of indifference,
+and remember the rule.
+
+740
+00:47:42,912 --> 00:47:47,008
+Each player's probability is chosen
+to make the other indifferent.
+
+741
+00:47:47,008 --> 00:47:51,445
+Start with the employee. Let m be the
+probability that the manager monitors.
+
+742
+00:47:51,445 --> 00:47:54,219
+Working pays w minus g for sure.
+
+743
+00:47:54,219 --> 00:47:57,586
+Shirking pays zero when
+monitored and w when not.
+
+744
+00:47:57,586 --> 00:48:00,829
+So it pays one minus m, times w.
+
+745
+00:48:00,829 --> 00:48:06,333
+The employee is indifferent when w
+minus g equals one minus m, times w.
+
+746
+00:48:06,333 --> 00:48:11,367
+Divide by w, and solve for
+m. m star equals g over w.
+
+747
+00:48:11,367 --> 00:48:15,376
+With our numbers, two over
+ten, which is zero point two.
+
+748
+00:48:16,632 --> 00:48:20,728
+Now the manager. Let s be the
+probability that the employee shirks.
+
+749
+00:48:20,728 --> 00:48:25,507
+Monitoring pays one minus s,
+times v minus w, minus h.
+
+750
+00:48:25,507 --> 00:48:28,280
+The cost h is paid whatever
+the employee does.
+
+751
+00:48:28,280 --> 00:48:33,400
+Not monitoring pays one minus s,
+times v minus w, minus s times w.
+
+752
+00:48:33,400 --> 00:48:35,917
+The loss w happens only if she shirks.
+
+753
+00:48:35,917 --> 00:48:38,733
+Set them equal. The first terms cancel.
+
+754
+00:48:38,733 --> 00:48:41,635
+What remains is h equals s times w.
+
+755
+00:48:41,635 --> 00:48:47,352
+So s star equals h over w. With
+our numbers, one over ten, which is
+
+756
+00:48:47,352 --> 00:48:48,592
+zero point one.
+
+757
+00:48:49,848 --> 00:48:55,053
+Check it. With monitoring at zero point
+two, shirking pays zero point eight times
+
+758
+00:48:55,053 --> 00:48:58,637
+ten, which is eight,
+exactly what working pays.
+
+759
+00:48:58,637 --> 00:49:04,397
+With shirking at zero point one, the manager
+earns eight whether he monitors or not.
+
+760
+00:49:04,397 --> 00:49:06,445
+Now read the two formulas again.
+
+761
+00:49:06,445 --> 00:49:11,096
+The monitoring rate, g over w, contains
+the employee's cost of effort.
+
+762
+00:49:11,096 --> 00:49:15,576
+The shirking rate, h over w, contains
+the manager's cost of monitoring.
+
+763
+00:49:15,576 --> 00:49:19,416
+Each probability is pinned down
+by the other player's payoffs.
+
+764
+00:49:19,416 --> 00:49:21,976
+One more check, on the assumptions.
+
+765
+00:49:21,976 --> 00:49:26,243
+These are probabilities, so they
+must lie between zero and one.
+
+766
+00:49:26,243 --> 00:49:31,789
+That needs g below w, so that the wage
+covers the cost of effort, and h below
+
+767
+00:49:31,789 --> 00:49:35,672
+w, so that catching a shirker
+is worth the cost of looking.
+
+768
+00:49:35,672 --> 00:49:40,280
+Why would a manager ever monitor, if
+monitoring costs money and the manager is
+
+769
+00:49:40,280 --> 00:49:45,185
+indifferent anyway? Because a manager known
+never to monitor faces a workforce that
+
+770
+00:49:45,185 --> 00:49:50,135
+always shirks. The monitoring rate is
+not chosen for the manager's sake.
+
+771
+00:49:50,135 --> 00:49:53,206
+It is what keeps the
+employee willing to work.
+
+772
+00:49:53,321 --> 00:49:55,241
+Now the question from the start.
+
+773
+00:49:55,241 --> 00:49:59,721
+The firm buys cheaper software,
+and h falls from one to one half.
+
+774
+00:49:59,721 --> 00:50:04,969
+Shirking is h over w. It falls from
+zero point one to zero point zero five.
+
+775
+00:50:04,969 --> 00:50:08,553
+Half as much shirking.
+Monitoring is g over w.
+
+776
+00:50:08,553 --> 00:50:12,011
+There is no h in it. It
+stays at zero point two.
+
+777
+00:50:13,265 --> 00:50:17,830
+Here is the intuition. Cheaper monitoring
+makes the manager more willing to monitor.
+
+778
+00:50:17,830 --> 00:50:22,310
+In equilibrium the manager must stay
+indifferent, so something else has to give.
+
+779
+00:50:22,310 --> 00:50:26,705
+The employee shirks less, until
+monitoring is again only just worth it.
+
+780
+00:50:26,705 --> 00:50:31,185
+Cheaper monitoring is absorbed by the
+employee's behaviour, not by the manager's.
+
+781
+00:50:31,185 --> 00:50:35,836
+And the firm does gain. With shirking
+at zero point zero five, the manager's
+
+782
+00:50:35,836 --> 00:50:38,825
+expected payoff rises from eight to nine.
+
+783
+00:50:38,825 --> 00:50:41,854
+The employee's expected
+payoff does not move.
+
+784
+00:50:41,854 --> 00:50:44,926
+It is w minus g, eight, before and after.
+
+785
+00:50:44,926 --> 00:50:48,553
+Whatever she does in a mix,
+she earns what working earns.
+
+786
+00:50:48,553 --> 00:50:51,497
+The whole gain from cheaper
+software goes to the firm.
+
+787
+00:50:51,497 --> 00:50:55,081
+Draw it in the square. Shirking
+across, monitoring up.
+
+788
+00:50:55,081 --> 00:50:59,518
+The employee's best response steps
+across at monitoring zero point two.
+
+789
+00:50:59,518 --> 00:51:03,315
+The manager's best response steps
+up at shirking zero point one.
+
+790
+00:51:03,315 --> 00:51:06,686
+They cross once, the mixed equilibrium.
+
+791
+00:51:06,686 --> 00:51:11,635
+When h falls, the manager's step
+slides left, to zero point zero five.
+
+792
+00:51:11,635 --> 00:51:13,726
+The employee's step does not move.
+
+793
+00:51:13,726 --> 00:51:15,475
+The crossing slides left with it.
+
+794
+00:51:16,745 --> 00:51:20,329
+Now a raise. The wage
+goes from ten to twenty.
+
+795
+00:51:20,329 --> 00:51:24,425
+Shirking becomes one over
+twenty, zero point zero five.
+
+796
+00:51:24,425 --> 00:51:27,838
+Monitoring becomes two over
+twenty, zero point one.
+
+797
+00:51:27,838 --> 00:51:32,276
+A higher wage cuts both, because
+getting caught now costs more.
+
+798
+00:51:32,276 --> 00:51:34,921
+And what if monitoring
+cost more than the wage?
+
+799
+00:51:34,921 --> 00:51:37,950
+Then catching a shirker would
+never pay for the check.
+
+800
+00:51:37,950 --> 00:51:42,045
+The manager would never monitor,
+and the employee would always shirk.
+
+801
+00:51:42,045 --> 00:51:46,653
+The formula h over w would exceed one,
+which is the model telling you the mixed
+
+802
+00:51:46,653 --> 00:51:50,237
+equilibrium is gone. Which
+policy would you recommend?
+
+803
+00:51:50,237 --> 00:51:52,925
+And which assumptions would you
+question in the bank's case?
+
+804
+00:51:52,925 --> 00:51:56,594
+The game is played once, and
+both choose at the same time.
+
+805
+00:51:56,594 --> 00:52:01,714
+Getting caught costs only one wage,
+with no reputation and no career.
+
+806
+00:52:01,714 --> 00:52:04,872
+And the manager monitors
+one worker, not a thousand.
+
+807
+00:52:04,872 --> 00:52:08,545
+Each of those is a place where the
+real case may differ from the model.
+
+808
+00:52:08,545 --> 00:52:11,062
+That is the job of a model like this one.
+
+809
+00:52:11,062 --> 00:52:15,969
+Not to settle the policy, but to tell you
+which number moves which behaviour, and
+
+810
+00:52:15,969 --> 00:52:16,695
+why.
+
+811
+00:52:16,788 --> 00:52:20,628
+So what did we build today?
+Six acts, six answers.
+
+812
+00:52:20,628 --> 00:52:24,639
+Rationality alone predicts only when
+the game is dominance solvable.
+
+813
+00:52:24,639 --> 00:52:29,247
+Nash equilibrium adds correct beliefs,
+and it need not be efficient.
+
+814
+00:52:29,247 --> 00:52:32,703
+With quantities, it lies between
+monopoly and competition.
+
+815
+00:52:32,703 --> 00:52:35,220
+With prices, it collapses to cost.
+
+816
+00:52:35,220 --> 00:52:38,505
+With mixing, an equilibrium always exists.
+
+817
+00:52:38,505 --> 00:52:42,678
+And at the bank, cheaper monitoring
+cuts shirking, not monitoring.
+
+818
+00:52:42,678 --> 00:52:46,049
+A best response is the best
+action given a belief.
+
+819
+00:52:46,049 --> 00:52:50,785
+A Nash equilibrium is a profile of
+best responses to correct beliefs.
+
+820
+00:52:50,785 --> 00:52:53,515
+In Cournot, the crossing was thirty each.
+
+821
+00:52:53,515 --> 00:52:56,246
+In Bertrand, it was marginal cost.
+
+822
+00:52:56,246 --> 00:53:00,555
+In the Battle of the Sexes, there were
+two pure crossings and a mixed one.
+
+823
+00:53:00,555 --> 00:53:05,288
+And at the bank, monitoring zero
+point two and shirking zero point one.
+
+824
+00:53:06,540 --> 00:53:10,636
+Here is the picture to keep.
+The square, with two staircases.
+
+825
+00:53:10,636 --> 00:53:13,495
+The employee's step
+across at zero point two.
+
+826
+00:53:13,495 --> 00:53:15,799
+The manager's step up at zero point one.
+
+827
+00:53:15,799 --> 00:53:21,004
+One green crossing. And when monitoring gets
+cheaper, the manager's step slides, the
+
+828
+00:53:21,004 --> 00:53:24,716
+crossing slides with it, and
+monitoring stays where it was.
+
+829
+00:53:24,716 --> 00:53:27,575
+Equilibrium is where best responses cross.
+
+830
+00:53:27,575 --> 00:53:31,330
+And each player's mix is set
+by the other player's payoffs.
+
+831
+00:53:31,330 --> 00:53:35,042
+If you remember one sentence
+from today, make it that one.
+
+832
+00:53:35,042 --> 00:53:39,607
+It explains the conventions, the cartels
+that collapse, the price wars, and the
+
+833
+00:53:39,607 --> 00:53:40,341
+bank.
+
+834
+00:53:41,604 --> 00:53:44,164
+Everything today was simultaneous.
+
+835
+00:53:44,164 --> 00:53:46,937
+Nobody saw the other's
+move before choosing.
+
+836
+00:53:46,937 --> 00:53:51,801
+Once players move in turns, some Nash
+equilibria rest on threats nobody would carry
+
+837
+00:53:51,801 --> 00:53:54,617
+out, and we will need a sharper test.
+
+838
+00:53:54,617 --> 00:53:59,524
+Before next class, read Tadelis, section
+four point three, and chapters five and
+
+839
+00:53:59,524 --> 00:54:03,236
+six, pages sixty-nine to
+one hundred and twenty-six.
+
+840
+00:54:03,236 --> 00:54:06,774
+Then Gibbons, sections one
+point one to one point three.
+
+841
+00:54:06,774 --> 00:54:12,449
+Try Tadelis exercises five point two and
+five point three, on page ninety-five, six
+
+842
+00:54:12,449 --> 00:54:17,739
+point one, and six point four on monitoring,
+on pages one hundred and twenty-three
+
+843
+00:54:17,739 --> 00:54:19,745
+and one hundred and twenty-four.
+
+844
+00:54:19,745 --> 00:54:24,438
+And Gibbons problems one point three,
+one point five and one point seven.
+
+845
+00:54:24,438 --> 00:54:29,225
+Next time: dynamic games, and the
+question of which threats are credible.
+
