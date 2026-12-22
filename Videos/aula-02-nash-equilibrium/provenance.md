@@ -198,10 +198,10 @@ were found by reading contact sheets and storyboards, turned into checks in the 
 - The gates in the table above, on the final file. `check_numbers.py` passes.
 - Every beat walked with `layoutcheck` after the last change; the walk now also fails on a
   formula over a formula, text on a pictogram and text across a box edge.
-- Contact sheets (one frame every 15 s) of the first 720p compile read in full. Every beat
-  rendered since was looked at on its storyboard, and each new compile was compared with the
-  one before it at two frames a second (`tools/compare_renders.py`), the most different
-  moments side by side.
+- Contact sheets (one frame every 15 s) of the first 720p compile read in full. The beats
+  edited by hand after that were looked at on their storyboards, and each new compile was
+  compared with the one before it at two frames a second (`tools/compare_renders.py`): the
+  twelve to sixteen most different moments side by side, which is not every changed beat.
 - **Not done:** nobody has watched the video from start to end with the sound on. That each
   step starts on its words is enforced by the kit (a cue that is not in the narration, or is
   out of order, raises), not judged by ear.
