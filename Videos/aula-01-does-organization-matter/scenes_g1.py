@@ -452,3 +452,225 @@ class BeatScale(Scene):
                cue="choices that pay only together")
         b.step([loop.animate.scale(0.6)], t=1.0, cue="the whole class")
         b.run()
+
+
+class BeatFiveDollar(Scene):
+    """The line's hidden cost, the five dollar day, and why paying double can pay. Six pictures, 144 s."""
+
+    def construct(self):
+        st, b = Stage(self), Beat(self, "BeatFiveDollar")
+
+        # ---- 1. the cost that is not in the equation: one motion all day, quits, a line that stops
+        plant = drift(photo("ford-line-1913", width=4.8), zoom=1.05, seconds=22)
+        rate = VGroup(text("370%", NUMBER, BROKEN),
+                      text("labour turnover at Ford, 1913", LABEL, GREY_A)).arrange(DOWN, buff=0.1)
+        job = icon("briefcase", 1.2, WHITE)
+        hires = VGroup(*[icon("user-plus", 1.0, BROKEN) for _ in range(4)]).arrange(RIGHT, buff=0.12)
+        payroll = VGroup(VGroup(job, hires).arrange(RIGHT, buff=0.5),
+                         text("one job on the payroll: almost four hires a year", LABEL, GREY_A)) \
+            .arrange(DOWN, buff=0.15)
+        rail = Line(ORIGIN, RIGHT * 8.4, color=MUTED, stroke_width=6)
+        crew = VGroup(*[icon("man", 0.95, WHITE) for _ in range(9)]).arrange(RIGHT, buff=0.32) \
+            .next_to(rail, DOWN, buff=0.5)
+        motions = VGroup(*[icon("repeat", 0.5, FOCUS).next_to(m, DOWN, buff=0.08) for m in crew])
+        watch = icon("stopwatch", 0.9, FOCUS).next_to(rail, LEFT, buff=0.25)
+        door = icon("door-exit", 1.5, BROKEN)
+        shop = VGroup(VGroup(watch, rail, crew, motions), door).arrange(RIGHT, buff=1.9, aligned_edge=DOWN)
+        way_out = Line(crew.get_right() + RIGHT * 0.2, door.get_left() + LEFT * 0.1, stroke_width=0)
+        first = st.place("full", Group(
+            Group(plant, VGroup(rate, payroll).arrange(DOWN, buff=0.45)).arrange(RIGHT, buff=0.8),
+            VGroup(shop, way_out)).arrange(DOWN, buff=0.4))
+        cars = stream(rail, n=4, period=7, token=icon("car", 0.85, OBJ))
+        quits = stream(way_out, n=2, period=3, token=icon("walk", 0.8, BROKEN))
+
+        b.step(first + [FadeIn(plant), Create(rail), Create(crew, lag_ratio=0.1)], t=1.2)
+        b.step(st.add_to("full", cars), t=0.6)
+        b.step([Create(motions, lag_ratio=0.15)], t=1.5, cue="Each worker repeated")
+        b.step([Create(watch)], t=0.7, cue="at the pace of")
+        b.step([Create(door)] + st.add_to("full", quits), t=0.8, cue="voted with their feet")
+        b.step([FadeIn(rate[1])], t=0.6, cue="labour turnover at Ford")
+        b.step([FadeIn(rate[0], scale=1.3)], t=0.7, cue="three hundred and seventy")
+        b.step([Create(job)], t=0.7, cue="for every job on the payroll")
+        b.step([Create(hires, lag_ratio=0.2), FadeIn(payroll[1])], t=1.0, cue="almost four people")
+        b.step([Circumscribe(VGroup(rail, crew), color=FOCUS)], t=1.0, cue="On a moving line")
+        b.step([FadeOut(VGroup(crew[3], motions[3]))], t=0.7, cue="A missing or untrained worker")
+        b.step([Halt(cars), FadeToColor(rail, BROKEN),
+                FadeToColor(VGroup(*crew[4:], *motions[4:]), GREY_E)], t=0.7,
+               cue="holds up everyone downstream")
+
+        # ---- 2. January 1914: the wage doubles (the stack, in three dimensions)
+        stack = model("wage-stack", width=5.0, loop=False)
+        beside = lambda share: stack.get_corner(UR) + DOWN * share * stack.height   # read off the frames
+        going = text("the going wage", BODY, GREY_A).next_to(beside(0.585), RIGHT, buff=0.3)
+        rules = VGroup(icon("clipboard-check", 0.8, FOCUS),
+                       text("paid to workers who met\nthe rules of conduct", LABEL, FOCUS,
+                            line_spacing=0.8)).arrange(RIGHT, buff=0.15)
+        bonus = VGroup(text("a bonus", 40, FOCUS), rules).arrange(DOWN, buff=0.15, aligned_edge=LEFT) \
+            .next_to(beside(0.26), RIGHT, buff=0.3)
+        day = VGroup(text("January 1914", BODY, GREY_A), text("5 dollars", NUMBER, FOCUS),
+                     text("a day", HEAD, FOCUS), text("?", 110, FOCUS)).arrange(DOWN, buff=0.12)
+        second = st.place("full", Group(day, Group(stack, going, bonus)).arrange(RIGHT, buff=0.7))
+
+        b.step(second + [FadeIn(stack), FadeIn(day[0]), FadeIn(going)], t=1.0, cue="In January 1914")
+        b.step([FadeIn(day[1], scale=1.2), FadeIn(day[2])], t=0.7, cue="the five dollar day")
+        b.step([Run(stack, 0.0, 1.0)], t=2.2, cue="roughly double")
+        b.step([FadeIn(bonus[0], shift=UP * 0.2)], t=0.6, cue="Most of it came")
+        b.step([Create(rules[0]), FadeIn(rules[1])], t=0.9, cue="paid to workers")
+        b.step(st.show("title", title("Why would a profit maximiser pay double?", FOCUS))
+               + [FadeIn(day[3], scale=1.5)], t=0.8, cue="Why would a profit maximiser")
+        b.step([Indicate(day[1], color=WHITE)], t=0.8, cue="pay double")
+
+        # ---- 3. the economics: effort per dollar is the slope of a ray, steepest at the tangency
+        e = lambda w: float(np.sqrt(max(w - 2.5, 0.0)))     # check_numbers.py: w0 = 2.5, beta = 1/2
+        ax, plot = axes_panel([0, 9, 1], [0, 3, 1], "wage, w", "effort, e(w)", width=6.0, height=4.3)
+        curve = ax.plot(e, x_range=[2.5, 9, 0.02], color=OBJ, stroke_width=5)
+        dot = Dot(ax.c2p(2.5, 0), color=FOCUS, radius=0.1)
+
+        def aim(line):                                      # the ray from the origin through the dot
+            w, y = ax.p2c(dot.get_center())
+            line.put_start_and_end_on(ax.c2p(0, 0), ax.c2p(9, 9 * y / max(w, 0.1)))
+
+        ray = Line(ax.c2p(0, 0), ax.c2p(9, e(9)), color=FOCUS, stroke_width=4)
+        ray.add_updater(aim)
+        slope = MathTex(r"\text{slope}", "=", r"\frac{e(w)}{w}", font_size=40, color=FOCUS) \
+            .next_to(ax.c2p(0.4, 3.0), DR, buff=0.05)
+        drop = DashedLine(ax.c2p(5, 0), ax.c2p(5, e(5)), color=KEEP)
+        wstar = eq("w^*", 40, KEEP).next_to(ax.c2p(5, 0), UR, buff=0.1)
+        w0 = eq("w_0", 40, MUTED).next_to(ax.c2p(2.5, 0), UL, buff=0.1)
+        pay = Arrow(ax.c2p(5, e(5)), ax.c2p(6.5, e(5)), buff=0, color=FOCUS, stroke_width=5)
+        more = Arrow(ax.c2p(6.5, e(5)), ax.c2p(6.5, 1.3 * e(5)), buff=0, color=FOCUS, stroke_width=5)
+        pay_cap = text("+1% pay", LABEL, FOCUS).next_to(pay, DOWN, buff=0.1).shift(RIGHT * 0.25)
+        more_cap = text("+1% effort", LABEL, FOCUS).next_to(more, RIGHT, buff=0.12)
+        chart = VGroup(plot, curve, dot, ray, slope, drop, wstar, w0, pay, more, pay_cap, more_cap)
+
+        head = text("cost of a unit of effective work", LABEL, GREY_A)
+        cost = MathTex(r"\min_{w}", r"\frac{w}{e(w)}", font_size=54)
+        lhs = MathTex(r"\frac{d}{dw}\,\frac{w}{e(w)}", "=", font_size=42)
+        num = MathTex("e(w)", "-", "w", "e'(w)", font_size=42)
+        den = MathTex("e(w)^2", font_size=42)
+        bar = Line(ORIGIN, RIGHT * (num.width + 0.2), stroke_width=2.5)
+        frac = VGroup(num, bar, den).arrange(DOWN, buff=0.12)
+        zero = MathTex("=", "0", font_size=42)
+        foc = MathTex("e(w)", "=", "w", "e'(w)", font_size=50)
+        solow = MathTex(r"\frac{e'(w^*)\,w^*}{e(w^*)}", "=", "1", font_size=50, color=KEEP)
+        elast = text("elasticity of effort\nwith respect to the wage", LABEL, GREY_A, line_spacing=0.8)
+        algebra = VGroup(VGroup(head, cost).arrange(DOWN, buff=0.2),
+                         VGroup(lhs, frac, zero).arrange(RIGHT, buff=0.2), foc, elast) \
+            .arrange(DOWN, buff=0.45)
+        solow.move_to(foc)
+        box = SurroundingRectangle(solow, color=KEEP, buff=0.18)
+
+        # the illustration takes the algebra's place: e(w) = sqrt(w - w0), so w* = 2 w0
+        ill = text("an illustration, not a calibration", LABEL, GREY_A)
+        root = MathTex("e(w)", "=", r"\sqrt{w - w_0}", font_size=50)
+        outside = VGroup(eq("w_0", 36, MUTED),
+                         text(": what the worker could earn elsewhere", LABEL, MUTED)) \
+            .arrange(RIGHT, buff=0.1)
+        cond = MathTex("w^*", "-", "w_0", "=", r"\frac{w^*}{2}", font_size=50)
+        twice = MathTex("w^*", "=", "2", "w_0", font_size=50, color=KEEP)
+        nums = MathTex("w_0 = 2.50", r"\;\Rightarrow\;", "w^* = 5", font_size=50)
+        coins = model("wage-stack", width=2.6, loop=False)
+        example = Group(ill, root, outside, cond, nums, coins).arrange(DOWN, buff=0.25)
+        twice.move_to(cond)
+        example.move_to(algebra)
+        third = st.place("full", Group(chart, Group(algebra, solow, box, example, twice))
+                         .arrange(RIGHT, buff=0.7))
+        back = ax.plot(e, x_range=[3.2, 9, 0.05]).reverse_direction()       # paths for the dot
+        to_star = ax.plot(e, x_range=[3.2, 5, 0.05])
+        star = ax.c2p(5, e(5))
+
+        b.step(third + [Create(ax), FadeIn(plot[1:]), FadeIn(head)], t=1.0,
+               cue="What the firm cares about")
+        b.step([Write(cost[1])], t=0.9, cue="the cost of a unit")
+        b.step([Create(curve)], t=1.2, cue="Write e of w")
+        b.step([MoveAlongPath(dot, curve)], t=1.4, cue="which rises with the wage")
+        b.step([Write(cost[0]), Create(ray), FadeIn(slope)], t=1.0, cue="The firm minimises")
+        b.step([Write(lhs)], t=1.0, cue="Differentiate with respect to w")
+        b.step([MoveAlongPath(dot, back)], t=1.5, cue="using the quotient rule")
+        b.step([Write(num), Create(bar)], t=1.4, cue="e of w, minus w")
+        b.step([Write(den)], t=0.8, cue="all over e of w squared")
+        b.step([Write(zero)], t=0.6, cue="Set it to zero")
+        b.step([FadeToColor(VGroup(bar, den), GREY_D)], t=0.6, cue="The denominator is positive")
+        b.step([Indicate(num, color=FOCUS)], t=0.8, cue="the numerator must vanish")
+        b.step([Later(lambda: [TransformMatchingTex(num.copy(), foc, key_map={"-": "="}),
+                               MoveAlongPath(dot, to_star)])], t=1.3,
+               cue="e equals w times e prime")
+        b.step([Flash(star, color=KEEP), Create(drop), Write(wstar), FadeToColor(ray, KEEP)], t=0.8)
+        b.step([Later(lambda: [TransformMatchingTex(foc, solow)])], t=1.3,
+               cue="Divide both sides by e")
+        b.step([FadeIn(elast), Indicate(solow[0], color=FOCUS)], t=0.9, cue="The elasticity of effort")
+        b.step([Create(box)], t=0.7, cue="equals one")
+        b.step(st.show("title", title("The Solow condition", KEEP)), t=0.6,
+               cue="This is the Solow condition")
+        b.step([GrowArrow(pay), FadeIn(pay_cap)], t=0.8, cue="one per cent more pay")
+        b.step([GrowArrow(more), FadeIn(more_cap)], t=0.8, cue="one per cent more effort")
+
+        # ---- 4. the illustration, on the same chart: the best wage is twice the outside wage
+        b.step([FadeOut(VGroup(head, cost, lhs, frac, zero, solow, box, elast)), FadeIn(ill),
+                FadeIn(coins)], t=0.9, cue="An illustration")
+        b.step([Write(root)], t=1.0, cue="Let effort be the square root")
+        b.step([Write(w0), FadeIn(outside)], t=0.8, cue="where w nought is")
+        b.step([Write(cond)], t=1.2, cue="The condition gives")
+        b.step([Later(lambda: [TransformMatchingTex(cond, twice)])], t=1.0, cue="so the best wage")
+        b.step([Run(coins, 0.0, 1.0)], t=1.5, cue="twice the outside wage")
+        b.step([Write(nums[0]), Transform(w0, eq("2.50", 40, MUTED).move_to(w0))], t=0.8,
+               cue="two dollars fifty")
+        b.step([Write(nums[1:]), Transform(wstar, eq("5", 44, KEEP).move_to(wstar)),
+                Flash(star, color=KEEP)], t=0.8, cue="the best wage is five")
+
+        # ---- 5. what happened to turnover, and how it is read
+        fell = bars([370, 54, 16], ["1913", "1914", "1915"], [BROKEN, KEEP, KEEP], height=3.7,
+                    width=1.4, gap=1.0, shown=["370%", "54%", "16%"])
+        head5 = text("labour turnover at Ford, per year", BODY).next_to(fell, UP, buff=0.45)
+        mid = (fell.bar[0].get_corner(DR) + fell.bar[1].get_corner(DL)) / 2
+        mark = DashedLine(mid, mid + UP * 2.6, color=FOCUS)
+        mark_cap = text("January 1914:\nthe five dollar day", LABEL, FOCUS, line_spacing=0.8) \
+            .next_to(mark.get_end(), RIGHT, buff=0.15)
+        argue = VGroup(icon("user", 1.3, MUTED), text("?", 70, FOCUS), icon("user", 1.3, MUTED)) \
+            .arrange(RIGHT, buff=0.25)
+        motive = VGroup(argue, text("Ford's motive?", LABEL, GREY_A)).arrange(DOWN, buff=0.15)
+        reading = VGroup(icon("book-2", 1.3, OBJ), text("Raff and Summers (1987)", BODY)) \
+            .arrange(RIGHT, buff=0.3)
+        name = text("an efficiency wage", 46, FOCUS)
+        fifth = st.place("full", VGroup(VGroup(fell, head5, mark, mark_cap),
+                                        VGroup(motive, reading, name).arrange(DOWN, buff=0.5))
+                         .arrange(RIGHT, buff=1.0))
+
+        def rise(i):
+            return [GrowFromEdge(fell.bar[i], DOWN), FadeIn(fell.value[i]), FadeIn(fell.label[i])]
+
+        b.step(fifth + st.clear("title") + [Create(fell.base), FadeIn(head5)] + rise(0), t=1.0,
+               cue="And turnover fell")
+        b.step(rise(1), t=1.0, cue="fifty-four per cent")
+        b.step(rise(2), t=1.0, cue="sixteen per cent")
+        b.step([Create(mark), FadeIn(mark_cap)], t=0.8)
+        b.step([Create(argue[0]), Create(argue[2]), FadeIn(argue[1]), FadeIn(motive[1])], t=0.9,
+               cue="Economists still argue")
+        b.step([Create(reading[0]), FadeIn(reading[1])], t=0.8, cue="Raff and Summers")
+        b.step([FadeIn(name, scale=1.2)], t=0.8, cue="an efficiency wage")
+
+        # ---- 6. the point for today: the line and the wage are one decision
+        line_ = actor("building-factory-2", "the line", 2.6, MUTED)
+        dull = actor("repeat", "monotonous jobs", 2.6, MUTED)
+        wage = actor("coins", "a high wage pays", 2.6, MUTED)
+        chain = VGroup(line_, dull, wage).arrange(RIGHT, buff=2.0, aligned_edge=DOWN)
+        made = [flow(line_, dull, colour=WHITE), flow(dull, wage, colour=WHITE)]
+        tie = CurvedArrow(wage.pic.get_top() + UP * 0.2, line_.pic.get_top() + UP * 0.2, angle=1.1,
+                          color=FOCUS, stroke_width=5)
+        later = VGroup(icon("calendar", 1.1, MUTED),
+                       text("incentive pay: Aulas 13 to 16", LABEL, GREY_A)).arrange(RIGHT, buff=0.25)
+        sixth = st.place("full", VGroup(VGroup(chain, *made, tie), later).arrange(DOWN, buff=0.5))
+
+        b.step(sixth + [Create(VGroup(line_.pic, dull.pic, wage.pic), lag_ratio=0.2),
+                        FadeIn(line_.cap), FadeIn(dull.cap), FadeIn(wage.cap)], t=1.2,
+               cue="But here is the point")
+        b.step([FadeToColor(line_, OBJ), GrowArrow(made[0].arrow), FadeToColor(dull, OBJ)], t=0.9,
+               cue="The line made the jobs monotonous")
+        b.step([GrowArrow(made[1].arrow), FadeToColor(wage, OBJ)], t=0.9,
+               cue="monotony made a high wage pay")
+        b.step([Create(tie)], t=1.0, cue="The wage decision is not separate")
+        b.step(st.show("title", title("A first complementarity", FOCUS))
+               + [Circumscribe(VGroup(chain, tie), color=FOCUS, buff=0.2)], t=1.2,
+               cue="our first sighting of a complementarity")
+        b.step([Create(later[0]), FadeIn(later[1])], t=0.8, cue="Incentive pay comes back")
+        b.run()

@@ -3,6 +3,8 @@
 # q1 = 45 - q2 / 2, so its stack falls from 45 to 0. One barrel is 5 units of output.
 # Z is up. `time` (0 to 1) is set by the renderer for each frame. Built with X to the right
 # and Y away from the camera, then turned 45 degrees to face the iso view.
+# Render with --no-base: the floor and the pin keep the camera still, and the floor's long
+# side is the picture's width, so the stacks sit at 36.7% and 63.3% of it.
 
 q2 = 90 * time
 q1 = max(45 - q2 / 2, 0)
@@ -17,16 +19,21 @@ def _plant(x) = box(1.2, 0.8, 0.46, z0=0) | move(x, 0, 0)
   | add(_tooth | move(x, 0, 0.45))
   | add(cyl(0.09, 0.62, segs=20, z0=0.4) | move(x + 0.42, 0.22, 0))
 
-plant1 = _plant(-2.15) | mat("plant1", color=(0.5, 0.72, 0.95), metallic=0.2, roughness=0.6)
+floor = box(6.0, 2.0, 0.06, z0=-0.1)
+  | mat("floor", color=(0.16, 0.17, 0.21), metallic=0.0, roughness=0.95) | rot(0, 0, 45)
+pin = sphere(0.003, segs=8) | move(0, 0, 1.56)
+  | mat("pin", color=(0.0, 0.0, 0.0))            # black on black: it only holds the camera
+
+plant1 = _plant(-2.2) | mat("plant1", color=(0.6, 0.8, 1.0), metallic=0.2, roughness=0.6)
   | rot(0, 0, 45)
-plant2 = _plant(2.15) | mat("plant2", color=(0.98, 0.7, 0.42), metallic=0.2, roughness=0.6)
+plant2 = _plant(2.2) | mat("plant2", color=(1.0, 0.77, 0.5), metallic=0.2, roughness=0.6)
   | rot(0, 0, 45)
 
-pads = [box(1.0, 1.0, 0.04, z0=-0.04) | move(-0.75, 0, 0),
-        box(1.0, 1.0, 0.04, z0=-0.04) | move(0.75, 0, 0)]
+pads = [box(1.0, 1.0, 0.04, z0=-0.04) | move(-0.8, 0, 0),
+        box(1.0, 1.0, 0.04, z0=-0.04) | move(0.8, 0, 0)]
   | mat("pads", color=(0.55, 0.58, 0.66), metallic=0.1, roughness=0.8) | rot(0, 0, 45)
 
-stack1 = [_barrel(q1, i) for i in range(9)] | move(-0.75, 0, 0)
+stack1 = [_barrel(q1, i) for i in range(9)] | move(-0.8, 0, 0)
   | mat("stack1", color=(0.25, 0.58, 1.0), metallic=0.5, roughness=0.35) | rot(0, 0, 45)
-stack2 = [_barrel(q2, i) for i in range(18)] | move(0.75, 0, 0)
+stack2 = [_barrel(q2, i) for i in range(18)] | move(0.8, 0, 0)
   | mat("stack2", color=(1.0, 0.52, 0.12), metallic=0.5, roughness=0.35) | rot(0, 0, 45)

@@ -1,32 +1,42 @@
 # Two practices, four organisations: the 2 by 2 payoff table as a block chart on a glass
 # floor. Heights are the script's payoffs f(x, y), at half a unit of length per unit of
 # profit: neither 0, just in time alone -2, teams alone -1, both +5 (check_numbers.py).
-# A loss sinks below the floor. Z is up; `time` (0 to 1) is set by the renderer per frame.
+# A loss sinks below the floor; a column of height zero is drawn as a thin tile.
+# Z is up; `time` (0 to 1) is set by the renderer for each frame.
 # The camera looks from (+x, -y): neither sits at the near corner, both at the far one,
 # just in time runs along +y (to the right on screen), teams along -x (to the left).
+# scenes_g2.py (g2_iso) reads u, s, a and the floor size back from this file's numbers.
 
 u = 0.5                                    # length per unit of profit
 s = 1.0                                    # side of a column
 a = 0.65                                   # a column's centre is at (+-a, +-a)
-t = 0.06                                   # a tile: an organisation not yet valued
+t = 0.05                                   # a tile: an organisation not yet valued
 
 def ramp(from, to) = clamp((time - from) / (to - from), 0, 1)
 def ease(k) = k * k * (3 - 2 * k)
-k1 = ease(ramp(0.04, 0.30))                # just in time alone sinks to -2
-k2 = ease(ramp(0.37, 0.60))                # teams alone sinks to -1
-k3 = ease(ramp(0.67, 0.97))                # both rises to +5
+k1 = ease(ramp(0.03, 0.30))                # just in time alone sinks to -2
+k2 = ease(ramp(0.36, 0.60))                # teams alone sinks to -1
+k3 = ease(ramp(0.66, 0.97))                # both rises to +5
 
-floor = box(3.1, 3.1, 0.04, z0=-0.04)
+floor = box(2.9, 2.9, 0.04, z0=-0.04)
   | mat("floor", color=(0.62, 0.68, 0.80), alpha=0.32, roughness=0.3)
 
 neither = box(s, s, t, z0=0) | move(a, -a, 0)
   | mat("neither", color=(0.86, 0.88, 0.92), roughness=0.6)
 
-jit_alone = box(s, s, t + 2 * u * k1, z0=-2 * u * k1) | move(a, a, 0)
+jit_alone = box(s, s, t + (2 * u - t) * k1, z0=-2 * u * k1) | move(a, a, 0)
   | mat("jit_alone", color=(0.86 + 0.13 * k1, 0.88 - 0.50 * k1, 0.92 - 0.59 * k1), roughness=0.6)
 
-teams_alone = box(s, s, t + 1 * u * k2, z0=-1 * u * k2) | move(-a, -a, 0)
+teams_alone = box(s, s, t + (1 * u - t) * k2, z0=-1 * u * k2) | move(-a, -a, 0)
   | mat("teams_alone", color=(0.86 + 0.13 * k2, 0.88 - 0.50 * k2, 0.92 - 0.59 * k2), roughness=0.6)
 
-both = box(s, s, t + 5 * u * k3, z0=0) | move(-a, a, 0)
+both = box(s, s, t + (5 * u - t) * k3, z0=0) | move(-a, a, 0)
   | mat("both", color=(0.86 - 0.35 * k3, 0.88 - 0.12 * k3, 0.92 - 0.52 * k3), roughness=0.6)
+
+# The renderer frames whatever is drawn, so two specks hold the camera still for the whole
+# clip: one where the tall column's far top corner will be, one below the deepest column
+# (which also keeps the plate clear of it: a loss hangs from the floor, it does not stand).
+hold_top = sphere(0.012, segs=8) | move(-a - s / 2, a + s / 2, 5 * u)
+  | mat("hold_top", color=(0.16, 0.17, 0.21))
+hold_low = sphere(0.012, segs=8) | move(0, 0, -3 * u)
+  | mat("hold_low", color=(0.16, 0.17, 0.21))

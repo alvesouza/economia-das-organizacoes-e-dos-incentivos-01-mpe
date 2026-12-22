@@ -1,0 +1,23 @@
+# The five dollar day: the going wage as a stack of five coins, a second pile of five beside
+# it, and the pile climbing onto the stack coin by coin, so the stack ends twice as tall
+# ("roughly double the going wage"; in the illustration, 2.50 becomes 5).
+# Z is up. `time` (0 to 1) is set by the renderer for each frame.
+
+h = 0.17                                   # pitch of a stack; a coin is 0.16 thick
+d = 0.42                                   # the stack stands at (d, d), the pile at (-d, -d)
+def coin(z) = cyl(0.5, 0.16, segs=48, z0=z) | bevel(top_rim, 0.02) | bevel(bottom_rim, 0.02)
+
+wage = [coin(h * i) for i in range(5)] | move(d, d, 0)
+  | mat("wage", color=(0.84, 0.88, 0.94), metallic=0.85, roughness=0.35)
+
+# Coin i of the second pile (0 at the bottom) leaves when the ones above it have gone:
+# straight up, across to the stack, then down onto the coin below it.
+def k(i) = clamp((time - (0.02 + 0.19 * (4 - i))) / 0.2, 0, 1)
+def lift(i) = clamp(k(i) / 0.45, 0, 1)
+def across(i) = clamp((k(i) - 0.35) / 0.45, 0, 1)
+def drop(i) = clamp((k(i) - 0.8) / 0.2, 0, 1)
+def bonus(i) = coin(0) | move(2 * d * across(i) - d, 2 * d * across(i) - d,
+                              h * i + lift(i) * (h * (9 - 2 * i) + 0.3) - drop(i) * 0.3)
+
+raise = [bonus(i) for i in range(5)]
+  | mat("bonus", color=(0.99, 0.79, 0.24), metallic=0.85, roughness=0.3)
