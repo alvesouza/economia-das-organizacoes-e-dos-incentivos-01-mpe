@@ -1,0 +1,20 @@
+# Lecture 1's cube {0,1}^3: three practices, eight organisations, a sphere at each corner.
+# Ford's corner (000) and Toyota's corner (111) are the two green balls; the cube turns on Z.
+h = 0.9                      # half the edge
+def _e(x1, y1, z1, x2, y2, z2) = tube([(x1 + 0.08 * (x2 - x1), y1 + 0.08 * (y2 - y1), z1 + 0.08 * (z2 - z1)), (x1 + 0.92 * (x2 - x1), y1 + 0.92 * (y2 - y1), z1 + 0.92 * (z2 - z1))], r=0.035)
+
+_xs = [_e(-h, -h, -h, h, -h, -h), _e(-h, h, -h, h, h, -h), _e(-h, -h, h, h, -h, h), _e(-h, h, h, h, h, h)]
+_ys = [_e(-h, -h, -h, -h, h, -h), _e(h, -h, -h, h, h, -h), _e(-h, -h, h, -h, h, h), _e(h, -h, h, h, h, h)]
+_zs = [_e(-h, -h, -h, -h, -h, h), _e(h, -h, -h, h, -h, h), _e(-h, h, -h, -h, h, h), _e(h, h, -h, h, h, h)]
+edges = union(_xs + _ys + _zs)
+  | mat("edges", color=(0.6, 0.67, 0.8), metallic=0.3, roughness=0.5) | rot(0, 0, spin)
+
+_c = [sphere(0.13, segs=20) | move(h, -h, -h), sphere(0.13, segs=20) | move(-h, h, -h), sphere(0.13, segs=20) | move(h, h, -h), sphere(0.13, segs=20) | move(-h, -h, h), sphere(0.13, segs=20) | move(h, -h, h), sphere(0.13, segs=20) | move(-h, h, h)]
+corners = union(_c)
+  | mat("corners", color=(0.86, 0.88, 0.92), metallic=0.1, roughness=0.6) | rot(0, 0, spin)
+
+ford = sphere(0.22) | move(-h, -h, -h)
+  | mat("ford", color=(0.45, 0.86, 0.52), metallic=0.2, roughness=0.4) | rot(0, 0, spin)
+
+toyota = sphere(0.28) | move(h, h, h)
+  | mat("toyota", color=(0.45, 0.86, 0.52), metallic=0.2, roughness=0.4) | rot(0, 0, spin)

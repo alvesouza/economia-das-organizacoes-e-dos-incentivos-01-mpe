@@ -48,7 +48,7 @@ the efficiency-wage form $e=\sqrt{w-w_0}$ with $w_0=2.5$, the variety model ($a=
 2×2 payoffs, the two-choice model ($c=2,b=1,s=1$), and the cube payoffs. `check_numbers.py`
 recomputes every one and **passes**.
 
-## Production
+## Production: the first draft (superseded by the picture rebuild below)
 
 Re-built 2026-12-21 on the upgraded pipeline (`video_explainer` 0.3.0): narration synthesised,
 `[pause]` markers spliced in as real 1.2 s silences (71 in the script), every step started on a
@@ -96,5 +96,140 @@ Re-built 2026-12-21 on the upgraded pipeline (`video_explainer` 0.3.0): narratio
 | `BeatNUMMI` | 122.400 | 122.466 | 122.466 |
 | `BeatClose` | 119.184 | 119.200 | 119.200 |
 | **TOTAL** | 2993.372 | 2993.391 | 2993.391 |
+
+## Picture rebuild (2026-12-22)
+
+The narration is unchanged: the same clips, no new synthesis, no characters billed. Every beat was redrawn so that the picture shows what the voice is naming at that moment: line drawings and pictograms, charts that build, photographs with their credit, and 3D models. The first draft described above is superseded by this file.
+
+| Item | Value |
+|---|---|
+| Kit | `video_explainer` 0.4.8, editable from `../Video explainer`; Manim Community Edition 0.21.0 |
+| Render | `-qm`, 1280×720, 30 fps, all 25 beats, one process per beat |
+| File | `aula-01-does-organization-matter-720p.mp4`: h264 1280×720 + aac; **2,992.551 s (49.9 min)**, 163.54 MB |
+| SHA-256 | `dfdf797dd5d6a73dbf57640418bd2c121437fa2c02f382c36f67d8c7a0451d8a` |
+| Drift | **0.9 ms** (`explainer-compile`, tolerance 40 ms) |
+| Subtitles | `aula-01-does-organization-matter-720p.srt`, written by `explainer-compile` from the word marks |
+| Walk | `layoutcheck . --min-text 20 --min-math 28`: 25/25 scenes pass the walk |
+| Step gate | `beatcheck . --rendered`: all pass; 25/25 beats written, 1028 steps, 2.9 s per step average |
+| Picture gate | `stillcheck .`: all pass; 49.9 min measured; frozen 39% of the time; longest still 6.0 s; 0 stills over 6.5 s; empty picture 0.2 min (0%) |
+| Scene code | `scenes_common.py` + `scenes_g*.py` (1028 `b.step` calls), merged by `build_scenes.py` into the generated `scenes.py` |
+
+### Before and after
+
+Both files measured the same way, with `stillcheck` (4 frames a second, picture area only, title and caption rows excluded).
+
+| Measure | First draft (`aula-01-does-organization-matter-480p.mp4`) | Rebuild (`aula-01-does-organization-matter-720p.mp4`) |
+|---|---|---|
+| Frozen (stills of 2 s or more) | 96% | 39% |
+| Longest still | 59.8 s | 6.0 s |
+| Stills over 6.5 s | 137 | 0 |
+| Picture area empty | 10.2 min | 0.2 min |
+| Picture area in use (median) | 42% | 50% |
+
+### What the pictures are made of
+
+- **Pictograms:** 71 different Tabler outline icons (MIT licence), bundled with the kit.
+- **Photographs**, all from Wikimedia Commons; the credit line is drawn under each one on screen:
+
+| File | Commons title | Author | Licence | Retrieved |
+|---|---|---|---|---|
+| `assets/fremont-plant.jpg` | [File:NUMMIplantMissionPeakPanorama 3199.jpg](https://commons.wikimedia.org/wiki/File:NUMMIplantMissionPeakPanorama_3199.jpg) | Ellen Levy Finch ( Elf ) | CC BY-SA 3.0 | 2026-12-21 |
+| `assets/ford-line-1913.jpg` | [File:Ford assembly line - 1913.jpg](https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913.jpg) | Unknown author | Public domain | 2026-12-21 |
+| `assets/model-t-1908.jpg` | [File:Ford Model T fra 1908.jpg](https://commons.wikimedia.org/wiki/File:Ford_Model_T_fra_1908.jpg) | Unknown author | Public domain | 2026-12-21 |
+| `assets/taiichi-ohno.jpg` | [File:Ohno-Taiichi-1.jpg](https://commons.wikimedia.org/wiki/File:Ohno-Taiichi-1.jpg) | トヨタ自動車工業株式会社社史編集委員会 | Public domain | 2026-12-21 |
+
+- **3D models**, written as Sculta-Pipe scripts in `models/` and rendered to frames with `explainer-art model models --into . --frames 180` (Sculta 0.4.7, `sculta-3d` on npm, GPL-3.0-or-later; the frames live in the ignored `build/models/`):
+
+| Script | Frames | Used as |
+|---|---|---|
+| `models/assembly-line.sculta` | 180 | a clip played on its cue |
+| `models/cube.sculta` | 180 | a turntable |
+| `models/kanban.sculta` | 180 | a clip played on its cue |
+| `models/payoff-blocks.sculta` | 180 | a clip played on its cue |
+| `models/two-peaks.sculta` | 180 | a turntable |
+| `models/wage-stack.sculta` | 180 | a clip played on its cue |
+
+### Per beat
+
+| Beat | Narration (s) | Render (s) | Frozen | Longest still (s) | Area in use |
+|---|---|---|---|---|---|
+| `BeatOpen` | 82.608 | 82.631 | 28% | 4.0 | 56% |
+| `BeatFordFacts` | 104.472 | 104.500 | 51% | 5.5 | 59% |
+| `BeatScale` | 123.216 | 123.229 | 36% | 6.0 | 43% |
+| `BeatFiveDollar` | 144.432 | 144.431 | 25% | 4.0 | 55% |
+| `BeatFordSystem` | 116.472 | 116.498 | 35% | 5.5 | 46% |
+| `BeatGMFacts` | 116.616 | 116.633 | 37% | 4.0 | 51% |
+| `BeatVariety` | 127.464 | 127.467 | 43% | 5.2 | 46% |
+| `BeatVarietyStatics` | 118.368 | 118.400 | 45% | 5.5 | 46% |
+| `BeatMForm` | 136.488 | 136.499 | 45% | 5.5 | 41% |
+| `BeatToyota` | 129.096 | 129.100 | 30% | 4.2 | 52% |
+| `BeatTwoProblems` | 120.600 | 120.633 | 30% | 5.0 | 46% |
+| `BeatThreeSystems` | 97.368 | 97.400 | 24% | 4.5 | 53% |
+| `BeatWrongAttempt` | 104.184 | 104.199 | 35% | 5.5 | 42% |
+| `BeatIncreasingDiff` | 130.200 | 130.233 | 42% | 5.2 | 51% |
+| `BeatCrossPartial` | 105.336 | 105.367 | 41% | 5.0 | 44% |
+| `BeatSubstitutes` | 119.520 | 119.533 | 52% | 6.0 | 61% |
+| `BeatTopkis` | 124.368 | 124.400 | 33% | 4.8 | 42% |
+| `BeatTwoChoices` | 127.656 | 127.666 | 27% | 3.8 | 50% |
+| `BeatMultiplier` | 129.096 | 129.100 | 54% | 5.8 | 44% |
+| `BeatEvidence` | 118.656 | 118.666 | 51% | 5.5 | 51% |
+| `BeatCube` | 146.688 | 146.700 | 27% | 4.8 | 59% |
+| `BeatValley` | 112.344 | 112.367 | 53% | 5.0 | 50% |
+| `BeatTwoPeaks` | 115.248 | 115.266 | 37% | 5.5 | 67% |
+| `BeatNUMMI` | 122.400 | 122.433 | 42% | 5.0 | 58% |
+| `BeatClose` | 119.184 | 119.200 | 46% | 4.2 | 59% |
+| **TOTAL** | 2992.552 | 2992.551 | | | |
+
+### Fixed after the first 720p compile (2026-12-22)
+
+The first 720p compile passed every gate and still had defects the gates could not see. They
+were found by reading contact sheets and storyboards, turned into checks in the kit
+(`video_explainer` 0.4.5 to 0.4.8), and the beats concerned were rendered again.
+
+- **Highlights that never showed (15 beats).** Two animations on one drawing in the same step
+  (a recolour with a pulse, an appearance with a recolour): Manim keeps only the last, so
+  actors named by the voice stayed grey. The kit now plays them in turn. Re-rendered:
+  `BeatFordSystem`, `BeatGMFacts`, `BeatVariety`, `BeatMForm`, `BeatToyota`, `BeatTwoProblems`,
+  `BeatThreeSystems`, `BeatWrongAttempt`, `BeatSubstitutes`, `BeatTopkis`, `BeatTwoChoices`,
+  `BeatValley`, `BeatTwoPeaks`, `BeatNUMMI`, `BeatClose`.
+- **A pulse on a picture repainted it.** In `BeatToyota` the kanban model, and in
+  `BeatTwoProblems` the photograph of Ford's line, turned into a slab of the highlight colour
+  for the length of a pulse; the kit now leaves pixels alone.
+- **Text on drawings, lines and box edges (7 beats).** `BeatFordSystem`: the arrows between a
+  choice and the one below it ran through the upper one's name; they now run beside it.
+  `BeatMForm`: "about six weeks" lay on a box of Ford's staircase; the lines to the divisions
+  started on the words "central office". `BeatFiveDollar`: the boxed Solow condition ran into
+  the line above and the caption below. `BeatIncreasingDiff`: the four gains sat on the
+  board's grid lines; they are now inside the cells. `BeatCrossPartial`: corner labels crossed
+  the y axis and were under the legible size. `BeatEvidence`: the four cell formulas were under
+  the legible size; the longest is now on two lines. `BeatClose`: the five recap formulas
+  touched each other.
+
+### What was checked, and what was not
+
+- The gates in the table above, on the final file. `check_numbers.py` passes.
+- Every beat walked with `layoutcheck` after the last change; the walk now also fails on a
+  formula over a formula, text on a pictogram and text across a box edge.
+- Contact sheets (one frame every 15 s) of the first 720p compile read in full. Every beat
+  rendered since was looked at on its storyboard, and each new compile was compared with the
+  one before it at two frames a second (`tools/compare_renders.py`), the most different
+  moments side by side.
+- **Not done:** nobody has watched the video from start to end with the sound on. That each
+  step starts on its words is enforced by the kit (a cue that is not in the narration, or is
+  out of order, raises), not judged by ear.
+
+### Known imperfections
+
+- The eight beats of `scenes_g2.py` use a small subclass of `Beat` (`G2Beat`) that stretches
+  each gesture, up to 2 s, into the gap before the next cue. That is inside the kit's own
+  range (0.5 to 2 s) but slower than the other groups.
+- `BeatMForm`: the president's pictogram stands partly over the top box of Ford's staircase.
+- A change of picture cross-fades: for about a second the old picture is still leaving while
+  the new one draws over it.
+- A pulse on a group of separate things scales the group as a whole: for under a second its
+  members slide toward and away from each other (the six names at the opening of
+  `BeatFordSystem`).
+- The checks do not see an arrow drawn through a name, only pictograms and boxes; the ones
+  found by eye are fixed, others may remain.
 
 The API key lives in the gitignored `.env` and is never recorded here.

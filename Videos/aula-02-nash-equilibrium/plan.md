@@ -6,6 +6,10 @@ slug: aula-02-nash-equilibrium
 
 # Plan — Lecture 2: Static games II, Nash equilibrium and mixed strategies
 
+> **Update 2026-12-22.** The pictures of this video were rebuilt on the same narration
+> (720p30, drawings, photographs, 3D models). What changed and how it was checked:
+> `provenance.md`, section *Picture rebuild*. The beat sheet below is unchanged.
+
 **Scoping answers (decided by the user, 2026-12-20; no question round).** Same scoping as the
 Lecture 1 video: purpose *first exposure*; length *full lecture*, ~40–50 min, built as **acts of
 8–12 minutes**, each opening on its own question and closing on a one-sentence recap, thesis

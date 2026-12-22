@@ -3,6 +3,7 @@
 # q1 = 45 - q2 / 2, so its stack falls from 45 to 0. One barrel is 5 units of output.
 # Z is up. `time` (0 to 1) is set by the renderer for each frame. Built with X to the right
 # and Y away from the camera, then turned 45 degrees to face the iso view.
+# explainer-art: --no-base
 # Render with --no-base: the floor and the pin keep the camera still, and the floor's long
 # side is the picture's width, so the stacks sit at 36.7% and 63.3% of it.
 

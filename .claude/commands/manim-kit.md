@@ -17,7 +17,7 @@ subject.
 This command owns the **drawing layer**. It does not plan a video, write narration, synthesise
 speech or mux anything — that is `/explainer`, which imports this kit for its Step 5.
 
-## Why the kit exists — four failures, all observed in production
+## Why the kit exists — five failures, all observed in production
 
 Not hypothetical risks. Each was measured in a finished video, and each is now structurally
 prevented rather than merely discouraged.
@@ -28,8 +28,9 @@ prevented rather than merely discouraged.
 | **A slide show on black** | Three fifty-minute videos were **frozen 94–96 per cent of the time**, with stills of 60 to 108 seconds and an empty picture area for nine to ten minutes each. Their beats were a title, captions and a small table. | Drawings in one line (`icon`, `actor`, `flow`, `stream`, `photo`, `bars`, `PayoffMatrix`). `Beat.run()` raises on a picture unchanged for more than 6 s or a beat that opens on an empty screen, quoting the words spoken meanwhile; a caption swap does not count as a change. `layoutcheck` walks a beat in seconds and writes its storyboard; `stillcheck` measures the render. |
 | **Overlapping text** | A screenshot showed *"lend, and deposits rise"* written across *"excess reserves, earning nothing"*. Two free labels placed with `.next_to` had collided; the render had reported success. | `Stage` names seven screen regions and allows **one occupant each**; `check_ink` compares every piece of text on screen after every step. |
 | **Fake tables** | Three labels stacked inside one rounded rectangle, presented as a balance sheet. No cells, no rules, no alignment. | `table()` and `balance_sheet()` draw a real grid: one cell per value, ruled columns, a heavier rule under the header. |
+| **A highlight that never showed** | In **103 steps** of three videos, two animations touched the same drawing in one step. An icon drawn and recoloured at once ended as a few dots; an actor recoloured and pulsed at once stayed grey; a bar grown and pulsed at once was gone. Manim starts every animation of a `play` from the same state and keeps only the last, and every render had reported success. | `Beat` plays such animations **in turn** inside the step's own time: appear, move, recolour, pulse, leave. Several ways in at once still blend, and a token still fades in while it travels. |
 
-A fifth, quieter failure the kit also removes: **hard-coded seconds**. Durations come from
+A sixth, quieter failure the kit also removes: **hard-coded seconds**. Durations come from
 `beats.json`, which holds the **measured** length of each narration clip. A scene that contains
 a literal `run_time=4.5` is already out of sync with the voice.
 
@@ -87,7 +88,7 @@ from video_explainer.manim_kit import Later
 | `flow(a, b, label=None, colour=WHITE, side=UP, arc=0.0)` | An arrow between two things (an actor is joined at its drawing) or two points, with what flows written beside it. `.arrow` and `.cap`. Reveal with `GrowArrow(f.arrow)`. |
 | `stream(path, n=3, colour=YELLOW, period=2.5, token=None, phase=0.0)` | Tokens that keep travelling along an arrow, a line or any curve while it is on screen. `token=icon("car", 0.85)` sends drawings instead of dots; `phase` interleaves two streams on one path. Create it **after** `st.place` has positioned its path, and register it with `st.add_to(slot, tokens)` so it leaves with the drawing. |
 | `Halt(tokens)` | An animation that stops a stream where it stands: the line stops. |
-| `photo(name, width=6.0)` | An image from `assets/`, framed, with its credit line under it, read from `assets/credits.json` (written by `explainer-art get`). Raises if the image has no record. `.image`, `.frame`, `.credit`. |
+| `photo(name, width=6.0)` | An image from `assets/`, framed, with its credit line under it, read from `assets/credits.json` (written by `explainer-art get`). Raises if the image has no record. `.image`, `.frame`, `.credit`. A pulse or a recolour (`Indicate(p)`, `FadeToColor(p, …)`) moves its size, its frame and its credit line and never repaints the pixels; the same holds for a `model()`. |
 | `drift(mob, zoom=1.12, seconds=12)` | A slow push-in on a photograph. Leave room around it. |
 | `model(name, width=3.2, period=12, loop=True)` | A 3D object built with **Sculta**: the frames in `build/models/<name>/`, rendered once by `explainer-art model models/<name>.sculta --into .`. A script that turns its parts with `spin` gives a turntable, which loops once every `period` seconds and counts as alive. A script that moves its parts with `time` gives a clip: pass `loop=False` and play it with `Run`. An image, so `FadeIn(m)`. |
 | `Run(model, start=0.0, end=1.0)` | An animation that plays a model's clip, or the stretch of it between two positions (0 to 1), over the length of its step: `b.step([Run(line, 0, 0.36)], t=2.4, cue="carried along a line")`. `Run(m, 1, 0)` plays backwards. |
@@ -232,22 +233,26 @@ complained.
 Anchoring to a data point with `next_to` is fine -- the offset is still measured. What is
 banned is a coordinate chosen so the label "looks about right" next to something else.
 
-## Two collision checks, and what each one sees
+## The collision checks, and what each one sees
 
 | | Sees | Cost |
 |---|---|---|
 | `Stage` | One slot's box against another's. Blind to anything inside a single slot. | free |
-| `check_ink` (inside `Beat.run`) | Every piece of text and every brace on screen, pairwise, after each step. | free, but only during a render or a walk |
+| `check_ink` (inside `Beat.run`) | Every piece of text, every formula and every brace on screen, pairwise, after each step. Visibility is read from what is drawn: until 0.4.8 it read an attribute that is empty on every `MathTex`, so two derivation lines sat on each other in a finished video. | free, but only during a render or a walk |
+| `crowded` (inside the walk) | Text lying on a pictogram, and text running across the edge of a box drawn round it: a caption wider than the gap between two drawings, a tag too small for its words, a ring touching the numbers it frames. | free, during a walk |
 | `layoutcheck <project>` | The same check over every scene, plus the picture guards (frozen, empty, sparse), with no frames encoded; writes a storyboard per beat. | 2–7 s per beat |
 | `stillcheck <project>` | The rendered frames themselves: frozen share, longest still, empty seconds, frame use. | ~1 min per 50-minute video |
 
 `Stage` could never have caught the brace: the brace and its label were in the same slot, in
 the same `VGroup`. Slot-level checking is necessary and nowhere near sufficient.
 
-`check_ink` deliberately ignores axes, curves, dots and drawings -- a label may sit on a
-chart's furniture, never on another glyph. That also means it will not tell you when an
-arrow's label lands on an icon: the storyboard will. If a scene genuinely needs one label over another, set
-`STRICT_INK = False` and say why in a comment; nothing in this course does.
+`check_ink` deliberately ignores axes, curves and dots -- a label may sit on a chart's
+furniture, never on another glyph. `crowded` covers the two cases that left open and that
+showed up in finished videos: words on a pictogram (`icon`, `actor`) and words across a box's
+edge. Neither sees an **arrow drawn through a name**: join a vertical arrow below the upper
+actor's caption (`flow(a.cap.get_bottom() + DOWN * 0.05, b)`), and look at the storyboard. If a
+scene genuinely needs one label over another, set `STRICT_INK = False` and say why in a
+comment; nothing in this course does.
 
 **Run `layoutcheck` after every edit, and open the storyboard it writes.** It is the cheap
 version of everything the render would reveal, and finding a frozen minute after an hour of

@@ -6,6 +6,10 @@ slug: aula-01-does-organization-matter
 
 # Plan — Aula 1: Does Organization Matter? Ford × GM × Toyota
 
+> **Update 2026-12-22.** The pictures of this video were rebuilt on the same narration
+> (720p30, drawings, photographs, 3D models). What changed and how it was checked:
+> `provenance.md`, section *Picture rebuild*. The beat sheet below is unchanged.
+
 **Scoping answers (2026-10-09).** Purpose *first exposure*; length **~50 min** (a whole
 class); math **textbook derivation**, every line on screen; examples *Ford × GM × Toyota
 history + NUMMI + a stylized payoff table + the course's exercises (number and page only)*.

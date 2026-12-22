@@ -1,0 +1,3390 @@
+1
+00:00:00,000 --> 00:00:04,651
+Fremont, California. A car plant on
+the east side of San Francisco Bay.
+
+2
+00:00:04,651 --> 00:00:07,723
+In 1982, General Motors closed it.
+
+3
+00:00:07,723 --> 00:00:10,325
+It was one of the worst plants GM had.
+
+4
+00:00:10,325 --> 00:00:14,549
+Cars with defects kept moving down the
+line, on the understanding that somebody
+
+5
+00:00:14,549 --> 00:00:19,285
+would fix them later. And on some mornings
+so many workers stayed home that the line
+
+6
+00:00:19,285 --> 00:00:20,830
+could not even be started.
+
+7
+00:00:22,080 --> 00:00:26,133
+Two years later, in
+1984, the plant reopened.
+
+8
+00:00:26,133 --> 00:00:31,424
+Same building. Now it was a joint venture
+between General Motors and Toyota, called
+
+9
+00:00:31,424 --> 00:00:35,733
+NUMMI. And more than eighty-five per cent
+of its first workforce were the very
+
+10
+00:00:35,733 --> 00:00:38,000
+people GM had laid off.
+
+11
+00:00:39,264 --> 00:00:44,683
+By 1987, a comparable GM plant needed
+thirty-one hours of assembly work to build a
+
+12
+00:00:44,683 --> 00:00:49,589
+car. NUMMI needed nineteen. The GM plant
+had a hundred and thirty-five assembly
+
+13
+00:00:49,589 --> 00:00:51,893
+defects for every hundred cars.
+
+14
+00:00:51,893 --> 00:00:56,373
+NUMMI had forty-five. The same
+as Toyota's best plant in Japan.
+
+15
+00:00:57,624 --> 00:01:00,781
+Same building. Same people. Same union.
+
+16
+00:01:00,781 --> 00:01:02,616
+Nothing about the workers had changed.
+
+17
+00:01:02,616 --> 00:01:06,285
+Something else had. And here is
+the part that should bother you.
+
+18
+00:01:06,285 --> 00:01:08,504
+General Motors owned half of this plant.
+
+19
+00:01:08,504 --> 00:01:11,064
+Its managers could walk
+the floor every day.
+
+20
+00:01:11,064 --> 00:01:14,776
+And for years it could not make the
+same thing happen in its own factories.
+
+21
+00:01:14,776 --> 00:01:17,123
+If you can see it, why can't you copy it?
+
+22
+00:01:17,123 --> 00:01:18,744
+That is the question of this class.
+
+23
+00:01:18,744 --> 00:01:22,554
+And by the end of it, you will be able to
+answer it with two lines of mathematics.
+
+24
+00:01:22,631 --> 00:01:26,855
+To answer it, we have to go back to the
+start of the car industry, and to the firm
+
+25
+00:01:26,855 --> 00:01:32,530
+that invented mass production. In 1908,
+Ford launched the Model T, at about eight
+
+26
+00:01:32,530 --> 00:01:38,204
+hundred and fifty dollars. In 1913, at
+its Highland Park plant in Detroit, Ford
+
+27
+00:01:38,204 --> 00:01:42,341
+began moving the work to the worker
+instead of the worker to the work.
+
+28
+00:01:42,341 --> 00:01:48,144
+First small parts, then engines, and in
+August of that year, the whole chassis,
+
+29
+00:01:48,144 --> 00:01:53,605
+carried along a line past a row of workers,
+each doing one small task as it went
+
+30
+00:01:53,605 --> 00:01:54,202
+by.
+
+31
+00:01:55,463 --> 00:02:00,626
+Here is what that did. Under the old method,
+a chassis was built standing still, in
+
+32
+00:02:00,626 --> 00:02:02,546
+about twelve and a half hours of work.
+
+33
+00:02:02,546 --> 00:02:07,751
+By early 1914, on the moving line,
+it took ninety-three minutes.
+
+34
+00:02:07,751 --> 00:02:11,122
+Twelve and a half hours, down
+to about an hour and a half.
+
+35
+00:02:11,122 --> 00:02:14,501
+Roughly eight times less
+labour for the same chassis.
+
+36
+00:02:15,767 --> 00:02:21,612
+And the price followed. By the middle of
+the 1920s, a Model T cost two hundred and
+
+37
+00:02:21,612 --> 00:02:25,287
+sixty dollars. Less than a
+third of the launch price.
+
+38
+00:02:26,543 --> 00:02:30,212
+Now, it is tempting to file
+all this under technology.
+
+39
+00:02:30,212 --> 00:02:33,967
+Ford found a better machine, and
+that is the end of the story.
+
+40
+00:02:33,967 --> 00:02:36,996
+But a moving line is
+not a machine you buy.
+
+41
+00:02:36,996 --> 00:02:41,946
+It is a way of organising work: who does
+what, in what order, at what pace, with
+
+42
+00:02:41,946 --> 00:02:45,231
+what tools. And it only
+works under conditions.
+
+43
+00:02:45,231 --> 00:02:48,132
+You need to make the same
+car, over and over again.
+
+44
+00:02:48,132 --> 00:02:51,933
+You need parts that fit without
+filing, every single time.
+
+45
+00:02:51,933 --> 00:02:55,432
+You need workers willing to
+repeat one motion all day.
+
+46
+00:02:55,432 --> 00:02:57,778
+And above all, you need volume.
+
+47
+00:02:57,778 --> 00:03:01,533
+So the first question to ask of Ford
+is not why the line was faster.
+
+48
+00:03:01,533 --> 00:03:04,605
+It is: when does a line pay at all?
+
+49
+00:03:04,605 --> 00:03:07,037
+That is a calculation. Let us do it.
+
+50
+00:03:07,131 --> 00:03:12,251
+Two ways of building chassis. The old
+way, standing still, and the line.
+
+51
+00:03:12,251 --> 00:03:17,798
+Write C nought of q for the total cost of
+building q chassis a year the old way.
+
+52
+00:03:17,798 --> 00:03:23,686
+It is a fixed cost, F nought, plus a
+cost per chassis, c nought, times q.
+
+53
+00:03:23,686 --> 00:03:29,190
+The line has its own fixed cost, F L,
+and its own cost per chassis, c L.
+
+54
+00:03:29,190 --> 00:03:33,031
+The line costs more to set up,
+so F L is bigger than F nought.
+
+55
+00:03:33,031 --> 00:03:37,861
+But each chassis is cheaper, so
+c L is smaller than c nought.
+
+56
+00:03:39,123 --> 00:03:44,115
+Divide each total cost by q, and you get
+average cost: the fixed cost spread over
+
+57
+00:03:44,115 --> 00:03:47,998
+the volume, F over q, plus
+the cost per chassis.
+
+58
+00:03:47,998 --> 00:03:52,734
+Both curves fall as volume rises,
+because the fixed cost is spread thinner.
+
+59
+00:03:52,734 --> 00:03:55,720
+The line's curve starts
+higher and ends lower.
+
+60
+00:03:55,720 --> 00:04:01,224
+So where do they cross? The line is cheaper
+when F L over q, plus c L, is less than
+
+61
+00:04:01,224 --> 00:04:03,913
+F nought over q, plus c nought.
+
+62
+00:04:03,913 --> 00:04:08,820
+Move the per-chassis costs to one side
+and the fixed costs to the other: the
+
+63
+00:04:08,820 --> 00:04:13,897
+difference in fixed costs, over q, must
+be less than the saving per chassis, c
+
+64
+00:04:13,897 --> 00:04:19,444
+nought minus c L. Both sides are positive,
+so multiply through by q and divide by
+
+65
+00:04:19,444 --> 00:04:24,436
+the saving. The line is cheaper exactly
+when q is greater than q bar: the extra
+
+66
+00:04:24,436 --> 00:04:27,383
+fixed cost, divided by
+the saving per chassis.
+
+67
+00:04:28,635 --> 00:04:33,328
+Put numbers on it. The saving is
+about eleven labour hours per chassis.
+
+68
+00:04:33,328 --> 00:04:38,235
+Suppose, purely for illustration, that
+the line's extra fixed cost is about one
+
+69
+00:04:38,235 --> 00:04:40,624
+point one million labour hours a year.
+
+70
+00:04:40,624 --> 00:04:43,824
+Then q bar is a hundred
+thousand chassis a year.
+
+71
+00:04:43,824 --> 00:04:46,345
+Below that, the line loses money.
+
+72
+00:04:47,595 --> 00:04:52,758
+And now notice the loop. Volume is not
+handed to Ford; it depends on the price.
+
+73
+00:04:52,758 --> 00:04:56,768
+The price depends on cost. Cost
+depends on having the line.
+
+74
+00:04:56,768 --> 00:04:58,944
+And the line only pays at volume.
+
+75
+00:04:58,944 --> 00:05:04,107
+The line needs volume, volume needs a
+cheap car, and a cheap car needs the line.
+
+76
+00:05:04,107 --> 00:05:06,624
+These are choices that pay only together.
+
+77
+00:05:06,624 --> 00:05:10,293
+Hold on to that sentence. It is
+the whole class in miniature.
+
+78
+00:05:10,360 --> 00:05:14,029
+The line had a cost that does
+not show up in that equation.
+
+79
+00:05:14,029 --> 00:05:19,661
+The work became monotonous. Each worker
+repeated one motion, all day, at the pace of
+
+80
+00:05:19,661 --> 00:05:22,904
+the line. And workers
+voted with their feet.
+
+81
+00:05:22,904 --> 00:05:28,365
+In 1913, labour turnover at Ford reached
+three hundred and seventy per cent: for
+
+82
+00:05:28,365 --> 00:05:32,845
+every job on the payroll, Ford was
+hiring almost four people a year.
+
+83
+00:05:32,845 --> 00:05:35,530
+On a moving line, that is ruinous.
+
+84
+00:05:35,530 --> 00:05:39,677
+A missing or untrained worker
+holds up everyone downstream.
+
+85
+00:05:40,936 --> 00:05:46,525
+In January 1914, Ford announced the five
+dollar day: roughly double the going
+
+86
+00:05:46,525 --> 00:05:51,133
+wage. Most of it came as a bonus, paid to
+workers who met the company's rules of
+
+87
+00:05:51,133 --> 00:05:54,717
+conduct. Why would a profit
+maximiser pay double?
+
+88
+00:05:54,717 --> 00:06:00,051
+Here is the economics. What the firm cares
+about is not the wage, but the cost of a
+
+89
+00:06:00,051 --> 00:06:04,915
+unit of effective work. Write e of w for
+effort per worker, which rises with the
+
+90
+00:06:04,915 --> 00:06:08,379
+wage w. The firm minimises w over e of w.
+
+91
+00:06:09,640 --> 00:06:15,613
+Differentiate with respect to w, using
+the quotient rule: e of w, minus w times
+
+92
+00:06:15,613 --> 00:06:18,856
+e prime of w, all over e of w squared.
+
+93
+00:06:18,856 --> 00:06:24,403
+Set it to zero. The denominator is positive,
+so the numerator must vanish: e equals
+
+94
+00:06:24,403 --> 00:06:28,115
+w times e prime. Divide both sides by e.
+
+95
+00:06:28,115 --> 00:06:33,533
+The elasticity of effort with respect to
+the wage, e prime times w over e, equals
+
+96
+00:06:33,533 --> 00:06:39,039
+one. This is the Solow condition: raise
+the wage until one per cent more pay buys
+
+97
+00:06:39,039 --> 00:06:41,260
+exactly one per cent more effort.
+
+98
+00:06:42,520 --> 00:06:45,208
+An illustration, not a calibration.
+
+99
+00:06:45,208 --> 00:06:50,499
+Let effort be the square root of w minus w
+nought, where w nought is what the worker
+
+100
+00:06:50,499 --> 00:06:56,088
+could earn elsewhere. The condition gives
+w minus w nought equals w over two, so the
+
+101
+00:06:56,088 --> 00:06:58,477
+best wage is twice the outside wage.
+
+102
+00:06:58,477 --> 00:07:02,360
+With an outside wage of two dollars
+fifty, the best wage is five.
+
+103
+00:07:02,360 --> 00:07:07,821
+And turnover fell: to fifty-four per
+cent in 1914, and sixteen per cent in
+
+104
+00:07:07,821 --> 00:07:13,711
+1915. Economists still argue about Ford's
+motive; Raff and Summers read it as
+
+105
+00:07:13,711 --> 00:07:16,834
+exactly this, an efficiency wage.
+
+106
+00:07:18,088 --> 00:07:20,008
+But here is the point for today.
+
+107
+00:07:20,008 --> 00:07:24,744
+The line made the jobs monotonous,
+and monotony made a high wage pay.
+
+108
+00:07:24,744 --> 00:07:28,072
+The wage decision is not
+separate from the line decision.
+
+109
+00:07:28,072 --> 00:07:30,973
+That is our first sighting
+of a complementarity.
+
+110
+00:07:30,973 --> 00:07:34,728
+Incentive pay comes back in
+Aulas thirteen to sixteen.
+
+111
+00:07:34,792 --> 00:07:40,211
+So let us write down Ford's choices, not
+as a list of good ideas, but as a system.
+
+112
+00:07:40,211 --> 00:07:45,203
+Think of an organisation as a point in a
+space of designs, with one coordinate for
+
+113
+00:07:45,203 --> 00:07:48,616
+each choice. Ford chose
+a very particular point.
+
+114
+00:07:48,616 --> 00:07:53,736
+Product: one model. Ford later wrote that
+a customer could have a car painted any
+
+115
+00:07:53,736 --> 00:07:56,381
+colour he wanted, so long as it was black.
+
+116
+00:07:56,381 --> 00:08:01,586
+Machines: dedicated. Each one built to
+make one part of one car, and nothing
+
+117
+00:08:01,586 --> 00:08:04,573
+else. Process: the moving line.
+
+118
+00:08:04,573 --> 00:08:08,242
+Jobs: narrow. One motion,
+learned in minutes.
+
+119
+00:08:08,242 --> 00:08:11,357
+Pay: high. The five dollar day.
+
+120
+00:08:11,357 --> 00:08:16,221
+Parts: made in-house, more and more of
+them, so that every piece arrives exactly to
+
+121
+00:08:16,221 --> 00:08:18,909
+specification, and fits without filing.
+
+122
+00:08:20,176 --> 00:08:24,784
+Now read the table from the bottom up, and
+look at how each row props up the others.
+
+123
+00:08:24,784 --> 00:08:29,520
+Parts that fit every time are what let an
+unskilled worker fit a part in one motion.
+
+124
+00:08:29,520 --> 00:08:34,469
+Dedicated machines only pay if there
+is one model to make, at huge volume.
+
+125
+00:08:34,469 --> 00:08:39,803
+One model is what makes narrow jobs possible:
+the same motion, on the same part, all
+
+126
+00:08:39,803 --> 00:08:43,566
+day. Narrow jobs are what
+make the line possible.
+
+127
+00:08:43,566 --> 00:08:47,790
+The line makes the jobs monotonous,
+and so needs the high wage.
+
+128
+00:08:47,790 --> 00:08:52,611
+And the high wage only pays because the
+line makes each worker so productive.
+
+129
+00:08:52,611 --> 00:08:55,982
+Take out any one row and
+the others start to fail.
+
+130
+00:08:55,982 --> 00:09:00,377
+Give Ford three models, and each set of
+dedicated machines runs at a third of the
+
+131
+00:09:00,377 --> 00:09:04,942
+volume it was built for. Pay the old wage,
+and the line runs with a workforce that
+
+132
+00:09:04,942 --> 00:09:07,636
+turns over almost four times a year.
+
+133
+00:09:08,896 --> 00:09:12,437
+Here is the name we will
+use: a coherent system.
+
+134
+00:09:12,437 --> 00:09:17,088
+A set of choices, each of which is
+the best response to all the others.
+
+135
+00:09:17,088 --> 00:09:21,909
+This system was a brilliant answer to a
+particular problem: millions of first-time
+
+136
+00:09:21,909 --> 00:09:25,963
+buyers who wanted a car, any
+car, as cheaply as possible.
+
+137
+00:09:25,963 --> 00:09:30,357
+So here is the next question. What happens
+to a perfect answer when the question
+
+138
+00:09:30,357 --> 00:09:31,216
+changes?
+
+139
+00:09:31,290 --> 00:09:34,149
+By the 1920s the question had changed.
+
+140
+00:09:34,149 --> 00:09:36,922
+But look first at where
+General Motors stood.
+
+141
+00:09:36,922 --> 00:09:42,426
+In 1921, the Model T alone held fifty-five
+per cent of the American car market.
+
+142
+00:09:42,426 --> 00:09:46,010
+All of GM's brands together
+held eleven per cent.
+
+143
+00:09:46,010 --> 00:09:49,423
+A growing share of buyers
+already owned a car.
+
+144
+00:09:49,423 --> 00:09:51,386
+They were not buying their first car.
+
+145
+00:09:51,386 --> 00:09:55,738
+They were replacing one. Think about
+what a replacement buyer is paying for.
+
+146
+00:09:55,738 --> 00:09:57,920
+She already has transportation.
+
+147
+00:09:57,920 --> 00:10:02,485
+What she buys now is the difference
+between her old car and the new one: more
+
+148
+00:10:02,485 --> 00:10:05,557
+comfort, more power, more style.
+
+149
+00:10:05,557 --> 00:10:09,653
+She cares, a great deal, about
+getting a car that is different.
+
+150
+00:10:09,653 --> 00:10:13,237
+General Motors, under Alfred
+Sloan, answered that buyer.
+
+151
+00:10:14,490 --> 00:10:19,098
+First, a ladder of brands, arranged by
+price, from Chevrolet at the bottom to
+
+152
+00:10:19,098 --> 00:10:24,559
+Cadillac at the top. GM's own phrase
+was a car for every purse and purpose.
+
+153
+00:10:24,559 --> 00:10:30,021
+Second, a new model every year, so that
+style itself became a reason to buy.
+
+154
+00:10:30,021 --> 00:10:35,738
+Third, credit. In 1919 GM set up its
+own finance company, so buyers could
+
+155
+00:10:35,738 --> 00:10:40,047
+pay in instalments. Credit brought in
+buyers who could not pay the whole price at
+
+156
+00:10:40,047 --> 00:10:42,650
+once. It made the market bigger.
+
+157
+00:10:43,914 --> 00:10:46,261
+Ford held on to the Model T for years.
+
+158
+00:10:46,261 --> 00:10:51,381
+In 1927 it finally gave up: production
+stopped from May until November while the
+
+159
+00:10:51,381 --> 00:10:53,855
+plants were retooled for the new Model A.
+
+160
+00:10:53,855 --> 00:10:55,647
+Six months without a car to sell.
+
+161
+00:10:55,647 --> 00:11:00,170
+And by the end of the 1920s, General
+Motors was selling more cars than Ford.
+
+162
+00:11:00,170 --> 00:11:05,674
+By 1940, Milgrom and Roberts report, GM
+held forty-five per cent of the market, and
+
+163
+00:11:05,674 --> 00:11:07,034
+Ford sixteen.
+
+164
+00:11:08,298 --> 00:11:13,077
+Notice what did not happen. GM did not
+beat Ford by building the Model T more
+
+165
+00:11:13,077 --> 00:11:17,727
+cheaply. Nobody could. It beat Ford
+by answering a different question.
+
+166
+00:11:17,727 --> 00:11:22,378
+Buyers who care about difference, and a
+bigger market: keep those two changes in
+
+167
+00:11:22,378 --> 00:11:26,047
+mind. To see what they
+do, we need one formula.
+
+168
+00:11:26,047 --> 00:11:27,858
+How many models should a firm make?
+
+169
+00:11:27,923 --> 00:11:29,843
+Here is a deliberately simple model.
+
+170
+00:11:29,843 --> 00:11:33,427
+Not of the car market, but
+of one firm's decision.
+
+171
+00:11:33,427 --> 00:11:38,291
+The firm sells q cars a year, and chooses
+n, the number of different models, at
+
+172
+00:11:38,291 --> 00:11:42,174
+least one. Every model
+has a fixed cost, F.
+
+173
+00:11:42,174 --> 00:11:45,587
+Its own design, its own dies and tooling.
+
+174
+00:11:45,587 --> 00:11:50,623
+More models means each buyer finds a car
+closer to what she wants, so she pays more.
+
+175
+00:11:50,623 --> 00:11:55,103
+Write the price as p bar plus
+a times the natural log of n.
+
+176
+00:11:55,103 --> 00:11:59,626
+The parameter a measures how much buyers
+care about finding the right car.
+
+177
+00:11:59,626 --> 00:12:03,465
+The logarithm says that each extra
+model adds less than the last.
+
+178
+00:12:04,715 --> 00:12:10,518
+Profit, capital pi of n, is volume times
+the margin, q times p bar plus a log n
+
+179
+00:12:10,518 --> 00:12:13,760
+minus c, minus n times F for the models.
+
+180
+00:12:13,760 --> 00:12:16,192
+Differentiate with respect to n.
+
+181
+00:12:16,192 --> 00:12:20,459
+The constants vanish, and the
+derivative of log n is one over n.
+
+182
+00:12:20,459 --> 00:12:25,067
+So capital pi prime of n
+is q a over n, minus F.
+
+183
+00:12:25,067 --> 00:12:30,614
+Set it to zero at the optimum, n
+star: q a over n star equals F.
+
+184
+00:12:30,614 --> 00:12:34,846
+Multiply both sides by
+n star and divide by F.
+
+185
+00:12:34,846 --> 00:12:38,686
+The number of models is
+n star equals a q over F.
+
+186
+00:12:39,947 --> 00:12:44,726
+Is it a maximum? The second derivative
+is minus q a over n squared.
+
+187
+00:12:44,726 --> 00:12:49,888
+Negative, for any n. So the profit curve
+is concave, and the turning point is the
+
+188
+00:12:49,888 --> 00:12:54,838
+top. One more case. The firm
+cannot make fewer than one model.
+
+189
+00:12:54,838 --> 00:13:00,683
+If a q over F is less than one, the
+derivative at n equals one, q a minus F,
+
+190
+00:13:00,683 --> 00:13:06,272
+is already negative. Every extra model
+loses money, and the best you can do is the
+
+191
+00:13:06,272 --> 00:13:09,395
+corner: n star equals one.
+
+192
+00:13:10,667 --> 00:13:15,830
+Read the formula out loud. The number of
+models equals the taste for variety, times
+
+193
+00:13:15,830 --> 00:13:19,414
+the size of the market, divided
+by the fixed cost of a model.
+
+194
+00:13:19,414 --> 00:13:25,344
+And now look at Ford's world. First-time
+buyers who wanted any car: a close to zero.
+
+195
+00:13:25,344 --> 00:13:28,203
+Dedicated machines: F enormous.
+
+196
+00:13:28,203 --> 00:13:33,408
+a q over F is far below one.
+Ford's one model was not a whim.
+
+197
+00:13:33,408 --> 00:13:35,327
+It was the corner solution.
+
+198
+00:13:35,390 --> 00:13:38,846
+Now let the world move, and
+differentiate the answer.
+
+199
+00:13:38,846 --> 00:13:44,691
+With respect to a, the taste for variety:
+the derivative of n star is q over F.
+
+200
+00:13:44,691 --> 00:13:49,171
+Positive. With respect to q, the
+size of the market: a over F.
+
+201
+00:13:49,171 --> 00:13:55,059
+Positive. With respect to F, the fixed
+cost of a model: minus a q over F squared.
+
+202
+00:13:55,059 --> 00:13:56,080
+Negative.
+
+203
+00:13:57,350 --> 00:14:03,067
+Take logs, and the whole table fits in
+one line: log n star equals log a, plus
+
+204
+00:14:03,067 --> 00:14:08,017
+log q, minus log F. Every
+elasticity is one in size.
+
+205
+00:14:08,017 --> 00:14:12,923
+Ten per cent more taste for variety, or ten
+per cent more market, means ten per cent
+
+206
+00:14:12,923 --> 00:14:16,977
+more models. A ten per cent cut in
+the cost of a model does the same.
+
+207
+00:14:16,977 --> 00:14:22,780
+With a equal to two, q equal to fifty and
+F equal to twenty-five, n star is four.
+
+208
+00:14:22,780 --> 00:14:26,372
+Halve F, and n star doubles to eight.
+
+209
+00:14:27,638 --> 00:14:29,643
+Put the three firms on that table.
+
+210
+00:14:29,643 --> 00:14:35,147
+The 1920s raised a, through replacement
+buyers, and raised q, through credit.
+
+211
+00:14:35,147 --> 00:14:39,115
+a q over F crossed one, and
+the optimum left the corner.
+
+212
+00:14:39,115 --> 00:14:42,785
+That is GM's ladder. Now
+Toyota, after the war.
+
+213
+00:14:42,785 --> 00:14:45,601
+Its market was small, so q was small.
+
+214
+00:14:45,601 --> 00:14:49,910
+By this formula a small firm in a small
+market should make very few models.
+
+215
+00:14:49,910 --> 00:14:53,578
+But the Japanese market wanted many
+different vehicles in small numbers.
+
+216
+00:14:53,578 --> 00:14:58,527
+The only way to make many models at low
+volume is to attack the denominator: to make
+
+217
+00:14:58,527 --> 00:15:03,135
+F small. Cheap, fast changeovers
+from one model to the next.
+
+218
+00:15:03,135 --> 00:15:06,207
+So the same formula
+orders the three firms.
+
+219
+00:15:06,207 --> 00:15:09,621
+Ford sits at the corner. GM rides a and q.
+
+220
+00:15:09,621 --> 00:15:11,198
+Toyota cuts F.
+
+221
+00:15:12,446 --> 00:15:15,177
+One more derivative, and
+this is the one to remember.
+
+222
+00:15:15,177 --> 00:15:20,083
+Take the marginal profit of a model, q a
+over n minus F, and differentiate it with
+
+223
+00:15:20,083 --> 00:15:22,643
+respect to a. You get q over n.
+
+224
+00:15:22,643 --> 00:15:27,379
+Positive. The extra profit from one more
+model is higher when buyers value variety
+
+225
+00:15:27,379 --> 00:15:30,707
+more. A choice whose return
+rises with another variable.
+
+226
+00:15:30,707 --> 00:15:33,694
+Keep that sign. In Act
+Four, it gets a name.
+
+227
+00:15:33,790 --> 00:15:37,971
+Variety brought a second problem,
+and this one is about organisation.
+
+228
+00:15:37,971 --> 00:15:42,793
+Ford's company was run as one great
+operation, with decisions taken at the top.
+
+229
+00:15:42,793 --> 00:15:46,889
+With one model, that can work.
+There is one thing to decide about.
+
+230
+00:15:46,889 --> 00:15:51,710
+Henry Ford mocked organisation charts:
+the genius for organisation, he wrote,
+
+231
+00:15:51,710 --> 00:15:56,403
+results in the birth of a great big chart,
+on which a message takes about six weeks
+
+232
+00:15:56,403 --> 00:16:00,240
+to travel from a man at the lower
+left-hand corner up to the president.
+
+233
+00:16:00,240 --> 00:16:04,848
+With five brands, each with its own
+customers, its own prices and its own yearly
+
+234
+00:16:04,848 --> 00:16:08,950
+redesign, nobody at the top can
+know enough about all of them.
+
+235
+00:16:10,198 --> 00:16:14,294
+GM's answer, under Sloan,
+was to organise by division.
+
+236
+00:16:14,294 --> 00:16:18,902
+Each division ran its own product
+line: design, production, sales.
+
+237
+00:16:18,902 --> 00:16:20,779
+The central office kept the money.
+
+238
+00:16:20,779 --> 00:16:25,131
+It allocated capital between divisions,
+set financial targets, and measured each
+
+239
+00:16:25,131 --> 00:16:30,593
+division's return. Decentralised
+operations, centralised financial control.
+
+240
+00:16:30,593 --> 00:16:34,902
+The business historian Alfred Chandler
+called it the multidivisional form, and it
+
+241
+00:16:34,902 --> 00:16:37,508
+became the template for
+the large corporation.
+
+242
+00:16:37,508 --> 00:16:42,841
+The structure that looked so cumbersome to
+Henry Ford made GM a fearsome competitor:
+
+243
+00:16:42,841 --> 00:16:48,431
+from 1927 to 1937, Ford lost two
+hundred million dollars, while
+
+244
+00:16:48,431 --> 00:16:50,598
+GM earned over two billion.
+
+245
+00:16:51,862 --> 00:16:56,342
+Here is the logic in one line. Each
+product line generates its own stream of
+
+246
+00:16:56,342 --> 00:17:00,310
+information: its customers,
+its costs, its rivals.
+
+247
+00:17:00,310 --> 00:17:05,302
+With n lines, the top of the firm would have
+to absorb n streams; a division absorbs
+
+248
+00:17:05,302 --> 00:17:10,209
+one. What the centre cannot hand over is
+the allocation of money between divisions,
+
+249
+00:17:10,209 --> 00:17:13,238
+because every division
+will always ask for more.
+
+250
+00:17:13,238 --> 00:17:17,632
+So the centre keeps the money, and
+judges each division by its return.
+
+251
+00:17:18,886 --> 00:17:23,451
+Look at what happened. When n went up,
+the structure had to change with it.
+
+252
+00:17:23,451 --> 00:17:27,206
+Many product lines and divisional
+decision making are chosen together.
+
+253
+00:17:27,206 --> 00:17:32,454
+A firm with GM's ladder and Ford's single
+command would drown in decisions; a firm
+
+254
+00:17:32,454 --> 00:17:36,806
+with Ford's single model and GM's divisions
+would have nothing for its divisions to
+
+255
+00:17:36,806 --> 00:17:42,436
+do. The same pattern as Ford's table:
+choices that only make sense as a set.
+
+256
+00:17:42,436 --> 00:17:47,812
+How to divide decisions between a centre
+and its units is the subject of Aula seven.
+
+257
+00:17:47,812 --> 00:17:50,226
+Today we only need the pattern.
+
+258
+00:17:50,288 --> 00:17:55,536
+After the Second World War, Toyota faced
+almost the opposite of Ford's situation.
+
+259
+00:17:55,536 --> 00:18:00,315
+A small home market. Demand for many
+different vehicles in small numbers.
+
+260
+00:18:00,315 --> 00:18:05,563
+And very little capital: no money for Ford's
+dedicated machines, and no money to tie
+
+261
+00:18:05,563 --> 00:18:11,109
+up in mountains of inventory. Over the
+decades after the war, Toyota, led on the
+
+262
+00:18:11,109 --> 00:18:14,948
+shop floor by Taiichi Ohno,
+built a different system.
+
+263
+00:18:16,208 --> 00:18:21,584
+One. Just in time. Each station produces
+only what the next station has asked for,
+
+264
+00:18:21,584 --> 00:18:26,491
+signalled by a card, a kanban. Production
+is pulled by the next station's request,
+
+265
+00:18:26,491 --> 00:18:28,709
+not pushed by a schedule from above.
+
+266
+00:18:28,709 --> 00:18:31,824
+Almost no inventory sits between stations.
+
+267
+00:18:31,824 --> 00:18:36,475
+Two. Quick changeovers. A press can be
+switched from one part to another fast enough
+
+268
+00:18:36,475 --> 00:18:41,211
+that small batches pay. Three. Any worker
+can stop the whole line when he sees a
+
+269
+00:18:41,211 --> 00:18:43,688
+defect, by pulling a cord. The andon.
+
+270
+00:18:43,688 --> 00:18:45,651
+The point is not to stop the line.
+
+271
+00:18:45,651 --> 00:18:50,131
+It is that a stopped line forces the cause
+of the defect to be found and removed,
+
+272
+00:18:50,131 --> 00:18:55,379
+instead of passed on. Four. Workers in
+multi-skilled teams, who rotate jobs and are
+
+273
+00:18:55,379 --> 00:18:58,792
+expected to solve problems,
+not only to repeat motions.
+
+274
+00:18:58,792 --> 00:19:03,571
+Five. A few suppliers, kept for the long
+term, who share information with the plant.
+
+275
+00:19:03,571 --> 00:19:06,218
+Milgrom and Roberts add two details.
+
+276
+00:19:06,218 --> 00:19:10,570
+Toyota trained its machine operators to
+repair their own equipment; in the United
+
+277
+00:19:10,570 --> 00:19:15,477
+States repair was a separate job, and an
+operator stood waiting for the specialist.
+
+278
+00:19:15,477 --> 00:19:19,957
+And because its equipment was flexible,
+Toyota redesigned its cars about twice as
+
+279
+00:19:19,957 --> 00:19:25,717
+often as GM, which in the 1950s and
+1960s made a major redesign only about
+
+280
+00:19:25,717 --> 00:19:27,548
+once every twelve years.
+
+281
+00:19:28,808 --> 00:19:31,069
+Now look at each one through Ford's eyes.
+
+282
+00:19:31,069 --> 00:19:34,184
+No inventory? Then any
+hiccup stops the line.
+
+283
+00:19:34,184 --> 00:19:37,512
+Let workers stop the line?
+You are throwing away output.
+
+284
+00:19:37,512 --> 00:19:39,347
+Depend on a handful of suppliers?
+
+285
+00:19:39,347 --> 00:19:43,656
+You are at their mercy. Each practice,
+taken alone, looks like a mistake.
+
+286
+00:19:43,656 --> 00:19:47,197
+The industrial economist Luis
+Cabral puts the puzzle well.
+
+287
+00:19:47,197 --> 00:19:51,208
+For many years, Toyota's procurement system
+was considered clearly superior to its
+
+288
+00:19:51,208 --> 00:19:55,860
+rivals'. However, the system involved
+so many different aspects that it was
+
+289
+00:19:55,860 --> 00:19:59,318
+difficult to pin down what the
+crucial success factors were.
+
+290
+00:19:59,388 --> 00:20:03,655
+Before we compare the three systems,
+let us name what each of them was doing.
+
+291
+00:20:03,655 --> 00:20:07,964
+Strip away the cars, and every
+organisation is solving two problems.
+
+292
+00:20:07,964 --> 00:20:12,529
+The first is coordination. Thousands of
+people, each knowing a small piece of the
+
+293
+00:20:12,529 --> 00:20:17,265
+picture, must do the right things, at the
+right time, in the right quantities, so
+
+294
+00:20:17,265 --> 00:20:22,684
+that their pieces fit. At Ford, the
+line itself coordinates: its speed sets
+
+295
+00:20:22,684 --> 00:20:27,118
+everyone's pace, and with one model
+there is almost nothing to decide.
+
+296
+00:20:27,118 --> 00:20:32,750
+At GM, the centre coordinates money, and
+each division coordinates its own product.
+
+297
+00:20:32,750 --> 00:20:38,208
+At Toyota, a card travelling back up the
+line tells each station what to make next.
+
+298
+00:20:39,468 --> 00:20:43,948
+The second is motivation. Each of
+those people has their own interests.
+
+299
+00:20:43,948 --> 00:20:48,812
+They must want to do what the plan needs:
+to show up, to keep the pace, to report
+
+300
+00:20:48,812 --> 00:20:51,329
+the defect instead of passing it on.
+
+301
+00:20:51,329 --> 00:20:56,663
+At Ford, the five dollar day. At GM,
+divisions judged, and their managers
+
+302
+00:20:56,663 --> 00:20:59,265
+rewarded, by their return on capital.
+
+303
+00:20:59,265 --> 00:21:03,831
+At Toyota, teams responsible for their
+own quality, and long-term employment that
+
+304
+00:21:03,831 --> 00:21:07,498
+makes it safe for workers to improve
+the very process they work in.
+
+305
+00:21:08,748 --> 00:21:12,759
+Coordination is about information: who
+knows what, and how it reaches whoever
+
+306
+00:21:12,759 --> 00:21:17,665
+decides. Motivation is about interests:
+who wants what, and how to line it up with
+
+307
+00:21:17,665 --> 00:21:22,145
+what the organisation needs. These two
+words are not a definition to memorise.
+
+308
+00:21:22,145 --> 00:21:24,151
+They are where the three cases lead.
+
+309
+00:21:24,151 --> 00:21:26,199
+And they organise this whole course.
+
+310
+00:21:26,199 --> 00:21:30,337
+Aulas six to eight are about coordination,
+by markets and by management.
+
+311
+00:21:30,337 --> 00:21:34,988
+Aulas nine to sixteen are about motivation:
+contracts, private information, adverse
+
+312
+00:21:34,988 --> 00:21:37,638
+selection, moral hazard and incentives.
+
+313
+00:21:38,892 --> 00:21:44,567
+And notice: in every system, the coordination
+choices and the motivation choices fit
+
+314
+00:21:44,567 --> 00:21:49,473
+each other. Milgrom and Roberts say it
+in one line: incentives and delegated
+
+315
+00:21:49,473 --> 00:21:54,295
+authority are complements. Toyota can
+let anyone stop the line only because its
+
+316
+00:21:54,295 --> 00:21:57,239
+workers are motivated to
+stop it for good reasons.
+
+317
+00:21:57,239 --> 00:21:59,932
+That fit is what the
+rest of today is about.
+
+318
+00:22:00,021 --> 00:22:05,994
+Three firms, one industry. Let us put them
+side by side, in broad strokes: this is a
+
+319
+00:22:05,994 --> 00:22:08,810
+caricature of each
+system, not an inventory.
+
+320
+00:22:08,810 --> 00:22:11,669
+Products: Ford makes one model.
+
+321
+00:22:11,669 --> 00:22:16,490
+GM a ladder of brands. Toyota
+many models, in small batches.
+
+322
+00:22:16,490 --> 00:22:19,904
+Machines: Ford's are dedicated to one car.
+
+323
+00:22:19,904 --> 00:22:23,701
+GM's are specialised for components
+shared across many models.
+
+324
+00:22:23,701 --> 00:22:26,621
+Toyota's are flexible,
+and change over fast.
+
+325
+00:22:26,621 --> 00:22:31,784
+Inventory: Ford and GM hold buffers, so
+a problem in one place does not stop
+
+326
+00:22:31,784 --> 00:22:34,301
+another. Toyota holds almost none.
+
+327
+00:22:34,301 --> 00:22:39,208
+Jobs: narrow at Ford and GM.
+Broad, and rotating, at Toyota.
+
+328
+00:22:39,208 --> 00:22:42,152
+Who may stop the line: at
+Ford and GM, managers.
+
+329
+00:22:42,152 --> 00:22:45,608
+At Toyota, anyone. Suppliers:
+Ford makes its own.
+
+330
+00:22:45,608 --> 00:22:48,296
+GM buys from many, at arm's length.
+
+331
+00:22:48,296 --> 00:22:54,139
+Toyota keeps a few, for years. Read the
+table down a column and it hangs together.
+
+332
+00:22:54,139 --> 00:22:57,979
+Read it across a row and you see three
+different answers to the same design
+
+333
+00:22:57,979 --> 00:23:03,014
+question. That is the difference between
+a list of practices and a system: in a
+
+334
+00:23:03,014 --> 00:23:06,091
+system, the columns matter
+more than the rows.
+
+335
+00:23:07,341 --> 00:23:13,144
+Three coherent systems. Each is an answer
+to its own environment: to a, to q, and to
+
+336
+00:23:13,144 --> 00:23:19,074
+F. And by the 1980s, as Fremont showed,
+Toyota's system was beating GM's on GM's
+
+337
+00:23:19,074 --> 00:23:23,426
+own ground. So the obvious move for GM
+is to take the best practices from the
+
+338
+00:23:23,426 --> 00:23:26,626
+right-hand column and
+adopt them, one at a time.
+
+339
+00:23:26,626 --> 00:23:28,971
+Start with the one that
+looks most valuable.
+
+340
+00:23:28,971 --> 00:23:32,982
+Then the next. That is exactly
+what most managers would do.
+
+341
+00:23:32,982 --> 00:23:37,331
+And it is wrong. Let us see
+why, by doing it carefully.
+
+342
+00:23:37,421 --> 00:23:42,754
+Write a firm's organisation as a list of
+practices, x one to x n, each one either
+
+343
+00:23:42,754 --> 00:23:46,040
+zero, not adopted, or one, adopted.
+
+344
+00:23:46,040 --> 00:23:48,685
+And write pi of x for the profit it earns.
+
+345
+00:23:48,685 --> 00:23:52,866
+Now here is the assumption hiding
+inside the phrase best practices.
+
+346
+00:23:52,866 --> 00:23:58,370
+Profit is pi nought, plus the sum
+over all practices of v i times x i.
+
+347
+00:23:58,370 --> 00:24:03,061
+Each practice adds its own value, v
+i, whatever else the firm is doing.
+
+348
+00:24:04,325 --> 00:24:08,336
+Under that assumption, compute
+the gain from adopting practice i.
+
+349
+00:24:08,336 --> 00:24:13,114
+Profit with x i equal to one, minus
+profit with x i equal to zero.
+
+350
+00:24:13,114 --> 00:24:16,101
+Every other term cancels,
+and the gain is just v i.
+
+351
+00:24:16,101 --> 00:24:17,893
+It does not depend on anything else.
+
+352
+00:24:17,893 --> 00:24:22,330
+So adopt every practice with positive v,
+in any order you like, and every single
+
+353
+00:24:22,330 --> 00:24:27,325
+step pays. Copying a system one
+piece at a time works perfectly.
+
+354
+00:24:28,589 --> 00:24:33,965
+Now test it. Imagine a GM plant that
+adopts just in time, and only just in
+
+355
+00:24:33,965 --> 00:24:36,909
+time. It throws away
+its inventory buffers.
+
+356
+00:24:36,909 --> 00:24:41,048
+But its suppliers still deliver late, and
+its workers are not trained to find and
+
+357
+00:24:41,048 --> 00:24:46,210
+fix problems. So every late delivery and
+every defect now stops the line, because
+
+358
+00:24:46,210 --> 00:24:48,258
+there is no buffer left to absorb it.
+
+359
+00:24:48,258 --> 00:24:53,464
+Profit falls. Now imagine the same just in
+time in a plant with reliable suppliers
+
+360
+00:24:53,464 --> 00:24:58,544
+and problem-solving teams. There,
+it removes cost and exposes defects
+
+361
+00:24:58,544 --> 00:25:01,019
+early. Profit rises.
+
+362
+00:25:02,285 --> 00:25:05,229
+The same practice. Two opposite values.
+
+363
+00:25:05,229 --> 00:25:08,941
+The value of just in time depends
+on what else the plant does.
+
+364
+00:25:08,941 --> 00:25:13,378
+And that dependence is precisely what
+the additive formula sets to zero.
+
+365
+00:25:13,378 --> 00:25:15,469
+The mistake is not in the arithmetic.
+
+366
+00:25:15,469 --> 00:25:20,290
+It is in the plus sign. So let us replace
+the plus sign with something true, and see
+
+367
+00:25:20,290 --> 00:25:21,536
+what it implies.
+
+368
+00:25:21,621 --> 00:25:26,869
+Take two practices. x is just in
+time, y is problem-solving teams.
+
+369
+00:25:26,869 --> 00:25:32,160
+Each is zero or one. So the firm has four
+possible organisations, and here are
+
+370
+00:25:32,160 --> 00:25:35,872
+illustrative profits, measured
+from where it stands today.
+
+371
+00:25:35,872 --> 00:25:40,352
+Neither: zero. Just in
+time alone: minus two.
+
+372
+00:25:40,352 --> 00:25:44,451
+Teams alone: minus one. Both: plus five.
+
+373
+00:25:45,717 --> 00:25:51,477
+First, the gain from adopting x when
+y is zero: f of one zero, minus f
+
+374
+00:25:51,477 --> 00:25:55,061
+of zero zero. Minus two. A loss.
+
+375
+00:25:55,061 --> 00:26:00,949
+Second, the gain from adopting x when y is
+one: f of one one, minus f of zero one.
+
+376
+00:26:00,949 --> 00:26:03,893
+Five minus minus one. Plus six.
+
+377
+00:26:03,893 --> 00:26:08,800
+The same practice is worth minus two in
+one organisation and plus six in another.
+
+378
+00:26:08,800 --> 00:26:12,087
+The difference between the two,
+eight, is the cross effect.
+
+379
+00:26:12,087 --> 00:26:14,698
+In the additive world it is zero.
+
+380
+00:26:15,957 --> 00:26:19,242
+Now the definition,
+arriving as the answer.
+
+381
+00:26:19,242 --> 00:26:24,405
+x and y are complements when the gain from
+x is at least as large when y is present:
+
+382
+00:26:24,405 --> 00:26:30,293
+f of one one minus f of zero one, greater
+than or equal to, f of one zero minus f of
+
+383
+00:26:30,293 --> 00:26:33,493
+zero zero. This is called
+increasing differences.
+
+384
+00:26:33,493 --> 00:26:37,717
+Add f of zero one and subtract
+f of one zero on both sides.
+
+385
+00:26:37,717 --> 00:26:42,368
+You get f of one one minus f of one zero,
+greater than or equal to, f of zero one
+
+386
+00:26:42,368 --> 00:26:47,190
+minus f of zero zero. The gain from
+y is larger when x is present.
+
+387
+00:26:47,190 --> 00:26:51,840
+Here, seven against minus one.
+Complementarity is symmetric.
+
+388
+00:26:51,840 --> 00:26:55,211
+Now rearrange once more,
+putting the corners together.
+
+389
+00:26:55,211 --> 00:27:01,099
+f of one one plus f of zero zero, greater
+than or equal to, f of one zero plus
+
+390
+00:27:01,099 --> 00:27:05,280
+f of zero one. Both plus
+neither beats one of each.
+
+391
+00:27:05,280 --> 00:27:09,887
+Five against minus three. This
+form is called supermodularity.
+
+392
+00:27:11,157 --> 00:27:16,490
+For whole vectors of practices, write the
+join, the component-by-component maximum,
+
+393
+00:27:16,490 --> 00:27:22,378
+and the meet, the minimum. The same
+inequality reads: f of the join plus f of the
+
+394
+00:27:22,378 --> 00:27:25,664
+meet is at least f of x plus f of y.
+
+395
+00:27:25,664 --> 00:27:27,925
+Three ways of writing one idea.
+
+396
+00:27:27,925 --> 00:27:31,765
+Doing more of one thing raises the
+return to doing more of the other.
+
+397
+00:27:31,854 --> 00:27:35,139
+Many organisational choices
+are not zero or one.
+
+398
+00:27:35,139 --> 00:27:38,339
+How much inventory, how many
+models, how much training.
+
+399
+00:27:38,339 --> 00:27:41,966
+So let us take the same
+idea to continuous choices.
+
+400
+00:27:41,966 --> 00:27:47,774
+Increase x by a small amount h and y
+by a small amount k, both positive.
+
+401
+00:27:47,774 --> 00:27:53,534
+Increasing differences says: the gain from
+raising x, with y raised, f of x plus
+
+402
+00:27:53,534 --> 00:27:59,465
+h, y plus k, minus f of x, y plus k,
+is at least the gain from raising x
+
+403
+00:27:59,465 --> 00:28:05,395
+with y where it was, f of x
+plus h, y, minus f of x, y.
+
+404
+00:28:05,395 --> 00:28:08,764
+Their difference is greater
+than or equal to zero.
+
+405
+00:28:10,014 --> 00:28:12,617
+Divide everything by h times k.
+
+406
+00:28:12,617 --> 00:28:16,158
+Since both are positive, the
+inequality keeps its direction.
+
+407
+00:28:16,158 --> 00:28:21,150
+Now let h shrink to zero. Each difference
+over h becomes a partial derivative with
+
+408
+00:28:21,150 --> 00:28:26,995
+respect to x. What is left is f x
+at y plus k, minus f x at y, all
+
+409
+00:28:26,995 --> 00:28:29,555
+over k, greater than or equal to zero.
+
+410
+00:28:29,555 --> 00:28:35,059
+Now let k shrink to zero. That is the
+derivative of f x with respect to y.
+
+411
+00:28:35,059 --> 00:28:38,865
+The cross partial, f x y,
+greater than or equal to zero.
+
+412
+00:28:38,865 --> 00:28:43,430
+And for smooth functions it works backwards
+too: if the cross partial is never
+
+413
+00:28:43,430 --> 00:28:47,485
+negative, integrating it gives
+back increasing differences.
+
+414
+00:28:48,750 --> 00:28:53,273
+Three checks. f equals x times
+y: the cross partial is one.
+
+415
+00:28:53,273 --> 00:28:58,563
+Complements. f equals x plus
+y: the cross partial is zero.
+
+416
+00:28:58,563 --> 00:29:02,233
+That is the additive world of the wrong
+first attempt, where nothing depends on
+
+417
+00:29:02,233 --> 00:29:05,091
+anything else. And our variety model.
+
+418
+00:29:05,091 --> 00:29:10,169
+The cross partial of capital pi with
+respect to n and a was q over n.
+
+419
+00:29:10,169 --> 00:29:14,734
+Positive. The number of models and the taste
+for variety were complements all along.
+
+420
+00:29:14,734 --> 00:29:17,120
+That is the sign we kept from Act Two.
+
+421
+00:29:17,221 --> 00:29:20,080
+Not every pair of
+practices is complementary.
+
+422
+00:29:20,080 --> 00:29:22,725
+Take two ways of protecting
+a line from trouble.
+
+423
+00:29:22,725 --> 00:29:27,802
+One is inventory: buffers of parts between
+stations, so that when one station stops,
+
+424
+00:29:27,802 --> 00:29:32,581
+the next keeps working. The other is problem
+solving: workers trained, and allowed,
+
+425
+00:29:32,581 --> 00:29:35,141
+to find the cause of a
+stoppage and remove it.
+
+426
+00:29:35,141 --> 00:29:39,834
+With big buffers, a stoppage does little
+damage, so fast problem solving is worth
+
+427
+00:29:39,834 --> 00:29:44,749
+little. Without buffers, every stoppage
+halts the plant, and problem solving is
+
+428
+00:29:44,749 --> 00:29:48,845
+worth a great deal. More of one
+lowers the return to the other.
+
+429
+00:29:48,845 --> 00:29:52,688
+The cross partial is negative.
+These are substitutes.
+
+430
+00:29:53,941 --> 00:29:56,458
+Do we need a second
+theory for substitutes?
+
+431
+00:29:56,458 --> 00:29:58,976
+No. Here is the trick, written out.
+
+432
+00:29:58,976 --> 00:30:04,394
+Let f of x and y have a cross partial
+f x y less than or equal to zero.
+
+433
+00:30:04,394 --> 00:30:07,893
+Define a new variable, z equals minus y.
+
+434
+00:30:07,893 --> 00:30:12,288
+If y measures how much problem
+solving you do, z measures how little.
+
+435
+00:30:12,288 --> 00:30:16,341
+Write g of x and z equals
+f of x and minus z.
+
+436
+00:30:16,341 --> 00:30:20,821
+By the chain rule, differentiating with
+respect to z brings out the derivative of
+
+437
+00:30:20,821 --> 00:30:26,499
+minus z, which is minus one.
+So g x z equals minus f x y.
+
+438
+00:30:26,499 --> 00:30:30,211
+And minus a non-positive
+number is non-negative.
+
+439
+00:30:30,211 --> 00:30:32,731
+x and z are complements.
+
+440
+00:30:33,997 --> 00:30:38,562
+So everything we prove about complements
+applies to substitutes, with one variable
+
+441
+00:30:38,562 --> 00:30:44,493
+turned upside down. In words: inventory,
+and the absence of problem solving, are
+
+442
+00:30:44,493 --> 00:30:48,888
+complements. So are low inventory
+and a lot of problem solving.
+
+443
+00:30:48,888 --> 00:30:54,178
+Ford's plant, with big buffers and narrow
+jobs, is one coherent combination.
+
+444
+00:30:54,178 --> 00:30:58,847
+Toyota's, with almost no buffers and
+teams that remove causes, is the other.
+
+445
+00:30:58,847 --> 00:31:03,540
+What is incoherent is the mixture: big
+buffers with skilled problem solvers who have
+
+446
+00:31:03,540 --> 00:31:08,362
+nothing to fix, or no buffers with workers
+who are not allowed to fix anything.
+
+447
+00:31:08,362 --> 00:31:12,116
+Which is the wrong first attempt
+again, seen from a new angle.
+
+448
+00:31:12,116 --> 00:31:16,687
+Read an organisation pair by
+pair, not practice by practice.
+
+449
+00:31:16,754 --> 00:31:20,466
+Now the payoff. Why do
+complements move together?
+
+450
+00:31:20,466 --> 00:31:26,397
+Take a firm choosing x to maximise f of x
+and t, where t is something the firm does
+
+451
+00:31:26,397 --> 00:31:31,346
+not choose: a feature of its
+environment, like the taste for variety.
+
+452
+00:31:31,346 --> 00:31:37,194
+Assume f is smooth, and strictly
+concave in x, so f x x is negative.
+
+453
+00:31:38,450 --> 00:31:43,954
+At the optimum x star of t, the first-order
+condition holds: f x, evaluated at x
+
+454
+00:31:43,954 --> 00:31:48,519
+star of t and t, equals zero. And
+it holds for every value of t.
+
+455
+00:31:48,519 --> 00:31:51,378
+So differentiate both
+sides with respect to t.
+
+456
+00:31:51,378 --> 00:31:56,498
+The chain rule gives two terms: f x x times
+the derivative of x star with respect to
+
+457
+00:31:56,498 --> 00:32:00,807
+t, plus f x t. And the
+right-hand side is still zero.
+
+458
+00:32:00,807 --> 00:32:06,397
+Solve for the derivative: d x star
+d t equals minus f x t over f x
+
+459
+00:32:06,397 --> 00:32:07,130
+x.
+
+460
+00:32:08,402 --> 00:32:14,034
+Now read the signs. The denominator, f x
+x, is negative: that is the second-order
+
+461
+00:32:14,034 --> 00:32:19,197
+condition. The numerator, f x t, is
+greater than or equal to zero: that is
+
+462
+00:32:19,197 --> 00:32:22,439
+increasing differences between
+the choice and the environment.
+
+463
+00:32:22,439 --> 00:32:27,133
+Minus a non-negative number over
+a negative number is non-negative.
+
+464
+00:32:27,133 --> 00:32:32,002
+So if the environment raises the
+return to x, the optimal x rises.
+
+465
+00:32:32,002 --> 00:32:34,733
+Always. Check it on the variety model.
+
+466
+00:32:34,733 --> 00:32:40,535
+f n a is q over n, f n n is
+minus q a over n squared.
+
+467
+00:32:40,535 --> 00:32:45,869
+Minus their ratio is n over a,
+which at n star equals q over
+
+468
+00:32:45,869 --> 00:32:50,052
+F. The same answer we got by
+differentiating the formula directly.
+
+469
+00:32:51,314 --> 00:32:54,258
+This argument used
+derivatives and concavity.
+
+470
+00:32:54,258 --> 00:32:58,013
+In 1978 Donald Topkis proved
+that neither is needed.
+
+471
+00:32:58,013 --> 00:33:01,810
+If the objective has increasing differences
+in the choice and the parameter, the
+
+472
+00:33:01,810 --> 00:33:06,375
+best choices are non-decreasing in the
+parameter, for whole lattices of choices at
+
+473
+00:33:06,375 --> 00:33:12,007
+once. In 1990, Milgrom and Roberts used
+this result to explain exactly our
+
+474
+00:33:12,007 --> 00:33:16,784
+story: the move from Ford's mass
+production to flexible manufacturing.
+
+475
+00:33:16,784 --> 00:33:21,054
+Not one practice changing,
+but all of them, together.
+
+476
+00:33:21,153 --> 00:33:26,060
+Let us see two complementary choices move
+together, with every line written out.
+
+477
+00:33:26,060 --> 00:33:31,734
+Profit is t x, plus s y, plus
+b x y, minus c over two x
+
+478
+00:33:31,734 --> 00:33:34,764
+squared, minus c over two y squared.
+
+479
+00:33:34,764 --> 00:33:40,524
+Read the terms. x is, say, flexibility;
+t is how much the environment rewards it.
+
+480
+00:33:40,524 --> 00:33:44,113
+y is worker skill; s is
+its own direct return.
+
+481
+00:33:44,113 --> 00:33:49,318
+b, positive, is the complementarity: the
+cross partial of this function is exactly
+
+482
+00:33:49,318 --> 00:33:54,483
+b. And the squared terms say each choice
+gets more expensive the more you do of it.
+
+483
+00:33:55,737 --> 00:34:01,070
+First-order condition for x: t
+plus b y minus c x equals zero.
+
+484
+00:34:01,070 --> 00:34:06,190
+First-order condition for y: s
+plus b x minus c y equals zero.
+
+485
+00:34:06,190 --> 00:34:11,182
+Solve the second for y: y
+equals s plus b x, all over c.
+
+486
+00:34:11,182 --> 00:34:16,857
+Substitute that into the first: t, plus
+b times s plus b x over c, minus c
+
+487
+00:34:16,857 --> 00:34:22,660
+x, equals zero. Multiply through by c: c t
+plus b s plus b squared x minus c squared
+
+488
+00:34:22,660 --> 00:34:28,511
+x equals zero. Collect the x terms: x
+times c squared minus b squared equals
+
+489
+00:34:28,511 --> 00:34:34,271
+c t plus b s. Divide: x star
+equals c t plus b s, over
+
+490
+00:34:34,271 --> 00:34:36,537
+c squared minus b squared.
+
+491
+00:34:37,785 --> 00:34:43,758
+Now go back for y. Put x star
+into y equals s plus b x over c,
+
+492
+00:34:43,758 --> 00:34:46,489
+and bring everything over
+the common denominator.
+
+493
+00:34:46,489 --> 00:34:52,292
+The b squared s terms cancel, a c comes
+out of the numerator, and y star equals c
+
+494
+00:34:52,292 --> 00:34:56,095
+s plus b t, over c
+squared minus b squared.
+
+495
+00:34:57,345 --> 00:35:02,337
+One condition remains. For this to be a
+maximum, the matrix of second derivatives
+
+496
+00:35:02,337 --> 00:35:06,902
+must be negative definite. Its diagonal
+is minus c, which is negative.
+
+497
+00:35:06,902 --> 00:35:11,425
+Its determinant is c squared minus
+b squared, which must be positive.
+
+498
+00:35:11,425 --> 00:35:17,270
+So c must be greater than b. In words: the
+complementarity cannot be stronger than
+
+499
+00:35:17,270 --> 00:35:19,532
+the rising cost of each choice.
+
+500
+00:35:19,532 --> 00:35:24,353
+If it were, doing more of both would pay
+forever, and there would be no optimum at
+
+501
+00:35:24,353 --> 00:35:28,755
+all. That is also what keeps the
+denominator of both formulas positive.
+
+502
+00:35:28,820 --> 00:35:34,196
+Now change the environment. Raise t, the
+reward to flexibility, and differentiate
+
+503
+00:35:34,196 --> 00:35:39,828
+both closed forms. The derivative of x
+star with respect to t is c over c squared
+
+504
+00:35:39,828 --> 00:35:45,716
+minus b squared. Positive. The derivative
+of y star with respect to t is b over c
+
+505
+00:35:45,716 --> 00:35:48,872
+squared minus b squared. Also positive.
+
+506
+00:35:48,872 --> 00:35:50,836
+And look at that second one carefully.
+
+507
+00:35:50,836 --> 00:35:54,591
+t does not appear anywhere in
+the first-order condition for y.
+
+508
+00:35:54,591 --> 00:35:57,286
+Nothing in the environment
+pushed on worker skill.
+
+509
+00:35:57,286 --> 00:36:03,046
+And yet it rises. It rises because
+x rose, and y is x's complement.
+
+510
+00:36:04,316 --> 00:36:08,156
+Compare with a world without
+complementarity: set b to zero.
+
+511
+00:36:08,156 --> 00:36:12,764
+Then x responds by one over c,
+and y does not respond at all.
+
+512
+00:36:12,764 --> 00:36:18,268
+Divide the two responses of x. c over c
+squared minus b squared, against one over c,
+
+513
+00:36:18,268 --> 00:36:21,126
+is c squared over c
+squared minus b squared.
+
+514
+00:36:21,126 --> 00:36:26,160
+Divide top and bottom by c squared:
+one over one minus b over c, squared.
+
+515
+00:36:26,160 --> 00:36:31,708
+And since b is less than c, that is a
+geometric series: one, plus b over c squared,
+
+516
+00:36:31,708 --> 00:36:34,316
+plus b over c to the fourth, and so on.
+
+517
+00:36:35,564 --> 00:36:38,422
+Here is what the series
+means, on the picture.
+
+518
+00:36:38,422 --> 00:36:43,884
+These are the two best-response lines: x
+as a function of y, and y as a function of
+
+519
+00:36:43,884 --> 00:36:47,510
+x. Raise t, and the x line shifts.
+
+520
+00:36:47,510 --> 00:36:52,502
+x rises by one over c. That
+raises the best y, a little.
+
+521
+00:36:52,502 --> 00:36:55,916
+That raises the best x
+again, by a smaller step.
+
+522
+00:36:55,916 --> 00:37:01,888
+And again. A staircase, each step b over
+c squared times the last, converging to
+
+523
+00:37:01,888 --> 00:37:07,100
+the new crossing. The ping-pong between
+the two lines is the systems effect.
+
+524
+00:37:07,100 --> 00:37:12,390
+Milgrom and Roberts describe exactly these
+rounds: each increase raises the marginal
+
+525
+00:37:12,390 --> 00:37:16,580
+return to the others, possibly
+leading to another round of increases.
+
+526
+00:37:17,852 --> 00:37:23,612
+With c equal to two, b equal to one
+and s equal to one, raise t from one to
+
+527
+00:37:23,612 --> 00:37:29,500
+three. x star goes from one to seven
+thirds, and y star from one to five thirds.
+
+528
+00:37:29,500 --> 00:37:34,492
+Without complementarity, x would go from
+a half to one and a half, and y would stay
+
+529
+00:37:34,492 --> 00:37:37,862
+at a half. The system
+moves four thirds as far.
+
+530
+00:37:37,919 --> 00:37:40,778
+Is all this a tidy story, or is it true?
+
+531
+00:37:40,778 --> 00:37:45,300
+How would you test it? Complementarity
+makes two predictions you can take to data.
+
+532
+00:37:45,300 --> 00:37:49,311
+The first: complementary practices
+should be adopted together.
+
+533
+00:37:49,311 --> 00:37:51,999
+Firms that have one should
+tend to have the others.
+
+534
+00:37:51,999 --> 00:37:56,564
+The second is sharper. Run a regression of
+productivity on two practices and their
+
+535
+00:37:56,564 --> 00:38:02,324
+product: y equals beta nought, plus
+beta one x, plus beta two z, plus
+
+536
+00:38:02,324 --> 00:38:05,359
+beta three x times z, plus an error.
+
+537
+00:38:06,623 --> 00:38:10,164
+Now compute the effect of x, line by line.
+
+538
+00:38:10,164 --> 00:38:13,663
+When z is zero, switching
+x on adds beta one.
+
+539
+00:38:13,663 --> 00:38:17,290
+When z is one, it adds
+beta one plus beta three.
+
+540
+00:38:17,290 --> 00:38:22,452
+The difference is beta three. So beta
+three is the cross effect: the regression
+
+541
+00:38:22,452 --> 00:38:25,738
+version of the double difference,
+and of the cross partial.
+
+542
+00:38:25,738 --> 00:38:28,938
+Complementarity predicts
+that beta three is positive.
+
+543
+00:38:28,938 --> 00:38:32,993
+And the additive world of best
+practices predicts that it is zero.
+
+544
+00:38:34,247 --> 00:38:39,111
+The classic test is a study of steel
+finishing lines by Casey Ichniowski, Kathryn
+
+545
+00:38:39,111 --> 00:38:43,250
+Shaw and Giovanna Prennushi,
+published in 1997.
+
+546
+00:38:43,250 --> 00:38:47,858
+Thirty-six lines, owned by seventeen
+companies, all doing nearly the same job with
+
+547
+00:38:47,858 --> 00:38:52,722
+nearly the same machines. Some lines used
+a bundle of innovative practices together:
+
+548
+00:38:52,722 --> 00:38:57,887
+incentive pay, teams, flexible job
+assignments, employment security and training.
+
+549
+00:38:57,887 --> 00:39:02,154
+Others kept narrow jobs, strict
+work rules and hourly pay.
+
+550
+00:39:02,154 --> 00:39:06,292
+The result: lines with the whole
+bundle were clearly more productive.
+
+551
+00:39:06,292 --> 00:39:11,797
+And individual practices adopted in isolation
+had no effect on productivity at all.
+
+552
+00:39:13,055 --> 00:39:17,279
+One warning, because it is the kind of
+mistake this course trains you to catch.
+
+553
+00:39:17,279 --> 00:39:19,455
+The first prediction alone proves little.
+
+554
+00:39:19,455 --> 00:39:23,807
+Practices can be adopted together because
+some unobserved factor, a good plant
+
+555
+00:39:23,807 --> 00:39:27,476
+manager, say, raises the
+value of all of them at once.
+
+556
+00:39:27,476 --> 00:39:32,212
+Correlated adoption is consistent with
+complementarity; it is not proof of it.
+
+557
+00:39:32,212 --> 00:39:36,525
+The interaction term, measured on
+comparable units, is the stronger test.
+
+558
+00:39:36,586 --> 00:39:40,725
+Now back to practices that are
+adopted whole: zero or one.
+
+559
+00:39:40,725 --> 00:39:43,498
+Three of them. J, just in time.
+
+560
+00:39:43,498 --> 00:39:46,143
+T, teams with authority to stop the line.
+
+561
+00:39:46,143 --> 00:39:51,818
+S, a few long-term suppliers. Three yes-or-no
+choices make eight organisations: the
+
+562
+00:39:51,818 --> 00:39:56,853
+corners of a cube. Ford's mass production
+sits at the bottom corner, zero zero zero.
+
+563
+00:39:56,853 --> 00:40:00,226
+The full Toyota system
+at the top, one one one.
+
+564
+00:40:01,474 --> 00:40:06,381
+Here is an illustrative profit, measured
+as an index, with Ford's corner at ten.
+
+565
+00:40:06,381 --> 00:40:12,098
+Ten, minus four J, minus two T,
+minus S, plus four J T, plus five J
+
+566
+00:40:12,098 --> 00:40:15,213
+S, plus two T S, plus two J T S.
+
+567
+00:40:15,213 --> 00:40:17,133
+Read the coefficients as stories.
+
+568
+00:40:17,133 --> 00:40:21,997
+Minus four: just in time alone exposes
+the line to every late delivery.
+
+569
+00:40:21,997 --> 00:40:26,094
+Minus two: teams alone are
+skilled people with little to fix.
+
+570
+00:40:26,094 --> 00:40:30,403
+Minus one: a few suppliers alone
+gives up the pressure of competition.
+
+571
+00:40:30,403 --> 00:40:34,158
+Plus five: reliable suppliers
+make just in time safe.
+
+572
+00:40:34,158 --> 00:40:38,382
+Plus four: without buffers,
+problem solvers have plenty to do.
+
+573
+00:40:38,382 --> 00:40:40,601
+Put it on the cube, corner by corner.
+
+574
+00:40:40,601 --> 00:40:44,654
+Ford's corner: ten. Just
+in time alone: six.
+
+575
+00:40:44,654 --> 00:40:48,323
+Teams alone: eight. Suppliers alone: nine.
+
+576
+00:40:48,323 --> 00:40:53,524
+Just in time and teams: eight.
+Just in time and suppliers: ten.
+
+577
+00:40:53,524 --> 00:40:58,314
+Teams and suppliers:
+nine. All three: sixteen.
+
+578
+00:40:59,578 --> 00:41:03,973
+Is it supermodular? Check the
+pair J and T, line by line.
+
+579
+00:41:03,973 --> 00:41:09,349
+The gain from J when T is one: pi
+of one one S, minus pi of zero one
+
+580
+00:41:09,349 --> 00:41:14,085
+S. That is eight plus eight
+S, minus eight plus S.
+
+581
+00:41:14,085 --> 00:41:19,930
+Seven S. The gain from J when T is
+zero: pi of one zero S, minus pi of
+
+582
+00:41:19,930 --> 00:41:24,751
+zero zero S. Six plus four
+S, minus ten minus S.
+
+583
+00:41:24,751 --> 00:41:29,235
+Minus four plus five S. Their
+difference is four plus two S.
+
+584
+00:41:29,235 --> 00:41:35,123
+Positive, whatever S is. The same check
+gives five plus two T for J and S, and two
+
+585
+00:41:35,123 --> 00:41:39,262
+plus two J for T and S.
+Every pair is complementary.
+
+586
+00:41:39,262 --> 00:41:40,840
+The function is supermodular.
+
+587
+00:41:42,106 --> 00:41:44,965
+So the full system is the best
+organisation on the cube.
+
+588
+00:41:44,965 --> 00:41:49,615
+Sixteen against ten. Now stand at Ford's
+corner and look at your three possible
+
+589
+00:41:49,615 --> 00:41:52,986
+first steps. Just in time alone: six.
+
+590
+00:41:52,986 --> 00:41:57,082
+Teams alone: eight. Suppliers alone: nine.
+
+591
+00:41:57,082 --> 00:41:58,917
+Every one of them is below ten.
+
+592
+00:41:58,917 --> 00:42:03,226
+A supermodular function. And
+every first step loses money.
+
+593
+00:42:03,286 --> 00:42:08,961
+Maybe the order matters. Let us try every
+path from Ford's corner to Toyota's, one
+
+594
+00:42:08,961 --> 00:42:11,990
+practice at a time. There are six orders.
+
+595
+00:42:11,990 --> 00:42:17,153
+J, then T, then S: ten,
+six, eight, sixteen.
+
+596
+00:42:17,153 --> 00:42:22,017
+J, then S, then T: ten, six, ten, sixteen.
+
+597
+00:42:22,017 --> 00:42:26,283
+T, then J, then S: ten,
+eight, eight, sixteen.
+
+598
+00:42:26,283 --> 00:42:30,934
+T, then S, then J: ten,
+eight, nine, sixteen.
+
+599
+00:42:30,934 --> 00:42:34,177
+S, then J, then T: ten,
+nine, ten, sixteen.
+
+600
+00:42:34,177 --> 00:42:38,696
+S, then T, then J: ten,
+nine, nine, sixteen.
+
+601
+00:42:39,958 --> 00:42:45,291
+Every path dips below ten. The best of them,
+starting with suppliers, still drops to
+
+602
+00:42:45,291 --> 00:42:50,198
+nine before it climbs. There is a valley
+between the two systems, and every road
+
+603
+00:42:50,198 --> 00:42:55,915
+crosses it. The deepest road starts with
+just in time: six, a fall of forty per cent
+
+604
+00:42:55,915 --> 00:43:00,523
+in this index. And even the roads that
+recover early, like suppliers then just in
+
+605
+00:43:00,523 --> 00:43:05,218
+time, only climb back to exactly where
+they started before they gain anything.
+
+606
+00:43:05,218 --> 00:43:10,722
+Every road asks the firm to pay first, for
+a quarter, a year, a budget cycle, with
+
+607
+00:43:10,722 --> 00:43:11,959
+nothing to show for it.
+
+608
+00:43:13,222 --> 00:43:15,825
+Here is why this is not
+bad luck in the numbers.
+
+609
+00:43:15,825 --> 00:43:19,835
+Increasing differences says the gain
+from a practice can only grow as its
+
+610
+00:43:19,835 --> 00:43:24,486
+complements are added. Write it out:
+the gain from adding practice i to any
+
+611
+00:43:24,486 --> 00:43:28,454
+organisation x is at least its
+gain when added to nothing.
+
+612
+00:43:28,454 --> 00:43:32,123
+The stand-alone gain is the
+smallest gain a practice ever has.
+
+613
+00:43:32,123 --> 00:43:35,921
+And where does a firm stand when
+it evaluates its first change?
+
+614
+00:43:35,921 --> 00:43:40,192
+At its old corner, where every complement
+of the new practice is missing.
+
+615
+00:43:40,192 --> 00:43:44,032
+At the one place where each
+practice is worth the least.
+
+616
+00:43:44,032 --> 00:43:46,848
+Complementarity does
+not prevent the valley.
+
+617
+00:43:46,848 --> 00:43:48,042
+It creates it.
+
+618
+00:43:49,294 --> 00:43:52,409
+Topkis told us the best
+choices move together.
+
+619
+00:43:52,409 --> 00:43:55,574
+He never promised that the
+road between them is uphill.
+
+620
+00:43:55,652 --> 00:44:00,815
+Let us make that precise. Call an organisation
+a local optimum if no single change,
+
+621
+00:44:00,815 --> 00:44:03,801
+adopting or dropping one
+practice, raises profit.
+
+622
+00:44:03,801 --> 00:44:07,257
+And a global optimum if no
+organisation at all does better.
+
+623
+00:44:07,257 --> 00:44:10,884
+Check Ford's corner. Its three
+neighbours are six, eight and nine.
+
+624
+00:44:10,884 --> 00:44:14,127
+All below ten. Ford's
+corner is a local optimum.
+
+625
+00:44:14,127 --> 00:44:18,521
+Check Toyota's corner. Its neighbours,
+dropping one practice at a time, are nine,
+
+626
+00:44:18,521 --> 00:44:21,413
+ten and eight. All below sixteen.
+
+627
+00:44:21,413 --> 00:44:24,362
+A local optimum too, and the global one.
+
+628
+00:44:25,628 --> 00:44:31,132
+Two peaks on one function. Both coherent:
+at each, every practice is the best
+
+629
+00:44:31,132 --> 00:44:34,801
+response to the others. And
+between them, the valley.
+
+630
+00:44:34,801 --> 00:44:39,495
+Milgrom and Roberts use the same image
+for a richer case: a profit surface like a
+
+631
+00:44:39,495 --> 00:44:43,038
+mountain with three peaks, any
+of which might be the highest.
+
+632
+00:44:44,300 --> 00:44:49,761
+Now think about the tool a firm normally
+uses to improve: marginal analysis.
+
+633
+00:44:49,761 --> 00:44:53,687
+Evaluate each change on its
+own, adopt it if it pays.
+
+634
+00:44:53,687 --> 00:44:58,849
+At a local optimum that tool gives the
+same answer every time: change nothing.
+
+635
+00:44:58,849 --> 00:45:02,348
+Marginal analysis cannot tell a
+local peak from the global one.
+
+636
+00:45:02,348 --> 00:45:06,700
+The right comparison is between packages:
+the profit of the whole Toyota corner,
+
+637
+00:45:06,700 --> 00:45:08,791
+minus the profit of the whole Ford corner.
+
+638
+00:45:08,791 --> 00:45:14,679
+Sixteen minus ten, plus six. Against
+that, the best single step, suppliers
+
+639
+00:45:14,679 --> 00:45:18,135
+alone, is nine minus ten: minus one.
+
+640
+00:45:18,135 --> 00:45:21,850
+The package says go. Every step says stop.
+
+641
+00:45:23,108 --> 00:45:25,967
+That is why organisational
+change is lumpy.
+
+642
+00:45:25,967 --> 00:45:30,404
+Why it so often arrives with a new
+plant, a new leader or a crisis.
+
+643
+00:45:30,404 --> 00:45:34,244
+Why benchmarking one practice
+at a time so often disappoints.
+
+644
+00:45:34,244 --> 00:45:36,463
+Not because managers are foolish.
+
+645
+00:45:36,463 --> 00:45:40,473
+Because they are doing marginal
+analysis on a function with two peaks.
+
+646
+00:45:40,473 --> 00:45:45,295
+A firm that judges every change by
+its own profit never starts the climb.
+
+647
+00:45:45,295 --> 00:45:50,071
+The change has to come whole. Or from a
+partner who brings the entire system at
+
+648
+00:45:50,071 --> 00:45:50,838
+once.
+
+649
+00:45:50,918 --> 00:45:52,710
+Which brings us back to Fremont.
+
+650
+00:45:52,710 --> 00:45:54,545
+Remember who these workers were.
+
+651
+00:45:54,545 --> 00:45:59,110
+A union official who helped rehire them
+later called the old Fremont crew the worst
+
+652
+00:45:59,110 --> 00:46:01,499
+workforce in the American car industry.
+
+653
+00:46:01,499 --> 00:46:03,803
+Those were the people Toyota hired back.
+
+654
+00:46:03,803 --> 00:46:08,966
+Toyota did not ask the old GM workforce to
+adopt one practice, measure the result,
+
+655
+00:46:08,966 --> 00:46:14,001
+and then consider the next. It brought the
+whole system at once: just in time, the
+
+656
+00:46:14,001 --> 00:46:19,461
+teams, the cord, the training. On the
+cube, that is not a walk along the
+
+657
+00:46:19,461 --> 00:46:23,558
+edges. It is a jump, straight
+from one corner to the other.
+
+658
+00:46:24,806 --> 00:46:26,683
+And the results we started with.
+
+659
+00:46:26,683 --> 00:46:32,529
+Assembly hours per car: thirty-one at a
+comparable GM plant, nineteen at NUMMI,
+
+660
+00:46:32,529 --> 00:46:35,558
+sixteen at Toyota's
+Takaoka plant in Japan.
+
+661
+00:46:35,558 --> 00:46:40,806
+Defects per hundred cars: a hundred and
+thirty-five, forty-five, and forty-five.
+
+662
+00:46:42,062 --> 00:46:44,963
+GM's managers learned
+a great deal at NUMMI.
+
+663
+00:46:44,963 --> 00:46:49,187
+Under GM's later leadership the company
+tried to spread the Toyota system to its
+
+664
+00:46:49,187 --> 00:46:52,985
+other plants, and those efforts
+proved largely unsuccessful.
+
+665
+00:46:52,985 --> 00:46:57,593
+By the late 1990s GM still had not managed
+to bring lean production to the rest of
+
+666
+00:46:57,593 --> 00:46:59,726
+its plants in the United States.
+
+667
+00:46:59,726 --> 00:47:02,329
+On the cube, those are the red paths.
+
+668
+00:47:02,329 --> 00:47:06,812
+Each plant adopts something, measures
+it, and finds itself in the valley.
+
+669
+00:47:08,078 --> 00:47:10,766
+There is a coda that matters to us.
+
+670
+00:47:10,766 --> 00:47:15,161
+GM managers who had been trained at NUMMI
+did succeed in introducing the approach in
+
+671
+00:47:15,161 --> 00:47:17,934
+GM's unionised factories in Brazil.
+
+672
+00:47:17,934 --> 00:47:21,390
+New plants, new teams,
+the whole system at once.
+
+673
+00:47:21,390 --> 00:47:26,425
+A jump, not a walk. NUMMI itself
+ended after GM's bankruptcy.
+
+674
+00:47:26,425 --> 00:47:31,587
+GM pulled out of the venture in 2009, and
+on the first of April 2010 the plant built
+
+675
+00:47:31,587 --> 00:47:34,528
+its last car, a red Toyota Corolla.
+
+676
+00:47:35,798 --> 00:47:41,046
+Cabral explains the difficulty of copying
+with causal ambiguity: too many factors to
+
+677
+00:47:41,046 --> 00:47:43,819
+know which ones matter. That is real.
+
+678
+00:47:43,819 --> 00:47:46,038
+But the cube says something stronger.
+
+679
+00:47:46,038 --> 00:47:50,859
+Even a rival who knew every factor, and
+the exact value of every one, would lose
+
+680
+00:47:50,859 --> 00:47:53,248
+money adopting them one at a time.
+
+681
+00:47:53,352 --> 00:47:58,728
+So, does organisation matter? At Fremont,
+the same people, building cars under two
+
+682
+00:47:58,728 --> 00:48:04,104
+systems, differed by more than half in hours
+per car and by three to one in defects.
+
+683
+00:48:04,104 --> 00:48:08,328
+Yes. It matters. Today
+you derived five results.
+
+684
+00:48:08,328 --> 00:48:13,533
+A moving line pays above q bar: the
+extra fixed cost over the saving per car.
+
+685
+00:48:13,533 --> 00:48:17,162
+An efficiency wage sets the
+elasticity of effort to one.
+
+686
+00:48:17,162 --> 00:48:19,850
+The number of models is a q over F.
+
+687
+00:48:19,850 --> 00:48:25,013
+A choice rises with its environment
+at the rate minus f x t over f x x.
+
+688
+00:48:25,013 --> 00:48:29,663
+And two complements respond with a
+multiplier of one over one minus b over c
+
+689
+00:48:29,663 --> 00:48:34,570
+squared. And now we can say why a good
+organisation is so hard to copy, in two
+
+690
+00:48:34,570 --> 00:48:35,462
+lines.
+
+691
+00:48:36,720 --> 00:48:39,579
+One. Complements move together.
+
+692
+00:48:39,579 --> 00:48:44,315
+When the environment favours one practice,
+all its complements follow, and further
+
+693
+00:48:44,315 --> 00:48:46,363
+than any one of them would alone.
+
+694
+00:48:46,363 --> 00:48:51,611
+Two. The road between two coherent systems
+runs through a valley, because a practice
+
+695
+00:48:51,611 --> 00:48:55,075
+is worth the least exactly where
+its complements are missing.
+
+696
+00:48:56,328 --> 00:48:59,016
+Here is the picture to keep. The cube.
+
+697
+00:48:59,016 --> 00:49:01,235
+Ford's corner at the bottom, ten.
+
+698
+00:49:01,235 --> 00:49:06,525
+Toyota's at the top, sixteen. The red paths
+along the edges, every one dipping below
+
+699
+00:49:06,525 --> 00:49:10,160
+ten. And one green arrow,
+straight through the middle.
+
+700
+00:49:11,424 --> 00:49:16,843
+Before next class, read Milgrom and Roberts,
+chapter one, pages two to eighteen, and
+
+701
+00:49:16,843 --> 00:49:21,323
+in chapter four, the section on
+complementarities, pages one hundred and eight to
+
+702
+00:49:21,323 --> 00:49:24,949
+one hundred and thirteen. Then
+Cabral, section three point five.
+
+703
+00:49:24,949 --> 00:49:29,557
+Try Milgrom and Roberts' food for thought
+questions one to three, on page eighteen,
+
+704
+00:49:29,557 --> 00:49:33,274
+and Cabral's exercises one point
+one and three point fourteen.
+
+705
+00:49:33,274 --> 00:49:35,621
+And keep the warning that comes with them.
+
+706
+00:49:35,621 --> 00:49:40,442
+Whenever someone shows you a best
+practice, ask what it is a complement of.
+
+707
+00:49:40,442 --> 00:49:45,050
+A practice copied without its
+complements is not the same practice.
+
+708
+00:49:45,050 --> 00:49:50,170
+Next time: bargaining. What happens when
+two parties have to agree on how to split
+
+709
+00:49:50,170 --> 00:49:52,482
+something they can only create together.
+

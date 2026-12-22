@@ -280,6 +280,10 @@ stack = [coin(0.085 * i) for i in range(6)]
   than what they cut.
 - **Scripts are versioned in `models/`; frames are not.** They land in `build/models/<name>/`
   (120 PNGs, a few megabytes) and are rebuilt with the second command above.
+- **A script that needs special rendering says so in a comment**, which the tool obeys, so
+  that rebuilding every model at once cannot give one the wrong camera:
+  `# explainer-art: --no-base --view front` (also `--frames N`, `--size N`). A model that
+  draws its own floor is rendered `--no-base`.
 - **Use it for an object, not for an idea.** A chassis on the line, a pie carved into debt and
   equity, a die for a mixed strategy, a vault, a gear train: yes. "Governance", "incentives",
   "equilibrium": no, those are actors, flows and boards. Two or three models carry a video;
@@ -664,6 +668,12 @@ So:
 - **Budget one step every 3 to 4 seconds**: 25 to 40 in a two-minute beat. Most are one line:
   a part of the drawing appearing, an arrow growing, a bar rising, a highlight on the thing
   just named (`Indicate`, `Circumscribe`, `FadeToColor`).
+- **Two animations of one drawing in a step play in turn**, in this order: appear, move,
+  recolour, pulse, leave. `[Create(icon), FadeToColor(icon, FOCUS)]` draws the icon and then
+  lights it; `[FadeToColor(a, FOCUS), Indicate(a)]` lights it and then pulses it. The kit
+  does the ordering, inside the step's `t`, because Manim alone would start both from the
+  same state and keep only the last. A token still fades in *while* it travels
+  (`FadeIn(dot)` with `MoveAlongPath(dot, path)`), and a model while its clip runs.
 - **Steps start on their words.** Pass `cue="..."` for every step the narration names;
   `hold` weights only share the time *between* cues. The kit raises if a cue is not in the
   narration or is out of order, or if a step is given less time than its motion needs.
@@ -833,8 +843,8 @@ screen: a CC BY photograph whose attribution is only in a file nobody opens is n
 ### Step 5c: Walk every beat, and LOOK at it, before spending a render
 
 ```bash
-layoutcheck "Videos/<slug>"                      # every scene, no frames encoded, 2-7 s a beat
-layoutcheck "Videos/<slug>" --scene BeatOne      # one beat while you are writing it
+layoutcheck "Videos/<slug>" --min-text 20 --min-math 28        # every scene, 2-20 s a beat
+layoutcheck "Videos/<slug>" --scene BeatOne --min-text 20 --min-math 28   # one beat
 ```
 
 It runs each scene with Manim's own fast-forward and fails a beat when:
@@ -843,7 +853,13 @@ It runs each scene with Manim's own fast-forward and fails a beat when:
   beat 1 of aula-07 once read `.5 points` because a brace sat on the `1`);
 - the picture does not change for more than 6 s (12 s with a stream running);
 - the beat opens on an empty screen, or the picture area is empty for more than 3 s;
-- the drawing uses less than 40 per cent of the picture area at the median.
+- the drawing uses less than 40 per cent of the picture area at the median;
+- with `--min-text 20 --min-math 28`: a label or a formula is DRAWN smaller than that after
+  the picture was fitted to the frame. `Stage.place` shrinks a group that is too wide or too
+  tall, text included, and a dozen beats that passed every other gate had formulas nobody
+  could read. Always pass both flags. The fix is the layout (a wide formula under its
+  drawing, a line broken in two, the picture split in two), never a bigger font size, which
+  only makes the group shrink further.
 
 For every timing failure it quotes the narration spoken meanwhile:
 
@@ -895,6 +911,22 @@ for S in BeatOne BeatTwo ...; do python -m manim render -ql --media_dir "media" 
 - **Re-render an edited beat with `--disable_caching`.** Manim's partial-movie cache can reuse
   stale segments: a re-rendered BeatBanksVsMarkets (Finanças II, aula-01) came out 0.1 s short
   and the compile failed at 32 ms drift; the uncached render was exact.
+- **One beat per process, one after the other, and able to carry on.** Eight render processes
+  at once, then two, were stopped by the machine's memory guard three times in one night
+  (2026-12-21, 16 GB machine); one short process per beat finished. A render that was made
+  after the code it came from is not made again. The repo's `tools/finalize.py` does the
+  whole of Steps 5c to 7 this way for a video kept as `scenes_common.py` + `scenes_g*.py`:
+
+  ```bash
+  python "<Video explainer>/tools/finalize.py" Videos/<slug>                       # merge, models, walk, render, gates, compile, contact sheets
+  python "<Video explainer>/tools/finalize.py" Videos/<slug> --missing-only        # carry on after a stop
+  python "<Video explainer>/tools/finalize.py" Videos/<slug> --only BeatA,BeatB    # two beats were edited
+  ```
+- **After a re-render, look at what changed.** `tools/compare_renders.py old.mp4 new.mp4
+  build/compile.log out.png` samples both files at two frames a second, lists per beat how
+  long and how much they differ, and writes the most different moments side by side. Three
+  videos that passed every gate were missing bars, ticks and whole pictograms; this is how
+  it showed.
 
 ### Nothing may share pixels — not text, and not a chart with a table
 
