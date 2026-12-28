@@ -1,0 +1,114 @@
+Lecture 3, deep narration. Part five: game trees and information sets. How to write down who knows what, and when.
+
+This part covers slides 19 to 24 of Lecture 3 and Tadelis section 7.1, printed pages 130 to 137. All of it is examinable. The card game at the end is Tadelis's example and is reading.
+
+The claim of this part. A matrix can describe simultaneous games, but it has no place to write that somebody has seen something. A tree has that place. Its nodes are histories, its branches are actions, and its information sets say what each player knows when it is their turn. Change the information, and you change the game, even if nobody's clock, actions or payoffs change.
+
+Five point one. A phone call at 4:45.
+
+Slide 19. Alex and Chris again, with the same payoffs. But now Alex finishes work at 3 in the afternoon and Chris at 5. Alex has time to reach either the football or the opera, and then calls Chris at 4:45 and says: I am here. Chris must decide where to go.
+
+You can solve it in your head. If Alex is at the opera, Chris gets 1 by going to the opera and 0 by going to the football. If Alex is at the football, Chris gets 2 by going to the football and 0 by going to the opera. So Chris goes wherever Alex is. Alex sees that coming, and chooses the place that Alex prefers, the opera.
+
+The answer is easy. The problem is to say, in general, what kind of object we have just solved. In the matrix of part four, Chris chose a column. Here Chris has done something different: Chris had an answer ready for each of two situations. We need a language in which that sentence can be written. The rest of this lecture is that language.
+
+Five point two. The tree of the phone call.
+
+Picture it from top to bottom. At the top there is a node, x zero, and it belongs to Alex. Two branches leave it: opera, which leads to the node x 1, and football, which leads to the node x 2. Both of these nodes belong to Chris. From x 1 there are two branches. Opera ends the game with 2 for Alex and 1 for Chris. Football ends it with 0 for both. From x 2 there are also two branches. Opera ends it with 0 for both. Football ends it with 1 for Alex and 2 for Chris.
+
+Count it: seven nodes and six branches. Three nodes are places where somebody decides. Four are ends. When payoffs are written at an end, the first number belongs to the player called player 1, here Alex, whoever moves last.
+
+Five point three. The definition, line by line.
+
+Slide 20, Tadelis Definition 7.1, printed page 133. A game tree is a set of nodes with a precedence relation. "x precedes x prime" means that you must pass through x to reach x prime. The definition then asks for five things.
+
+One: between any two nodes there is a unique path that connects them.
+Two: every node has only one predecessor. Read it as the node immediately before, and read "every node" as every node except the first one, which has none.
+Three: there is one special node, the root, that precedes all the others.
+Four: the nodes that precede nobody are the terminal nodes. They are the final outcomes, and the payoffs are attached to them.
+Five: every other node is assigned to a player, with a set of actions, or to Nature.
+
+Discussion: why insist on one predecessor? Because a node is not a place. It is a history: everything that has happened up to now. An illustration, not from the book. Suppose Alex could reach the opera by taxi or by bus, and the taxi costs something. The place is the same, the opera. But "arrived by taxi" and "arrived by bus" are two different histories, with different payoffs at the end. So they are two different nodes. If you let two routes meet at one node, you would be saying that how you got there can never matter again.
+
+That idea will be used three times in this lecture. The number of nodes tells you how many situations a plan must cover. A subgame starts at a history. And in Lecture 5, a repeated game is a tree whose nodes are the histories of everything played so far.
+
+One more remark. Precedence does not order everything. x 1 and x 2 in our tree are not one before the other. They are alternatives: at most one of them will ever happen.
+
+Five point four. The extensive-form game.
+
+Slide 21. A game in extensive form has three elements. The players. The players' payoffs, as a function of outcomes. And a game tree, with the information that each player has when called to move. The structure of the game is common knowledge: everybody knows the tree, everybody knows that everybody knows it, and so on.
+
+Tadelis unpacks the same content in a list of seven, printed pages 130 to 131: the players; the payoffs; the order of moves; the actions available when a player can move; the knowledge a player has when moving; the probabilities of exogenous events, the moves of Nature; and the common knowledge of all of the above. If a question asks you to define the game formally, that list is the answer: go through it item by item, with the content of your example in each.
+
+Be careful with common knowledge. It says that everybody knows the map. It does not say that everybody always knows where on the map they are. That second question is what information sets answer.
+
+Five point five. Information sets.
+
+Slide 22, Tadelis Definition 7.2, printed page 135. The nodes at which a player moves are grouped into information sets. Each node of that player belongs to exactly one group. Three properties.
+
+One: if an information set contains a single node, the player who moves there knows that they are at that node.
+Two: if two nodes are in the same information set, the player who moves there does not know which of the two they are at.
+Three: at two nodes of the same information set, the available actions must be the same.
+
+The first two are the meaning of the drawing. The third is a condition of logic, so ask why. An illustration, not from the book. Suppose the football ticket can only be bought by Alex, in person, so that Chris can go to the football only if Alex is already there. Then at x 2 Chris has two options, and at x 1 only one. Could we still say that Chris does not know where Alex is? No. Chris would look at the list of options and know. If the menus differ, the menu is information. So nodes with different menus cannot be in the same information set.
+
+An information set is therefore a state of knowledge. It answers one question: when it is this player's turn, what has this player seen?
+
+Five point six. The simultaneous game as a tree.
+
+Slide 23. How do we draw the original battle of the sexes, in which nobody calls? Take the same tree. Alex moves at the top, Chris below. Now put Chris's two nodes in the same information set. There are two common drawings: an ellipse around the two nodes, or a dashed line that joins them. The meaning is the same: when Chris chooses, Chris does not know at which of the two nodes the game is.
+
+It may look odd that Alex is drawn first in a game we call simultaneous. An illustration, not from the book. Same clocks as before: Alex leaves work at 3, Chris at 5. But Chris's phone has no battery. Alex goes somewhere at 3, and calls, and nobody answers. At 5, Chris chooses. In the clock's time, Alex moved first. In the game, the choice might as well have been simultaneous, because Chris chooses without knowing. Tadelis has the sentence to memorise, printed page 131: "it is not the chronological order of play that matters, but what players know when they make their choices."
+
+It follows that the simultaneous game could also be drawn with Chris at the top and Alex below, with Alex's two nodes joined. Two drawings, one game. In a tree of a sequential game, who is above and who is below cannot be exchanged.
+
+So the difference between the two versions of the battle of the sexes is one line in the drawing. With the line: one information set for Chris, and three Nash equilibria, one of them mixed, in which more than half of the evenings are lost. Without the line: two information sets for Chris, and, as we will prove in part ten, one credible prediction.
+
+Five point seven. Perfect and imperfect information.
+
+Slide 24, Tadelis Definition 7.3, printed page 136. All the games of Lectures 1 to 5 are games of complete information: the players, the actions, the payoffs and the tree are common knowledge. Within them there are two classes.
+
+Perfect information: every information set contains a single node, and there are no moves of Nature. Whoever moves knows exactly everything that has happened.
+Imperfect information: some information set contains several nodes, or Nature moves.
+
+Do not confuse the two adjectives. Complete is about knowing the game. Perfect is about knowing the history. In the matrix of the battle of the sexes information is complete, because both know the payoffs, and imperfect, because Chris does not see Alex's choice. A useful rule: any simultaneous move, anywhere in the tree, makes the game one of imperfect information.
+
+Classify the games of this lecture. The phone call: perfect. The original battle of the sexes: imperfect. The voluntary battle of the sexes of slide 33, where Alex first decides whether to play and then both choose at the same time: imperfect. Stackelberg, slide 37, where firm 2 observes firm 1's output: perfect, although the tree is infinite, because there is a continuum of outputs. The missile crisis, slide 38, which ends with a simultaneous choice: imperfect. Price competition and work or shirk: imperfect.
+
+Why does the classification matter? Because in part eight, backward induction will need to know exactly where each player is. It will work in the finite games of the first class and get stuck in the second.
+
+A note on conventions. M W G, Definition 7.C.1, printed page 226, ask only that every information set be a single node, and do not mention Nature. By their definition, a game in which a coin is tossed in front of everybody has perfect information. By Tadelis's and the slides' definition, it does not. In this course, use the slides' definition, and mention Nature if it moves.
+
+Five point eight. Reading: Nature and a card.
+
+Tadelis, printed pages 136 to 137. A deck has equal numbers of kings and aces. Player 1 draws a card without looking at it, and may call or fold. Folding costs player 1 one dollar. Calling costs player 1 two dollars if the card is a king and earns two dollars if it is an ace.
+
+Nature moves first, choosing the card. Player 1's two nodes, after a king and after an ace, are in the same information set, because player 1 has not looked. So calling is worth one half of minus 2 plus one half of 2, which is 0. Folding is worth minus 1. Player 1 should call.
+
+Two things to keep. First, inside an information set you need beliefs: to compare actions, a player weighs the nodes by probabilities. Here Nature provides them. When the unseen move is another player's, they come from the equilibrium strategy of that player. Tadelis calls the first exogenous uncertainty and the second endogenous uncertainty. Second, the same game could be drawn with player 1 moving first and Nature turning the card afterwards. The information is the same, so the game is the same. It is the battery all over again.
+
+Five point nine. Discussion: what does a tree let you ask?
+
+A tree lets you ask three questions that a matrix hides. What does each player know at this point? What would they do at a point that the play will not reach? And what would change if they knew more, or less?
+
+The last one is a question about strategy in the everyday sense. Alex benefits from calling. If Alex could choose whether Chris's phone works, Alex would want it to work. Chris, on the other hand, might prefer a dead battery: in the version with the phone, Chris always ends up at the opera, with 1. An observed action commits the person who took it. An unobserved one does not. Keep this for Stackelberg, where the whole advantage of moving first comes from being seen.
+
+Recap of part five. A node is a history, not a place. A tree has one root, one immediate predecessor for each other node, and payoffs at its ends. An extensive form is a set of players, payoffs over outcomes, and a tree with information, all of it common knowledge. An information set groups the nodes that a player cannot tell apart, and the available actions must be the same at all of them. Simultaneous play is a tree with nodes joined. Perfect information means that every information set is a single node and Nature does not move.
+
+Spoken checklist. You should be able to: draw the phone-call game and count its nodes; state the definition of a game tree and repair the line on predecessors; list the elements of an extensive form for any story; state the three properties of information sets and explain the third; draw a simultaneous game as a tree in both notations; distinguish complete from perfect information; classify any game of the lecture.
+
+Think-aloud checks.
+
+Question one. In matching pennies, player 1 wins if the two coins match and player 2 wins if they do not. Suppose player 1 shows their coin first, and player 2 sees it. Describe the tree and say who wins. Pause here.
+
+Answer. The root belongs to player 1, with two branches, heads and tails. They lead to two nodes of player 2, each one an information set by itself, because player 2 has seen the coin. Each has two branches, so there are four ends and seven nodes in total. At both nodes player 2 chooses the opposite side, and wins. So player 2 always wins, and moving first is a disadvantage. Tadelis uses this example, printed page 130, to warn that there is no general first-mover advantage. Alex gains from moving first because Alex wants to be followed. Player 1 loses because player 1 wants not to be read.
+
+Question two. "Alex chooses at 3 and Chris chooses at 5. Since the choices happen at different times, this is a game of perfect information." Right or wrong? Pause here.
+
+Answer. It cannot be decided from the clock. What matters is whether Chris, at 5, knows what Alex chose at 3. If yes, Chris has two information sets with one node each, and information is perfect. If not, Chris has one information set with two nodes, and information is imperfect. The right sentence names the information: "Chris observes Alex's choice before choosing, so every information set is a single node."
+
+Question three. An illustration, not from the book. A manager chooses one of three bonus schemes. An employee, without seeing which, chooses effort high or low. A student draws the tree and gives the employee three information sets. Correct it, and say how many information sets and how many ends there are. Pause here.
+
+Answer. There are three nodes for the employee, one after each scheme, but since the employee does not see the scheme, the three nodes belong to a single information set. So the employee has one information set, containing three nodes, with the same two actions at each. The manager has one information set, the root. There are three times two, six, ends. If the scheme were announced, the drawing would lose the dashed line, the employee would have three information sets, and, as the next part shows, the employee's strategies would go from two to eight.
+
+End of part five.

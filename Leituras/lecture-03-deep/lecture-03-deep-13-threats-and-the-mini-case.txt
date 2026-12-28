@@ -1,0 +1,115 @@
+Lecture 3, deep narration. Part thirteen: what makes a threat work. The bridge to repeated games, the mini case with and without commitment, and two model answers.
+
+This part has three pieces. The first is a bridge: it uses the Cournot numbers of part eleven to show that checking a punishment in a repeated game is the same step as checking an unreached node. Repeated games are Lecture 5, so for Lecture 3 it is reading, but it is where the habits of this lecture pay off. The second covers slides 40 to 42, the mini case, which is examinable; the full solution is in part eight of the deep narration of Lecture 2. The third models two written answers.
+
+The claim of this part. A threat works when two things are true. The value it leaves to the person threatened is low enough. And at the moment of carrying it out, carrying it out is optimal. How long the punishment lasts, and how angry it sounds, matter only through these two.
+
+Thirteen point one. Four examples, one structure.
+
+Look back. In the phone call, Chris threatens to go to the football even if Alex is at the opera. It would leave Alex with 0, low enough. But at that node Chris prefers to come to the opera. It fails the second test. In Stackelberg, the follower threatens to flood the market. The leader would be left with nothing, low enough. But after the leader's move the follower prefers its best reply. It fails the second test. In the missile crisis, if a war would end with both retreating, the threat of war leaves player 2 with minus 5. It would be carried out, but it is not low enough, because giving in costs more, minus 10. It fails the first test. If a war would be doomsday, it leaves minus 100, and in the war stage doomsday against doomsday is an equilibrium. It passes both.
+
+And the trust game is the same structure with a promise instead of a threat. "I will cooperate" would leave player 1 with 1, attractive enough. But at that node, defecting pays more. It fails the second test.
+
+So for any threat or promise, ask two questions, in this order. If it were carried out, what value would the other be left with, compared with what they get by obeying? And at the node where it must be carried out, is it a best response?
+
+Thirteen point two. Reading: the bridge to repeated games.
+
+Take the two firms of part eleven, with demand 100 minus total output and unit cost 10, but now they choose outputs at the same time, every period, forever, and at the end of each period both see what was produced. Each period's profits are discounted by a factor delta, between 0 and 1. Profits are measured as an average: a constant profit of k in every period is worth k. So one period of something, followed by v forever, is worth 1 minus delta times that something, plus delta times v.
+
+Three numbers from before. If both produce 30, the Cournot output, each earns 900. If both produce 22.5, half of the monopoly output, each earns 1,012.5. And if one firm produces 22.5, the best response of the other is 33.75, which earns 1,139.0625. You met that number in part eleven.
+
+Can the two firms sustain 22.5 each? In a single period, no: each gains 126.5625 by moving to 33.75. With a future, the deviation can be punished. The best known plan is grim trigger. Write it the way this lecture has taught us, as a function of history.
+
+"In the first period, produce 22.5. In any later period, produce 22.5 if in every earlier period both firms produced 22.5. After any other history, produce 30."
+
+That is a complete plan: it has an answer for every possible history, including the histories that it would never generate. And the candidate equilibrium is a pair: firm 1 plays this plan, and firm 2 plays this plan.
+
+Now check it, the same way as a tree. Every history starts a new subgame, so there are infinitely many subgames. But the plan distinguishes only two kinds of history, so there are two states to check: one after full cooperation, and one after anything else.
+
+The first state, on the path. A firm that follows earns 1,012.5 in every period. A firm that deviates once earns 1,139.0625 today and 900 forever after. So the condition is that 1,012.5 be at least 1 minus delta times 1,139.0625, plus delta times 900. Collect delta: 239.0625 times delta must be at least 126.5625. So delta must be at least nine seventeenths, about 0.529. Gibbons finds the same threshold for any linear demand, printed page 103.
+
+The second state, off the path. Here both plans say 30 forever. Would a firm want to do something else, once? Its rival produces 30, and the best response to 30 is 30. And what it does today does not change the future, which is 30 in any case. So nobody deviates, for any delta.
+
+The second state is the one that people forget. It takes two lines. But without them you have only shown that the punishment would deter if it were carried out. You have not shown that it would be carried out. It is exactly the check of Chris's node after football. The lecture on repeated games gives a name to the rule that one deviation at a time is enough: the one-stage deviation principle. You saw the argument for it in part eight.
+
+Efficiency, in a separate sentence. For the two firms, 22.5 each is better than 30 each. For consumers it is worse: the price is 55 instead of 40, their surplus falls from 1,800 to 1,012.5, and total surplus falls from 3,600 to 3,037.5. What sounds like cooperation is a cartel.
+
+Thirteen point three. Reading: shorter is not the same as lighter.
+
+Is it necessary to punish forever? Here are two ways of punishing for a limited time. The numbers are an illustration, not from the book, built on the same duopoly.
+
+The first: T periods of Cournot, 30 each, and then return to 22.5. Each period of punishment costs the deviator 112.5, the difference between 1,012.5 and 900. The gain from deviating is 126.5625. With a single period of punishment, the loss is delta times 112.5, which is always less than the gain. It never works. With two periods, delta must be at least about 0.673. With three, 0.584. With ten, 0.530. And with an infinite punishment, 0.529. So if you only shorten the punishment, it gets weaker, and the firms need to be more patient.
+
+The second: one period only, but a much worse one. After any deviation, both firms produce 37.5 for one period, and then return to 22.5. If somebody fails to do that, the period of punishment starts again. With 75 units on the market the price is 25, the margin 15, and each firm earns 562.5.
+
+Check the two states. In the cartel state, the gain from deviating is 126.5625. The loss comes one period later: 562.5 instead of 1,012.5, that is, 450, multiplied by delta. So delta must be at least 126.5625 over 450, which is nine over thirty-two, about 0.281. In the punishment state, the best response to a rival who produces 37.5 is 26.25, which earns 689.0625. The gain is again 126.5625, and the loss is again one more period of punishment, delta times 450. The same condition: at least 0.281.
+
+So a punishment that lasts one period works with much less patience than one that lasts forever. The explanation is the value it leaves. Take delta equal to 0.4. After a deviation, grim trigger leaves 900. The one-period stick leaves 0.6 times 562.5 plus 0.4 times 1,012.5, which is 742.5. The second is lower. With grim trigger, a deviation is worth about 1,043, more than 1,012.5, and the cartel falls apart. With the stick it is worth about 980, and the cartel holds.
+
+So do not compare punishments by how long they last. Compute the value each one leaves to the deviator, and check that each would be carried out.
+
+Thirteen point four. The mini case: work or shirk.
+
+Slides 40 to 42. The motivation is the dismissals at Itaú in September 2025, after the bank compared clock-in records with the activity on the computers of employees working from home. The union estimated about 1,000 dismissals.
+
+The game is simultaneous. An employee works or shirks. The manager monitors or does not. The wage is 10, the cost of effort 2, the output 20 and the cost of monitoring 1. A shirker who is caught loses the wage. The payoffs, employee first. Work and monitor: 8 and 9. Work and not monitor: 8 and 10. Shirk and monitor: 0 and minus 1. Shirk and not monitor: 10 and minus 10.
+
+No pure equilibrium, cell by cell. Work and monitor: the manager deviates to not monitoring, 10 instead of 9. Work and not monitor: the employee deviates to shirking, 10 instead of 8. Shirk and not monitor: the manager deviates to monitoring, minus 1 instead of minus 10. Shirk and monitor: the employee deviates to working, 8 instead of 0. Four cells, four deviations.
+
+The mixed equilibrium. The employee is indifferent when 10 times the probability of not being monitored equals 8: monitoring has probability 0.2, which is effort over wage. The manager is indifferent when the expected wage saved by monitoring, 10 times the probability of shirking, equals the cost of monitoring, 1: shirking has probability 0.1, the cost of monitoring over the wage. The equilibrium is the pair: shirk with 0.1; monitor with 0.2. Each expects 8.
+
+Two changes that the slides ask about. If monitoring gets cheaper, 0.5 instead of 1, shirking falls to 0.05 and monitoring stays at 0.2. If the wage rises to 20, shirking falls to 0.05 and monitoring falls to 0.1; but the firm then expects minus 1, because it pays a wage equal to the whole output.
+
+Thirteen point five. The mini case with a tree: what commitment is worth.
+
+This is an extension, not on the slide. Suppose the manager can announce a monitoring probability first, the employee sees it, and the announcement is binding. Now there is a leader and a follower.
+
+The follower's strategy covers every announcement: work if the probability is at least 0.2, shirk if it is lower. At exactly 0.2 the employee is indifferent, and for the manager to have a best choice, the tie must be broken in favour of working. It is the same detail as with the undercutting: without it, there is no smallest probability that works.
+
+The leader reads that manual. With 0.2 the employee works for sure, and the firm earns 10 minus 0.2, which is 9.8. More monitoring costs more: always monitoring gives 9. Less monitoring brings shirking. So the subgame-perfect equilibrium is: announce 0.2; work if and only if the announcement is at least 0.2. The firm earns 9.8 instead of 8, with the same amount of monitoring as before.
+
+What did the firm buy with the commitment? The disappearance of shirking. In the simultaneous game, some shirking had to exist to keep the manager willing to monitor. With the binding announcement, nobody needs to keep the manager willing.
+
+And there is the problem that we now know how to name. Once the employee is working, monitoring is a waste, and the manager would prefer not to do it. So a mere announcement is an empty promise. It becomes credible only if the decision leaves the manager's hands: an audit rule written into the software, or a contract with an outside auditor. It is the sealed envelope of part six.
+
+Efficiency, in a separate sentence. The cell work and not monitor gives 8 and 10. Compared with the mixed equilibrium, 8 and 8, nobody is worse off and the firm is better off, so the mixed equilibrium is not Pareto optimal. The commitment recovers almost all of that loss, up to the 0.2 that monitoring costs.
+
+Thirteen point six. How to answer "explain" and "discuss".
+
+When a question asks you to explain or discuss, answer in four moves. The claim: one sentence that answers the question. The mechanism: why, naming who does what and in response to what. The number or example: one figure from the model. The limit: when the claim stops being true. Four moves, about six sentences. Here are two.
+
+The first question. "Explain why cheaper monitoring reduces shirking and not monitoring."
+
+The claim. In the mixed equilibrium of the monitoring game, a lower cost of monitoring lowers the probability of shirking and leaves the probability of monitoring unchanged.
+The mechanism. Each player's probability is set by the other player's indifference. The manager is willing to randomise only if the wage that monitoring is expected to save equals its cost, so when the cost falls, the probability of shirking must fall as well. The employee is willing to randomise only if the chance of losing the wage balances the cost of effort, and the cost of monitoring does not appear there.
+The number. With a wage of 10, when the cost falls from 1 to 0.5, shirking goes from 0.1 to 0.05, and monitoring stays at 0.2.
+The limit. It holds between equilibria of the simultaneous game, with a monitoring cost below the wage. Right after the change, before the employees adjust, the manager would indeed want to monitor more; and if the firm could commit to a rule, there would be no shirking at all.
+
+The second question. "Discuss: a permanent punishment is always stronger than a temporary one."
+
+The claim. False in general. It is guaranteed only when each period of the two punishments is equally hard.
+The mechanism. What discourages a deviation is the value left to the deviator, and it depends on how bad each period is as well as on how many there are. And the punishment has to be an equilibrium by itself, or nobody will fear it.
+The number. In the Cournot duopoly, two periods at the Cournot output require a discount factor of about 0.67, and an infinite number require 0.53: the same punishment, longer, is stronger. But a single period at 37.5 each requires only 0.28, because it leaves a lower value.
+The limit. The harsh period must be one that both firms prefer to go through, instead of prolonging it; that is a second condition, and here it happens to give the same threshold. And everything depends on deviations being observed.
+
+Listen to what those answers have in common. The first sentence already answers. The mechanism names players and comparisons. The numbers are few, and each one is there to prove the mechanism. And the limit shows that you know where the claim comes from.
+
+Recap of part thirteen. A threat needs a low continuation value and a best response at the node where it is carried out. Grim trigger is a plan with an answer for every history; it has two states, and both must be checked, the punishment included. Shortening the same punishment weakens it; a shorter and harsher one can be stronger. In the mini case, shirking is the cost of monitoring over the wage, and monitoring is the cost of effort over the wage. With a binding announcement the firm earns 9.8 instead of 8, but without a device the announcement would not be kept. An answer to "explain" has a claim, a mechanism, a number and a limit.
+
+Spoken checklist. You should be able to: apply the two questions to any threat or promise; write grim trigger as a function of history and the equilibrium as a pair; check both states, with the numbers; explain why shorter is not lighter; solve the mini case with its four deviations and two indifferences; describe the version with commitment, tie included, and say why it needs a device; write a four-move answer in about six sentences.
+
+Think-aloud checks.
+
+Question one. Let delta be one half. Does grim trigger sustain 22.5 each? Does the one-period stick at 37.5 each? Pause here.
+
+Answer. Grim trigger: a deviation is worth one half of 1,139.0625 plus one half of 900, about 1,019.5, more than 1,012.5. It does not. That agrees with the threshold, 0.529. The stick: after a deviation the value is one half of 562.5 plus one half of 1,012.5, which is 787.5. The deviation is worth one half of 1,139.0625 plus one half of 787.5, about 963, less than 1,012.5. In the punishment state, following is worth 787.5, and deviating is worth one half of 689.0625 plus one half of 787.5, about 738. Less again. Both states pass, so the stick sustains the cartel.
+
+Question two. A student writes: "Grim trigger is an equilibrium for delta at least nine seventeenths, because the loss from the punishment is larger than the gain from the deviation." What is missing? Pause here.
+
+Answer. Three things. The strategy was not written as a function of history, so we do not know what happens after a deviation in the past. The equilibrium was not written as a pair. And only the first state was checked. The missing sentence: "after any other history both firms produce 30 forever; since 30 is a best response to 30, and today's choice does not change the future, no firm gains by deviating in the punishment state, for any delta." With it, the claim is that the pair is subgame perfect, and not only Nash.
+
+Question three. The manager of the mini case sends an e-mail: "This year I will monitor with probability 0.2." Nothing else changes. Will the employees work? Pause here.
+
+Answer. Not because of the e-mail. If the employees believed it and all worked, the manager would save the cost by not monitoring, so they should not believe it. Without a device that takes the decision away from the manager, the game is still the simultaneous one, and the outcome is the mixed equilibrium: monitoring with 0.2 and shirking with 0.1. The number in the e-mail is the same as in equilibrium, but the difference between 8 and 9.8 is in being able to bind oneself.
+
+End of part thirteen.

@@ -1,0 +1,124 @@
+Lecture 3, deep narration. Part two: price competition with capacity limits. A game where no pair of prices can settle.
+
+This part covers slides 4 to 6 of Lecture 3. In the books, the idea is in Cabral section 8.1, printed pages 191 to 193, and in M W G section 12.C, printed pages 394 to 395. The slides' example and the case-by-case argument are examinable. The passages on small capacities, on other rationing rules and on the price cycle go beyond the slides and are reading.
+
+The claim of this part. Take the Bertrand duopoly of Lecture 2 and give each firm a limit on how much it can sell. If the limit is neither very small nor very large, then for every pair of prices at least one firm wants to change its price. So there is no Nash equilibrium in pure strategies. The proof is a complete list of cases, and in each case you must be able to say who deviates and to what.
+
+Two point one. The game.
+
+Slide 4. Two firms sell the same good and choose their prices at the same time. At a price p, consumers want 100 minus p units. Each unit costs 5 to produce. The new ingredient: neither firm can sell more than 60 units.
+
+Say the elements. Players: firm 1 and firm 2. Actions: a price, any number at least zero. Timing and information: simultaneous, and everything about the game is known to both. Payoffs: profit, which is the margin, price minus 5, times the units sold. So the only work is to write the units sold, and that depends on who is cheaper.
+
+Two point two. Who gets the cheap units?
+
+Suppose firm 2 charges 10. Consumers want 90 units, and firm 2 has 60. Thirty units of demand are not served. Which consumers are left for firm 1?
+
+The slide's answer is one line: the cheaper firm sells first, and the other serves the residual demand. In numbers, the residual demand at firm 1's price is total demand minus the 60 units already sold: 100 minus p 1 minus 60, which is 40 minus p 1.
+
+That line hides an assumption. It says that the 60 cheap units go to the consumers who value the good most. Then the more expensive firm faces the demand line with its first 60 units cut off, that is, the same line moved 60 units to the left. Cabral says so in a margin note, printed page 192: the expression is valid only if the customers served by the cheaper firm are the ones with the greatest willingness to pay. M W G call this a rationing rule, printed page 395, and add that it is neither more nor less plausible than others, such as a queue. We will use the slides' rule, and at the end ask what changes with another one.
+
+Two point three. The picture.
+
+Slide 5 builds the picture in three steps. Draw quantity on the horizontal axis and price on the vertical axis. The demand line goes from 100 on the price axis to 100 on the quantity axis. Draw a flat line at cost, 5. Now draw a vertical wall at 60 units: that is all one firm can deliver. The wall meets the demand line at a price of 40. So 40 is a frontier. At a price of 40 or more, one firm alone can serve everybody who wants to buy. At any price below 40, it cannot: some consumers are left over. Finally, draw the residual demand: a line parallel to demand, starting at 40 on the price axis. That is the demand facing a firm whose rival is cheaper and full.
+
+Two point four. The payoff, in four branches.
+
+Firm 1's profit, from slide 4.
+
+If firm 1 is cheaper, it sells the smaller of two numbers, demand at its price and 60. Its profit is, p 1 minus 5, times the smaller of 100 minus p 1 and 60.
+If the prices are equal, the firms split demand. Its profit is one half of, p 1 minus 5, times, 100 minus p 1. Capacity does not matter here, because half of the demand is always below 50 units.
+If firm 1 is dearer and firm 2's price is at least 40, firm 2 serves everybody and firm 1 earns zero.
+If firm 1 is dearer and firm 2's price is below 40, firm 1 serves the residual demand and earns, p 1 minus 5, times, 40 minus p 1.
+
+One repair. In that last branch, a price above 40 would give a negative quantity. Read the quantity as 40 minus p 1 or zero, whichever is larger.
+
+The structure to hear: as in Lecture 2, the payoff jumps when the two prices cross. But there is something new. Being the expensive firm no longer means earning nothing.
+
+Two point five. Why price at cost is no longer an equilibrium.
+
+In Lecture 2, both firms charging the cost was the unique equilibrium, because a firm that raised its price lost every customer. Slide 6, Case 1, repeats the test with capacity limits. Both charge 5 and both earn zero. Let firm 1 raise its price to 6. At 6, consumers want 94 units. Firm 2, still at 5, can deliver only 60. So firm 1 sells 94 minus 60, which is 34 units, at a margin of 1, and earns 34. That is more than zero. The deviation is profitable, and the Bertrand equilibrium is gone.
+
+M W G state the general version, printed page 394: whenever a firm's capacity is below the demand at a price equal to cost, pricing at cost is not an equilibrium. Here demand at 5 is 95 units, and 60 is below 95.
+
+And 6 is not even a good deviation. The best price against a rival at 5 maximises, p minus 5, times, 40 minus p. You solved it at the end of part one: 22.5, selling 17.5 units and earning 306.25.
+
+Two point six. The complete proof.
+
+The claim is about every pair of prices, so the proof must cover every pair. Here is the list. First question: are the two prices equal? If yes, the common price is below 5, or equal to 5, or strictly between 5 and 100, or at least 100. Four cases. If no, one price is lower, and the lower price is at least 40, or it is below 40. Two cases. Six in total, and every pair of prices belongs to exactly one.
+
+The slides show the four that matter. Two small ones are left out on slide 6, and I include them so that the list is complete.
+
+Case one, the slides' Case 1. Both prices equal 5. Who deviates: either firm. To what: a higher price, for example 6. It sells 34 units and earns 34 instead of zero.
+
+Case two, the slides' Case 2. Both prices are equal, between 5 and 100. The slide takes 10. Each firm sells 45 units at a margin of 5 and earns 225. Who deviates: either firm. To what: a slightly lower price, for example 9.50. Now it is the cheaper firm, 90.5 units are wanted, it sells its full capacity of 60 at a margin of 4.50, and earns 270.
+
+But one number proves one price. Why does it work for every common price between 5 and 100? Because at equal prices each firm sells half of the demand. If one firm cuts its price by a tiny amount, it sells either 60 units or the entire demand, whichever is smaller. Both are clearly more than half of the demand. So the quantity jumps up, while the margin falls by as little as you like. For a small enough cut, the profit rises.
+
+Case three, not on the slide. Both prices are equal and below 5. Both firms lose money on every unit. Who deviates: either firm. To what: 22.5. The rival fills its 60 units, 17.5 units of demand are left at that price, and the firm earns 306.25 instead of making a loss.
+
+Case four, not on the slide. Both prices are equal and at least 100. Nobody buys, and both earn zero. Who deviates: either firm. To what: 52.5, the monopoly price, selling 47.5 units and earning 47.5 times 47.5, which is 2,256.25.
+
+Case five, the slides' Case 3. The prices differ and the lower one is at least 40. The cheaper firm serves the whole market. Who deviates: the dearer firm, because it earns zero. To what: a price just below the rival's. For example, at prices 60 and 50, the dearer firm moves to 49, sells 51 units at a margin of 44, and earns 2,244. If both prices are above 100, moving just below the rival is not enough; then it moves to 52.5.
+
+Case six, the slides' Case 4. The prices differ and the lower one is below 40. Who deviates now? Not the dearer firm, or at least that is not the argument. The cheaper one. At its price, demand exceeds 60, so it sells its full capacity and turns consumers away. To what: a slightly higher price, still below 40 and still below the rival's. It sells the same 60 units at a higher margin. For example, at prices 30 and 20, the cheaper firm earns 15 times 60, which is 900. If it moves to 25, it still sells 60, and earns 1,200.
+
+Six cases, all closed. For every pair of prices, some firm has a profitable deviation. There is no Nash equilibrium in pure strategies.
+
+Discussion. Listen to the list of deviators again: either firm raises; either firm cuts; either firm raises; either firm cuts; the dearer firm cuts; the cheaper firm raises. The reason differs from case to case. That is why "they would undercut each other" is not a proof. In the last case, the most common one at low prices, nobody needs to undercut anybody: the cheap firm is simply too cheap. If you write only one reason, you have proved only one case.
+
+Two point seven. The same result through best responses.
+
+There is a second proof, shorter, and good to have as a check. It goes beyond the slide's four cases, but uses only the slide's payoffs.
+
+What is a firm's best response to a rival who charges p j? It compares two plans. Plan one: accept being the dearer firm and serve the residual demand at the best price, 22.5, which earns 306.25. Plan two: undercut the rival by a hair and sell 60 units, or the entire demand if that is smaller.
+
+When the rival's price is low, undercutting is not worth it. Undercutting a rival at p j can earn at most 60 times, p j minus 5. That equals 306.25 when p j minus 5 is 5.104, so when p j is about 10.10. So: against any price up to about 10.10, the best response is 22.5. Against any price above that, and up to the monopoly price 52.5, the firm wants to undercut, but there is no best price just below the rival, so the best response set is empty. Against any price above 52.5, the best response is the monopoly price, 52.5.
+
+Now look at what this list says. Only two prices are ever a best response to anything: 22.5 and 52.5. In a pure equilibrium, each firm's price is a best response to the other's. So both prices would have to be 22.5 or 52.5. But against a rival at 22.5 the best response set is empty, and against a rival at 52.5 it is empty too. So no pair of prices consists of mutual best responses. Done, for every pair at once.
+
+A detail worth a minute. At the common price of 10, the slide's deviation to 9.50 earns 270. The best response to 10 is in fact 22.5, which earns 306.25, because undercutting 10 can never earn as much as 300. The slide is still right. To refute an equilibrium you do not need the best deviation. You need one that pays.
+
+Two point eight. A price war that never ends.
+
+Slide 4 calls this result the Edgeworth paradox, after Edgeworth, 1897. His picture was a cycle. An illustration, not from the book, with the slides' numbers. Let the firms take turns, each reacting to the other's last price. Start at 30. The next firm charges a little less, then the first a little less again, and prices slide down. When they get close to 10.10, the firm whose turn it is does the sums and finds that cutting again earns less than giving up the crowd, raising the price to 22.5, and serving the consumers the rival cannot serve. It jumps up. The rival now undercuts 22.5, and the slide starts again. Prices move forever between about 10.10 and 22.5. Keep those two numbers. In the next part they come back as the two ends of a probability distribution.
+
+Is the problem only that prices are continuous? In Lecture 2, pricing in cents repaired the Bertrand model when best responses did not exist. Here it does not help. In cents, the best response to 30 exists, it is 29.99. But the chain of best responses still walks down to 10.10 and jumps back to 22.50. A computer check of every pair of prices in whole cents finds no pure equilibrium. The difference is that with cents the game is finite, so Nash's theorem guarantees an equilibrium in mixed strategies.
+
+Two point nine. Reading: when does a pure equilibrium come back?
+
+What if capacity is small? Cabral, printed pages 192 to 193, shows that then both firms charge the price at which total demand equals total capacity. Check it with this market. An illustration, not from the book: each firm can sell only 30 units. Total capacity is 60, and the price that sells exactly 60 units is 40. Claim: both charging 40 is an equilibrium. Each sells 30 units at a margin of 35 and earns 1,050.
+
+Check every alternative. A lower price cannot sell more, because the firm is already full: at 39 it earns 34 times 30, which is 1,020. A higher price loses customers: the residual demand is 70 minus p, so at 41 it sells 29 units and earns 36 times 29, which is 1,044. And for every price above 40, the profit, p minus 5, times, 70 minus p, is falling, because its slope is 75 minus 2 p, which is negative beyond 37.5. No alternative pays, for either firm, since they are identical.
+
+So there are three regions. With the slides' demand and cost, if each firm's capacity is at most 95 over 3, about 31.67, both charge the market-clearing price. If each capacity is 95 or more, each firm alone can serve the market at cost, and we are back in Lecture 2: both charge 5. In between, and the slides' 60 is in between, there is no pure equilibrium.
+
+The number 31.67 is also the Cournot output of this market. That is not an accident. Kreps and Scheinkman, 1983, cited in M W G, printed page 395, and Gibbons, printed page 48, study two stages: firms first choose capacities, and then, having seen them, choose prices. Under conditions that include the slides' rationing rule, the outcome is the Cournot outcome. That is a subgame-perfect equilibrium, so it uses tools from part nine. And it answers an old question of Lecture 2, how can firms compete in quantities if everybody sees them setting prices? The quantity is the capacity, chosen earlier.
+
+Two point ten. Reading: what if the cheap units are handed out at random?
+
+An illustration, not from the book, with the slides' numbers. Change the rationing rule. The rival charges 10, 90 consumers want the good, 60 units are given out by lottery. Then one consumer in three is left, at every level of willingness to pay. The dearer firm now faces one third of 100 minus p, instead of 40 minus p. Its best price is 52.5, and its profit is one third of 2,256.25, about 752, instead of 306.25. So the rule changes the numbers a great deal, and a careful answer names it. It does not bring back price at cost: with both at 5, unserved consumers remain under any rule, and raising the price still pays.
+
+Two point eleven. Efficiency, in a separate sentence.
+
+What would be best for society? The unit cost is 5, so everybody who values the good above 5 should get it: 95 units, and a total surplus of one half of 95 times 95, which is 4,512.5. Prices at cost would achieve that, and prices at cost are not an equilibrium, because each firm alone gains by raising its price. What would be best for the two firms together? A common price of 52.5, with a joint profit of 2,256.25. That is not an equilibrium either, because each firm alone gains by cutting its price. So the outcome that is best for all and the outcome that is best for the firms both fail, for opposite reasons. Individual optimality is a condition about one firm changing alone. It does not aim at either target.
+
+Recap of part two. Two firms, demand 100 minus p, cost 5, capacity 60. The cheaper firm sells first, to the consumers who value the good most, and the dearer one serves what is left, 40 minus p, if the cheaper price is below 40. For every pair of prices somebody deviates: equal prices are undercut or raised; if the lower price is at least 40, the dearer firm cuts; if it is below 40, the cheaper firm raises. The only prices that are ever best responses are 22.5 and 52.5, and against each of them the rival has none. Small capacities restore a pure equilibrium at the market-clearing price, very large ones restore Bertrand.
+
+Spoken checklist. You should be able to: write the payoff with its four branches; explain the residual demand and the rationing rule behind it; draw the wall at 60 and the frontier at 40; prove that there is no pure equilibrium with a complete list of cases, naming the deviator, the deviation and the two payoffs in each; give the short proof through best responses; say what happens with very small and very large capacities; state separately what is efficient.
+
+Think-aloud checks.
+
+Question one. Both firms charge 25. Write the complete argument that this is not an equilibrium. Pause here.
+
+Answer. At 25, consumers want 75 units, so each firm sells 37.5 at a margin of 20 and earns 750. Let firm 1 cut its price to 24.90, with firm 2 still at 25. Firm 1 is now cheaper, 75.1 units are wanted, and it sells its capacity of 60 at a margin of 19.90, earning 1,194. Since 1,194 is more than 750, firm 1 has a profitable deviation, and the pair 25, 25 is not a Nash equilibrium. Notice the form: the player, the deviation, the rival held fixed, the two payoffs, the conclusion.
+
+Question two. Firm 1 charges 35 and firm 2 charges 20. A student writes: "Firm 1 will undercut firm 2, so this is not an equilibrium." Is the conclusion right? Is there a cleaner argument? Pause here.
+
+Answer. The conclusion is right. Firm 1 sells only 5 units, 40 minus 35, at a margin of 30, and earns 150; undercutting to 19.90 would earn 14.90 times 60, which is 894. But the cleaner argument is about firm 2. Firm 2 is cheaper, faces 80 units of demand and can deliver 60, so it is turning customers away. By charging 30, still below 35, it sells the same 60 units and raises its profit from 900 to 1,500. That argument works for every pair whose lower price is below 40. The undercutting argument does not: at the pair 22.5 and 10, the dearer firm already earns 306.25, and undercutting 10 could never earn it 300.
+
+Question three. Suppose each firm's capacity were 100. What is the equilibrium, and which step of the proof breaks? Pause here.
+
+Answer. Both charge 5, as in Lecture 2. The step that breaks is the first case. If firm 1 raises its price above 5, firm 2 can now serve all 95 units by itself, so the residual demand is zero and the deviation earns nothing. The paradox of Lecture 2 needed firms able to serve the whole market at cost. It is the assumption of unlimited capacity, not the intensity of competition, that does the work.
+
+End of part two.

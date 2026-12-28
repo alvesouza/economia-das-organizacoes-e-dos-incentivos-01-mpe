@@ -1,0 +1,99 @@
+Lecture 3, deep narration. Part one: what you need. The prerequisites, rebuilt in words.
+
+This part covers what the slides of Lecture 3 assume you already know. Slide 2 recaps Lecture 2 in three lines; here those lines are rebuilt, and six tools the lecture uses without comment are added: expected values, conditional probability, a maximum that depends on a parameter, distribution functions, surplus, and two ways of proving things. It uses Tadelis chapter 6, printed pages 101 to 114, for mixed strategies and distribution functions. The recap is examinable; the tools are what the examinable steps are made of. If the checks at the end are easy, go straight to part two.
+
+One point one. Nash equilibrium, heard as two "for every"s.
+
+Slide 2. A best response to s minus i is a strategy that maximises u i against s minus i. A Nash equilibrium is a profile of mutual best responses: no player gains from a unilateral deviation.
+
+Now the full sentence, slowly. The profile s star is a Nash equilibrium if and only if, for every player i, and for every strategy s i of that player, u i of s i star comma s minus i star is at least u i of s i comma s minus i star.
+
+There are two "for every"s, and each one is a list of things to check. For every player: a profile with two players needs two checks, one per player. For every strategy of that player: a player with four strategies has three alternatives, so that player needs three comparisons. When you read a solution that only looks at one player, or only at one alternative, the proof is not finished, even if the answer is right.
+
+Take the prisoner's dilemma of the first two lectures. Two suspects each stay mum or fink. Both mum pays minus 2 each. A lone finker gets minus 1 and the one who stayed mum gets minus 5. Both fink pays minus 4 each. To show that fink, fink is an equilibrium, say two sentences. Given that player 2 finks, player 1's only alternative is mum, which pays minus 5 instead of minus 4. Given that player 1 finks, player 2's only alternative is mum, which pays minus 5 instead of minus 4. Two players, one alternative each, two comparisons, done.
+
+To show that something is not an equilibrium, the work is much smaller, and different in kind. The opposite of "for every player and every alternative" is "there is at least one player with at least one better alternative". So you name one player, one deviation and two payoffs. Mum, mum is not an equilibrium: player 1 switches to fink and gets minus 1 instead of minus 2. One sentence is enough, but it has to contain the who and the what.
+
+Discussion: why insist on this so early? Because the whole lecture is a sequence of claims of the form "for every". No pair of prices is an equilibrium: that is a claim about every pair. A strategy names an action at every information set. A subgame-perfect equilibrium is a Nash equilibrium in every subgame. The algebra will be short. The quantifiers are the lecture.
+
+One point two. Best responses are to something, and may be many or none.
+
+A best response is always a best response to something: to an action of the rival, to a mix, or to a whole plan. So a sentence like "the best response is 30" is incomplete. "The best response to 30 is 30" is complete.
+
+And a best response is not always one thing. When a player is indifferent, there are several. When the payoff jumps, there may be none: in the Bertrand model of Lecture 2, if the rival's price is between cost and the monopoly price, the best response set is empty, because any price just below the rival's can be improved by a price closer to it. Keep that example warm. Part two of this narration is built on it.
+
+Slide 2 also recalls the two market results. In the linear Cournot duopoly each firm produces two thirds of the monopoly output. In the Bertrand duopoly both prices equal marginal cost. And it adds the sentence that opens Lecture 3: some games have no Nash equilibrium in pure strategies. Think of matching pennies, or of a penalty kick, where each player wants to be unpredictable.
+
+One point three. Expected payoffs.
+
+When something is random, a player values it by its expected payoff: each payoff times its probability, added up. If Chris goes to the opera with probability q, and Alex gets 2 when they meet at the opera and 0 when they do not, then going to the opera is worth 2 times q to Alex.
+
+When two players randomise independently, the probability of a pair of choices is the product of the two probabilities. Independence is an assumption, and in this lecture it will matter in a new way: a single player will randomise at several places in a tree, and we will ask whether those randomisations are independent of each other.
+
+One point four. Conditional probability, with ten cards.
+
+An illustration, not from the book. A box holds ten cards. On each card two words are written: a first word and a second word, each of them left or right. Four cards say left, left. Two say left, right. One says right, left. Three say right, right. You draw one card.
+
+The probability that the first word is left is 4 plus 2, over 10, which is 0.6. The probability that the second word is left is 4 plus 1, over 10, which is 0.5.
+
+Now the conditional question. Someone has seen the card and tells you the first word is left. What is the probability that the second word is also left? Only six cards are still possible, and four of them say left as the second word. So the answer is 4 over 6, two thirds. In general, the probability of A given B is the probability that both happen, divided by the probability of B. Here, 0.4 divided by 0.6.
+
+Notice two things. First, two thirds is not 0.5: learning the first word changes what you expect of the second. The two words are not independent. If they were, the share of left, left cards would be 0.6 times 0.5, which is 0.3, and it is 0.4. Second, the question "given that the first word is left" throws away the cards that start with right. They no longer matter.
+
+Now read each card as a plan in a game. The first word is what to do at one place, the second what to do at another. Drawing a card is a mixed strategy: a random choice of a whole plan. The conditional probability is what an observer, who sees the player arrive at the second place, would say about the player's behaviour there. That translation is the whole of part seven.
+
+One point five. A maximum that depends on a parameter.
+
+In Lecture 2 you maximised a function of one variable. In a dynamic game, the second mover maximises after seeing something, so the problem contains a parameter, and the solution is not a number. It is a function.
+
+The follower's problem of slide 37, which part eleven uses. Firm 2 has seen firm 1's output, q 1. The price is 100 minus q 1 minus q 2, the unit cost is 10, so firm 2 chooses q 2 to maximise, 90 minus q 1 minus q 2, times q 2. Treat q 1 as a fixed number. The derivative with respect to q 2 is 90 minus q 1 minus 2 q 2. Set it to zero: q 2 equals half of, 90 minus q 1. The second derivative is minus 2, so this is a maximum. And the corner: if q 1 is 90 or more, half of 90 minus q 1 is zero or negative, so the best non-negative output is zero.
+
+So the answer is not "q 2 equals 22.5". The answer is a rule. If firm 1 chose 20, the best reply is 35, which earns 35 times 35, which is 1,225. If firm 1 chose 60, the best reply is 15, which earns 225. For every q 1, a reply.
+
+Two habits follow. Write the reply as a function, for every value of the parameter. And if someone else anticipates your reply, that person must put your function into their problem first, and only then take the derivative. Part eleven shows what goes wrong when the order is reversed.
+
+One point six. Distribution functions.
+
+A mixed strategy over a finite list is a list of probabilities. A mixed strategy over a continuum, such as all prices between 1 and 2, cannot be a list. It is described by a distribution function: capital F of x is the probability that the chosen number is at most x. That is Tadelis Definition 6.3, printed page 104.
+
+His example is a firm that chooses a quantity between 30 and 50, all equally likely. Then F of 30 is zero, F of 50 is one, F of 40 is one half, and F of 35 is one quarter. Between 30 and 50, F of x is x minus 30, over 20.
+
+Three facts are all we need. F never decreases. It is zero at the bottom of the support and one at the top. And if F has no jumps, then no single number has positive probability, so two players who draw independently from such distributions tie with probability zero. A jump in F, which is called an atom, means that one number is chosen with positive probability.
+
+Practise saying the complement. If my rival's price is drawn from F and I charge p, the probability that my rival is cheaper is F of p, and the probability that my rival is dearer is 1 minus F of p. Part three turns on that sentence.
+
+One point seven. Surplus, and what efficient means.
+
+Habit five asks for a sentence on efficiency after each equilibrium. There are two yardsticks, and they answer different questions.
+
+The first is Pareto. A result is Pareto optimal for a group if nobody in the group can be made better off without making someone else in it worse off. In a game, the group is usually the players. Fink, fink is not Pareto optimal for the two suspects, because both prefer mum, mum.
+
+The second is total surplus, for market games. Add what the consumers gain to what the firms gain. With demand price equals 100 minus quantity and unit cost 10, suppose 60 units are sold at a price of 40. The consumers' surplus is the triangle between the demand line and the price: one half of 60 times 60, which is 1,800. The firms earn a margin of 30 on 60 units, which is also 1,800. The total is 3,600. The best possible total is reached when the price equals the cost, so that 90 units are sold: one half of 90 times 90, which is 4,050. The difference, 450, is the deadweight loss.
+
+So say which group you are talking about. A change can be bad for both firms and good for society, or good for one firm and bad for the other. "Efficient" without a group is an incomplete word, in the same way that "best response" without a rival's strategy is an incomplete phrase.
+
+One point eight. Two ways of proving things.
+
+Proof by cases. To prove something about every situation, split all the situations into cases, such that every situation belongs to exactly one, and then prove it in each. The split has to be complete. Take all pairs of prices of two firms. Either the prices are equal or they are different. If they are different, one of them is lower, and that lower price is either at least 40 or below 40. Every pair falls somewhere. Part two uses exactly this split, and there the art is to notice which firm wants to deviate, because it is not always the same one.
+
+Proof by induction. To prove something about trees of every length, prove it first for the shortest trees. Then prove this: if the claim holds for all shorter trees, it holds for a tree one step longer. The two together cover every finite length, like climbing a ladder of which you know how to step on the first rung and how to go from each rung to the next. Backward induction, in part eight, is that argument turned into a method for solving games. And its weak point is visible already: a ladder with no last rung cannot be climbed down from the top. Games without a last move need something else.
+
+Recap of part one. A Nash equilibrium claims something for every player and for every alternative of that player; to refute it, name one player, one deviation and two payoffs. A best response is always to something, and the set of best responses can be large or empty. Expected payoffs weigh payoffs by probabilities. The conditional probability of A given B is the probability of both over the probability of B, and it ignores everything outside B. A maximum with a parameter is a function. A distribution function gives the probability of a number at most x. Efficiency needs a group and a yardstick. Proofs go by complete cases, or by induction.
+
+Spoken checklist. You should be able to: state the definition of Nash equilibrium with both quantifiers; count how many comparisons a check needs; refute an equilibrium with one sentence; compute a conditional probability from a list of plans; solve a maximisation with a parameter and write the answer as a function, corner included; read F of p and 1 minus F of p as probabilities about a rival; compute consumers' surplus, profits and deadweight loss with linear demand; split a set of situations into complete cases.
+
+Think-aloud checks.
+
+Question one. A classmate writes: "Fink, fink is a Nash equilibrium, because if player 1 switched to mum they would get minus 5 instead of minus 4." The conclusion is right. What is missing? Pause here.
+
+Answer. The second player. The definition says for every player, and the sentence checks only player 1. The complete version adds: and if player 2 switched to mum, player 2 would get minus 5 instead of minus 4. In a symmetric game you may write "and the same holds for player 2 by symmetry", but you have to write it. The habit costs one line here. In a tree with several players and several nodes, it is the difference between a proof and a guess.
+
+Question two. Go back to the box of ten cards. You learn that the first word is right. What is the probability that the second word is left? And what does the comparison with two thirds tell you? Pause here.
+
+Answer. Four cards start with right: one says right, left and three say right, right. So the probability is 1 over 4. After a first word left, the second word is left with probability two thirds; after a first word right, with probability one quarter. The behaviour written in the second place depends on the first. A player who draws whole plans from a box can correlate what they do in different places. Whether that correlation is ever visible to an opponent is the question of part seven.
+
+Question three. A firm with unit cost 5 faces the demand 40 minus p. Which price does it charge, how much does it sell, and what does it earn? Pause here.
+
+Answer. It maximises, p minus 5, times, 40 minus p. Expanding is not necessary: the derivative is 40 minus p, minus, p minus 5, which is 45 minus 2 p. Setting it to zero gives p equals 22.5. It sells 40 minus 22.5, which is 17.5 units, at a margin of 17.5, and earns 17.5 times 17.5, which is 306.25. Remember these numbers. In part two, 40 minus p will be the demand left over for the more expensive of two firms, and 306.25 will be the profit a firm can always secure, whatever its rival does.
+
+End of part one.

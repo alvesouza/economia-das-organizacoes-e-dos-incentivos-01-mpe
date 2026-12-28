@@ -1,0 +1,137 @@
+Lecture 3, deep narration. Part fifteen: support. Pitfalls, the spoken formula sheet, the routines, the reading route, a self-test, a glossary, and the whole lecture in five lines.
+
+This part is for revision. Each section can be replayed on its own.
+
+Fifteen point one. Pitfalls. Each said as "the error is", then "the correction is".
+
+Pitfall one. The error is: "The equilibrium is 45 and 22.5", or "the equilibrium is that both go to the opera". The correction is: those are outcomes. An equilibrium is a pair of complete strategies: 45, and half of 90 minus q 1 for every q 1; opera, and follow Alex.
+
+Pitfall two. The error is: leaving a page blank "because it is never reached". The correction is: the unreached page is what the other player reads before choosing. Fill in every information set.
+
+Pitfall three. The error is: "They would undercut each other, so there is no equilibrium." The correction is: list the cases. At low prices it is the cheaper firm that deviates, and it deviates upward.
+
+Pitfall four. The error is: checking one player. The correction is: every claim of equilibrium has two "for every"s, the players and the alternatives, and in a tree a third, the subgames.
+
+Pitfall five. The error is: "The threat is not credible, so it is not a Nash equilibrium." The correction is: it may well be a Nash equilibrium. What it is not is subgame perfect, and to show that you name the subgame, the player, the deviation and the two payoffs.
+
+Pitfall six. The error is: "Alex moves first in time, so Chris is a follower." The correction is: what counts is what Chris knows. With a dead battery the game is simultaneous.
+
+Pitfall seven. The error is: letting a subgame start inside a simultaneous stage. The correction is: a subgame starts at a node that is alone in its information set, and it cuts no information set.
+
+Pitfall eight. The error is: solving the last stage and keeping only one of its equilibria. The correction is: go back to the root once for each equilibrium of the last stage, the mixed one included.
+
+Pitfall nine. The error is: checking the last stage and the root and skipping the middle. The correction is: "ignore and doomsday, with confront and doomsday" passes in the war stage and fails at player 2's decision.
+
+Pitfall ten. The error is: differentiating the leader's profit before substituting the follower's function. The correction is: substitute first. The other order gives Cournot, 30.
+
+Pitfall eleven. The error is: "It is an equilibrium, so it is efficient", or saying "efficient" without saying for whom. The correction is: write a separate sentence, with the group and a number.
+
+Pitfall twelve. The error is: "A longer punishment is a stronger one." The correction is: compare the values left to the deviator, and check that the punishment would be carried out.
+
+Pitfall thirteen. The error is: "With ties there are several solutions." The correction is: without ties the solution is unique. With ties it may still be unique, as in the phone call.
+
+Fifteen point two. The spoken formula sheet.
+
+Use it for active recall. Pause after each label, say the formula yourself, then listen to the answer.
+
+Formula one: residual demand with capacity 60. Pause. If the rival is cheaper and its price is below 40, a firm charging p sells 40 minus p, or zero if that is negative.
+
+Formula two: the retreat price in the pricing game. Pause. 22.5, which sells 17.5 units and earns 306.25.
+
+Formula three: the best response in the appendix. Pause. Against a rival's price of at most 1: charge 1 if that price is at most, 1 minus q bar, over q bar; otherwise the best response is empty.
+
+Formula four: the mixed pricing equilibrium. Pause. F of p equals, q bar minus, 1 minus q bar over p, all over, 2 q bar minus 1. It runs from, 1 minus q bar, over q bar, up to 1, and the expected profit is 1 minus q bar.
+
+Formula five: the principle of indifference. Pause. For every player, everything in the support pays the equilibrium payoff, and nothing outside pays more.
+
+Formula six: the number of pure strategies. Pause. The product of the numbers of actions, one factor for each information set.
+
+Formula seven: from pages to plans, and back. Pause. Multiply the probabilities of the pages. To go back, take the conditional probability among the plans that reach the page.
+
+Formula eight: sequential rationality. Pause. A best response to the opponents' strategies at every information set of the player.
+
+Formula nine: subgame perfection. Pause. For every subgame, the restriction of the profile is a Nash equilibrium of it.
+
+Formula ten: the follower. Pause. q 2 of q 1 equals half of 90 minus q 1, for q 1 up to 90, and zero above.
+
+Formula eleven: Stackelberg against Cournot. Pause. 45 and 22.5 against 30 and 30. Prices, 32.5 against 40. Profits, 1,012.5 and 506.25 against 900 each. Total surplus, 3,796.875 against 3,600, with 4,050 as the maximum.
+
+Formula twelve: the general case, with A equal to a minus c. Pause. Leader A over 2, follower A over 4; Cournot A over 3 each.
+
+Formula thirteen: work or shirk. Pause. Shirking is the cost of monitoring over the wage. Monitoring is the cost of effort over the wage.
+
+Formula fourteen, reading: grim trigger with the Cournot numbers. Pause. Delta at least, 1,139.0625 minus 1,012.5, over 1,139.0625 minus 900, which is nine seventeenths.
+
+Fifteen point three. The routines.
+
+Routine one: show that there is no pure equilibrium. Split all profiles into cases that cover everything. In each, name the player, the deviation and the two payoffs. Finish with: in every case somebody deviates.
+
+Routine two: write a strategy. List the information sets, name them by what has happened, write the key, give an action for each, count.
+
+Routine three: solve a tree with perfect information. Last nodes first, one line per node, unreached nodes included. Then the profile as a pair, the path, the payoffs, the sentence on efficiency.
+
+Routine four: find all subgame-perfect equilibria with simultaneous stages. Mark the subgames. Find all equilibria of the smallest ones, mixed included. Replace each by its value, and go up. Repeat for each equilibrium. Write each result as a pair of complete plans.
+
+Routine five: answer "explain" or "discuss". Claim, mechanism, number, limit.
+
+Fifteen point four. The reading route, addresses only.
+
+For trees and strategies: Tadelis chapter 7, printed pages 129 to 150. For credibility and subgame perfection: Tadelis sections 8.1 to 8.3, printed pages 151 to 169. In Gibbons: section 2.1.A, from page 57; Stackelberg, pages 61 to 64; extensive form and subgames, pages 115 to 129. The formal version: M W G section 7.C, pages 221 to 227, and section 9.B, pages 268 to 282. For capacity limits: Cabral section 8.1, pages 190 to 193, and M W G section 12.C, pages 394 to 395.
+
+Exercises. In Tadelis: exercises 7.1 and 7.2, page 147; 7.4 and 7.6, pages 148 to 149; 7.9 and 7.10, pages 149 to 150; 8.1, 8.2 and 8.4, page 170; 8.10 and 8.11, pages 172 to 173. In M W G: 9.B.4 and 9.B.5, page 302, and, for pricing with capacity limits, 12.C.11, page 432, which is hard. In the project: the practice list and the list of real exercises for Lecture 3, in the Listas folder, with their solutions; the three quizzes for Lecture 3 in the Simulados folder; the notes of unit L 0 3; and the advanced slides for Lecture 3, in the folder Aula, advanced.
+
+Three warnings about Tadelis's chapter 8 before you start. Exercise 8.1 calls the game sequential, but the figure it points to is the voluntary battle of the sexes. Exercise 8.2 asks for a mixed equilibrium of the war stage, and with the printed payoffs there is none. And on page 163 the follower's best reply to 20 is 35, not 40.
+
+Fifteen point five. Self-test. Answer out loud before listening on.
+
+Question one. Two firms, demand 100 minus p, cost 5, capacity 60. Firm 1 charges 50 and firm 2 charges 45. Who deviates, and to what? Pause here.
+Answer. Firm 1. The lower price is at least 40, so firm 2 serves all 55 units and firm 1 earns zero. Charging 44, firm 1 would sell 56 units at a margin of 39 and earn 2,184.
+
+Question two. A player has three information sets, with two, two and three actions. How many pure strategies? How many free numbers in a mixed strategy, and in a behavioural one? Pause here.
+Answer. Twelve strategies. Eleven free numbers in a mixed strategy. One plus one plus two, four, in a behavioural strategy.
+
+Question three. Why may a subgame not cut an information set? Pause here.
+Answer. Because the players in the subgame must know that they are in it. If a node inside shares an information set with a node outside, the player there does not know whether the subgame has been reached, and their best response depends on what happens outside it.
+
+Question four. In the phone call, how many Nash equilibria have both players at the football, and how many of them are subgame perfect? Pause here.
+Answer. Infinitely many: Chris goes to the football after football, and to the opera with any probability up to one half after opera. None is subgame perfect, because after opera Chris would go to the opera for sure.
+
+Question five. Give the subgame-perfect equilibria of the voluntary battle of the sexes. Pause here.
+Answer. Three pairs. Yes and opera, with opera. No and football, with football. And no, with two thirds opera after yes, against one third opera for Chris.
+
+Question six. Why does the leader produce more than in Cournot? Two sentences. Pause here.
+Answer. Its output is seen before the follower chooses, and the follower answers one more unit with half a unit less. That retreat raises the price on all the leader's units, so expanding beyond 30 pays, up to 45.
+
+Question seven. Is the Stackelberg outcome efficient? Pause here.
+Answer. For society, no: total surplus is 3,796.875, below 4,050, though above Cournot's 3,600. For the two firms, no: 28 and 17 would give both more. And compared with Cournot it is not a Pareto improvement, because the follower loses.
+
+Question eight. In the missile crisis, what is the difference between the two subgame-perfect equilibria, and where does it come from? Pause here.
+Answer. In one, player 1 ignores; in the other, player 1 escalates and player 2 backs down. The difference comes from what both expect in a war that never happens: both retreat, or both doomsday.
+
+Fifteen point six. Glossary.
+
+Behavioural strategy: an independent probability distribution over actions at each information set.
+Capacity: the largest quantity a firm can sell.
+Extensive form: players, payoffs over outcomes and a tree with information, all common knowledge.
+Follower: the player who acts after seeing the leader's move.
+Information set: the nodes that a player cannot tell apart when moving.
+Off the path: said of an information set that is never reached when the profile is played.
+Outcome: the end of the game that is reached.
+Perfect information: every information set is a single node, and Nature does not move.
+Perfect recall: no player forgets what they knew or did.
+Residual demand: what is left for the dearer firm after the cheaper one has sold its capacity.
+Sequential rationality: a best response at every information set.
+Strategy: a complete plan, with an action at every information set.
+Subgame: a node alone in its information set, with everything that follows, cutting no information set.
+Subgame-perfect equilibrium: a profile whose restriction to every subgame is a Nash equilibrium.
+Support: the strategies, or prices, played with positive probability or density.
+
+Fifteen point seven. The whole lecture in five lines.
+
+When prices cannot settle, firms draw them at random, from distributions that keep each other indifferent.
+A tree says who knows what, and a strategy says what to do at every information set, reached or not.
+A Nash equilibrium may rest on instructions that nobody would follow; subgame perfection tests them all.
+Solve from the end: last nodes first, or the smallest subgames, once for each of their equilibria.
+A threat works if it leaves a low value and would really be carried out; and whether the result is efficient is always a separate question.
+
+End of part fifteen, and end of the deep narration of Lecture 3.

@@ -1,0 +1,58 @@
+Lecture 3, deep narration. Mixed strategies and dynamic games: from prices that cannot settle to plans that must be credible. Part zero: how to listen.
+
+What this is.
+
+This is a deep listening version of Lecture 3 of Economia das Organizações e dos Incentivos, the game theory course of the M P E at Insper, taught by Isabela Brandão Furtado on Tuesday, the 27th of October 2026, from the slide file Lecture03: slides 1 to 43, and then an appendix, slides 44 to 49. Lecture 3 is the last of the course's three foundational classes, so this narration goes deeper than the deck. It rebuilds the prerequisites first, it solves every example of the slides completely, it adds worked examples from first principles, it stops after each result to ask why each assumption is there and what breaks without it, and it ends each part with think-aloud questions, a pause, and a reasoned answer.
+
+There is already a shorter narration, called lecture 03 notes narrated. That one follows the written notes, which were prepared before the slides existed. This one follows the slides that were actually used, in their order.
+
+The books, named once. "Tadelis" means Steven Tadelis, Game Theory: An Introduction, Princeton University Press, 2013. The slides follow it, and its definitions and page numbers are the reference. "Gibbons" means Robert Gibbons, Game Theory for Applied Economists, 1992. "M W G" means Mas-Colell, Whinston and Green, Microeconomic Theory, 1995, the formal reference. "Cabral" means Luís Cabral, Introduction to Industrial Organization, second edition, 2017. Page numbers are the books' printed page numbers. Slide numbers are the numbers printed at the bottom of the slides of Lecture 3. The file has 90 pages, because many slides build up in steps, so do not look for slide 37 on page 37 of the file.
+
+How the mathematics is said. Every formula is dictated in words, the way you would read it to someone writing on a board. "u i" is player i's payoff. "s minus i" is the list of strategies of everyone except player i. "sigma i" is a mixed or behavioural strategy of player i. "x zero" is the first node of a tree, its root. "h i" is one of player i's information sets. "q 2 of q 1" is a function: firm 2's output written as a reply to every possible output of firm 1. "Capital F of p" is the probability that a price is at most p. "S P E" is a subgame-perfect equilibrium. "Delta", which appears only from part thirteen on, is the discount factor.
+
+One naming rule for the battle of the sexes. In the sequential version, Chris moves after seeing Alex's choice, and has four plans. In writing they are two letters each: the first letter is what Chris does after opera, the second what Chris does after football. For the ear, I will give them names. "Always opera" is o o. "Follow Alex" is o f. "Do the opposite" is f o. "Always football" is f f.
+
+Labels you will hear. Examples from the slides are called "the slides' example". Examples from the books are named with their book and page. Examples built for this narration are introduced with the words "an illustration, not from the book", so you never confuse a constructed number with one from the course material.
+
+Scope. The examinable material is what the slides teach: price competition with capacity limits, mixed strategies and the principle of indifference, the existence theorem, game trees and information sets, strategies as complete plans, mixed and behavioural strategies with perfect recall, sequential rationality, backward induction, subgames and subgame-perfect equilibrium, and the slides' five examples and the mini case. Some passages are reading: the centipede game, the absent-minded driver, repeated games, which belong to Lecture 5, and the empirical studies in part fourteen. Each time, the narration says so. The course excludes mechanism design beyond Lecture 9, cheap talk and moral hazard; none of that is developed here.
+
+Five habits to listen for.
+
+Most of the difficulty of this lecture is not in the algebra. It is in saying things completely. Five habits do most of the work. They come back in every part, and leaving one out is a point that costs marks in written answers.
+
+Habit one: say "for every". An equilibrium is a claim about every player and every alternative that player has, and in a tree it is a claim about every node. "Firm 2 produces 22.5" is a number. "For every output q 1 that firm 1 might have chosen, firm 2 produces half of 90 minus q 1" is a strategy. When you finish a sentence, ask it three questions: for every player, for every alternative, at every node?
+
+Habit two: when an argument goes by cases, list all the cases first, and then, in each one, name who deviates and to what. "This is not an equilibrium because they would undercut" is half an answer. "At equal prices of 10, firm 1 cuts to 9.50, sells 60 instead of 45, and earns 270 instead of 225" is an answer.
+
+Habit three: write the whole plan, and write the equilibrium as a pair. A strategy names an action at every information set of the player, including the ones the plan itself never reaches. An equilibrium is an ordered pair of strategies, one per player. It is not the path that is played, not the outcome, not the payoffs, and not a set of actions.
+
+Habit four: check every subgame, on the path and off it. The places that are never reached are exactly where a bad equilibrium hides. In Lecture 5 you will do the same thing under another name, when you check the punishment state of a repeated game.
+
+Habit five: after finding an equilibrium, say in a separate sentence whether it is efficient. Each player doing the best they can, given the others, does not make the result good for the players, or for society. That comparison needs its own sentence and, if possible, its own number.
+
+Two more ideas come back all the time. The first is about threats: a threat works through how low the value is that it leaves to the person threatened, and only if carrying it out is optimal at the moment it would have to be carried out. The second is about writing. When a question says "explain" or "discuss", answer in four moves: the claim, the mechanism, a number or an example, and the limit of the argument. Two such answers are modelled aloud in part thirteen.
+
+The parts. There are sixteen, numbered zero to fifteen, and each one is also a separate file, so that a listening app can treat it as a track.
+
+Part zero is this introduction.
+Part one is what you need: Nash equilibrium, expected values, conditional probability, a maximum that depends on a parameter, distribution functions, surplus, and proofs by cases and by induction.
+Part two is price competition with capacity limits, and the complete proof that no pair of prices is an equilibrium.
+Part three derives the mixed equilibrium of the appendix, line by line: a distribution of prices.
+Part four is mixed strategies and existence, in short.
+Part five is game trees and information sets.
+Part six is strategies as complete plans, and the difference between a strategy, a path, an outcome and a payoff.
+Part seven is mixed against behavioural strategies, and perfect recall.
+Part eight is sequential rationality and backward induction.
+Part nine is subgames and subgame-perfect equilibrium.
+Part ten solves the slides' Examples 2 and 3 completely.
+Part eleven is Stackelberg, compared with Cournot.
+Part twelve is the Cuban missile crisis.
+Part thirteen is what makes a threat work: the bridge to repeated games, the mini case with and without commitment, and the two model answers.
+Part fourteen is the five foundations, including how these results are tested with data.
+Part fifteen is support: pitfalls, a spoken formula sheet, routines, the reading route, a self-test, a glossary, and the lecture in five lines.
+
+How to use the think-aloud checks. At the end of each part you will hear a question followed by the words "pause here". Stop the audio, answer out loud or on paper, then resume. Listen to the answer for its form as much as for its result: who, what, at which node, compared with what.
+
+One sentence to carry through the whole lecture. A strategy says what you would do everywhere, and an equilibrium worth believing is one whose instructions the players would really carry out everywhere, including in the places that play never reaches.
+
+End of part zero.

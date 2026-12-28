@@ -1,0 +1,100 @@
+Lecture 3, deep narration. Part four: mixed strategies and existence, in short. The tools of Lecture 2, tightened for use in trees.
+
+This part covers slides 8 to 17 of Lecture 3 and Tadelis sections 6.1, 6.2 and 6.4, printed pages 101 to 123. Everything on the slides is examinable. These slides repeat the end of Lecture 2, so this part is a compressed version. For the slow one, with the proofs read line by line, more examples and the proof of the existence theorem, listen to parts six to ten of the deep narration of Lecture 2.
+
+The claim of this part. A player mixes only between strategies that pay the same, and leaves out only strategies that do not pay more. Those two conditions, required of every player, are equivalent to Nash equilibrium. And every finite game has at least one equilibrium of this kind.
+
+Four point one. What a mixed strategy is.
+
+Slide 8. A mixed strategy of player i is a probability distribution over that player's pure strategies: a non-negative number for each strategy, and the numbers add up to one. The support is the set of strategies that get a positive probability. A pure strategy is the special case in which one strategy gets probability one.
+
+The slide adds a sentence about why: a player randomises to avoid being predictable, to surprise, or to avoid being surprised. The pricing game is a good example of both. A shop with a predictable discount is undercut. A shop with an unpredictable one is not.
+
+Notice the word strategies in the definition. The randomisation is over whole strategies. In a game where each player acts once and at the same time, a strategy is an action, and nothing is lost by saying "a random action". From part six on, a strategy will be a plan with several instructions, and a mixed strategy will be a random choice of a whole plan. That small word is why part seven exists.
+
+Four point two. Expected payoffs.
+
+Slide 9 has three formulas. In words. The payoff of a profile of mixed strategies is the average of the payoffs of all pure profiles, each weighted by its probability, and that probability is a product, because the players randomise independently. The payoff of one pure strategy against the others' mixes is the average over what the others may do. And the payoff of a mixed strategy is the average of the payoffs of its pure strategies, weighted by their probabilities.
+
+The third is the one that does the work. An average is never larger than its largest term. And it equals its largest term only if every term with positive weight is equal to it.
+
+Four point three. The principle of indifference.
+
+Slide 10. A profile sigma star is a Nash equilibrium if and only if, for every player i, two conditions hold.
+
+Condition one: for every pure strategy in the support of player i's mix, the expected payoff is the same, and equal to the equilibrium payoff.
+Condition two: for every pure strategy outside the support, the expected payoff is not larger than that.
+
+The proof, in two short paragraphs. Slide 11: suppose both conditions hold. Any alternative mix pays an average of numbers, none of which exceeds the equilibrium payoff. So no alternative mix pays more, for any player, and that is the definition of equilibrium.
+
+Slide 12: suppose the profile is an equilibrium, and suppose that two strategies in some player's support paid different amounts. Then that player could move the probability of the worse one to the better one, and earn strictly more. That contradicts equilibrium. The same argument, moving probability to a better strategy outside the support, gives condition two.
+
+A practical consequence: to verify an equilibrium you never need to test mixed deviations. Testing every pure alternative is enough. But it must be every one, inside and outside the support, and for every player.
+
+Four point four. The battle of the sexes, solved again.
+
+Slides 13 to 16. Alex and Chris choose, without seeing each other's choice, between the opera and the football. If they meet at the opera, Alex gets 2 and Chris gets 1. If they meet at the football, Alex gets 1 and Chris gets 2. If they are apart, both get 0.
+
+Let q be the probability that Chris goes to the opera. For Alex, the opera pays 2 q and the football pays 1 minus q. The opera is better when q is above one third, the football when q is below one third, and at exactly one third Alex is indifferent.
+
+Let p be the probability that Alex goes to the opera. For Chris, the opera pays p and the football pays 2 minus 2 p. The opera is better when p is above two thirds, the football when p is below, and at two thirds Chris is indifferent.
+
+So there are three equilibria, and I write each as a pair, Alex's strategy first. Opera, opera. Football, football. And the mixed one: Alex goes to the opera with probability two thirds, Chris goes to the opera with probability one third.
+
+Slide 16 has the sentence to remember: in the mixed equilibrium, each probability is pinned down by the other player's payoffs. Alex's payoffs produce the number one third, and it is Chris who uses it.
+
+Efficiency, in a separate sentence. In the mixed equilibrium each expects two thirds. In either pure equilibrium the worse-off player gets 1. So both pure equilibria are better for both players: the mixed one is not Pareto optimal. The reason is waste. The probability that they end up in different places is two thirds times two thirds, plus one third times one third, which is five ninths. More than half of the time the evening is lost, and nobody did anything irrational.
+
+Keep this game in your ear. In the next part Chris will receive a phone call, and the same payoffs will give a different answer.
+
+Four point five. Condition two is not decoration.
+
+Most mistakes with mixed strategies come from checking condition one and stopping. Here is a small example in which the second condition decides everything.
+
+An illustration, not from the book. Player 1 chooses top or bottom, player 2 chooses left or right. If the choices are top and left, or bottom and right, player 1 gets 4 and player 2 gets 0. Otherwise player 2 gets 4 and player 1 gets 0. By symmetry, each plays one half and one half, and each expects 2.
+
+Now give player 1 a third strategy, safe, that pays 1 to player 1 whatever player 2 does. Is the old profile, with safe never played, still an equilibrium? Condition one: top pays 2, bottom pays 2. Condition two: safe pays 1, which is not more than 2. Yes.
+
+Change the safe payoff to 3. Condition one still holds exactly as before. Condition two fails: safe pays 3. Player 1 deviates from the mix to safe. The profile is no longer an equilibrium, although nothing changed in the strategies that were being played. The strategy that breaks it is one that the profile never uses.
+
+Remember the shape of that sentence. In part nine, an equilibrium will be broken by something that happens in a part of the tree that the play never reaches. It is the same lesson: what is not played must be checked too.
+
+Four point six. How to read a mixed strategy.
+
+Slide 17 lists three common interpretations. Beliefs: the mix of player j is what player i believes about j, even if j does not feel like tossing a coin. Empirical frequencies: over many repetitions, the actions appear in those proportions, as with penalty kicks or weekly promotions. Population distribution: in a large population, each person plays one action for sure, and the probabilities are shares of the population. In all three, the mathematics is the same. In a written answer, choose the one that fits the example and say it in one sentence.
+
+Four point seven. Existence.
+
+Slide 17. Theorem, Nash, 1950: every finite normal-form game has a Nash equilibrium in mixed strategies.
+
+Finite means a finite number of players and a finite number of pure strategies for each. The theorem promises at least one equilibrium. It does not promise that it is unique, or that it is pure, or that it is good for anybody.
+
+Test it on the pricing game. If prices are whole cents from 0 to 100, each firm has ten thousand and one strategies: a large number, but finite. So an equilibrium exists. We know it is not pure, by part two, so it must be mixed. If prices are real numbers, the game is infinite and its payoffs jump, and the theorem says nothing. And yet part three found an equilibrium by construction. So the theorem gives a sufficient condition, not a necessary one. When it does not apply, existence is an open question to be answered by hand, and the answer may be yes, as in part three. In Lecture 2, with continuous quantities, Cournot was another yes.
+
+The theorem will be used for trees as well. A finite tree has a finite number of strategies, so it can be written as a finite matrix, so it has a Nash equilibrium. Part nine asks for more: an equilibrium that is still an equilibrium in every part of the tree. That exists too, and the reason is Nash's theorem applied piece by piece.
+
+Discussion: what does each assumption do in the theorem? Finiteness of the strategy sets gives a best response to everything, since a finite list always has a largest element. The pricing game with real numbers lost exactly that. Mixing fills the gaps between pure strategies, so that a best response can change gradually instead of leaping. Take away mixing and matching pennies has no equilibrium. Take away finiteness, and you may still have one, but nobody guarantees it.
+
+Four point eight. The routine for two strategies each.
+
+For a two-by-two game: name one probability for each player. Write the payoff of each of player 1's pure strategies as a function of player 2's probability. Find where they are equal. Do the same for player 2. Write each best response in three pieces: below, at and above the threshold. Find every pair where both are satisfied, corners included. Write each equilibrium as an ordered pair. Compute the payoffs. Then add the sentence on efficiency.
+
+Recap of part four. A mixed strategy is a distribution over whole strategies. A profile is an equilibrium exactly when, for every player, everything played pays the same and nothing left out pays more. The probabilities of one player come from the payoffs of the other. The battle of the sexes has three equilibria, and the mixed one is worse for both players. A finite game always has at least one equilibrium; an infinite one may or may not.
+
+Spoken checklist. You should be able to: define a mixed strategy and its support; say the three expected-payoff formulas in words; state the principle of indifference with both conditions and both quantifiers; sketch its proof in two paragraphs; find all equilibria of a two-by-two game and write each as a pair; give an example in which condition two fails; state Nash's theorem, say what finite means, and say why the condition is sufficient but not necessary.
+
+Think-aloud checks.
+
+Question one. Slide 17 ends with a note: a profile of pure strategies is also a profile of mixed strategies, and then it asks, why? Answer, and say what follows for the theorem. Pause here.
+
+Answer. A pure strategy is the same thing as the distribution that puts probability one on it. So every pure profile is one particular mixed profile. It follows that every pure equilibrium counts as an equilibrium in mixed strategies: when the theorem says "in mixed strategies", it allows pure ones. The prisoner's dilemma satisfies the theorem with fink, fink. Only when no pure equilibrium exists does the theorem force real randomisation.
+
+Question two. In the battle of the sexes, suppose Alex likes the opera more: meeting there now pays Alex 4 instead of 2, and Chris's payoffs do not change. In the mixed equilibrium, whose probability changes? Pause here.
+
+Answer. Chris's. Alex's indifference is now 4 q equal to 1 minus q, so q is one fifth instead of one third: Chris goes to the opera less often. Alex's own probability stays at two thirds, because it comes from Chris's payoffs, and those did not change. It sounds wrong: Alex likes the opera more and does not go more often. But in a mixed equilibrium a player's probability is there to keep the other player indifferent, not to express a preference. The preference appears in Alex's expected payoff, which rises from two thirds to four fifths.
+
+Question three. In a game with three strategies each, a student finds probabilities that make player 1 indifferent between two of player 1's strategies, does the same for player 2, and writes "this is a Nash equilibrium". What is still missing? Pause here.
+
+Answer. Condition two, for both players. Player 1 has a third strategy outside the support, and it must be shown that it does not pay more against player 2's mix. The same for player 2's third strategy against player 1's mix. Two more comparisons, two more lines. Without them the answer has shown that the players are willing to mix between those two strategies, but not that they would not rather do something else.
+
+End of part four.

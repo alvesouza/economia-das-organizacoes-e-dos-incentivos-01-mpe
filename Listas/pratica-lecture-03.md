@@ -40,10 +40,13 @@ Pages: Tadelis exercises 6.3 on p. 123 and 6.5 on p. 124; 7.1–7.2 on p. 147, 7
 p. 302 (2-up scan: PDF page index 161, left half). Game trees are cropped from the book pages into
 `Listas/figures/`.
 
-**Not in this list on purpose.** The slides' Edgeworth example (capacity constraints) has no exercise
-among the four books' lists; read the appendix slides 80–90. Stackelberg (slide 71) and the Cuban
-missile crisis (slide 72) are practised in Lecture 4's list together with the entry-deterrence and
-commitment exercises. The mini case (slides 73–79) is graded in-class work; its analogues Tadelis
+**Not in this list on purpose.** For the slides' Edgeworth example (capacity constraints), the book
+exercise is MWG 12.C.11 (p. 432), graded C, the hardest level, and solved in the MWG solutions manual
+(pp. 12-19 to 12-21). Its part (b) also needs $p(q_1+q_2)>c$: the manual lists the omission as a
+first-printing erratum, and the slides' capacities (60 each) do not satisfy it. For the slides'
+numbers use their own four cases (slides 4–14) and the appendix (slides 80–90). Stackelberg (slide 71)
+and the Cuban missile crisis (slide 72) are practised in Lecture 4's list together with the
+entry-deterrence and commitment exercises. The mini case (slides 73–79) is graded in-class work; its analogues Tadelis
 6.4 "Monitoring" and 6.12 "The Tax Man" stay out so the list does not solve the case. Tadelis 6.3
 (item 15) and Gibbons 1.14 (item 14) go beyond the slides: 6.3 is strict dominance by mixed
 strategies (reading, Tadelis §6.3), 1.14 extends the proposition that a Nash equilibrium survives

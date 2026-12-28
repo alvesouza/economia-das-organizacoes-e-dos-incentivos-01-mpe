@@ -1,0 +1,91 @@
+Lecture 3, deep narration. Part fourteen: the five foundations, said explicitly.
+
+This part says, for the whole lecture, the five things the course calls the foundations: the formal definition of the problem; the solution conditions, with the efficiency benchmark; the assumptions and what each one buys; how results are stated formally; and how they are tested with data. The first four come from the slides and the books and are examinable. The fifth goes beyond the slides: except for the centipede evidence, which is in Tadelis, the studies come from outside the course books and are context, not examinable material.
+
+Fourteen point one. Foundation one: the formal definition of the problem.
+
+For a dynamic game, go through seven items, in this order. Say them for Stackelberg, as a drill.
+
+Players: firm 1 and firm 2. Order of moves: firm 1, then firm 2. Actions, at each information set: any non-negative output. Information: firm 2 observes q 1, so each q 1 is a separate information set. Nature: it does not move. Payoffs, at each end: 90 minus total output, times own output. Common knowledge: all of the above.
+
+And then a line that is often forgotten, the strategies: for firm 1 a number, for firm 2 a function of q 1. In a simultaneous game, actions and strategies are the same thing, and the line looks useless. In a dynamic game it is where the problem lies.
+
+For the pricing game with capacity: players, two firms; simultaneous prices; no observation; and payoffs in four branches, which require one more object, the rationing rule. A definition that leaves out the rationing rule is incomplete.
+
+Fourteen point two. Foundation two: the solution conditions, and the benchmark.
+
+There are five conditions in this lecture, each stronger than, or a working form of, one before it.
+
+Nash equilibrium: for every player, no alternative strategy pays more, given the others' strategies.
+Its working form with randomisation: for every player, everything in the support pays the same, and nothing outside pays more.
+Its working form when payoffs jump: for every candidate, except the equilibrium, name a player and a deviation.
+Sequential rationality: the best response is required at every information set.
+Subgame perfection: the restriction of the profile to every subgame is a Nash equilibrium there.
+
+The benchmark. For the players: is there another end of the game that is better for one and not worse for the others? For market games, also total surplus: is the price equal to the cost? None of the five conditions mentions the benchmark. That is why it needs a sentence of its own.
+
+Fourteen point three. Foundation three: the assumptions, and what each one buys.
+
+Limited capacity. It buys a residual demand for the expensive firm, and that destroys the equilibrium at cost. Remove it, and Bertrand returns.
+Efficient rationing. It buys a simple residual demand, 40 minus p. With another rule the numbers change, and the failure of price at cost remains.
+Finiteness: of the actions, so that a best one always exists; of the length, so that there is a last move. It buys Nash's theorem and backward induction.
+Perfect information. It buys a tree in which every node can be solved by itself. Remove it, and you need subgames.
+Observability of the first move. It buys commitment. Remove it, and Stackelberg becomes Cournot.
+Irreversibility of the first move. Remove it, and the leader would like to change after seeing the reply.
+Perfect recall. It buys the freedom to use behavioural strategies.
+No ties. It buys uniqueness. It is sufficient, not necessary.
+Common knowledge of rationality, also after surprises. It buys every backward step. It is the assumption most often doubted, and the next section shows that it is also the one most tested.
+
+Fourteen point four. Foundation four: how results are stated formally.
+
+Practise these sentences. Each has its quantifiers in place.
+
+"The game has no Nash equilibrium in pure strategies: for every pair of prices p 1, p 2, there are a firm i and a price that gives firm i a strictly larger profit against the rival's price."
+
+"The profile F comma F is a Nash equilibrium: for every firm and every price in the support, expected profit is 1 minus q bar, and for every price outside the support it is not larger."
+
+"The profile s 1 star, s 2 star is a subgame-perfect equilibrium if and only if, for every subgame, its restriction is a Nash equilibrium of that subgame."
+
+"The unique subgame-perfect equilibrium of the Stackelberg game is the pair: q 1 equal to 45; and q 2 of q 1 equal to half of 90 minus q 1, for every q 1 up to 90, and zero for every q 1 above."
+
+"The profile is a Nash equilibrium and is not subgame perfect: in the subgame that starts after this history, this player gains by this deviation, from this payoff to that one."
+
+Notice what does not appear: "the equilibrium is 45 and 22.5", "they would undercut", "the threat is not credible, so it is not an equilibrium". Each of these is an idea without its quantifiers.
+
+Fourteen point five. Foundation five: how these results are measured and tested.
+
+Begin with a difficulty that is special to this lecture. The theory speaks about plans. The data contain paths. In the phone call, "always opera" and "follow Alex" generate exactly the same observations, for ever. Nobody can tell from ordinary data what would happen at a node that is never reached. So there are three strategies for research. Create the deviation in a laboratory. Ask each participant for a complete plan, and then play it for them. Or find situations in which something outside the game changes the payoffs, and see whether the path changes as the theory says.
+
+First, prices with capacity limits. The testable prediction is that prices do not settle: they are dispersed, or move in cycles, even when costs do not change. In the laboratory, Kruse, Rassenti, Reynolds and Smith, Econometrica, 1994, compared four theories in markets of this kind: competitive pricing, price cycles, the mixed equilibrium and tacit collusion. None was fully consistent with the data; the theory of cycles did best in relative terms. In the field, Noel, Review of Economics and Statistics, 2007, used weekly data on petrol prices in Canadian cities. Some cities show steep asymmetric cycles, more often where there are more small firms. The threat to identification: prices also move because costs move. So cost has to be measured, here the wholesale price, and separated from the cycle.
+
+Second, the advantage of the leader. The testable prediction is a larger total output than in Cournot, with the leader producing more. Huck, Müller and Normann, Economic Journal, 2001, compared both games in the laboratory. Markets with a leader did produce more and were more efficient. But there were considerable deviations from the subgame-perfect prediction, which the authors attribute to an aversion to unfavourable inequality. The threat here is to interpretation: the experimenter controls the profits in money, and not what the participants care about.
+
+Third, backward induction itself. In the centipede game the prediction is to stop at once. Tadelis, printed page 160, reports that experiments since McKelvey and Palfrey, 1992, find that most people do not, and that Palacios-Huerta and Volij, 2009, found that 69 per cent of chess players do, and all the grandmasters. A later study, Levitt, List and Sadoff, American Economic Review, 2011, found chess players who rarely stopped at once, although many of them did reason backward in another game. So the evidence is mixed. The identification problem is precise: someone who continues may be unable to reason backward, may doubt that the other can, or may care about what the other earns. A single choice does not separate the three.
+
+Fourth, threats before anybody enters. Goolsbee and Syverson, Quarterly Journal of Economics, 2008, studied airlines. When Southwest operates at both ends of a route, but not yet on the route, the incumbents know that it may come. They cut fares already then: more than half of the total effect on their fares comes before the entry. The variation comes from the growth of Southwest's network, and not from the conditions of each route, which is what makes the comparison informative.
+
+Fifth, monitoring. Nagin, Rebitzer, Sanders and Taylor, American Economic Review, 2002, ran an experiment in a company's call centres, varying the rate at which reported calls were audited. A significant fraction of the employees behaved as the model says, cheating more when the audits were fewer. A substantial part did not react. Why was an experiment needed? Because in ordinary data monitoring and shirking are determined together, as in the mini case. Companies that monitor more may have more shirking, without one causing the other.
+
+Fourteen point six. What an empirical question looks like in this course.
+
+If you are asked how you would test one of these results, answer in four steps. The prediction: which variable moves, and in which direction, when which parameter changes. The data: who, where, how often. The comparison: which variation is not chosen by the players themselves. The threat: what else could produce the same pattern. An invented example: prediction, a higher cost of monitoring raises shirking; data, employees of several offices; comparison, offices whose software licence was renewed at a higher price; threat, those offices may differ in other ways.
+
+Recap of part fourteen. Define a dynamic game with seven items, and add the strategy sets. The conditions go from Nash equilibrium to equilibrium in every subgame, and none of them speaks of efficiency. Each assumption has a job, and you can name what fails without it. Formal statements carry their quantifiers. Data show paths and theory speaks of plans, so tests need experiments, complete plans or outside variation. The evidence supports cycles in prices, a leader's larger output and reactions to threats, with systematic deviations.
+
+Spoken checklist. You should be able to: define any game of the lecture formally; list the five conditions and say how they are related; say what each assumption buys; state five results with their quantifiers; explain why off-path behaviour is hard to observe; describe one test for pricing, one for leadership, one for backward induction and one for monitoring, each with its threat.
+
+Think-aloud checks.
+
+Question one. For twenty years no firm enters a market, and the incumbent never fights. A report concludes that the incumbent's threat to fight must be credible. What do you say? Pause here.
+
+Answer. The data show the path: no entry. They are compatible with a credible threat, with an empty threat that entrants believe, and with no threat at all, if entry is simply not profitable. The credibility of a threat is a statement about what the incumbent would do after an entry, and there was none. You would need an entry, or a change in the incumbent's payoffs after entry, or evidence on what it would earn by fighting and by accommodating.
+
+Question two. Across companies, those that monitor more also have more shirking. Does monitoring cause shirking? Use the mini case. Pause here.
+
+Answer. Not necessarily. In the model, monitoring is the cost of effort over the wage, and shirking is the cost of monitoring over the wage. Compare a company with a wage of 10 and one with a wage of 20. The first has monitoring 0.2 and shirking 0.1, the second 0.1 and 0.05. More monitoring goes with more shirking, and neither causes the other: both come from the lower wage. To measure the effect of monitoring, it has to be varied by something the company did not choose, as in the call-centre experiment.
+
+Question three. State formally that the pair "Alex, football; Chris, always football" is a Nash equilibrium of the phone call and is not subgame perfect. Pause here.
+
+Answer. "It is a Nash equilibrium: for Alex, given Chris's plan, football gives 1 and opera gives 0; for Chris, given football, the plan gives 2, and no other plan gives more. It is not subgame perfect: in the subgame that starts after Alex plays opera, the plan gives Chris 0, and opera would give 1; so the restriction of the profile to that subgame is not a Nash equilibrium." Both players in the first sentence. The subgame, the player, the deviation and two payoffs in the second.
+
+End of part fourteen.

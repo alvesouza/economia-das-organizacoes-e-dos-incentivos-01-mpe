@@ -1,0 +1,135 @@
+Lecture 3, deep narration. Part twelve: the Cuban missile crisis. Two futures, two equilibria, and a threat that nobody carries out.
+
+This part covers slide 38 of Lecture 3, Example 5, and Tadelis section 8.3.3, printed pages 163 to 166, where the example is credited to Gardner, 2003. All of it is examinable. The change in the cost of retreating, near the end, is an illustration, not from the book.
+
+The claim of this part. When the last stage of a game has two equilibria, the whole game may have two subgame-perfect equilibria with opposite behaviour at the beginning. Here the war stage is never reached in either of them, and yet it decides everything. The proof is the method of part nine, applied twice.
+
+Twelve point one. The game, stated formally.
+
+Players: player 1, the United States, and player 2, the Soviet Union. Timing: first, player 1 ignores the incident or escalates. If player 1 ignores, the game ends with 0 for each. After an escalation, player 2 backs down or proceeds to a nuclear confrontation. If player 2 backs down, player 1 gets 10 and player 2 gets minus 10. If player 2 confronts, there is a war stage: both choose at the same time to retreat or to go to doomsday. If both retreat, each gets minus 5. In any other case, each gets minus 100.
+
+In writing, player 1's actions are capital letters: I for ignore, E for escalate, R for retreat, D for doomsday. Player 2's are B for back down, N for the confrontation, and small r and small d for the war stage. For the ear, I will say the words.
+
+Information is imperfect, because the war stage is simultaneous.
+
+Information sets. Player 1 has two: the root, and the war stage. Player 2 has two: after the escalation, and in the war stage, where a single information set contains two nodes. So each player has two times two, four strategies.
+
+Player 1: ignore and retreat; ignore and doomsday; escalate and retreat; escalate and doomsday.
+Player 2: back down and retreat; back down and doomsday; confront and retreat; confront and doomsday.
+
+"Ignore and doomsday" sounds strange, but you know by now why it is there: it says what player 1 would do in a war that player 1 never starts.
+
+Subgames: three, the three dashed arcs of the slide. The whole game. The one that starts at player 2's decision after the escalation. And the war stage. The nodes inside the war stage do not start subgames, because the second mover's two nodes share an information set.
+
+Twelve point two. All the pure Nash equilibria.
+
+The matrix has 4 rows and 4 columns, sixteen cells. To check them, first find what each player wants against each strategy of the other.
+
+What does player 1 want? If player 2's plan is to back down, whatever comes after, then escalating gives 10 and ignoring gives 0: escalate. If player 2's plan is to confront and retreat, then escalating gives minus 5 at best, and ignoring gives 0: ignore. If player 2's plan is to confront and go to doomsday, escalating gives minus 100: ignore.
+
+What does player 2 want? If player 1 ignores, player 2 gets 0 with any plan: everything is a best response. If player 1's plan is escalate and retreat, backing down gives minus 10, confront and retreat gives minus 5, confront and doomsday gives minus 100: confront and retreat. If player 1's plan is escalate and doomsday, backing down gives minus 10 and any confrontation gives minus 100: back down.
+
+Now go through the sixteen cells, in groups.
+
+Player 1 ignores and player 2 would back down: four cells. Player 1 deviates to escalating, for 10 instead of 0.
+Player 1 ignores and player 2 would confront: four cells. Player 1 gets 0, and escalating would give minus 5 or minus 100. Player 2 gets 0 with any plan. Nobody deviates. Four equilibria.
+Escalate and retreat, against back down: two cells. Player 2 deviates to confront and retreat, for minus 5 instead of minus 10.
+Escalate and retreat, against confront and retreat: one cell. Player 1 deviates to ignoring, for 0 instead of minus 5.
+Escalate and retreat, against confront and doomsday: one cell. Player 1 deviates to ignoring, for 0 instead of minus 100.
+Escalate and doomsday, against back down: two cells. Player 1 gets 10, the maximum of the whole game. Player 2 gets minus 10, and confronting would give minus 100. Nobody deviates. Two equilibria.
+Escalate and doomsday, against confront: two cells. Player 1 deviates to ignoring, for 0 instead of minus 100.
+
+Four, four, two, one, one, two, two: sixteen cells. And six Nash equilibria in pure strategies. Say them as pairs. Ignore and retreat, with confront and retreat. Ignore and retreat, with confront and doomsday. Ignore and doomsday, with confront and retreat. Ignore and doomsday, with confront and doomsday. Escalate and doomsday, with back down and retreat. Escalate and doomsday, with back down and doomsday.
+
+There are also many equilibria with randomisation over plans that lead to the same results. Tadelis leaves them out, with the remark that there are too many.
+
+Twelve point three. The war stage by itself.
+
+Now subgame perfection. Start with the smallest subgame. Two players, retreat or doomsday, at the same time. Both retreat: minus 5 each. Anything else: minus 100 each.
+
+Both retreat is a Nash equilibrium: whoever deviates goes from minus 5 to minus 100.
+Both doomsday is a Nash equilibrium: whoever deviates to retreating alone still gets minus 100, because the other destroys the world anyway. There is no gain, so there is no profitable deviation. It is an equilibrium, but a weak one: the deviation does not hurt either.
+One retreats and the other goes to doomsday: not an equilibrium. The one who chose doomsday would gain by retreating too, from minus 100 to minus 5.
+
+Is there an equilibrium with randomisation? Suppose player 2 retreats with some positive probability. Then retreating is strictly better for player 1 than doomsday: if the other retreats it gives minus 5 instead of minus 100, and otherwise it is the same. So player 1 retreats for sure, and then so does player 2. The only way to be indifferent is that the other goes to doomsday for sure. So nobody randomises in equilibrium. There are exactly two equilibria in this stage. If you do the exercise at the end of Tadelis's chapter that asks for a mixed equilibrium of the war stage, this is the computation that shows that there is none with these payoffs.
+
+Twelve point four. The first subgame-perfect equilibrium.
+
+Suppose that both players expect that a war would end with both retreating. The war stage is then worth minus 5 to each.
+
+At player 2's decision, after an escalation: backing down gives minus 10, confronting gives minus 5. Player 2 confronts.
+At the root: escalating leads to minus 5, ignoring gives 0. Player 1 ignores.
+
+The equilibrium is the pair: player 1, ignore and retreat; player 2, confront and retreat. On the path player 1 ignores the incident, and the payoffs are 0 and 0.
+
+Twelve point five. The second subgame-perfect equilibrium.
+
+Suppose instead that both expect that a war would be doomsday. The war stage is then worth minus 100 to each.
+
+At player 2's decision: backing down gives minus 10, confronting gives minus 100. Player 2 backs down.
+At the root: escalating leads to 10, ignoring gives 0. Player 1 escalates.
+
+The equilibrium is the pair: player 1, escalate and doomsday; player 2, back down and doomsday. On the path player 1 escalates, player 2 backs down, and the payoffs are 10 and minus 10.
+
+Two equilibria of the last stage, two passes over the tree, two answers. That is step four of the method of part nine.
+
+Twelve point six. Why the other four are not subgame perfect.
+
+Four Nash equilibria disappeared. For each one, the subgame, the player, the deviation, the payoffs.
+
+Ignore and retreat, with confront and doomsday. The war stage has one retreating and the other going to doomsday. Player 2 would change to retreat, for minus 5 instead of minus 100. It fails in the war stage.
+Ignore and doomsday, with confront and retreat. The same, with the roles exchanged: player 1 would change to retreat. It fails in the war stage.
+Ignore and doomsday, with confront and doomsday. The war stage is fine: both doomsday is an equilibrium there. But go up one level. At the subgame that starts at player 2's decision, player 2's plan is to confront, which leads to minus 100, and backing down would give minus 10. It fails in the second subgame, not in the third.
+Escalate and doomsday, with back down and retreat. In the war stage, player 1 goes to doomsday and player 2 retreats. Player 1 would change to retreat, for minus 5 instead of minus 100. It fails in the war stage.
+
+The third one is the one to remember. Whoever checks only the last stage accepts it. Every subgame has to be checked, including the ones in the middle.
+
+And notice the fourth. Its path is the same as that of the second subgame-perfect equilibrium: escalate, back down. Its payoffs are the same. It differs in a single word, on a page that nobody opens. If you look only at what happens, you cannot tell which of the two is subgame perfect.
+
+Twelve point seven. What makes the threat work?
+
+In the second equilibrium, player 2 backs down. Why? Not because of anything that happens. Because of the value of what would happen: minus 100. In the first equilibrium the same action, confronting, leads to minus 5, and player 2 is not afraid.
+
+So the strength of the threat is one number: how low the value is that it leaves to the person threatened. Backing down leaves player 2 with minus 10. A confrontation worth minus 100 is worse than that, so the threat works. A confrontation worth minus 5 is better than that, so it does not.
+
+But a low number is not enough. It must also be true that the threat would be carried out. Is doomsday optimal in the war stage? Yes, if player 1 expects player 2 to do the same: then doomsday and retreat both give minus 100. That is the literal meaning of mutually assured destruction. The expectation supports itself.
+
+It is worth looking hard at that word, optimal. Doomsday is a best response, but not a strict one. Retreating is never worse than doomsday and is better if the other retreats. So doomsday is a weakly dominated action. Subgame perfection accepts it, because it asks for a Nash equilibrium in the subgame, and a Nash equilibrium may use weakly dominated actions, as in the Bertrand model. If you find this equilibrium hard to believe, that is the weak point to name.
+
+Twelve point eight. Which equilibrium happened?
+
+Tadelis tells the story, printed page 163: the United States discovered the missiles and escalated, by quarantining Cuba, and the Soviet Union backed down. That is the path of the second equilibrium. The theory did not predict it, because the first equilibrium was also possible. What the theory says is what each side must have been thinking. If the American threat worked, it is because both sides expected that a war would not end in a retreat.
+
+Discussion: what subgame perfection achieved here. It reduced six pure equilibria to two. But it did not reduce the set of outcomes: with or without the refinement, the two possible outcomes are "ignore" and "escalate, back down". So the refinement does not always give a unique prediction. It gives fewer and better-founded explanations.
+
+Twelve point nine. Efficiency, in a separate sentence.
+
+Compare the ends of the tree. Zero and zero; 10 and minus 10; minus 5 each; minus 100 each. The first two are both Pareto optimal: moving from one to the other helps one player and hurts the other. The war outcomes are not: ignoring the incident would be better for both. So in both subgame-perfect equilibria the result is Pareto optimal, and war appears only as an expectation. That is a feature of this game, with everything known to everybody. If the players could be wrong about each other's payoffs, war could happen, and that needs the games with private information that come later in the course.
+
+Twelve point ten. What if retreating were more expensive?
+
+An illustration, not from the book. Suppose that after a confrontation a mutual retreat costs 15 to each, instead of 5. Everything else is the same.
+
+The war stage still has the same two equilibria, worth now minus 15 and minus 100. If the war would end in a retreat, player 2 compares minus 10, from backing down, with minus 15, and backs down. So player 1 escalates, for 10. If it would end in doomsday, the same: back down, escalate. Now both subgame-perfect equilibria have the same outcome, 10 and minus 10.
+
+What changed? Not doomsday. What changed is the milder future, which is now bad enough to make player 2 prefer to give in. The threat no longer needs the extreme belief. That is the general lesson about threats, and the next part builds on it: what matters is whether the value after the deviation is low enough, and whether what gives that value would really be done. A threat does not have to be the most terrible one. It has to be sufficient and credible.
+
+Recap of part twelve. The missile crisis has three subgames and four strategies for each player. It has six pure Nash equilibria, found cell by cell. The war stage has two equilibria, both retreat and both doomsday, and no mixed one. Each gives one subgame-perfect equilibrium: ignore and retreat, with confront and retreat; and escalate and doomsday, with back down and doomsday. Three of the discarded profiles fail in the war stage, and one fails at player 2's decision. The strength of a threat is the value it leaves; its credibility is the equilibrium in the subgame where it would be carried out.
+
+Spoken checklist. You should be able to: draw the tree and mark the information sets and the three subgames; list the four strategies of each player; find the six pure Nash equilibria by groups of cells; solve the war stage and show that there is no mixed equilibrium; find the two subgame-perfect equilibria, one for each expected war; say where each of the other four fails; explain why the threat of doomsday is credible and why it is only weakly so; add the sentence on efficiency.
+
+Think-aloud checks.
+
+Question one. A student answers: "The subgame-perfect equilibria are ignore; and escalate, back down." Correct the answer. Pause here.
+
+Answer. Those are the two outcomes. The equilibria are pairs of complete strategies. First: player 1 ignores and, in the war stage, would retreat; player 2 would confront and, in the war stage, retreat. Second: player 1 escalates and, in the war stage, would go to doomsday; player 2 would back down and, in the war stage, go to doomsday. The words about the war stage are the ones that explain why the first moves are different. Without them the answer cannot be checked.
+
+Question two. Show that "ignore and doomsday, with confront and doomsday" is a Nash equilibrium and is not subgame perfect. Pause here.
+
+Answer. Nash: given that player 2 would confront and go to doomsday, player 1 gets 0 by ignoring and minus 100 by escalating, so does not deviate. Given that player 1 ignores, player 2 gets 0 with every plan, so does not deviate. Not subgame perfect: take the subgame that starts at player 2's decision after the escalation. There the profile gives player 2 minus 100. By backing down, player 2 would get minus 10. So the restriction of the profile to that subgame is not a Nash equilibrium. And note that the war stage, by itself, is not where it fails.
+
+Question three. In the second equilibrium, somebody says: "The threat is not credible, because doomsday is never optimal for anybody." Evaluate. Pause here.
+
+Answer. It is not right as stated. If player 2 is expected to go to doomsday, player 1 gets minus 100 with either action, so doomsday is a best response, and the pair of doomsdays is a Nash equilibrium of the war stage. By the definition of subgame perfection, the threat is credible. What is right in the objection is that doomsday is weakly dominated by retreat: it is never strictly better, and it is strictly worse if the other retreats. So the credibility rests entirely on both expecting the worst. A good answer says both things: it satisfies the definition, and the support is fragile.
+
+End of part twelve.

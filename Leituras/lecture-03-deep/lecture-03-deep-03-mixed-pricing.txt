@@ -1,0 +1,136 @@
+Lecture 3, deep narration. Part three: the pricing game solved in mixed strategies. A distribution of prices, derived line by line.
+
+This part covers slides 45 to 49 of Lecture 3, the appendix. On the slides you will find the model, the best response, the indifference equation and the formula for the distribution. They are part of the course material, at the advanced end of it. What I add, and mark as extra, is this: why the distribution has no jumps, why its top is 1, the shape of the density, the average price, and, at the end, the same solution for the numbers of slide 4. Tadelis defines mixed strategies over an interval in Definition 6.3, printed page 104, but does not solve this game.
+
+The claim of this part. When no pair of prices can be an equilibrium, a pair of distributions can. Each firm draws its price at random, from a distribution that makes the other firm exactly indifferent among all the prices it might draw. That one condition, written as one equation, gives the whole distribution.
+
+Three point one. A simpler market.
+
+Slide 45. Two firms choose prices at the same time. Total demand is one unit, as long as the price is at most 1, which is the reservation value of every consumer. Above 1, nobody buys. Production costs nothing, up to a capacity called q bar. Beyond q bar, producing is impossible. And q bar is strictly between one half and 1.
+
+Compare it with slide 4. Demand no longer falls smoothly: it is flat and then it stops. This removes two complications. The monopoly price is simply 1. And the rationing rule stops mattering, because all consumers value the good equally, so it makes no difference which of them get the cheap units.
+
+Now ask what each limit on q bar buys. It is below 1, so one firm alone cannot serve everybody: the rival always has somebody left to sell to. It is above one half, so the two capacities together exceed demand: the firms are really rivals. If q bar were one half or less, both firms would charge 1, sell all they can, and nobody would want to change. If q bar were 1 or more, we would be back in the Bertrand model and both prices would be zero, the cost. The interesting case is in between.
+
+Three point two. The payoffs.
+
+Slides 46 and 47. Take firm i's price, p i, at most 1.
+If firm i is cheaper, it sells q bar and earns q bar times p i.
+If the prices are equal, it sells one half and earns one half of p i.
+If firm i is dearer, it sells what is left, 1 minus q bar, and earns, 1 minus q bar, times p i.
+If p i is above 1, it sells nothing.
+
+Since q bar is above one half, the three quantities are ordered: q bar, then one half, then 1 minus q bar. Being cheaper is better than tying, and tying is better than being dearer. But being dearer still sells something.
+
+Three point three. The best response, and no pure equilibrium.
+
+Slide 48. Suppose the rival charges p j, at most 1. Firm i compares two plans. The first: give up the crowd, serve the residual demand, and do it at the highest price possible, which is 1. That earns 1 minus q bar. The second: undercut the rival by a hair and sell q bar. That earns almost q bar times p j.
+
+The first plan is better when q bar times p j is at most 1 minus q bar. Divide by q bar: when p j is at most, 1 minus q bar, over q bar. The second is better when p j is above that number, and then there is the problem we know: no price just below p j is the best one. So the best response is 1 when the rival's price is low, and the set is empty when it is higher.
+
+Take q bar equal to two thirds. The frontier is one third over two thirds, which is one half. Against a rival at one half or less, charge 1. Against a rival above one half, undercut, and there is no best undercut.
+
+One repair to make the list complete. The slide treats rivals at 1 or below. If the rival charges more than 1, it sells nothing, and the best response is to charge 1 and sell q bar.
+
+So, for every price of the rival, the best response is either 1 or empty. In a pure equilibrium both prices are best responses, so both would have to be 1. But against a rival at 1 the best response is empty, because, 1 minus q bar, over q bar, is less than 1. So no pair of prices is an equilibrium. The structure is the same as in part two: find the only candidates that can ever be best responses, and show that they do not answer each other.
+
+Three point four. What are we looking for?
+
+A mixed strategy here is a distribution over prices. Slide 49 looks for a symmetric equilibrium: both firms draw from the same distribution, capital F, which is continuous, on a support from p low to p high. We must find three objects: p low, p high, and F.
+
+Hold on to the logic of the principle of indifference, slide 10. If my rival's behaviour makes me willing to draw any price in the support, then every price in the support must give me the same expected profit, and no price outside may give me more. So the unknown F, which is the rival's behaviour, will come out of my indifference.
+
+Three point five. Extra: why F has no jumps.
+
+Suppose both firms charged some price, say 0.8, with positive probability. Then with positive probability they tie at 0.8, and each sells one half. A firm that charged a hair less than 0.8 would sell q bar in exactly those events, instead of one half. It would lose almost nothing on the margin and win a whole block of sales. So 0.8 would not be a best response, and a firm would not charge it with positive probability. The argument works for every price above zero and up to 1. So in a symmetric equilibrium no price has positive probability, and ties never happen, or, more precisely, they happen with probability zero.
+
+Three point six. Extra: why the top is 1.
+
+The slide says "one can show that p high equals 1". Here is how. A firm that charges the top of the support is, with probability one, the dearer firm, because the rival's price is below the top for sure. So it sells only the residual, 1 minus q bar. But if you are going to be the dearer firm anyway, you should charge the highest price at which the residual consumers still buy, and that price is 1. If the top were 0.9, the firm charging 0.9 would gain by charging 1: same sales, higher price. If the top were above 1, the firm charging it would sell nothing. So the top is exactly 1.
+
+And we get a bonus. The firm that charges 1 earns 1 minus q bar. By indifference, that is what every price in the support earns. So the value of the game to each firm is 1 minus q bar, the same amount it could secure by giving up the crowd. With q bar equal to two thirds, each firm expects one third.
+
+Three point seven. The equation, line by line.
+
+Slide 49. Suppose I charge p, somewhere between p low and 1, and my rival draws from F.
+
+With probability 1 minus F of p, my rival is dearer than me. Then I sell q bar.
+With probability F of p, my rival is cheaper than me. Then I sell 1 minus q bar.
+
+So my expected sales are, 1 minus F of p, times q bar, plus, F of p, times, 1 minus q bar. Multiply by p to get my expected profit, and set it equal to 1 minus q bar.
+
+Now solve for F. Line one: divide both sides by p. Expected sales equal, 1 minus q bar, over p. Line two: open the brackets on the left: q bar, minus q bar times F, plus, 1 minus q bar, times F. Line three: collect F. That is q bar, minus F times, 2 q bar minus 1. Line four: isolate F. F of p equals, q bar, minus, 1 minus q bar over p, and all of that divided by, 2 q bar minus 1.
+
+The bottom of the support is where F is zero. The numerator is zero when q bar equals, 1 minus q bar, over p. So p low equals, 1 minus q bar, over q bar. It is the same number that was the frontier in the best response, and for the same reason: below that price, even winning the crowd for sure earns less than 1 minus q bar.
+
+Three point eight. The same thing with numbers.
+
+An illustration, not from the book: q bar equal to two thirds. Then 2 q bar minus 1 is one third, and the formula becomes F of p equals 2 minus 1 over p. The support goes from one half to 1.
+
+Check three points. At one half, F is 2 minus 2, zero. At 1, F is 2 minus 1, one. At 0.6, F is 2 minus 1.667, one third: a firm charges 0.6 or less one third of the time.
+
+Check the indifference at 0.6. With probability two thirds the rival is dearer, and I sell two thirds. With probability one third the rival is cheaper, and I sell one third. Expected sales: four ninths plus one ninth, five ninths. Times 0.6: one third. Correct.
+
+Check it at 0.75. F is 2 minus 1.333, two thirds. Expected sales: one third times two thirds, plus two thirds times one third, four ninths. Times 0.75: one third. Correct again. A higher price, fewer expected sales, the same profit.
+
+Three point nine. Is it really an equilibrium?
+
+Go back to the two conditions of slide 10, and say "for every" out loud.
+
+Condition one: for every price in the support, the expected profit is the same, 1 minus q bar. That holds by construction.
+
+Condition two: for every price outside the support, the expected profit is not higher. Below p low, I win the crowd for sure and earn q bar times p, which is less than q bar times p low, which is 1 minus q bar. Above 1, I sell nothing. So no price outside does better.
+
+And F has to be a distribution function: zero at the bottom, one at the top, never decreasing. It increases in p, because 1 over p falls, provided that 2 q bar minus 1 is positive. That is where the assumption that q bar exceeds one half is used.
+
+Finally, for every player: both firms face the same problem, so the same check holds for the other one. The equilibrium is the pair, F comma F. Write it as a pair. "Prices between one half and 1" is a description of what may happen. It is not an equilibrium.
+
+Three point ten. Extra: what the firms do most often.
+
+Differentiate F to see where the probability is. With q bar equal to two thirds, the density is 1 over p squared: it is 4 at the bottom of the support and 1 at the top. Prices near one half are four times as likely as prices near 1. The median price is two thirds. The average price is the natural logarithm of 2, about 0.693.
+
+Now move the capacity. With q bar equal to 0.6, the support starts at two thirds, the average price is about 0.81 and each firm expects 0.4. With q bar equal to 0.9, the support starts at one ninth, the average price is about 0.27 and each firm expects 0.1. More capacity means fiercer competition, because there is less left over for a firm that gives up the crowd. As q bar approaches 1, prices approach zero, which is Bertrand. As q bar approaches one half, all prices approach 1. The mixed equilibrium is the bridge between two worlds that looked unrelated.
+
+Three point eleven. What it means.
+
+Slide 49 ends with the interpretation: a model of price dispersion, as in sales and promotions. Two shops with the same product and the same cost charge different prices on the same day, and each one changes its price from week to week without any change in cost. Why not announce a fixed discount calendar? Because a rival who knew the calendar would undercut you by a cent in the weeks when your price is high, and charge 1 in the weeks when your price is at its lowest. The promotion works because nobody can predict it.
+
+Discussion: two confusions. The first: "each firm randomises to make itself indifferent." No. Each firm's distribution makes the other firm indifferent. By symmetry the two distributions are equal, which hides the mistake here. If the firms had different capacities, it would show. The second: "in equilibrium nobody regrets their price." Not after the fact. When the prices are seen, the dearer firm usually wishes it had undercut. The equilibrium says something else: before seeing the rival's price, and knowing the distribution it is drawn from, no other price, and no other distribution, promises more.
+
+Discussion: what each assumption did. Simultaneous prices: a firm that had already seen its rival's price would have nothing to guess, and its rival would have no reason to be unpredictable. Capacities above one half: rivalry. Capacities below 1: a residual to retreat to. Known and equal capacities: with them the solution is symmetric.
+
+Three point twelve. Efficiency, in a separate sentence.
+
+In this market every consumer gets the good at any price up to 1, and production is free. So total surplus is 1 whatever the prices are. Prices only divide it. With q bar equal to two thirds, each firm gets one third and consumers get the remaining third. So for society the equilibrium is efficient. For the two firms it is not Pareto optimal: if both charged 1, each would earn one half instead of one third. They cannot hold that, because each would undercut the other. Name the group before you use the word efficient.
+
+Three point thirteen. Extra: the numbers of slide 4.
+
+The same method solves the game of part two: demand 100 minus p, cost 5, capacity 60. What did a firm secure by giving up the crowd? 306.25, at a price of 22.5. So the top of the support is 22.5, not the monopoly price, and the value is 306.25.
+
+The indifference equation at a price p. With probability 1 minus F of p, the rival is dearer and I sell 60. With probability F of p, the rival is cheaper and I sell the residual, 40 minus p. So, p minus 5, times the expected sales, equals 306.25. Divide by p minus 5. On the left there is 60, minus F times, 20 plus p. So F of p equals, 60 minus the ratio of 306.25 to p minus 5, all of it over 20 plus p.
+
+Check it. F is zero when 60 times, p minus 5, equals 306.25, which gives about 10.10. F is one at 22.5. At a price of 12, F is 65 over 128, about 0.51: expected sales are 43.75 units, at a margin of 7, which gives 306.25. At a price of 15, F is 47 over 56, about 0.84: expected sales are 30.625 units, at a margin of 10, which gives 306.25 again.
+
+So the two ends of the price war in part two, 10.10 and 22.5, are the two ends of the support. The cycle and the mixed equilibrium describe the same band of prices. In the first, prices walk through it in order. In the second, each firm draws from it. The average price is about 12.7, much closer to cost, 5, than to the monopoly price, 52.5.
+
+And efficiency, because here demand does fall with the price. The best possible surplus is 4,512.5. In the mixed equilibrium the expected surplus is about 4,470: about 1 per cent is lost, because some consumers who value the good above its cost do not buy.
+
+Recap of part three. In the appendix's market, a firm can always retreat to a price of 1 and earn 1 minus q bar. The best response to any price is either 1 or empty, so there is no pure equilibrium. In the symmetric mixed equilibrium each firm draws from a continuous F with top 1 and bottom, 1 minus q bar, over q bar. F comes from the other firm's indifference: expected sales times price equals 1 minus q bar. No price outside the support pays more. The equilibrium is a pair of distributions. It explains why identical firms charge different and unpredictable prices.
+
+Spoken checklist. You should be able to: write the payoffs of slide 47; derive the best response with its empty part; explain why the top of the support is 1; write the indifference equation and say what each probability means; solve it for F in four lines; find the bottom of the support; check both conditions of the principle of indifference; explain price dispersion in one paragraph; say in which sense the equilibrium is efficient and in which it is not.
+
+Think-aloud checks.
+
+Question one. Let q bar be 0.6. Find what each firm expects to earn, the support, the distribution and the probability of a price of at most 0.8, and check the indifference there. Pause here.
+
+Answer. Retreating to a price of 1 earns 0.4, so that is the value. The bottom of the support is 0.4 over 0.6, two thirds. In the formula, 2 q bar minus 1 is 0.2, so F of p equals 3 minus 2 over p. At 0.8 that is 3 minus 2.5, one half: 0.8 is the median price. The check: at 0.8, I sell 0.6 with probability one half and 0.4 with probability one half, so I expect to sell 0.5, and 0.5 times 0.8 is 0.4. It matches the value.
+
+Question two. A student writes: "We obtained F from firm i's indifference, so F tells us how firm i behaves." What is wrong, and why does the final answer survive? Pause here.
+
+Answer. The probability in firm i's equation is the probability that the rival is cheaper or dearer, so the F in that equation is the rival's distribution. Firm i's indifference pins down firm j's behaviour, just as Alex's indifference pins down Chris's probability in the battle of the sexes. The answer survives only because the equilibrium is symmetric, and both firms use the same F. If the capacities were different, copying the student's sentence would assign each distribution to the wrong firm.
+
+Question three. "Explain why two identical shops may charge different prices on the same day." Answer in four moves: claim, mechanism, number, limit. Pause here.
+
+Answer. The claim: with limited capacity, prices can differ even if products, costs and information are identical, because the equilibrium is in mixed strategies. The mechanism: at any common, known price, each shop would gain by undercutting a little, and against a very cheap rival each would rather retreat to the customers the rival cannot serve; only unpredictable prices leave nobody with a better plan. The number: with capacity equal to two thirds of the market, each shop draws its price between one half and 1, with an average of about 0.69, and expects one third whatever price it draws. The limit: the argument needs simultaneous prices and capacities between one half and the whole market; if each shop could serve everyone, both would price at cost, and if together they could not serve the market, both would charge 1.
+
+End of part three.

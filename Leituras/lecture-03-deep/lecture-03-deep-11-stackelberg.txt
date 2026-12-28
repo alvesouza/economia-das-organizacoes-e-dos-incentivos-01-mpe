@@ -1,0 +1,123 @@
+Lecture 3, deep narration. Part eleven: Stackelberg. The leader, the follower, and a strategy that is a function.
+
+This part covers slide 37 of Lecture 3, Example 4, and Tadelis section 8.3.2, printed pages 160 to 163, with Gibbons section 2.1.B, printed pages 61 to 64. The derivation, the equilibrium written with the follower's complete strategy, and the comparison with Cournot are examinable. The surplus numbers are computed from the slide's demand and cost.
+
+The claim of this part. When one firm chooses its output first and the other observes it, the first produces more than in Cournot, the second produces less, the leader gains and the follower loses. The equilibrium is a number for the leader and a function for the follower. And three separate judgements, for the leader, for the two firms together and for society, give three different answers.
+
+Eleven point one. The game, stated formally.
+
+Players: firm 1 and firm 2. Timing: firm 1 chooses an output, q 1, at least zero; firm 2 observes it, and then chooses q 2, at least zero. Payoffs: the price is 100 minus q 1 minus q 2, each unit costs 10, so firm i earns, 90 minus q 1 minus q 2, times q i. Information: perfect, since firm 2 sees q 1. Strategies: for firm 1, a number; for firm 2, a function that gives an output for every possible q 1.
+
+It is the phone call again. Firm 1 is Alex, who goes first and is seen. Firm 2 is Chris, who answers. The only difference is that Alex had two places to go and firm 1 has a continuum of outputs, so firm 2's manual has infinitely many pages.
+
+The solution goes backward: first firm 2, for every q 1; then firm 1.
+
+Eleven point two. The follower, for every output of the leader.
+
+Take any q 1 as given. Firm 2 maximises, 90 minus q 1 minus q 2, times q 2.
+
+The derivative with respect to q 2 is 90 minus q 1 minus 2 q 2. Setting it to zero: q 2 equals one half of, 90 minus q 1. The second derivative is minus 2, so it is a maximum. If q 1 is above 90, that expression is negative, and the best output is zero, because even the first unit would be sold below cost.
+
+So firm 2's strategy is: for every q 1 up to 90, produce half of 90 minus q 1; for every q 1 above 90, produce nothing.
+
+Open a few pages of the manual. After 0, produce 45. After 20, produce 35. After 45, produce 22.5. After 60, produce 15. After 100, produce 0. In equilibrium only one of these pages is opened. The others are there because firm 1 will read them before choosing.
+
+Eleven point three. The leader, who has read the manual.
+
+Firm 1 does not take q 2 as given. It knows how firm 2 will react, so it replaces q 2 by the function, and only then maximises.
+
+Line one: firm 1's margin is 90 minus q 1 minus q 2. Line two: put in the function. 90, minus q 1, minus 45, plus one half of q 1. Line three: that is 45 minus one half of q 1, which is one half of, 90 minus q 1. Line four: profit is one half of, 90 minus q 1, times q 1. Line five: the derivative is 45 minus q 1. Line six: set it to zero, and q 1 equals 45. The second derivative is minus 1, so it is a maximum. And above 90 firm 2 disappears, but the price is below cost, so there is nothing to gain there.
+
+Test it with other numbers. With 30, the leader earns 900. With 40, 1,000. With 44, 1,012. With 45, 1,012.5. With 46, 1,012 again. With 60, 900. The best is 45.
+
+Now see what happens if the order is reversed. Take the derivative first, treating q 2 as fixed: 90 minus 2 q 1 minus q 2 equals zero. Then replace q 2 by half of 90 minus q 1. The solution is q 1 equal to 30. That is the Cournot output. The algebra has no error. The error is in the economics: by treating q 2 as fixed, you assumed that firm 2 does not react, which is the assumption of the simultaneous game. In a sequential game, substitute first, differentiate afterwards.
+
+Eleven point four. The equilibrium.
+
+The unique subgame-perfect equilibrium is the pair: q 1 equal to 45; and q 2 of q 1 equal to half of 90 minus q 1, for every q 1 up to 90, and zero above.
+
+On the path: firm 1 produces 45, firm 2 answers with 22.5, total output is 67.5, the price is 32.5. The margin is 22.5, so firm 1 earns 22.5 times 45, 1,012.5, and firm 2 earns 22.5 times 22.5, 506.25.
+
+Tadelis insists, printed page 161: writing 45 and 22.5 is not identifying a Nash equilibrium. Let us see why it matters, because it is more than a matter of form. Suppose firm 2 really produced 22.5 whatever firm 1 did. Then firm 1's best output would be half of 90 minus 22.5, which is 33.75, and it would earn 33.75 squared, 1,139.0625, more than 1,012.5. So 45 is not a best response to the number 22.5. It is a best response to the function. What makes firm 1 choose 45 is that, if it chose 33.75, firm 2 would answer not with 22.5 but with 28.125, and firm 1 would earn only about 949.
+
+So the pages that are not opened hold the equilibrium in place. That is the same sentence as in part six, and now you see it in numbers.
+
+Eleven point five. Why the leader produces more than in Cournot.
+
+Start from the Cournot equilibrium, 30 and 30, where each earns 900. In Cournot, neither gains by producing a little more: for a fixed rival, the marginal profit of firm 1 at 30 is exactly zero.
+
+Now let firm 1 be observed. If it produces one more unit, firm 2 produces half a unit less. That retreat raises the price by one half, on each of firm 1's 30 units: a gain of 15 per extra unit. The direct effect is zero, the effect through the rival is plus 15. So the leader expands. It goes on expanding until the direct loss, which grows, cancels the gain from the rival's retreat. That happens at 45.
+
+The mechanism has two parts, and both are needed. Outputs are strategic substitutes: when one firm produces more, the other wants to produce less. And the leader's output is seen before the follower acts. Without the first, there is no retreat. Without the second, the retreat cannot be provoked.
+
+This is also why "the first mover has an advantage" is not a law. Alex wins by moving first. The player who shows a coin first in matching pennies loses. The question is always: what does being seen make the other do?
+
+Eleven point six. The follower: better informed and worse off.
+
+Firm 2 sees q 1 before choosing. In Cournot it does not. And it earns 506.25 instead of 900. Gibbons, printed page 63, underlines it: for a single decision maker, more information can never hurt; in a game it can, because the others know that you have it.
+
+Test it with a variation from the same page. Firm 1 still moves first in time, but firm 2 cannot observe q 1. Would 45 and 22.5 still be the outcome? If firm 2 believed that firm 1 had produced 45 and answered with 22.5, firm 1 would prefer 33.75, since nobody would see the change. So firm 2 should not believe it. The only consistent beliefs are 30 and 30: the Cournot equilibrium. It is the dead battery of part five. What makes a leader is not the clock. It is being observed.
+
+And the first move must be hard to undo. After firm 2 has chosen 22.5, firm 1 would like to go back and cut its output to 33.75. If firm 2 thinks that firm 1 can do that, the leadership disappears. So leadership needs something that is costly to reverse, such as a factory already built, and not an announcement.
+
+Eleven point seven. Three judgements on efficiency.
+
+Now the separate sentence, and here it needs numbers. Compare Stackelberg with Cournot.
+
+The leader earns 1,012.5 instead of 900: a gain of 112.5.
+The follower earns 506.25 instead of 900: a loss of 393.75.
+The two firms together earn 1,518.75 instead of 1,800: a loss of 281.25.
+Consumers. In Cournot the price is 40 and 60 units are sold, so their surplus is one half of 60 squared, 1,800. In Stackelberg the price is 32.5 and 67.5 units are sold: one half of 67.5 squared, 2,278.125. A gain of 478.125.
+Society: 3,796.875 instead of 3,600. A gain of 196.875.
+
+The best possible total is 4,050, with 90 units sold at a price equal to cost. So the loss with respect to the best is about 253 in Stackelberg, 450 in Cournot and, for comparison, 1,012.5 with a monopolist who sells 45 units at 55.
+
+Now the words. Is the Stackelberg outcome better than the Cournot outcome in the sense of Pareto? No, and neither is worse: the leader and the consumers gain, and the follower loses. Is total surplus higher? Yes. Is it the maximum? No.
+
+And is it Pareto optimal for the two firms? No. If they produced 28 and 17, 45 units in total, the price would be 55 and they would earn 1,260 and 765. Both more than in Stackelberg. Why does it not happen? Because if firm 1 produced 28, firm 2 would answer with 31, not 17. Each choice is optimal at its own point. The pair is not optimal for the pair. Individual optimality and joint optimality are different conditions, and an equilibrium only gives you the first.
+
+Eleven point eight. Nash equilibria that are not subgame perfect.
+
+The Stackelberg game has many Nash equilibria. Here are two from Tadelis, printed pages 162 to 163.
+
+The first. Firm 1 produces 30, and firm 2's strategy is: 30, for every q 1. Check that it is a Nash equilibrium. Against a rival who always produces 30, firm 1's best output is half of 60, which is 30. Given that firm 1 produces 30, 30 is a best response for firm 2. Nobody gains by deviating alone. The outcome is exactly the Cournot outcome.
+
+Show that it is not subgame perfect, with the four items. The subgame that starts after q 1 equal to 45. The player, firm 2. There the plan says 30, the price is 25, the margin 15, the profit 450. The deviation, 22.5, earns 506.25. So the restriction of the profile to that subgame is not a Nash equilibrium.
+
+In words: firm 2 says, "I will produce 30 whatever you do". If firm 1 believed it, it would stay at 30. But if firm 1 produces 45 and firm 2 has to answer, 30 is no longer what firm 2 wants. The threat is empty.
+
+The second is more extreme. Firm 2's strategy is: 35 if firm 1 produces 20, and 100 otherwise. If firm 1 chooses anything other than 20, the market is flooded, the price falls to zero or below, and firm 1 cannot earn a profit. So firm 1 chooses 20, and earns 700, and firm 2 answers with 35, which is its best reply to 20, and earns 1,225. A Nash equilibrium. And a very empty threat: after q 1 equal to 45, producing 100 would mean paying the cost of 100 units to sell them for nothing.
+
+A slip to correct in the book: on printed page 163 the text says that 40 is firm 2's best response to 20. The formula, and the strategy written two lines earlier, give 35.
+
+The same trick works for every q 1 between 0 and 90. So there is a continuum of Nash equilibria, and a single subgame-perfect one. If somebody asks what subgame perfection is good for, this is the answer.
+
+Eleven point nine. The general formula.
+
+Gibbons, printed pages 61 to 62, solves it with a demand of a minus total output and a unit cost of c. Call A the difference between a and c; here A is 90. The leader produces A over 2, the follower A over 4, and the total is three quarters of A. In Cournot each produces A over 3, and the total is two thirds of A. Profits: A squared over 8 for the leader, A squared over 16 for the follower, A squared over 9 for each in Cournot. Two facts to remember without the formula: the leader produces what a monopolist would, and the follower earns half of what the leader earns.
+
+Eleven point ten. Discussion: is it legitimate to use backward induction here?
+
+The proposition of slide 30 and the Fact of slide 35 are about finite games. This game is not finite: there are infinitely many outputs. Tadelis comments on it, printed page 161: the procedure works because information is perfect and because firm 2 has a well-defined best choice after every q 1. If firm 2 had no best reply after some q 1, as in the pricing game of part two, the method would stop there. So when the actions are a continuum, check that each maximum exists. Here the profit functions are parabolas opening downward, and it does.
+
+And what does each assumption give? Observation gives the leader its power. Irreversibility keeps it. The linear demand and equal costs give the round numbers, not the logic. A follower with an obsession for revenge, or for fairness, would write a different manual; part fourteen has evidence on that.
+
+Recap of part eleven. Solve the follower for every output of the leader: half of 90 minus q 1, and zero above 90. Put that function in the leader's profit, then maximise: 45. The equilibrium is the pair, 45 and the function. The path is 45 and 22.5, at a price of 32.5, with profits 1,012.5 and 506.25. The leader expands because the follower retreats. The follower is hurt by what it knows. Compared with Cournot, total surplus is higher, the firms together earn less, and it is not a Pareto improvement. Fixed or flooding plans of the follower support many other Nash equilibria, and none of them is subgame perfect.
+
+Spoken checklist. You should be able to: state the game with its strategy sets; derive the follower's function, corner included; substitute and derive the leader's output; say what goes wrong if you differentiate first; write the equilibrium as a pair and explain why two numbers are not enough; explain in two steps why the leader expands; explain why information hurts the follower; compute the surplus of consumers, firms and society in both games; show that the Cournot outcome can be a Nash equilibrium of the Stackelberg game, and prove that it is not subgame perfect.
+
+Think-aloud checks.
+
+Question one. Suppose firm 1 surprises everybody and produces 60. What does the equilibrium say about firm 2? What does each firm earn? Pause here.
+
+Answer. The equilibrium has an answer because firm 2's strategy covers every q 1: half of 90 minus 60, which is 15. The price is 25, the margin 15. Firm 1 earns 900 and firm 2 earns 225. Compare the leader's 900 with 1,012.5: the surprise was not profitable, as it should be. If your answer to the exercise had been "45 and 22.5", this question would have no answer, and that is the test of whether you wrote a strategy.
+
+Question two. Show again that the profile "30; and 30 for every q 1" is not subgame perfect, this time in the subgame after q 1 equal to 60. Pause here.
+
+Answer. After 60, the plan says 30. Total output is 90, the price is 10, equal to the cost, and firm 2 earns zero. By producing 15 instead, firm 2 would face a price of 25 and earn 225. So firm 2 has a profitable deviation in that subgame, and the restriction of the profile there is not a Nash equilibrium. One subgame is enough. You may choose the one with the clearest numbers.
+
+Question three. A newspaper writes that letting one firm lead is good for the market, "because everybody gains from more output". Evaluate. Pause here.
+
+Answer. More output is right: 67.5 instead of 60, with a lower price. Consumers gain 478.125 and society as a whole gains 196.875. But "everybody" is wrong: the follower loses 393.75, more than what the leader gains. So the change raises total surplus and is not a Pareto improvement. A complete sentence names both yardsticks: higher total surplus, still below the maximum of 4,050, and no Pareto ranking between the two outcomes.
+
+End of part eleven.

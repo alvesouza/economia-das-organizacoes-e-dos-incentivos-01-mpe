@@ -1,0 +1,105 @@
+Lecture 3, deep narration. Part seven: mixed and behavioural strategies, and perfect recall. Two ways to be random in a tree, and when they are the same.
+
+This part covers slides 27 and 28 of Lecture 3 and Tadelis section 7.2.2, printed pages 139 to 143. The definitions, the statement of Kuhn's result and the translation between the two kinds of strategy are examinable. The absent-minded driver is Tadelis's example, was not on the slides, and is reading.
+
+The claim of this part. In a tree there are two ways to randomise. You can toss a coin once, before the game, to choose a whole plan: a mixed strategy. Or you can toss a separate coin at each information set, when you get there: a behavioural strategy. If no player ever forgets what they knew, the two can produce exactly the same results, and you may use whichever is easier. If a player forgets, they are different.
+
+Seven point one. Two definitions.
+
+Slide 27. A mixed strategy for player i is a probability distribution over the player's pure strategies. In the language of the library: put a probability on each manual, draw one before the game starts, and then follow it page by page. The slide comments that this takes away some of the dynamic flavour, because all the randomness is over before the first move.
+
+A behavioural strategy specifies, for each information set, an independent probability distribution over the actions available there. In the language of the library: there is a single manual, but each page contains probabilities instead of an instruction. The player opens a page only on arriving there, and randomises then.
+
+Two words to underline. "For each information set": as with pure strategies, no page may be blank, even if it is never reached. And "independent": the toss at one page has nothing to do with the toss at another.
+
+Tadelis, printed page 140, has the sentence that motivates the second definition: a player may want to cross the bridge when they get there.
+
+Seven point two. How many numbers do you need?
+
+Take Chris in the phone call. A mixed strategy puts probabilities on four plans. They add up to one, so three numbers are free. A behavioural strategy needs one number for the page after opera, the probability of the opera there, and one number for the page after football. Two numbers.
+
+With three information sets offering two, three and four actions, there are 24 plans, so a mixed strategy has 23 free numbers. A behavioural strategy needs 1 plus 2 plus 3, which is 6. The larger the tree, the greater the economy. That is the practical reason for preferring behavioural strategies. The theoretical question is whether something is lost.
+
+Seven point three. From pages to plans: multiply.
+
+Tadelis's example, Figure 7.9, printed page 141. Chris uses this behavioural strategy: after opera, go to the opera with probability one third; after football, go to the opera with probability one half.
+
+Which mixed strategy does the same? Since the two tosses are independent, multiply. Always opera needs opera on both pages: one third times one half, one sixth. Follow Alex, opera after opera and football after football: one third times one half, one sixth. Do the opposite: two thirds times one half, one third. Always football: two thirds times one half, one third. They add up to one.
+
+Check that it does the same. If Alex goes to the opera, Chris goes to the opera when the plan drawn is always opera or follow Alex: one sixth plus one sixth, one third. Correct. If Alex goes to the football, Chris goes to the opera when the plan is always opera or do the opposite: one sixth plus one third, one half. Correct.
+
+But it is not the only one. Tadelis gives a second mixture, printed page 142: always opera with probability one third, follow Alex with probability zero, do the opposite with probability one sixth, always football with probability one half. Check it. After opera: one third plus zero. After football: one third plus one sixth, one half. The same behaviour. In fact there are infinitely many. Nobody watching Chris could ever tell them apart, because in any one evening only one page is opened. How the two pages are correlated never shows.
+
+Seven point four. From plans to pages: condition.
+
+Now the other direction. Given a mixed strategy, what is the probability on each page? The answer is a conditional probability: among the plans that are still possible when the player arrives at the page, what share gives this instruction?
+
+When the pages are alternatives, as for Chris, arriving at a page depends on Alex, not on Chris's plan, so all of Chris's plans are still possible and you only add. When one page comes after another page of the same player, some plans have been ruled out by the player's own earlier choice, and you must condition.
+
+Go back to the box of ten cards of part one, now as a player's mixed strategy. An illustration, not from the book. The player moves first at one place, left or right. Right ends the player's part. After left, the opponent moves, and then the same player moves again, left or right. Each card is a plan: the first word is the first instruction, the second word the second. Four cards say left, left; two say left, right; one says right, left; three say right, right.
+
+The probability on the first page is 6 out of 10: left with 0.6. The probability on the second page is not 5 out of 10. The player arrives at the second page only if the card drawn starts with left. Six cards do, and four of them say left. So on the second page, left has probability two thirds.
+
+Check. With the behavioural strategy, the chance of left and then left is 0.6 times two thirds, 0.4: four cards in ten. The chance of left and then right is 0.6 times one third, 0.2: two cards in ten. The chance of right is 0.4. Everything matches.
+
+So the recipe is: conditional probability of the instruction, given the plans that reach the page. If no plan in the mixture reaches the page, the conditional probability is zero over zero, and it says nothing. Then any distribution on that page produces the same results. But a page has to be written. Remember that: on unreached pages, equivalence leaves you free, and it will be the job of subgame perfection to say what a sensible player writes there.
+
+Seven point five. Perfect recall and Kuhn's theorem.
+
+Slide 28, Tadelis Definition 7.7, printed page 142. A game of perfect recall is one in which no player ever forgets information that they previously knew. That includes their own earlier moves.
+
+Kuhn, 1953, proved that in games of perfect recall mixed and behavioural strategies are equivalent, in this precise sense. Take any player and any strategies of the opponents. For every mixed strategy of the player there is a behavioural strategy that generates the same distribution over outcomes, and for every behavioural strategy there is a mixed one.
+
+Say the quantifiers: for every player, for every strategy of the opponents, for every mixed strategy, there is a behavioural strategy.
+
+Why is memory the condition? A plan drawn in advance can correlate what the player does early with what the player does late. In the ten cards, left on the first page goes with left on the second more often than chance. A player who tosses separate coins cannot correlate anything, unless the second page already says "you went left before". With perfect recall, it does: each page knows what the player did on the way to it. So conditioning on the page is conditioning on the past, and the correlation is recovered page by page.
+
+Seven point six. What breaks when a player forgets.
+
+An illustration, not from the book. A player first chooses a or b. Later, the same player chooses t or z, but by then has forgotten the first choice. In the drawing, the two later nodes are in the same information set.
+
+Take the mixed strategy that puts one half on the plan a and t, and one half on the plan b and z. It produces two outcomes, a t and b z, each with probability one half, and never a z or b t.
+
+Can a behavioural strategy do that? It has two numbers: the probability of a, and the probability of t. To never see a z, either a must have probability zero or t must have probability one. To never see b t, either a must have probability one or t must have probability zero. Any combination that satisfies both leaves a single outcome. So no behavioural strategy produces the fifty-fifty mix of the two. The plan drawn in advance remembers for the player. The coin tossed on the spot does not.
+
+Seven point seven. Reading: the absent-minded driver.
+
+Tadelis, printed page 142, from Piccione and Rubinstein, 1997, gives the failure in the other direction. A driver goes home along a highway with two exits. The first exit leads to a bad neighbourhood: 0. The second leads home: 4. Missing both means a long detour: 1. When the driver reaches an exit, they cannot remember whether it is the first or the second.
+
+There is one information set, with two nodes, one after the other. So there are two pure plans: always exit, which gives 0, and never exit, which gives 1. A mixed strategy draws one of these two manuals, so it gives at most 1.
+
+A behavioural strategy exits with probability p at any exit. The payoff is 0 times p, plus 4 times p times 1 minus p, plus the square of 1 minus p. That is 1 plus 2 p minus 3 p squared. The derivative is 2 minus 6 p, so the best p is one third, and the payoff is four thirds. More than any plan drawn in advance can reach.
+
+So without perfect recall neither kind contains the other. In the first example the mixed strategy did something that no behavioural strategy could. Here it is the reverse. With perfect recall, both failures disappear.
+
+Seven point eight. How to recognise perfect recall in a drawing.
+
+Take each information set of a player that contains several nodes. For each node, look at the path from the root, and list this player's own information sets on the way, and the actions chosen there. If the lists are the same for all the nodes in the set, the player remembers. If the lists differ, the player has forgotten something they did or knew.
+
+Apply it to the voluntary battle of the sexes. Alex moves twice: yes or no, and then the place. At the second move, Alex knows about having said yes. Perfect recall. Chris has one information set with two nodes, and does not know which place Alex chose. Is that forgetting? No. Chris never knew. Not having seen something is imperfect information. Having seen it and lost it is imperfect recall. All the games in this course have perfect recall, and many of them have imperfect information.
+
+Seven point nine. What this is for.
+
+From here on, we use behavioural strategies: at each information set, one distribution over actions. When the distribution puts probability one on an action, it is a pure instruction, and in games of perfect information that will be enough. The definition of subgame-perfect equilibrium on slide 34 is written with behavioural strategies, because we want to cut the tree into pieces and look at the instructions of each piece separately. A manual with probabilities on its pages can be cut: take the pages of the piece. A distribution over whole manuals cannot be cut so easily. Kuhn's theorem says that nothing is lost by this choice.
+
+Discussion: when should I use which? To find all Nash equilibria of a small tree, write the matrix and mix over whole plans: that is the method of part four, unchanged. To find subgame-perfect equilibria, work with behavioural strategies, one information set at a time. If the two methods give different-looking answers, translate: multiply to go from pages to plans, condition to go from plans to pages.
+
+Recap of part seven. A mixed strategy is a random manual; a behavioural strategy is a manual of independent randomisations, one per information set. From pages to plans, multiply. From plans to pages, take conditional probabilities among the plans that reach the page. With perfect recall, for every player and whatever the opponents do, the two generate the same distributions over outcomes. Without it, each can do things the other cannot. Never having known is not forgetting.
+
+Spoken checklist. You should be able to: define both kinds of strategy, with the words for each information set and independent; count the free numbers of each; translate in both directions with an example; say why the translation from pages to plans is not unique; define perfect recall and state Kuhn's result with its quantifiers; explain what breaks when a player forgets; test a drawing for perfect recall; say why subgame perfection is written with behavioural strategies.
+
+Think-aloud checks.
+
+Question one. Chris uses this mixed strategy: always opera with probability one half, do the opposite with probability one quarter, always football with probability one quarter. Which behavioural strategy is equivalent? Pause here.
+
+Answer. After opera, Chris goes to the opera only when the plan is always opera, since follow Alex has probability zero. So opera with probability one half, football with one half. After football, Chris goes to the opera when the plan is always opera or do the opposite: one half plus one quarter, three quarters. So the behavioural strategy is: after opera, opera with one half; after football, opera with three quarters. Two numbers, one for each information set.
+
+Question two. A student uses the ten cards and says: "The second word is left on five of the ten cards, so on the second page the player goes left with probability one half." What went wrong? Pause here.
+
+Answer. The student did not condition. One of the five cards with left as the second word starts with right, and a player who draws it never arrives at the second page. Only the six cards that start with left arrive there, and four of them say left: two thirds. The rule is always the same: ask who arrives, and take the share among those.
+
+Question three. In a repeated game, a player who has cooperated for five periods forgets, in the sixth, whether they had cooperated in the third. Is it a problem for using behavioural strategies? And if the player remembers their own moves but cannot see the rival's? Pause here.
+
+Answer. In the first case it is a problem: the player has lost information they had, recall is not perfect, and Kuhn's result no longer applies, so a plan drawn in advance could do things that the player, tossing coins along the way, could not. In the second case it is not. The player never saw the rival's moves, so nothing was forgotten. That is imperfect information with perfect recall, and mixed and behavioural strategies are still equivalent.
+
+End of part seven.

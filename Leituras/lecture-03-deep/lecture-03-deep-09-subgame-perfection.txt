@@ -1,0 +1,122 @@
+Lecture 3, deep narration. Part nine: subgames and subgame-perfect equilibrium. A Nash equilibrium in every game inside the game.
+
+This part covers slides 32 to 35 of Lecture 3 and Tadelis section 8.2, printed pages 154 to 158, with M W G section 9.B, printed pages 274 to 277, and Gibbons section 2.4.B, printed pages 122 to 124. The definitions, the counting of subgames, the Fact on slide 35 and the way to show that a profile is or is not subgame perfect are examinable. The last section, on what the concept cannot do, is reading.
+
+The claim of this part. Backward induction asks for a best choice at each node. When several players act without seeing each other, there is no best choice at a node, but there is still an equilibrium in the piece of the tree where they act. So cut the tree into pieces that are games by themselves, and ask for a Nash equilibrium in every piece, reached or not. That is subgame-perfect equilibrium.
+
+Nine point one. What is a piece?
+
+Slide 32, Tadelis Definition 8.2, printed page 154. A proper subgame G of an extensive-form game consists of a single node and all its successors, with this property: if x is in G, and x prime is in the same information set as x, then x prime is in G. The subgame is itself a game tree, with the information sets and the payoffs inherited from the original.
+
+Turn the definition into three tests.
+
+Test one: does it start at a node that is alone in its information set?
+Test two: does it contain everything that can happen after that node, and nothing else?
+Test three: is every information set either entirely inside or entirely outside? No information set may be cut.
+
+If the three answers are yes, it is a subgame.
+
+A word about words. In Tadelis, on the slides and in M W G, the whole game counts as a subgame. Gibbons, printed page 123, does not count it, and says that this is only a matter of style. In this course, count it, and if you are asked how many subgames a game has, say "including the game itself".
+
+Nine point two. Why information sets may not be cut.
+
+Test three looks like a technicality. It is the heart of the definition, so let us see what goes wrong without it.
+
+Tadelis has a card game for this, Figure 8.5, printed page 156. Player 1 draws an ace or a king and looks at it. Player 1 then drops out or stays. If player 1 stays, player 2, who has not seen the card, folds or calls. Take player 1's node after an ace. It is alone in its information set, since player 1 has seen the card. Does it start a subgame? Follow the tree: after staying, we arrive at player 2's node. But that node is in the same information set as player 2's node after a king. If the piece contains one, it must contain the other. And the other does not come after the ace. So the piece fails test three. The only subgame of this game is the whole game.
+
+Now the reason, in terms of play. A subgame must be a situation that everybody in it recognises. Gibbons, printed page 123, says it well: when a subgame is reached, the history so far must be common knowledge among all the players. In the supposed piece after the ace, player 2 would know that the card is an ace. In the real game player 2 does not. So the piece would be a different game, with a better informed player 2, and what is optimal there would tell us nothing about the real one.
+
+So the rule is: a player's best response inside a subgame must depend only on what happens inside it. If an information set is half in and half out, the best response depends on what happens outside.
+
+Nine point three. Counting subgames.
+
+In a game of perfect information, every decision node is alone in its information set, and nothing can be cut. So every decision node starts a subgame, and the number of subgames is the number of decision nodes. The phone call has three: the whole game, the node after opera, the node after football. The trust game has two. The centipede has four.
+
+The original battle of the sexes, without the phone call, has one: the whole game. Chris's nodes share an information set, so neither of them can start a subgame.
+
+The voluntary battle of the sexes, slide 33, has two: the whole game, and the piece that starts after Alex says yes. That piece contains Alex's choice of place and Chris's information set, complete, with both nodes. On the slide, the two subgames are drawn with dashed arcs: one arc over everything, the other over the piece after yes.
+
+The missile crisis, slide 38, has three, and we will count them in part twelve. Cournot and any other simultaneous game have one. Stackelberg has infinitely many: the whole game, and one after each possible output of firm 1.
+
+In the case that opened Lecture 4, a negotiation in which one country first prepares or does not, the other makes one of three offers, and the first accepts or rejects, there are nine: the whole game, two after the first decision, six after the offers. If you can count that one, you can count them all.
+
+Nine point four. The definition.
+
+Slide 34, Tadelis Definition 8.3, printed page 157. A profile of behavioural strategies sigma star is a subgame-perfect equilibrium if, for every proper subgame G, the restriction of sigma star to G is a Nash equilibrium of G. The concept is due to Selten.
+
+The restriction of a profile to a subgame is simple to picture. Take the players' manuals, and keep only the pages for the information sets inside G. Those pages are a complete set of instructions for G. The question is whether they are a Nash equilibrium there.
+
+Count the quantifiers. For every subgame. In each of them, for every player who moves there. For each of those players, for every alternative. Subgame perfection is Nash equilibrium said once for each subgame.
+
+Two consequences, on the same slide. Every subgame-perfect equilibrium is a Nash equilibrium: the whole game is one of the subgames. And not every Nash equilibrium is subgame perfect. So the concept refines Nash equilibrium: it keeps some equilibria and discards others.
+
+Which ones does it discard? Consider a subgame that is reached with positive probability when the profile is played. If a player could do better there, the player could do better in the whole game, by changing only those pages. So the profile would not be a Nash equilibrium in the first place. That means that Nash equilibrium already guarantees optimal play in the subgames on the path. What subgame perfection adds is the subgames off the path. It discards the equilibria that rest on instructions that would not be followed.
+
+Nine point five. The Fact.
+
+Slide 35. For any finite game of perfect information, the set of subgame-perfect equilibria coincides with the set of Nash equilibria that survive backward induction.
+
+Why. In such a game, the smallest subgames start at the last decision nodes and contain a single player's single choice. A Nash equilibrium of a game with one player is just a best choice. That is the first step of backward induction. Go up one level: in the next subgame, the choices below are already fixed, and again one player chooses at its root. So requiring a Nash equilibrium in every subgame is the same as requiring the best choice at every node. The two procedures are the same procedure.
+
+So for perfect information use the word you prefer. For imperfect information, only subgame perfection makes sense.
+
+Nine point six. The method for games with simultaneous stages.
+
+M W G, printed page 277, call it generalised backward induction, and it has four steps.
+
+Step one. Find the smallest subgames, those that contain no other subgame. Find all the Nash equilibria of each one, the mixed ones included.
+Step two. Choose one equilibrium in each of them, and replace the subgame by the payoffs of that equilibrium. You get a shorter tree.
+Step three. Repeat until you arrive at the root. The instructions you have collected form one subgame-perfect equilibrium.
+Step four. Go back and do it again for each other choice of equilibrium in step two. The collection of all the results is the set of all subgame-perfect equilibria.
+
+Step four is the one that gets forgotten. If the last stage has two Nash equilibria, there are at least two different futures, and the first mover may behave differently in each. In part ten this gives three subgame-perfect equilibria in the voluntary battle of the sexes, and in part twelve two in the missile crisis.
+
+Does this always produce something? Yes, in finite games. Each subgame is a finite game, so it has at least one Nash equilibrium, possibly mixed, by Nash's theorem. So no step can fail. Gibbons states the result, printed page 124: any finite dynamic game of complete information has a subgame-perfect equilibrium, perhaps in mixed strategies.
+
+Nine point seven. How to show that a profile is not subgame perfect.
+
+You need four items, and all four must be written: the subgame, the player, the deviation, and the two payoffs.
+
+Model it with the phone call and the Nash equilibrium in which Alex goes to the football and Chris always goes to the football. "Consider the subgame that starts after Alex goes to the opera. There, only Chris moves. The profile tells Chris to go to the football, which pays 0. By going to the opera Chris would get 1. So the restriction of the profile to this subgame is not a Nash equilibrium of the subgame, and the profile is not subgame perfect."
+
+And do not stop at "the threat is not credible". That is the interpretation, a good final sentence, but the proof is the comparison of 0 with 1, at that node, for that player.
+
+Nine point eight. How to show that a profile is subgame perfect.
+
+Here a single line is not enough, because the claim is "for every". List all the subgames. In each one, check each player who moves. In the phone call, with Alex at the opera and Chris following Alex: in the subgame after opera, Chris gets 1, and the alternative gives 0. In the subgame after football, Chris gets 2, and the alternative gives 0. In the whole game, Alex gets 2, and the alternative gives 1, because Chris follows; and Chris's plan is a best response to opera. Three subgames, all checked. The profile is subgame perfect.
+
+The subgame after football is not on the path. It has to be in the list anyway. This is the habit to take to Lecture 5. There, a strategy such as grim trigger has a cooperation phase, which is on the path, and a punishment phase, which is not. Each history starts a new subgame, so the punishment phase must be checked exactly as you have just checked the node after football. The step has another name there, but it is the same step.
+
+Nine point nine. Discussion: what subgame perfection assumes.
+
+It assumes that after any history, however strange, everybody goes on being rational and expecting the others to follow the equilibrium from there on. A deviation is treated as a mistake that says nothing about the future. That is a strong assumption, and in the centipede game it is the one people doubt.
+
+It assumes that the players share the same expectation when a subgame has several equilibria. After yes, in the voluntary battle, both must expect the same evening. The concept does not say how that agreement arises. It only says that each agreement is possible.
+
+And it says nothing about efficiency. A subgame-perfect equilibrium can be bad for everybody, as in the trust game. Add your separate sentence each time.
+
+Nine point ten. Reading: when subgame perfection is not enough.
+
+M W G, Example 9.C.1, printed page 282. A firm can stay out of a market or enter in one of two ways. The incumbent sees that there was an entry, but not which kind, and then fights or accommodates. Whatever the kind of entry, accommodating is better for the incumbent. So the threat to fight is empty. But the incumbent's two nodes are in one information set, so neither starts a subgame. The only subgame is the whole game, and in it the equilibrium "stay out; fight if there is entry" is a Nash equilibrium. Therefore it is subgame perfect. The concept discards nothing here.
+
+What is missing is a statement about what the incumbent believes at that information set. Concepts that add beliefs belong to the games with private information that come later in the course. For now, keep the limit in one sentence: subgame perfection tests the pieces of a tree, and if the tree has no pieces, it tests nothing that Nash equilibrium had not tested.
+
+Recap of part nine. A subgame starts at a node alone in its information set, contains everything that follows, and cuts no information set, because its players must know that they are in it. In perfect information there is one subgame per decision node. A profile is subgame perfect if its restriction to every subgame is a Nash equilibrium there. On the path, Nash equilibrium already required it; the addition is off the path. With perfect information the concept coincides with backward induction. With simultaneous stages, solve the smallest subgames, replace them, repeat, and do it for each equilibrium of each stage. In finite games at least one always exists.
+
+Spoken checklist. You should be able to: state the definition of a subgame and its three tests; explain why information sets may not be cut, with an example; count the subgames of any tree and name your convention; state the definition of subgame-perfect equilibrium with all its quantifiers; explain why Nash equilibrium already takes care of the path; explain the Fact of slide 35; run the method for simultaneous stages, including the step for multiple equilibria; prove that a profile is not subgame perfect with the four items; prove that one is, by going through every subgame.
+
+Think-aloud checks.
+
+Question one. An illustration, not from the book. A company offers a high or a low wage. The candidate sees the offer and accepts or refuses; refusing ends the game. After accepting, the candidate chooses effort and, at the same time, the manager chooses whether to monitor. How many subgames are there? Pause here.
+
+Answer. Five. The whole game. Two that start at the candidate's decision, one after each wage. And two that start after an acceptance, one for each wage: each of these contains a simultaneous stage, and starts at the first node of that stage. Inside each simultaneous stage nothing else starts a subgame, because the second mover's nodes share an information set. If you said seven or more, you probably let a subgame start inside a simultaneous stage.
+
+Question two. A classmate says that the profile football, always football cannot be a Nash equilibrium, "because the threat is not credible". What is wrong with the sentence? Pause here.
+
+Answer. It mixes two concepts. The profile is a Nash equilibrium: given that Chris always goes to the football, Alex gets 1 there and would get 0 at the opera; given that Alex goes to the football, Chris gets 2, the maximum. Credibility is not part of the definition of Nash equilibrium. What the empty threat shows is that the profile is not subgame perfect. The correct sentence is: it is a Nash equilibrium of the game, but its restriction to the subgame after opera is not a Nash equilibrium of that subgame.
+
+Question three. True or false: if a game has only one subgame, all its Nash equilibria are subgame perfect. And: if a profile is subgame perfect, it is efficient. Pause here.
+
+Answer. The first is true. If the only subgame is the whole game, the requirement "a Nash equilibrium in every subgame" is just "a Nash equilibrium of the game". So in simultaneous games the concept adds nothing. The second is false. The trust game has a unique subgame-perfect equilibrium, do not trust and defect, which gives 0 to each, while another end gives 1 to each. Subgame perfection is about each player's optimality at each point. It never compares the result with what the players could have reached together.
+
+End of part nine.

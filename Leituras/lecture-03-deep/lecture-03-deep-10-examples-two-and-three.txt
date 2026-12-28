@@ -1,0 +1,132 @@
+Lecture 3, deep narration. Part ten: Examples 2 and 3, solved completely. The two battles of the sexes, with every equilibrium found.
+
+This part covers slides 31 and 36 of Lecture 3 and Tadelis printed pages 157 to 159. Both examples are examinable. The complete list of equilibria, including the ones in which somebody randomises off the path, goes further than Tadelis does in the text. The change in the outside option at the end is an illustration, not from the book.
+
+The claim of this part. "Find all Nash equilibria and all subgame-perfect equilibria" is a request for two complete lists. You get the first by going through the possible behaviours of the first mover, one case at a time. You get the second by solving every subgame, once for each of its equilibria. In both examples the second list is much shorter, and you must be able to say which profiles disappeared, and why.
+
+Ten point one. Example 2: the phone call by backward induction.
+
+Slide 31. Alex goes first, to the opera or the football. Chris hears where Alex is, and then chooses. Meeting at the opera gives 2 and 1, meeting at the football gives 1 and 2, missing each other gives 0 and 0.
+
+After opera: Chris compares 1 with 0 and goes to the opera.
+After football: Chris compares 2 with 0 and goes to the football.
+At the root: Alex compares 2 with 1 and goes to the opera.
+
+The unique subgame-perfect equilibrium is the pair: Alex, opera; Chris, opera after opera and football after football. On the path both go to the opera, and the payoffs are 2 and 1.
+
+It is unique because at each of the three nodes the best action is unique. There is no tie at any node.
+
+Ten point two. Example 2: all the Nash equilibria.
+
+The slide asks to compare with the equilibria of the normal form. In part six we checked the eight cells of the matrix and found three equilibria in pure strategies. Now allow randomisation. Describe Chris by two numbers: a is the probability of opera after opera, and b is the probability of opera after football. For Alex, the opera is worth 2 a, and the football is worth 1 minus b.
+
+Go through Alex's possible behaviours. There are three cases, and one of them must hold.
+
+Case one: Alex goes to the opera for sure. Then Chris's page after opera is reached, and it must be optimal: a equals 1. Alex gets 2, and the football would give 1 minus b, which is at most 1. So Alex does not deviate, whatever b is. Chris's page after football is not reached, so it costs Chris nothing, and b can be anything between 0 and 1. This is a whole family of equilibria: opera for Alex; opera after opera, and anything after football, for Chris. Always opera and follow Alex are its two extremes.
+
+Case two: Alex goes to the football for sure. Then the page after football is reached: b equals 0. Alex gets 1, and the opera would give 2 a. Alex does not deviate if 2 a is at most 1, that is, if a is at most one half. Another family: football for Alex; football after football, and football with probability at least one half after opera, for Chris. Always football is the extreme with a equal to 0.
+
+Case three: Alex randomises. Then both pages are reached, so a equals 1 and b equals 0. The opera gives Alex 2 and the football gives 1. Alex is not indifferent, so does not randomise. No equilibria here.
+
+The three cases cover everything Alex can do, so the list is complete: two families, and nothing else.
+
+Ten point three. Example 2: what disappears, and why.
+
+Only one member of these families is subgame perfect: Alex, opera; a equal to 1, b equal to 0.
+
+From the first family, everything with b above 0 goes. The subgame is the one after football, the player is Chris, the instruction goes to the opera with some probability and gets 0 there, and the football would give 2.
+
+The second family goes entirely. The subgame is the one after opera, the player is Chris, the instruction goes to the football with probability at least one half and gets 0 there, and the opera would give 1.
+
+The interesting one is the second, because it supports a different outcome: both at the football, which is Chris's favourite. Chris would like Alex to believe "I am going to the football, wherever you are". If Alex believed it, Alex would go to the football. But Alex knows that when the phone rings at 4:45, Chris will come to the opera, because 1 is better than 0. The threat fails at the moment it would have to be carried out.
+
+Efficiency, in a separate sentence. The outcome with payoffs 2 and 1 is Pareto optimal: the only end that is better for Chris, both at the football, is worse for Alex.
+
+Ten point four. Discussion: is it good to be informed?
+
+Compare the two versions of the game from Chris's side. Without the call, there are three equilibria, and in one of them Chris gets 2. With the call, Chris gets 1 for sure. Chris has more information and is worse off than in the best equilibrium without it.
+
+For a single person deciding alone, information can never hurt, because it can be ignored. Here it hurts, because Alex knows that Chris has it, and knows how Chris will use it. If Chris could show that the phone is off, Alex could no longer force the choice. If Chris could go further, and hand over, in public, before Alex moves, the sealed envelope with "always football", then Alex would go to the football and Chris would get 2. Having fewer options, visibly, can be an advantage. Gibbons makes the point about information in the Stackelberg model, printed page 63. The same idea returns in the next three parts.
+
+Ten point five. Example 3: the voluntary battle of the sexes.
+
+Slide 36, Tadelis Figure 8.2, printed page 154. Alex first decides whether to propose an evening. No ends the game, and each stays home with 1.5. After yes, the two choose opera or football at the same time, with the usual payoffs.
+
+Alex has two information sets and four strategies: yes and opera, yes and football, no and opera, no and football. Chris has one information set, reached after yes, and two strategies: opera and football. The information is imperfect, because Chris does not see Alex's choice of place. The subgames are two: the whole game, and the piece after yes.
+
+Ten point six. Example 3: all the Nash equilibria.
+
+First in pure strategies. The matrix has four rows and two columns.
+
+Yes and opera, with opera: 2 and 1. Alex would get at most 1.5 otherwise; Chris would get 0. An equilibrium.
+Yes and opera, with football: 0 and 0. Alex deviates to no, for 1.5.
+Yes and football, with opera: 0 and 0. Alex deviates to yes and opera, for 2.
+Yes and football, with football: 1 and 2. Alex deviates to no, for 1.5.
+No and opera, with opera: 1.5 each. Alex deviates to yes and opera, for 2.
+No and opera, with football: 1.5 each. Alex would get 0 or 1 by saying yes; Chris's choice makes no difference. An equilibrium.
+No and football, with opera: 1.5 each. Alex deviates to yes and opera, for 2.
+No and football, with football: 1.5 each. Alex would get 0 or 1 by saying yes; Chris's choice makes no difference. An equilibrium.
+
+Three pure equilibria: yes and opera, with opera; no and opera, with football; no and football, with football.
+
+Now with randomisation. Let b be the probability that Chris goes to the opera. For Alex, yes and opera is worth 2 b; yes and football is worth 1 minus b; no is worth 1.5. Since 1 minus b is never more than 1, yes and football is strictly dominated by no. Alex never uses it. So there are two cases.
+
+Case one: Alex plays yes and opera with positive probability. Then Chris's information set is reached, and Chris knows that, if it is reached, Alex is at the opera, because yes and football is never used. So Chris goes to the opera: b equals 1. Then yes and opera pays 2, more than 1.5, so Alex plays it for sure. This is the first pure equilibrium, and nothing else.
+
+Case two: Alex says no for sure, with any plan for the place. Then Chris is never asked, and any b is optimal for Chris. Alex must not want to say yes: 2 b at most 1.5, so b at most three quarters. A family: no, with any instruction for the place; and Chris goes to the opera with probability at most three quarters.
+
+The list is complete: one isolated equilibrium and one family.
+
+Ten point seven. Example 3: all the subgame-perfect equilibria.
+
+Start with the smallest subgame, the one after yes. It is the original battle of the sexes, and it has three Nash equilibria. Solve the root once for each.
+
+First: both go to the opera. Alex gets 2 there, more than 1.5, so Alex says yes. The equilibrium is the pair: Alex, yes and opera; Chris, opera. Payoffs 2 and 1.
+
+Second: both go to the football. Alex gets 1 there, less than 1.5, so Alex says no. The equilibrium: Alex, no and football; Chris, football. Payoffs 1.5 and 1.5.
+
+Third: the mixed equilibrium. Alex goes to the opera with probability two thirds, Chris with probability one third, and each expects two thirds. That is less than 1.5, so Alex says no. The equilibrium: Alex says no and, if yes were ever said, would go to the opera with probability two thirds; Chris goes to the opera with probability one third. Payoffs 1.5 and 1.5.
+
+Three subgame-perfect equilibria, because the last stage has three. Tadelis finds the first two in the text and leaves the mixed one as an exercise.
+
+Notice how the second is written. Alex says no, and the plan still says football. It has to. What makes Alex say no is the expectation that the evening would be a football evening. Without that page, the "no" has no explanation.
+
+Ten point eight. Example 3: what disappears, and why.
+
+The profile no and opera, with football, is a Nash equilibrium and is not subgame perfect. The four items: the subgame after yes; there, the instructions are opera for Alex and football for Chris, so each gets 0; Alex, by changing to football, would get 1; so the restriction is not a Nash equilibrium of the subgame. You may equally use Chris, who would get 1 by changing to opera. One player is enough.
+
+In words: in that profile, Alex and Chris have inconsistent plans for the evening. As long as Alex says no, nobody notices.
+
+From the family with no, only the two members whose instructions after yes form an equilibrium of the battle survive: football, football, and the pair two thirds, one third.
+
+Notice also what did not disappear: the outcome no. Here subgame perfection removes profiles, but does not reduce the set of outcomes. In Example 2 it removed an outcome.
+
+Efficiency, in a separate sentence. The two outcomes, 2 and 1, and 1.5 each, are both Pareto optimal among the ends of this game: in neither case can one player gain without the other losing. The mixed play in the subgame would be inefficient, two thirds each, but it is never reached. It works only as an expectation that keeps Alex at home.
+
+Ten point nine. What if the outside option were different?
+
+An illustration, not from the book. Replace 1.5 by a number w, for both players. The subgame does not change, so its three equilibria are worth 2, 1 and two thirds to Alex, always. Only the root changes.
+
+If w is below two thirds, Alex says yes in all three. If w is between two thirds and 1, Alex says yes when a pure equilibrium is expected and no when the mixed one is expected. If w is between 1 and 2, as on the slide, Alex says yes only with the opera equilibrium. If w is above 2, Alex says no in all three.
+
+So a better alternative does not only change what Alex gets at home. It selects, among the possible evenings, the ones that are good enough. This suggests a thought that goes beyond subgame perfection. If Alex says yes, giving up 1.5, what should Chris conclude? That Alex expects more than 1.5, and only the opera gives that. A Chris who reasons this way goes to the opera. The definition of subgame perfection does not use this argument, since it takes each subgame by itself, without asking why the players are there. I mention it because people often feel that the football equilibrium is strange, and this is the reason.
+
+Recap of part ten. In the phone call there are two families of Nash equilibria, one with both at the opera and one with both at the football, and a single subgame-perfect equilibrium: opera; follow Alex. In the voluntary battle there is one equilibrium with yes and a family with no, and three subgame-perfect equilibria, one for each equilibrium of the last stage. To find all Nash equilibria, go through the first mover's behaviours, and use the fact that reached pages must be optimal while unreached pages only have to keep the other player from deviating. To find all subgame-perfect ones, solve the last stage completely and go back to the root once per solution.
+
+Spoken checklist. You should be able to: reproduce both solutions; explain why the list of Nash equilibria is complete in each; write each equilibrium as a pair of complete plans; say, for each profile that is discarded, the subgame, the player, the deviation and the payoffs; explain why the voluntary game has three subgame-perfect equilibria; say what information does to Chris; add the sentence on efficiency.
+
+Think-aloud checks.
+
+Question one. In the phone call, Alex goes to the football, and Chris goes to the football after football, and tosses a fair coin after opera. Is this a Nash equilibrium? Is it subgame perfect? Pause here.
+
+Answer. Check the Nash conditions. Chris, given that Alex goes to the football, gets 2, the best possible. Alex gets 1 at the football, and the opera would give one half of 2, which is 1. No gain. So it is a Nash equilibrium: it is the borderline member of the second family, with a equal to one half. It is not subgame perfect: in the subgame after opera, Chris's coin gives an expected payoff of one half, and going to the opera for sure would give 1.
+
+Question two. In the voluntary battle, suppose staying home is worth 0.8 to each instead of 1.5. Find all subgame-perfect equilibria. Pause here.
+
+Answer. The subgame after yes is the same, with values 2, 1 and two thirds for Alex. With opera, opera: 2 is more than 0.8, so yes. With football, football: 1 is more than 0.8, so yes. With the mixed equilibrium: two thirds is less than 0.8, so no. The three equilibria are: yes and opera, with opera; yes and football, with football; and no, with the plan two thirds opera, against one third opera for Chris. Three profiles, and now three different outcomes.
+
+Question three. A student lists the subgame-perfect equilibria of the voluntary battle as "opera, opera; and no". Correct the answer. Pause here.
+
+Answer. Two problems. The answer lists outcomes, not strategies. And one equilibrium is missing. The complete answer: first, Alex plays yes and opera, Chris plays opera. Second, Alex plays no and football, Chris plays football. Third, Alex plays no, with opera with probability two thirds after yes, and Chris plays opera with probability one third. The second and the third have the same outcome, no, for different reasons. A list of outcomes cannot show that there are two of them.
+
+End of part ten.

@@ -1,0 +1,153 @@
+Lecture 3, deep narration. Part six: strategies as complete plans. And the difference between a strategy, a path, an outcome and a payoff.
+
+This part covers slides 25 and 26 of Lecture 3 and Tadelis sections 7.2 and 7.3, printed pages 137 to 146. All of it is examinable. The two illustrations, the player who moves twice and the sealed envelopes, are mine.
+
+The claim of this part. In a tree, a strategy is not something a player does. It is a complete list of instructions, one for each information set of that player, written before the game starts, and including the information sets that the instructions themselves will never reach. An equilibrium is a list of such lists, one per player. Writing an outcome where a strategy was asked for is a point that costs marks in written answers, and it is the easiest one to avoid.
+
+Six point one. The definition.
+
+Slide 25, Tadelis Definition 7.4, printed page 139. A pure strategy for player i is a mapping from the player's information sets to actions, which assigns to every information set an action available there. Capital S i is the set of all of them.
+
+The word that matters is every. Not every information set that will be reached. Every information set.
+
+Tadelis, printed page 140, borrows an image from Luce and Raiffa. A pure strategy is an instruction manual. Each page corresponds to one information set and says which action to take there. The number of pages is the number of information sets the player has. The set of all pure strategies is a library of manuals. You choose one manual, and from then on the manual plays. A manual with a blank page is not a manual, even if you are sure the page will never be opened.
+
+Six point two. Chris's library.
+
+In the phone call, Chris has two information sets: one after Alex goes to the opera, one after Alex goes to the football. Two actions at each. So the manual has two pages, and there are four manuals.
+
+Always opera: opera if Alex is at the opera, opera if Alex is at the football.
+Follow Alex: opera if Alex is at the opera, football if Alex is at the football.
+Do the opposite: football if Alex is at the opera, opera if Alex is at the football.
+Always football: football in both cases.
+
+In writing, they are two letters each: o o, o f, f o, f f. The first letter answers opera, the second answers football. If you use a shorthand like this, write the key once: "the pair a b means a after opera and b after football". Without the key, nobody can tell which letter answers what.
+
+Alex has a single information set, the root, so Alex's manual has one page and there are two of them: opera and football.
+
+Now a sentence that sounds right and is not. "Chris's strategy is to go to the opera." In the original game, with no phone call, it is a strategy, because Chris has a single information set. In the phone-call game it is not. Ask it: and if Alex is at the football? The sentence has no answer. So it describes an action, not a strategy.
+
+Six point three. Counting.
+
+Counting is the cheapest check there is, and it catches most errors. Tadelis's formula, printed page 139: the number of a player's pure strategies is the product of the numbers of actions at each of the player's information sets. With three information sets offering two, three and four actions, there are 2 times 3 times 4, which is 24 strategies.
+
+When the player is a follower who has the same number of replies after each observed move, the product becomes a power. With 2 replies and 2 observed moves, 2 times 2 is 4: Chris. With 2 replies and 3 observed moves, 2 times 2 times 2 is 8: the employee of the last part, if the bonus scheme is announced. The number of information sets goes in the exponent.
+
+The typical mistake is to add, or to multiply the wrong things: 3 moves times 2 replies is 6. Six is the number of ends of that tree, not the number of plans. Ends are places where the game may finish. Plans are ways of filling the whole manual.
+
+Six point four. A player who moves twice.
+
+An illustration, not from the book. Player 1 starts, and chooses out or in. Out ends the game with 2 for player 1 and 0 for player 2. After in, player 2 chooses left or right. Left ends the game with 1 for player 1 and 2 for player 2. After right, player 1 moves again, and chooses up or down. Up pays 3 to player 1 and 1 to player 2. Down pays 0 to both.
+
+Player 1 has two information sets, with two actions each, so four strategies: out and up; out and down; in and up; in and down. Player 2 has one information set, reached only after in, and two strategies: left and right.
+
+Look at "out and down". Player 1 leaves at once, and yet the plan says what player 1 would do at a node that can only be reached by staying in. Is it silly? Why does the definition insist? Three reasons, and they are worth being able to say.
+
+First, the other player needs it. Player 2, thinking about left or right, must know what player 1 would do after right. That is a belief about player 1's plan, and a belief can be wrong or right only if the plan says something there.
+
+Second, player 1 needs it. To say that out is better than in, player 1 has to compare 2 with what in would bring. What in would bring depends on what happens afterwards, including on player 1's own later choice. The unreached page is one of the two terms of the comparison.
+
+Third, equilibrium is a statement about what would happen after deviations. A deviation leads exactly to the places the plan does not reach. If those pages were blank, there would be nothing to check.
+
+Six point five. Example 1, solved completely.
+
+Slide 26 asks you to write down seven things for both versions of the battle of the sexes. Say them in order.
+
+The version with the phone call. Players: Alex and Chris. Nodes: seven, from x zero to x 6. Actions: Alex chooses opera or football at the root; Chris chooses opera or football at x 1, and opera or football at x 2. Terminal nodes: x 3, x 4, x 5 and x 6. Payoffs, Alex first: 2 and 1 at x 3, both at the opera; 0 and 0 at x 4; 0 and 0 at x 5; 1 and 2 at x 6, both at the football. Information sets: Alex has one, the root alone; Chris has two, x 1 alone and x 2 alone. Strategies: Alex has two; Chris has four, the ones we listed.
+
+The version without the phone call. Players: the same. Nodes: the same seven. Actions: the same names, but Chris makes one choice, not two. Terminal nodes and payoffs: the same. Information sets: Alex has one; Chris has one, which contains both x 1 and x 2. Strategies: Alex has two; Chris has two.
+
+So of the seven items, the drawing of the tree is the same, and what changes is the information sets and everything that is built on them: the strategies. That is the point of the exercise. If somebody asks what the difference between the two games is, the answer is: Chris's information sets, and therefore Chris's strategy set.
+
+Six point six. From the tree to the matrix, and all the pure Nash equilibria.
+
+Any tree can be turned into a matrix: one row for each strategy of player 1, one column for each strategy of player 2, and in each cell the payoffs of the end to which the two plans lead. Here the matrix is 2 by 4, eight cells. Listen to it row by row.
+
+Alex plays opera. Against always opera, 2 and 1. Against follow Alex, 2 and 1. Against do the opposite, 0 and 0. Against always football, 0 and 0.
+Alex plays football. Against always opera, 0 and 0. Against follow Alex, 1 and 2. Against do the opposite, 0 and 0. Against always football, 1 and 2.
+
+Each payoff appears twice, and you can see why. When Alex goes to the opera, only the first page of Chris's manual is opened. Always opera and follow Alex differ on the second page, so they give the same result.
+
+Now find every pure equilibrium, by checking every cell. Eight cells, and for each one who deviates, if anybody.
+
+Opera, with always opera. Alex gets 2, and football would give 0. Chris gets 1, and no other plan gives more against opera. Nobody deviates: an equilibrium.
+Opera, with follow Alex. Alex gets 2, and football would give 1. Chris gets 1, the best possible against opera. Nobody deviates: an equilibrium.
+Opera, with do the opposite. Chris gets 0 and would get 1 with always opera. Chris deviates.
+Opera, with always football. Alex gets 0 and would get 1 with football. Alex deviates.
+Football, with always opera. Alex gets 0 and would get 2 with opera. Alex deviates.
+Football, with follow Alex. Alex gets 1 and would get 2 with opera. Alex deviates.
+Football, with do the opposite. Chris gets 0 and would get 2 with follow Alex. Chris deviates.
+Football, with always football. Alex gets 1, and opera would give 0, because Chris would still go to the football. Chris gets 2, the best possible. Nobody deviates: an equilibrium.
+
+So there are three Nash equilibria in pure strategies. Written as pairs: opera, always opera. Opera, follow Alex. Football, always football. There are also equilibria in which Chris randomises at the page that is not opened; part ten finds them all.
+
+Six point seven. Four objects that must not be mixed up.
+
+Take the equilibrium in which Alex plays opera and Chris follows Alex.
+
+The strategy profile is the pair of plans: Alex goes to the opera; Chris goes to the opera if Alex is at the opera, and to the football if Alex is at the football.
+The path is what actually happens, from the root to an end: Alex goes to the opera, Chris goes to the opera.
+The outcome is the end that is reached: x 3, both at the opera.
+The payoffs are the numbers attached to that end: 2 for Alex, 1 for Chris.
+
+When a question says "find the equilibrium", the answer is the first of these. You may add the other three, and it is good to do so, but none of them replaces the first.
+
+Test yourself with three wrong answers that look right. "The equilibrium is that both go to the opera": that is an outcome. "The equilibrium is 2, 1": those are payoffs. "The equilibrium is opera, opera": in the phone-call game it is not even a profile, because opera is not one of Chris's strategies. It names one page of a manual that has two.
+
+And notice what the first object can do and the others cannot. Two of our equilibria, opera with always opera and opera with follow Alex, have the same path, the same outcome and the same payoffs. They differ only in what Chris would do at the football. That difference is invisible to anyone who writes outcomes. In part eight it decides which of the two survives.
+
+Six point eight. On the path and off the path.
+
+Tadelis Definition 7.8, printed page 146. Given an equilibrium, an information set is on the equilibrium path if it is reached with positive probability, and off the path if it is never reached.
+
+Take the third equilibrium: Alex plays football, Chris always football. On the path: the root, and Chris's node after football. Off the path: Chris's node after opera.
+
+Why does Alex not go to the opera, which both would enjoy more than being apart, and which Alex prefers to everything? Because Alex believes that Chris would go to the football anyway, and then Alex would get 0. The instruction written on the unopened page is what keeps Alex where Alex is. Tadelis calls it a threat.
+
+Now ask the question that Nash equilibrium does not ask. If Alex did go to the opera and called, would Chris really go to the football? Chris would get 0 instead of 1. The instruction is not one that Chris would want to follow. But in the Nash check nobody noticed, because Chris's payoff against football is the same whatever the unopened page says. The off-path instruction matters for Alex's check, and is never tested in Chris's own.
+
+That is the weakness, and it has a name in Tadelis's text: the matrix treats all choices as once and for all.
+
+Six point nine. The sealed envelopes: what the matrix forgets.
+
+An illustration, not from the book. Change the story. Alex chooses opera or football. At the same moment Chris, without knowing Alex's choice, picks one of four sealed envelopes and gives it to an assistant. In each envelope there is one of the four manuals. At 4:45 the assistant takes Alex's call, opens the envelope and does what it says. Chris is on a plane and cannot intervene.
+
+The matrix of this game is exactly the same 2 by 4 matrix. And here, "Alex goes to the football, Chris picks the envelope always football" is a perfectly reasonable equilibrium. Chris would like to change the instruction after hearing that Alex is at the opera, but cannot. The threat is real, because Chris has handed over the decision.
+
+In the phone-call game, Chris answers the phone. The matrix is the same and the threat is empty. So the matrix has lost something: whether the person who made the plan will have the chance to reconsider it when the moment comes. Every tree has one matrix, Tadelis says, printed page 144, but one matrix may come from several trees.
+
+This is why the rest of the lecture goes back to the tree.
+
+Six point ten. When the actions are a continuum.
+
+In Stackelberg, slide 37, firm 2 observes firm 1's output, which can be any non-negative number. So firm 2 has infinitely many information sets, one for each q 1. The manual has infinitely many pages, and the way to write it is a function: q 2 of q 1, defined for every q 1 at least zero. The strategy set of firm 2 is the set of all such functions. The strategy set of firm 1 is just the set of quantities.
+
+So "firm 2 produces 22.5" has the same defect as "Chris goes to the opera". It answers one page. The function answers them all.
+
+Six point eleven. A routine for writing strategies.
+
+Step one: list the player's information sets, and give each a short name that says what has happened: "after opera", "after football".
+Step two: write the actions available at each.
+Step three: fix an order, write the key, and write the strategy: "after opera, opera; after football, football".
+Step four: count. The number of strategies must be the product of the numbers of actions. If you wrote a different number, some page is missing.
+And then, for the equilibrium: an ordered pair, player 1's plan first, player 2's plan second, both complete.
+
+Recap of part six. A pure strategy assigns an action to every information set of the player, reached or not. Strategies are counted by multiplying the numbers of actions, one factor per information set. The phone-call game has a 2 by 4 matrix and three pure Nash equilibria, two of which look identical from outside. A profile is not a path, a path is not an outcome, and an outcome is not a payoff. An information set is off the path if it is never reached, and instructions written there can hold an equilibrium together without being ones the player would follow. The matrix cannot tell a phone call from a sealed envelope; the tree can.
+
+Spoken checklist. You should be able to: define a pure strategy as a mapping; say why unreached information sets must be filled in, with three reasons; list and count the strategies of any player; solve Example 1 for both versions; build the matrix of a tree; find all pure Nash equilibria cell by cell, naming who deviates; separate profile, path, outcome and payoffs; say which information sets are off the path; write a strategy with infinitely many information sets as a function.
+
+Think-aloud checks.
+
+Question one. In the voluntary battle of the sexes, Alex first decides whether to propose an evening, yes or no. No ends the game. After yes, Alex and Chris choose opera or football at the same time. List Alex's strategies and Chris's strategies. Pause here.
+
+Answer. Alex has two information sets: the root, and the choice of place after yes. Two actions at each, so four strategies: yes and opera; yes and football; no and opera; no and football. Chris has one information set, reached after yes, with two nodes, because Chris does not see which place Alex chose. So Chris has two strategies: opera and football. The two plans that start with no end the game at once and give the same payoffs. They are still two different strategies, because they say different things about what Alex would do if the evening were proposed.
+
+Question two. An illustration, not from the book. A buyer observes one of four prices and answers in one of three ways: accept, reject or make a counter-offer. How many strategies does the buyer have? How many does the seller have, who only chooses the price? Pause here.
+
+Answer. The buyer has four information sets with three actions each, so 3 times 3 times 3 times 3, which is 81 strategies. The seller has four. The matrix would have 4 rows and 81 columns. Twelve, which is 4 times 3, is the number of ends of the tree. If your answer was twelve, you counted ends.
+
+Question three. A student answers the phone-call game with this sentence: "In equilibrium Alex goes to the opera and Chris goes to the opera." Rewrite it as a complete answer. Pause here.
+
+Answer. "The profile is: Alex plays opera; Chris plays opera if Alex is at the opera, and football if Alex is at the football. On the path, both go to the opera, and the payoffs are 2 for Alex and 1 for Chris." The first sentence is the equilibrium, as a pair of plans. The second is the path and the payoffs. The original sentence kept the second and lost the first.
+
+End of part six.

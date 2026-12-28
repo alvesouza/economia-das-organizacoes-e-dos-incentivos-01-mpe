@@ -1,0 +1,118 @@
+Lecture 3, deep narration. Part eight: sequential rationality and backward induction. Optimal at every node, starting from the end.
+
+This part covers slides 29 to 31 of Lecture 3 and Tadelis section 8.1, printed pages 151 to 154, with Gibbons section 2.1.A, printed pages 57 to 61. The definition, the method, the proposition and its corollary are examinable. The centipede game, Tadelis pages 159 to 160, was not on the slides and is reading.
+
+The claim of this part. Nash equilibrium tests each plan as a whole, against the path that is actually played. Sequential rationality tests it page by page, at every information set, reached or not. In a finite game of perfect information, there is a mechanical way to find plans that pass the harder test: start at the last decisions and walk back to the root.
+
+Eight point one. The definition.
+
+Slide 29. We expect rational players to play optimally, given their beliefs, whenever they are called to move. Then the definition, Tadelis Definition 8.1, printed page 152. Given the opponents' strategies, sigma minus i, a strategy sigma i is sequentially rational if and only if player i plays a best response to sigma minus i at each of player i's information sets.
+
+Set it next to Nash equilibrium. Both say "best response to the opponents' strategies". The difference is in the last words. Nash compares whole plans once, from the root. Sequential rationality repeats the comparison at each information set, as if the game had arrived there, even if the other player's strategy makes it impossible to arrive there.
+
+Chris shows the difference. If Alex goes to the football, always football is a best response as a whole plan: it gives 2, and nothing gives more. It is not sequentially rational. At the information set after opera it instructs Chris to take 0 when 1 is available. Against either move of Alex, the only plan of Chris that passes at both pages is follow Alex.
+
+Eight point two. The smallest example.
+
+Tadelis, printed page 151. Player 1 can exit or proceed. Exit ends the game with 0 for both. If player 1 proceeds, player 2 can exit or proceed. If player 2 exits, 0 for both. If player 2 proceeds, 1 for both.
+
+Everybody wants the same thing. And still, exit, exit is a Nash equilibrium. Player 1 exits because player 2's plan is to exit, so proceeding would bring 0 as well. Player 2's plan is a best response because player 2 is never called to move. Neither gains by deviating alone.
+
+What is wrong with it? One question at one node. If player 1 proceeded, would player 2 exit? That would give 0 instead of 1. No. The equilibrium is supported by an instruction that nobody would follow. It is just a page that nobody checked.
+
+Eight point three. The method.
+
+Backward induction is the procedure that checks every page, in the right order. Tadelis's description, printed page 153, uses levels. Level one: the decision nodes whose branches all lead to ends of the game. There, the player who moves just compares payoffs, because nobody comes afterwards. Choose the best action at each of those nodes. Level two: the nodes whose branches lead to ends or to level one nodes. There, the player who moves knows what will happen next, because it has just been determined, so again it is only a comparison of numbers. Choose the best action. Continue until the root.
+
+Do it for the phone call, and write it the way you would write it in an exam.
+
+At x 1, Alex is at the opera. Chris compares 1 from opera with 0 from football. Chris chooses opera.
+At x 2, Alex is at the football. Chris compares 0 from opera with 2 from football. Chris chooses football.
+At the root, Alex anticipates both. Opera will bring 2, because Chris will come. Football will bring 1, because Chris will come. Alex chooses opera.
+The solution: Alex, opera; Chris, opera after opera and football after football. Path: opera, opera. Payoffs: 2 and 1.
+
+Three nodes, three lines, one line for the profile, one for the path. Notice that x 2 gets a line even though it will not be reached. If you skip it, Alex's comparison has no second term.
+
+The slide's motto, slide 30: look forward, reason backward. Look forward to see where the branches lead. Reason backward because the first decision depends on the later ones.
+
+Eight point four. A longer example.
+
+Gibbons, printed pages 59 to 60. Player 1 chooses left or right. Left ends the game, with 2 for player 1 and 0 for player 2. After right, player 2 chooses left or right. Left ends the game with 1 for each. After right, player 1 moves again. Left gives 3 to player 1 and 0 to player 2. Right gives 0 to player 1 and 2 to player 2.
+
+Start at the end. At the third node, player 1 compares 3 with 0, and chooses left.
+At the second node, player 2 compares 1, from left, with what right leads to, which is player 1's left and 0 for player 2. Player 2 chooses left.
+At the root, player 1 compares 2, from left, with what right leads to, which is player 2's left and 1 for player 1. Player 1 chooses left.
+
+The solution: player 1's plan is left at the root and left at the third node. Player 2's plan is left. The game ends at once, with 2 and 0.
+
+Two of the three choices are never seen. Yet they explain the one that is. Player 1 gives up on reaching 3 because player 2 would not let the game get there, and player 2 would not let it get there because of what player 1 would do there. Remove the third node, and nothing can be said about the first.
+
+Eight point five. The proposition, with its proof in words.
+
+Slide 30, Tadelis Proposition 8.1, printed page 153. Any finite game of perfect information has a backward-induction solution that is sequentially rational.
+
+Corollary. Any finite game of perfect information has at least one sequentially rational Nash equilibrium in pure strategies. Moreover, if no player gets the same payoff at two different terminal nodes, the game has a unique sequentially rational Nash equilibrium.
+
+The proof is by induction on the length of the tree, the ladder of part one. First rung: a tree with a single decision. There are finitely many actions, so one of them gives the largest payoff. Choose it. Next rung: suppose that every tree of at most n moves can be solved, and take a tree with n plus 1. After each action at the root, what remains is a tree with at most n moves. Solve each one. Now replace each of them by the payoffs of its solution. What is left is a single decision, with finitely many actions, and it can be solved. So every finite length can be solved. At each node, the action chosen is the best one, given what follows. That is sequential rationality.
+
+Why is the result a Nash equilibrium? Suppose a player changes the plan at several nodes. Look at the last of the changed nodes. After it, everything is as in the original plan, and at that node the original action was the best one. So undoing that last change does not hurt. Then undo the change before it, by the same argument, and so on, until nothing is changed. So no change of plan, however complicated, does better than the original. This argument, that it is enough to check one change at a time, returns in Lecture 5, as the one-stage deviation principle.
+
+And uniqueness: if no player ever gets the same payoff at two ends, then at each node there is exactly one best action, so there is never a choice to be made in the construction.
+
+Where was each assumption used? Finitely many actions: so that a best one exists. Remember the firms that wanted to undercut by the smallest possible amount. Finite length: so that there is a last decision from which to start. Perfect information: so that at each node the player knows where they are, and can compare what follows. Take away any one of the three and the ladder has a missing rung.
+
+A historical remark. The result is often called Zermelo's theorem. Tadelis, printed page 153, warns that Zermelo's paper of 1913, about chess, used neither backward induction nor the notion of strategy.
+
+Eight point six. Ties.
+
+An illustration, not from the book. Player 1 chooses right, which ends the game with 2 for each, or left. After left, player 2 chooses up or down. Up gives 3 to player 1 and 1 to player 2. Down gives 0 to player 1 and 1 to player 2.
+
+Player 2 is indifferent at that node. The method does not say what to do, so do both. If player 2 goes up, player 1 compares 3 with 2 and goes left. If player 2 goes down, player 1 compares 0 with 2 and goes right. So there are two solutions in pure strategies: left, with up; and right, with down. If player 2 randomises, player 1 goes left when the probability of up is above two thirds, and right when it is below.
+
+So the rule for ties: solve the game once for each way of breaking the tie, and report all the solutions. One of them is not more correct than the other.
+
+But do not turn the corollary around. It says that if there are no ties the solution is unique. It does not say that with ties there are several. The phone call has ties: both players get 0 at two different ends. And its solution is unique, because the ties are never between two options that the same player is choosing from at a node. The condition is sufficient, not necessary.
+
+Eight point seven. Rational at every node, and still inefficient.
+
+Tadelis's trust game, printed page 132. Player 1 chooses whether to trust player 2. Without trust, both get 0. With trust, player 2 chooses to cooperate, and both get 1, or to defect, and then player 1 gets minus 1 and player 2 gets 2. Think of a customer who hands the car to an unknown mechanic, or the money to an unknown seller.
+
+At player 2's node: 2 from defecting against 1 from cooperating. Defect. At the root: player 1 compares 0 with minus 1, and does not trust. The solution is the pair: do not trust; defect. The payoffs are 0 and 0.
+
+Now the separate sentence on efficiency. The end where player 1 trusts and player 2 cooperates gives 1 to each, more than 0 for both. So the solution is not Pareto optimal. Nobody made a mistake. Every decision is optimal at its node. The problem is that player 2 cannot make a believable promise: when the moment to keep it arrives, keeping it is not the best action.
+
+That is the mirror image of an empty threat. A threat is a promise to do something bad to the other. Both work only if carrying them out is optimal when the time comes. What would repair the trust game? Something that changes the last comparison: a contract, a penalty, a reputation, or a future with the same customer, which is Lecture 5.
+
+Eight point eight. Reading: the centipede game.
+
+Tadelis, printed pages 159 to 160. Two players alternate, two moves each. At each move, the player may stop or continue. If player 1 stops at the first move, each gets 1. If player 2 stops at the second, player 1 gets 0 and player 2 gets 3. At the third move, stopping gives 2 to each. At the fourth, stopping gives 1 to player 1 and 4 to player 2, and continuing gives 3 to each.
+
+Backward. At the fourth move, player 2 compares 4 with 3 and stops. At the third, player 1 compares 2 with 1 and stops. At the second, player 2 compares 3 with 2 and stops. At the first, player 1 compares 1 with 0 and stops. Everybody stops everywhere, and each gets 1, when 3 for each was at the end of the road.
+
+People in experiments usually do not stop at once. Part fourteen returns to that evidence. The case matters because it shows how much the method assumes: not only that each player is rational, but that each believes the others will be rational at later nodes, that they believe the same, and so on, for as many steps as the tree has.
+
+Eight point nine. Two questions that backward induction cannot answer.
+
+The first: what should a player think after a surprise? In Gibbons's example, player 2 moves only if player 1 has chosen right, which a rational player 1 would not do. If it happens, has player 1 made a mistake? Will there be another one at the third node? Gibbons raises the point, printed pages 60 to 61. Our definition answers by assumption: from that node on, everybody is rational and expects the others to be.
+
+The second: what if a player does not know at which node they are? In the voluntary battle of the sexes, the last decision is Chris's, and Chris has an information set with two nodes. At one of them opera is better, at the other football. There is no number to write down, so the walk back to the root cannot take its first step. And there are games with no last decision at all. For both, the idea must be generalised. We will not ask for optimal play at each node, but for equilibrium in each part of the tree that is a game by itself. That is part nine.
+
+Recap of part eight. A strategy is sequentially rational if it is a best response at every information set of the player, on and off the path. In finite games of perfect information, backward induction builds such strategies: solve the last nodes, replace them by their results, repeat. A solution always exists, it is a Nash equilibrium in pure strategies, and it is unique if there are no ties. With a tie at a node, solve once for each way of breaking it. The solution may be bad for everyone. The method needs finitely many actions, a last move and perfect information.
+
+Spoken checklist. You should be able to: define sequential rationality and contrast it with Nash equilibrium; apply backward induction, with one line per node, including the unreached ones; write the solution as a profile, then the path, then the payoffs; prove the proposition by induction in words; say where each assumption is used; handle ties; explain why the uniqueness condition is only sufficient; give an example of an inefficient solution and say what would repair it; name the two situations in which the method stops.
+
+Think-aloud checks.
+
+Question one. In the phone call, "Alex, opera; Chris, always opera" is a Nash equilibrium. Is Chris's strategy sequentially rational? Say who fails, where, and by how much. Pause here.
+
+Answer. It is not. At the information set after football, the plan tells Chris to go to the opera, which pays 0, when going to the football pays 2. That node is never reached when Alex plays opera, so the Nash check does not see it, and Chris's payoff on the path is still the best possible. Sequential rationality requires a best response at each information set, for Chris in particular at x 2, and there the plan loses 2.
+
+Question two. Go back to the player who moves twice, from part six. Player 1 chooses out, with 2 and 0, or in. After in, player 2 chooses left, with 1 and 2, or right. After right, player 1 chooses up, with 3 and 1, or down, with 0 and 0. Solve it by backward induction, and compare with the Nash equilibrium in which player 1 plays "out and down". Pause here.
+
+Answer. Last node: player 1 compares 3 with 0, up. Middle node: player 2 compares 2, from left, with 1, from right followed by up, and chooses left. Root: player 1 compares 2, from out, with 1, from in followed by left, and chooses out. The solution is the pair: player 1, out and up; player 2, left. The pair with "out and down" and left is also a Nash equilibrium, with the same path and the same payoffs. It is not sequentially rational, because at the last node down pays 0 and up pays 3. The two answers look the same to anyone who only watches the play. Only one of them is right if the question asks for sequential rationality.
+
+Question three. A colleague says: "This game has a tie in the payoffs, so by the corollary it has more than one solution." What do you reply? Pause here.
+
+Answer. The corollary says that without ties the solution is unique. It says nothing about games with ties. To know, look at where the tie is. If a player, at some node, is indifferent between two best options, then there may be several solutions, and you must solve once for each. If the equal payoffs are at ends that no player ever compares at the same node, the tie is harmless. The phone call is the example: 0 and 0 appears twice, and the solution is unique.
+
+End of part eight.
