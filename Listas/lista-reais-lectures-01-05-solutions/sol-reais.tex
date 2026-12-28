@@ -1,0 +1,10 @@
+% Lista-reais drivers: \solitem inputs the generated copy with-statements/<slug>.tex, and the exsol
+% heading no longer points back to the list. Input after sol-items.
+% Rerun `python Listas/make_reais_solutions.py` after editing a sol file or a list block.
+\input{sol-statements}
+\renewcommand{\solitem}[2]{\stepcounter{ItemNo}\renewcommand{\CombNo}{#1}\input{with-statements/#2}}
+\renewenvironment{exsol}[4]{%
+  \ifafterlecture\global\afterlecturefalse\else\clearpage\fi\phantomsection
+  \addcontentsline{toc}{section}{Item \theItemNo\ (\CombNo): #1 (p.~#2)}%
+  \section*{\large Item \theItemNo\ {\normalsize\mdseries(item \CombNo\ of the combined list)}:
+    #1\hfill{\normalsize\mdseries #3 $\cdot$ difficulty #4/5}}}{\par}

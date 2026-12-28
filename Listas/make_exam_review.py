@@ -43,10 +43,16 @@ SOLS = LISTAS / "lista-reais-lectures-01-05-solutions"
 FRAG = re.compile(r"\\stmtfrag\{(\d+)\}\{(\d+)\}")
 LISTENV = re.compile(r"\\(begin|end)\{(partes|enumerate|itemize)\}|\\item\b")
 # Blocks 1-5 letter parts with `partes`; pandoc fragments with enumerate + \alph labels.
-ALPHA = re.compile(r"\s*\\def\\labelenumi\{\(?\\alph")
-PARTHEAD = re.compile(r"\\textbf\{Part \(([a-z])\)\}")
-# \begin{exsol}{..}{..}{..}{..}, arguments with at most one level of inner braces.
-EXSOL = re.compile(r"\\begin\{exsol\}(?:\{(?:[^{}]|\{[^{}]*\})*\}){4}")
+# Hand-written blocks may use enumitem labels instead: [label=(\alph*),...].
+ALPHA = re.compile(r"\s*(?:\\def\\labelenumi\{\(?\\alph|\[label=\(?\\alph\*)")
+# Pandoc splits a lettered list at intervening text; the rest restarts with \setcounter{enumi}{k}.
+RESUME = re.compile(r"\s*\\def\\labelenumi\{\(?\\alph[^\n]*\n\s*\\setcounter\{enumi\}")
+# Part headings that open a paragraph: Muñoz-Garcia's \textbf{Part (a)}, MWG's \textbf{(a)}.
+PARTHEAD = re.compile(r"(?<=\n\n)\\textbf\{(?:Part )?\(([a-z])\)\}")
+# Where an item's own statement ends.
+TAIL = re.compile(r"\\end\{quote\}|\\resolespaco|\\begin\{referencia\}|\Z")
+# \begin{exsol}{..}{..}{..}{..}, 4 arguments (5 in the 01-04 list), at most one level of inner braces.
+EXSOL = re.compile(r"\\begin\{exsol\}(?:\{(?:[^{}]|\{[^{}]*\})*\}){4,5}")
 SOLMARK = re.compile(r"\\textbf\{\(([a-z])\)")
 
 
@@ -88,34 +94,58 @@ def resolve(item: str) -> str:
 def parts(item: str) -> list[str]:
     """The statement of each lettered part (a), (b)... of an item, in order; [] if it has none.
 
-    Takes the first lettered list to close (the item's own, before any referenced material), else
-    `\\textbf{Part (x)}` paragraphs (Muñoz-Garcia's layout)."""
+    Takes the first lettered list to close (the item's own, before any referenced material) and its
+    continuations, else `\\textbf{Part (x)}` or `\\textbf{(x)}` paragraphs. Text between a list and its
+    continuation goes with the part before it if that part ends in a colon, else with the next one."""
     text = resolve(item)
-    stack = []
+    stack, found, closed = [], [], 0
     for m in LISTENV.finditer(text):
         if m.group(1) == "begin":
             stack.append((m.group(2), m.end(), []))
         elif m.group(1) == "end":
             env, start, marks = stack.pop()
             if marks and (env == "partes" or ALPHA.match(text, start)):
+                if found and not RESUME.match(text, start):
+                    break
                 ends = [a for a, _ in marks[1:]] + [m.start()]
-                return [text[b:e].strip() for (_, b), e in zip(marks, ends)]
+                new = [text[b:e].strip() for (_, b), e in zip(marks, ends)]
+                if found:
+                    between = text[closed:text.rindex(r"\begin{", 0, start)].strip()
+                    if found[-1].endswith(":"):
+                        found[-1] += "\n\n" + between
+                    else:
+                        new[0] = (between + "\n\n" + new[0]).strip()
+                found, closed = found + new, m.end()
         elif stack:
             stack[-1][2].append((m.start(), m.end()))
+    if found:
+        if found[-1].endswith(":"):  # its sub-steps are printed as a separate list after it
+            tail = TAIL.search(text, closed)
+            found[-1] += "\n\n" + text[closed:tail.start()].strip()
+        return found
     heads = list(PARTHEAD.finditer(text))
     if heads:
-        stop = text.find(r"\end{quote}", heads[-1].end())
-        ends = [h.start() for h in heads[1:]] + [stop if stop > 0 else len(text)]
+        tail = TAIL.search(text, heads[-1].end())
+        ends = [h.start() for h in heads[1:]] + [tail.start()]
         return [text[h.end():e].strip() for h, e in zip(heads, ends)]
     return []
 
 
 def solution(slug: str, item: str) -> str:
     """sol-<slug>.tex with the full item after the heading and each part before its solution."""
-    sol = (SOLS / f"sol-{slug}.tex").read_text(encoding="utf-8")
+    return weave(SOLS / f"sol-{slug}.tex", item, "make_exam_review.py")
+
+
+def weave(path: Path, item: str, script: str) -> str:
+    """The solution file `path` with the full `item` after its heading and each part's statement
+    before that part's solution; `script` is the generator named in the header comment.
+
+    Exits if the file has no exsol heading or its part marks differ from the statement's parts."""
+    name = path.name
+    sol = path.read_text(encoding="utf-8")
     head = EXSOL.search(sol)
     if not head:
-        sys.exit(f"sol-{slug}.tex: no \\begin{{exsol}}{{..}}{{..}}{{..}}{{..}} heading")
+        sys.exit(f"{name}: no \\begin{{exsol}} heading")
     ps = parts(item)
     s = sol.index(r"\solution", head.end())
     e = sol.index(r"\interp", s)
@@ -123,14 +153,16 @@ def solution(slug: str, item: str) -> str:
     for m in SOLMARK.finditer(sol, s, e):
         first.setdefault(m.group(1), m.start())
     letters = "abcdefghij"[:len(ps)]
+    if not ps and set(first) == {"i"}:  # roman steps (i), (ii) of an unlettered statement
+        first = {}
     if set(first) != set(letters):
-        sys.exit(f"sol-{slug}.tex: solution marks ({''.join(sorted(first))}) "
+        sys.exit(f"{name}: solution marks ({''.join(sorted(first))}) "
                  f"!= statement parts ({letters})")
     for letter in sorted(first, key=first.get, reverse=True):
         box = (f"\\begin{{partstmt}}{{{letter}}}\n{ps[letters.index(letter)]}\n"
                f"\\end{{partstmt}}\n")
         sol = sol[:first[letter]] + box + sol[first[letter]:]
-    return (f"% Generated by Listas/make_exam_review.py from sol-{slug}.tex and the list item. "
+    return (f"% Generated by Listas/{script} from {name} and the list item. "
             f"Do not edit.\n{sol[:head.end()]}\n\\begin{{examstmt}}\n{item.strip()}\n"
             f"\\end{{examstmt}}\n{sol[head.end():].lstrip()}")
 

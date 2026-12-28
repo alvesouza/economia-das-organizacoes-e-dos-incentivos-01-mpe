@@ -43,6 +43,10 @@ confirms that every price earns 0 against $p_j = 0$, that grid IESDS deletes not
 $p = 50$ weakly dominates $p = 0$ and every $p \ge 100$, and that $50$ solves the first-order
 condition (sympy).
 
+\published Student Solutions Manual (Princeton UP, 2013), pp.~24--25. It has the same players, strategy sets $[0,\infty)$ and three-case payoff. It writes demand as
+$100 - p_i$ without the $\max\{0,\cdot\}$, which would make quantity negative at $p_i > 100$; our
+version truncates demand at zero. The dominance results are our additions.
+
 \answer{$I = \{1,2\}$, $S_i = [0, \infty)$, and $u_i(p_i, p_j) = p_i \max\{0, 100 - p_i\}$ if
 $p_i < p_j$, half of that if $p_i = p_j$, and $0$ if $p_i > p_j$. No strategy is strictly
 dominated; prices $0$ and $\ge 100$ are weakly dominated by $50$.}

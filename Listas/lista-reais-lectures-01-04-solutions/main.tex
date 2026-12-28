@@ -58,14 +58,20 @@
 \author{Solutions to the 24 exercises of \texttt{Listas/lista-reais-lectures-01-04.pdf}}
 \date{October 2026}
 
+% Statement macros; exsol is renewed because statement-hook (4 arguments) redefines it.
+\input{../lista-reais-lectures-01-05-solutions/sol-statements}
+\renewenvironment{exsol}[5]{%
+  \setcounter{section}{\numexpr #1-1\relax}%
+  \section[#2 (p.~#3)]{#2 \hfill{\normalsize\mdseries #4 $\cdot$ block #5}}}{\par}
+
 \begin{document}
 \maketitle
 \thispagestyle{empty}
 
 \noindent These are the solutions to the list of 24 real book exercises for Lectures 1--4, in
 the list's order and with its numbering (one block of six per lecture: two foundations, three exam
-level, one advanced). Each exercise is cited by book, number and printed page; its statement is
-reproduced verbatim in the list and is not repeated here. Books: Tadelis (2013), \MG{} \&
+level, one advanced). Each exercise is cited by book, number and printed page; its full
+statement opens the entry, and each part's text is repeated right before that part's solution. Books: Tadelis (2013), \MG{} \&
 Toro-Gonzalez (2019, 2nd ed.), Gibbons (1992) and Mas-Colell, Whinston \& Green (1995) (MWG).
 Notation follows the slides: a game is $G = (I, \{S_i\}_{i\in I}, \{u_i\}_{i\in I})$, $\sm$ is a
 profile of the others' strategies, $S_i^k$ is the set of player~$i$'s strategies that survive $k$
@@ -83,38 +89,38 @@ dominance claim, equilibrium and formula is checked by the Python scripts in thi
 
 \part*{Lecture 1 --- Static games I: dominance and iterated elimination}
 \addcontentsline{toc}{part}{Lecture 1 --- Static games I: dominance and iterated elimination}
-\input{item01}
-\input{item02}
-\input{item03}
-\input{item04}
-\input{item05}
-\input{item06}
+\input{with-statements/item01}
+\input{with-statements/item02}
+\input{with-statements/item03}
+\input{with-statements/item04}
+\input{with-statements/item05}
+\input{with-statements/item06}
 
 \part*{Lecture 2 --- Static games II: Nash equilibrium and mixed strategies}
 \addcontentsline{toc}{part}{Lecture 2 --- Static games II: Nash equilibrium and mixed strategies}
-\input{item07}
-\input{item08}
-\input{item09}
-\input{item10}
-\input{item11}
-\input{item12}
+\input{with-statements/item07}
+\input{with-statements/item08}
+\input{with-statements/item09}
+\input{with-statements/item10}
+\input{with-statements/item11}
+\input{with-statements/item12}
 
 \part*{Lecture 3 --- Dynamic games and subgame perfection}
 \addcontentsline{toc}{part}{Lecture 3 --- Dynamic games and subgame perfection}
-\input{item13}
-\input{item14}
-\input{item15}
-\input{item16}
-\input{item17}
-\input{item18}
+\input{with-statements/item13}
+\input{with-statements/item14}
+\input{with-statements/item15}
+\input{with-statements/item16}
+\input{with-statements/item17}
+\input{with-statements/item18}
 
 \part*{Lecture 4 --- Multistage games and bargaining}
 \addcontentsline{toc}{part}{Lecture 4 --- Multistage games and bargaining}
-\input{item19}
-\input{item20}
-\input{item21}
-\input{item22}
-\input{item23}
-\input{item24}
+\input{with-statements/item19}
+\input{with-statements/item20}
+\input{with-statements/item21}
+\input{with-statements/item22}
+\input{with-statements/item23}
+\input{with-statements/item24}
 
 \end{document}

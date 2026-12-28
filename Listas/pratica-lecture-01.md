@@ -20,8 +20,11 @@ kept unchanged: no item moves in or out, so its numbering and solutions stay val
 
 **Answers in the books.** Muñoz-Garcia: a worked answer follows each exercise. MWG 8.B.1–8.B.7:
 in the MWG solutions manual (`Livros/`). Gibbons 1.2: in an unofficial, unfinished manual
-(`D:/Livros/Mercado/Economia/`, not copied). Tadelis: none in the book; the preface (p. xiii)
-says about half are solved on Princeton UP's website (not checked).
+(`D:/Livros/Mercado/Economia/`, not copied). Tadelis: none in the book. The
+publisher's public [Student Solutions Manual](https://press.princeton.edu/student-resources/game-theory)
+(version of 2013-03-15, checked 2026-12-26; local copy in `Livros/`, not versioned) solves the
+even-numbered exercises of Ch. 1–8. It covers items 1, 2, 9, 12, 15, 18 and 24 here, and its
+final answers agree with ours. Items 6, 10, 11, 16 and 17 are odd-numbered, so it has no answer for them.
 
 **Verification.** Pages come from the book map built on 2026-10-13 (`Map/books-index.md`,
 offsets in `Livros/book-registry.json`). Spot-checked in the PDFs on the same day: Tadelis
@@ -67,7 +70,7 @@ Lecture 2.
 #### 1. Tadelis 3.2
 
 <!-- id: Tadelis 3.2 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.2 "Penalty Kicks", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.2 "Penalty Kicks", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book; solved in the publisher's Student Solutions Manual, pp. 23–24 [PDF 26–27].
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#1. Tadelis 3.2|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Players strategies and payoffs|C01 · players, strategies, payoffs]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C01-normal-form-games#Zero-sum games and minimax|C01 · zero-sum games]] <!-- theory -->
 
@@ -76,7 +79,7 @@ Lecture 2.
 #### 2. Tadelis 3.4
 
 <!-- id: Tadelis 3.4 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.4 "Hunting", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.4 "Hunting", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book; solved in the publisher's Student Solutions Manual, p. 24 [PDF 27].
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#2. Tadelis 3.4|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C05-nash-equilibrium#Multiplicity coordination and Pareto ranking|C05 · coordination and Pareto ranking]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|C02 · Pareto efficiency]] <!-- theory -->
 
@@ -149,7 +152,7 @@ Lecture 2.
 #### 6. Tadelis 4.5
 
 <!-- id: Tadelis 4.5 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.5 "Iterated Elimination", p. 77 [PDF 96]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.5 "Iterated Elimination", p. 77 [PDF 96]. Reproduced verbatim. Answer in the source: none in the book; the publisher's Student Solutions Manual solves even-numbered exercises only.
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#6. Tadelis 4.5|theory map]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C01-normal-form-games#Common knowledge and rationality|C01 · common knowledge of rationality]] <!-- theory -->
 
@@ -215,7 +218,7 @@ Lecture 2.
 #### 9. Tadelis 3.6
 
 <!-- id: Tadelis 3.6 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.6 "Price Competition", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.6 "Price Competition", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book; solved in the publisher's Student Solutions Manual, pp. 24–25 [PDF 27–28].
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#9. Tadelis 3.6|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Players strategies and payoffs|C01 · players, strategies, payoffs]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C08-bertrand#Homogeneous goods and undercutting|C08 · homogeneous Bertrand]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] <!-- theory -->
 
@@ -224,7 +227,7 @@ Lecture 2.
 #### 10. Tadelis 3.7
 
 <!-- id: Tadelis 3.7 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.7 "Public Good Contribution", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 3.7 "Public Good Contribution", p. 58 [PDF 77]. Reproduced verbatim. Answer in the source: none in the book; the publisher's Student Solutions Manual solves even-numbered exercises only.
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#10. Tadelis 3.7|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C06-continuous-games#Public goods and the commons|C06 · public goods]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] <!-- theory -->
 
@@ -233,7 +236,7 @@ Lecture 2.
 #### 11. Tadelis 4.1
 
 <!-- id: Tadelis 4.1 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.1, p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.1, p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book; the publisher's Student Solutions Manual solves even-numbered exercises only.
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#11. Tadelis 4.1|theory map]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] <!-- theory -->
 
@@ -242,7 +245,7 @@ Lecture 2.
 #### 12. Tadelis 4.2
 
 <!-- id: Tadelis 4.2 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.2 "Weak Dominance", p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.2 "Weak Dominance", p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book; solved in the publisher's Student Solutions Manual, pp. 27–28 [PDF 30–31].
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#12. Tadelis 4.2|theory map]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|C02 · dominant-strategy equilibrium]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] <!-- theory -->
 
@@ -291,7 +294,7 @@ Lecture 2.
 #### 15. Tadelis 4.6
 
 <!-- id: Tadelis 4.6 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.6 "Roommates", p. 77 [PDF 96]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.6 "Roommates", p. 77 [PDF 96]. Reproduced verbatim. Answer in the source: none in the book; solved in the publisher's Student Solutions Manual, pp. 30–31 [PDF 33–34].
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#15. Tadelis 4.6|theory map]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Best-response correspondences|C04 · best-response correspondences]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|C06 · best responses from FOC]] · [[Listas/theory/concepts/C03-iesds#IESDS in continuous games|C03 · IESDS in continuous games]] · [[Listas/theory/concepts/C06-continuous-games#Strategic complements and substitutes|C06 · strategic substitutes]] <!-- theory -->
 
@@ -306,7 +309,7 @@ Lecture 2.
 #### 16. Tadelis 4.7
 
 <!-- id: Tadelis 4.7 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.7 "Campaigning", pp. 77–78 [PDF 96–97]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.7 "Campaigning", pp. 77–78 [PDF 96–97]. Reproduced verbatim. Answer in the source: none in the book; the publisher's Student Solutions Manual solves even-numbered exercises only.
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#16. Tadelis 4.7|theory map]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C01-normal-form-games#Matrix representation|C01 · matrix representation]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C02-dominance#Pareto efficiency and social dilemmas|C02 · Pareto and dilemmas]] · [[Listas/theory/concepts/C01-normal-form-games#Zero-sum games and minimax|C01 · zero-sum games]] <!-- theory -->
 
@@ -329,7 +332,7 @@ Lecture 2.
 #### 17. Tadelis 4.3
 
 <!-- id: Tadelis 4.3 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.3 "Discrete First-Price Auction", p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.3 "Discrete First-Price Auction", p. 76 [PDF 95]. Reproduced verbatim. Answer in the source: none in the book; the publisher's Student Solutions Manual solves even-numbered exercises only.
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#17. Tadelis 4.3|theory map]] · [[Listas/theory/concepts/C21-auctions#Auction formats and private values|C21 · auction formats]] · [[Listas/theory/concepts/C21-auctions#First-price auction and bid shading|C21 · first-price auction]] · [[Listas/theory/concepts/C01-normal-form-games#Building payoff functions from a story|C01 · payoffs from a story]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] <!-- theory -->
 
@@ -344,7 +347,7 @@ Lecture 2.
 #### 18. Tadelis 4.10
 
 <!-- id: Tadelis 4.10 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.10 "Popsicle Stands", p. 78 [PDF 97]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.10 "Popsicle Stands", p. 78 [PDF 97]. Reproduced verbatim. Answer in the source: none in the book; solved in the publisher's Student Solutions Manual, pp. 32–33 [PDF 35–36].
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#18. Tadelis 4.10|theory map]] · [[Listas/theory/concepts/C09-hotelling#The Hotelling location game|C09 · Hotelling location game]] · [[Listas/theory/concepts/C09-hotelling#Discrete locations and more players|C09 · discrete locations]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|C02 · strict dominance]] · [[Listas/theory/concepts/C03-iesds#The procedure|C03 · IESDS procedure]] · [[Listas/theory/concepts/C04-best-response-rationalizability#Never-best responses and rationalizability|C04 · rationalizability]] <!-- theory -->
 
@@ -430,7 +433,7 @@ Lecture 2.
 #### 24. Tadelis 4.4
 
 <!-- id: Tadelis 4.4 -->
-**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.4 "eBay's Recommendation", pp. 76–77 [PDF 95–96]. Reproduced verbatim. Answer in the source: none in the book (the preface, p. xiii, says about half are solved on Princeton UP's website; not checked).
+**Source.** Tadelis (2013), *Game Theory: An Introduction*, Exercise 4.4 "eBay's Recommendation", pp. 76–77 [PDF 95–96]. Reproduced verbatim. Answer in the source: none in the book; solved in the publisher's Student Solutions Manual, pp. 28–29 [PDF 31–32].
 
 **Theory used.** [[Listas/theory/maps/pratica-lecture-01#24. Tadelis 4.4|theory map]] · [[Listas/theory/concepts/C21-auctions#Second-price auction and weak dominance|C21 · second-price auction]] · [[Listas/theory/concepts/C02-dominance#Weak dominance|C02 · weak dominance]] · [[Listas/theory/concepts/C21-auctions#Common values and the winners curse|C21 · common values (caveat)]] <!-- theory -->
 

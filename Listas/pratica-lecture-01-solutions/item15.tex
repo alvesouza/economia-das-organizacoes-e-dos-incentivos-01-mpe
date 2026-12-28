@@ -65,6 +65,11 @@ interval recursion for 40 rounds in exact arithmetic (width $5/2^{k-1}$ and the 
 at every round), and, as a second route, runs brute-force IESDS on the grid
 $\{0, \tfrac16, \dots, 10\}$, which leaves exactly $t_1 = t_2 = 10/3$.
 
+\published Student Solutions Manual (Princeton UP, 2013), pp.~30--31. It gets the same answers: $(10 - t_j)/2$, then $[0,5]$, then $[2.5,5]$, and finally $10/3$. It states
+the best reply without the corner $t_i = 0$ for $t_j > 10$. For the limit it uses a shortcut: a
+limiting interval must satisfy $t_{\min} = (10 - t_{\max})/2$ and $t_{\max} = (10 - t_{\min})/2$, whose
+only solution is $t_{\min} = t_{\max} = 10/3$. Our recursion also proves the convergence.
+
 \answer{(a) $BR_i(t_j) = \max\{0, (10 - t_j)/2\}$. (b) $S_i^1 = [0, 5]$: any $t_i > 5$ is
 strictly dominated by $5$. (c) Rounds give $[2.5, 5]$, $[2.5, 3.75]$, $[3.125, 3.75]$, \dots,
 with widths $5/2^{k-1}$; only $t_1 = t_2 = 10/3$ survives IESDS.}
