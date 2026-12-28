@@ -1,0 +1,19 @@
+# Four letters go into a hat (time 0 to 0.55), one comes out and turns green (0.7 to 1). Z is up;
+# `time` (0 to 1) is set by the renderer for each frame.
+
+def drop(i) = clamp((time - 0.11 * i) / 0.2, 0, 1)
+rise = clamp((time - 0.7) / 0.28, 0, 1)
+
+hat = cone(0.7, 0.82, 1.15, segs=64, z0=0) | cut(cone(0.62, 0.75, 1.15, segs=64, z0=0.1))
+  | mat("felt", color=(0.42, 0.45, 0.62), roughness=0.8, emissive=(0.08, 0.09, 0.14))
+brim = pipe(1.2, 0.74, 0.07) | align_z0(1.1)
+  | mat("brim", color=(0.5, 0.53, 0.72), roughness=0.8)
+band = cone(0.76, 0.8, 0.3, segs=64, z0=0.42) | cut(cone(0.7, 0.72, 0.5, segs=64, z0=0.32))
+  | mat("band", color=(0.98, 0.8, 0.2), roughness=0.5, emissive=(0.3, 0.24, 0.05))
+
+def sheet_(x, z) = box(0.27, 0.03, 0.46, z0=0) | rot(0, 0, 38) | move(x, 0.25 * x, z)
+one = sheet_(-0.48, 0.2 + 1.75 * (1 - drop(0))) | mat("one", color=(0.95, 0.95, 0.9), emissive=(0.4, 0.4, 0.38))
+two = sheet_(-0.16, 0.2 + 1.75 * (1 - drop(1)) + 1.6 * rise)
+  | mat("two", color=(0.95 - 0.6 * rise, 0.95, 0.9 - 0.45 * rise), emissive=(0.4 - 0.3 * rise, 0.4, 0.38 - 0.25 * rise))
+three = sheet_(0.16, 0.2 + 1.75 * (1 - drop(2))) | mat("three", color=(0.95, 0.95, 0.9), emissive=(0.4, 0.4, 0.38))
+four = sheet_(0.48, 0.2 + 1.75 * (1 - drop(3))) | mat("four", color=(0.95, 0.95, 0.9), emissive=(0.4, 0.4, 0.38))

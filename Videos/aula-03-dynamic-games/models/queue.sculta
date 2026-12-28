@@ -1,0 +1,24 @@
+# Eight customers, two shops. Six go into the cheap shop on the left, its shutter falls, and the two
+# who are left walk to the other shop. Each figure is ten units: 80 wanted at a price of 20, 60 made,
+# 20 left. Z is up; `time` (0 to 1) is set by the renderer for each frame.
+
+def walk(i) = clamp((time - 0.085 * i) / 0.13, 0, 1)
+shut = clamp((time - 0.56) / 0.09, 0, 1)
+def late(i) = clamp((time - 0.7 - 0.09 * i) / 0.18, 0, 1)
+
+def shop(x) = box(1.45, 0.9, 1.15, z0=0) | cut(box(0.66, 0.9, 0.84, z0=-0.01) | move(0, -0.2, 0)) | move(x, 0.65, 0)
+cheap = shop(-1.05) | mat("cheap", color=(0.98, 0.6, 0.25), roughness=0.6, emissive=(0.22, 0.12, 0.03))
+dear = shop(1.05) | mat("dear", color=(0.4, 0.68, 0.95), roughness=0.6, emissive=(0.05, 0.12, 0.22))
+roofs = [box(1.65, 1.1, 0.12, z0=1.15) | move(-1.05, 0.65, 0), box(1.65, 1.1, 0.12, z0=1.15) | move(1.05, 0.65, 0)]
+  | mat("roofs", color=(0.85, 0.87, 0.92), roughness=0.6)
+_fall = 0.04 + 0.8 * shut
+shutter = box(0.66, 0.06, _fall, z0=0) | move(-1.05, 0.22, 0.84 - _fall)
+  | mat("shutter", color=(0.95, 0.25, 0.22), roughness=0.5, emissive=(0.35, 0.05, 0.04))
+
+_body = cone(0.155, 0.075, 0.46, z0=0) | add(sphere(0.115, segs=20) | move(0, 0, 0.52))
+def goes(i) = _body | move((1 - walk(i)) * (-1.5 + 0.4 * i) + walk(i) * -1.05, (1 - walk(i)) * -0.6 + walk(i) * 0.65, 0)
+served = [goes(0), goes(1), goes(2), goes(3), goes(4), goes(5)]
+  | mat("served", color=(0.95, 0.92, 0.8), roughness=0.8, emissive=(0.3, 0.29, 0.25))
+def left_(i) = _body | move((1 - late(i)) * (0.9 + 0.4 * i) + late(i) * 1.05, (1 - late(i)) * -0.6 + late(i) * (0.35 - 0.5 * i), 0)
+left_over = [left_(0), left_(1)]
+  | mat("left", color=(0.98, 0.85, 0.2), roughness=0.8, emissive=(0.35, 0.28, 0.04))

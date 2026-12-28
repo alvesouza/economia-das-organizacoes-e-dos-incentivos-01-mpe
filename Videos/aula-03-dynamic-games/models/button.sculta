@@ -1,0 +1,22 @@
+# The button at the end of the world: a console, a lid that opens (time 0 to 0.5), a red button that
+# goes down (time 0.6 to 1). Z is up; `time` (0 to 1) is set by the renderer for each frame.
+
+open_ = clamp(time / 0.5, 0, 1)
+press = clamp((time - 0.6) / 0.35, 0, 1)
+
+console = box(2.6, 2.0, 0.5, z0=0) | bevel(vertical, 0.18, segs=3) | bevel(top_rim, 0.06)
+  | mat("console", color=(0.45, 0.55, 0.68), metallic=0.4, roughness=0.5)
+
+collar = pipe(0.66, 0.5, 0.12) | align_z0(0.48)
+  | mat("collar", color=(0.98, 0.8, 0.2), metallic=0.3, roughness=0.4)
+
+button = cyl(0.47, 0.5, segs=48, z0=0) | bevel(top_rim, 0.07, segs=3)
+  | move(0, 0, 0.42 - 0.26 * press)
+  | mat("button", color=(0.95, 0.2, 0.18), metallic=0.1, roughness=0.35)
+
+_shell = box(1.6, 1.5, 0.72, z0=0) | cut(box(1.48, 1.38, 0.72, z0=-0.06))
+lid = _shell | move(0, -0.75, 0) | rot(-112 * open_, 0, 0) | move(0, 0.75, 0.5)
+  | mat("lid", color=(0.75, 0.9, 1.0), metallic=0.1, roughness=0.2, alpha=0.45)
+
+lamps = [cyl(0.07, 0.08, segs=20, z0=0.48) | move(-1.08, -0.7 + 0.28 * i, 0) for i in range(3)]
+  | mat("lamps", color=(0.45, 0.95, 0.5), roughness=0.3)
