@@ -445,10 +445,20 @@ constraint also supports a market where the constraint binds.
 larger loss), but spare capacity in the hands of a potential cheater makes cheating cheap and large (a
 larger gain). Collusion is easiest when capacity is similar and roughly matched to the cartel output.
 
-\textbf{Remark: softer punishment.} Nash reversion is not the harshest credible punishment. Abreu's
-carrot-and-stick strategies (a short, severe punishment phase, then a return to collusion) can drive the
-punishment payoff below $\pi_N$ for a while, which lowers the threshold below $9/17$ for the same cartel
-output. I give no number for this; the script does not verify one.
+\textbf{Remark: harsher punishment, not softer.} What deters is the present value left to the deviator, not
+the length of the punishment. Nash reversion leaves $\pi_N = 900$ per period and is not the harshest credible
+punishment. Abreu's carrot and stick is shorter but heavier: after any deviation, one period at $x = 37.5$ each,
+$\pi(x) = 562.5$, then back to the cartel; a deviation from the stick restarts it. Two conditions, one per state:
+\begin{align*}
+\text{cartel state:}\quad & \pi_D - \pi_C = 126.5625 \le \delta\,[\pi_C - \pi(x)] = 450\,\delta,\\
+\text{stick state:}\quad & \pi_D(x) - \pi(x) = 689.0625 - 562.5 = 126.5625 \le 450\,\delta,
+\end{align*}
+where $\pi_D(x) = \big((90-x)/2\big)^2$. Both bind at $\delta = 9/32 \approx 0.281 < 9/17$, the lowest threshold a
+one-period stick can reach. At that $\delta$ the normalised value after a deviation is
+$(1-\delta)562.5 + \delta\,1012.5 = 689.0625 < 900$: heavier than grim trigger. A punishment that is only
+\emph{shorter} is weaker: $T$ periods of Cournot need
+$126.5625 \le 112.5(\delta + \dots + \delta^T)$, which fails for every $\delta < 1$ at $T = 1$ and needs
+$\delta \ge 0.673$ at $T = 2$.
 
 \section*{References}
 \begin{itemize}[leftmargin=1.4em]

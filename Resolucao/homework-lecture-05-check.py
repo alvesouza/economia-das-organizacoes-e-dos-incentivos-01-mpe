@@ -162,4 +162,17 @@ assert sp.simplify((pD_n - pC_n) - k * (n - 1) ** 2 / (16 * n ** 2)) == 0
 assert sp.simplify((pC_n - pN_n) - k * (n - 1) ** 2 / (4 * n * (n + 1) ** 2)) == 0
 assert sp.simplify((pD_n - pC_n) / (pC_n - pN_n) - (n + 1) ** 2 / (4 * n)) == 0   # gain / loss
 print("    gain/loss = (n+1)^2/(4n); gain = k(n-1)^2/(16n^2); loss = k(n-1)^2/(4n(n+1)^2); text numbers ok")
+# Punishment severity (remark in item 5): a one-period stick, then back to the cartel
+stick = lambda x: x * (90 - 2 * x)
+stick_dev = lambda x: ((90 - x) / 2) ** 2
+need = lambda x: max(piD - piC, stick_dev(x) - stick(x)) / (piC - stick(x))
+xs, ds_stick = F(75, 2), F(9, 32)
+assert stick(xs) == F(1125, 2) and stick_dev(xs) == F(689.0625)
+assert piD - piC == stick_dev(xs) - stick(xs) == ds_stick * (piC - stick(xs))     # both states bind
+assert min(need(F(i, 100)) for i in range(3001, 4501)) == ds_stick < F(9, 17)
+assert (1 - ds_stick) * stick(xs) + ds_stick * piC == F(689.0625) < piN           # heavier than grim
+assert piD - piC > piC - piN                                                      # one Cournot period: never
+two = (-1 + math.sqrt(1 + 4 * float((piD - piC) / (piC - piN)))) / 2
+assert abs(two - 0.6726) < 1e-4 and two > 9 / 17                                  # two periods: more patience
+print("    one-period stick 37.5: delta >=", ds_stick, "| two Cournot periods: delta >=", round(two, 4))
 print("all checks passed")
