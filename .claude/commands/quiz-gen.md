@@ -122,6 +122,40 @@ algorithm's preconditions and complexity claims, an agent's tool contract) and t
 them are measured (benchmarks, tests, evals). Foundations questions count toward the conceptual
 share and may be symbolic.
 
+**Conceptual questions on the theory and on testing it (every quiz):**
+
+Every quiz has a section `## theory-in-practice` with **up to 30% of the questions** (aim for 30%, never
+below 20%), and never fewer than 4, even in a short quiz, so that all four kinds appear:
+
+1. **The theory and its concepts, asked directly**: which statement of a definition or result is
+   correct, what it means, why it holds, what each assumption does, how two neighbouring concepts
+   differ (strict and weak dominance, Nash and subgame-perfect equilibrium), which converse fails.
+2. **Design an experiment**: which design (participants, matching, information, payments,
+   treatment and control, outcome) tests this prediction, and which result would reject it.
+3. **Works or fails**: given a design or a hypothetical outcome, is the theory tested, and is a
+   mismatch due to the design (payments that do not induce the payoffs, leaked information,
+   repeated matching, confounding, selection) or to an assumption that does not hold.
+4. **What is missing**: one ingredient is omitted or violated (common knowledge, observability,
+   commitment, simultaneity, a relevant payoff, a feasible action); which step of the argument
+   breaks, what can still be predicted, and what restores the result.
+
+- **Lecture first.** Use the lecture's own in-class games, mini cases and examples when possible,
+  restated in full in the stem (self-containment), and cite the slides in `> Ref:`. If the project's
+  `rules/00_estilo_avaliacao.md` §2 has a table of lecture settings, start from it.
+- **Tied to a result.** The stem names the definition or result at stake. Distractors are real
+  confusions: blaming the theory for a bad design, treating one deviating player as a rejection,
+  naming an assumption the result does not use.
+- **No invented evidence.** Label hypothetical outcomes as hypothetical; cite a real study only
+  from a source that was read.
+- They follow the difficulty chosen in Step 0 and count toward the conceptual share. The
+  30% ceiling applies to this section only; `## foundations` has its own share. A foundations
+  question can supply kind 1, and one of type 3 (what breaks without an assumption) or 5 (empirical
+  test) can supply another kind if it poses a concrete setting; it stays in `## foundations`. All
+  four kinds must appear in the quiz.
+- This section is not asked about in Step 0; leave it out only if the user says so. Outside
+  economics, the same four kinds apply to the course's own claims (benchmark design, a failing
+  test, a violated precondition).
+
 **Distribution:**
 - 30-45% math-intensive (derivations, comparative statics, proofs) — if applicable
 - 55-70% conceptual (definitions, intuitions, comparisons, edge cases)
@@ -311,6 +345,7 @@ The template (course-agnostic — title/tags come from the .md frontmatter) prov
 
 Show:
 - Number of questions generated (total, math-intensive, conceptual, multi-part)
+- The `theory-in-practice` questions by kind (theory and concepts, experiment, works or fails, what is missing), their share of the quiz, and the lecture setting each uses
 - Confirmation that every math question is symbolic, and the list of any questions that quote an empirical magnitude, with the source of each number
 - Topic distribution
 - File saved to

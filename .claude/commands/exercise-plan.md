@@ -47,6 +47,8 @@ If the content mixes mathematizable and conceptual parts, also offer an emphasis
 - **Levels:** classify each exercise as *Foundations* (definition/direct application), *Exam* (multi-step, duality, interpretation), or *Advanced* (proof/limit/extension). Use the source as a hint (N&S skews foundations/exam; MWG and J-R skew advanced) and what the exercise actually tests.
 - Allocate the total count by **weight × level** per the chosen distribution (in a progression, more foundations early, tapering to advanced).
 
+**Conceptual questions (mandatory).** Include book exercises that ask about the theory and its concepts directly, how to test a prediction, why a test works or fails, or which missing assumption breaks a result. If the books lack one of these kinds, close the plan with a short block of original questions, marked `Origin: original question…`, set in the lecture's games and cases when possible. Full rule: `rules/00_estilo_avaliacao.md` or `templates/estilo-avaliacao.md` §2, "Conceptual questions".
+
 ## Step 5 — Build the plan (references only)
 
 Markdown table, grouped by subtopic (or by level), saved to `<lists-dir>/pratica-<topic>.md`:

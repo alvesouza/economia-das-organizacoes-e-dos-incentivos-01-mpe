@@ -57,6 +57,73 @@ Aula numbers follow the draft class plan (`Map/study-guide.md`); update them whe
   constraints, equilibrium, optimal contract) → interpret (efficiency, organizational design,
   policy). Each sub-item tests a distinct aspect of the same scenario.
 
+### Conceptual questions (every list and mock exam)
+
+Computation alone does not show that the student knows when a model applies. Every list and mock
+exam includes conceptual questions of these four kinds:
+
+1. **The theory and its concepts, asked directly.** State a definition or result precisely and
+   explain what it means; say why it holds (the idea of the proof) and what each assumption does;
+   distinguish neighbouring concepts with an example that separates them (strict and weak
+   dominance, IESDS and rationalizability, Nash and subgame-perfect equilibrium, strategy and
+   action, Pareto optimality and equilibrium); say which implication holds and give a
+   counterexample to its converse. Ask for understanding, not a memorized sentence.
+2. **Design an experiment.** How would you test this prediction, in class, in the lab, in the
+   field or with observational data? The answer names the participants and how they are matched,
+   the choices and what each one observes, the payments (and how they induce the model's payoffs),
+   the treatment and the control, the outcome measured, the result the theory predicts, and the
+   result that would reject it.
+3. **Works or fails.** Given a design or an observed outcome, does it test the theory, and does
+   the outcome agree with it? If not, is the cause the design (payments that do not induce the
+   payoffs, leaked information, repeated matching, instructions not understood, confounding,
+   selection, too little data) or the theory (an assumption that does not hold for these people)?
+   How would you tell the two apart?
+4. **What is missing.** A setting or argument omits or violates one ingredient (common knowledge,
+   rationality, observability of a move, commitment, simultaneity, a payoff that matters to the
+   player, a feasible action, finiteness, a tie-breaking rule). Name it, say exactly which step of
+   the argument breaks, what can still be predicted, and what would restore the result.
+
+Rules:
+- **Amount.** Up to 30% of the points of a mock exam or generated list: aim for 30%, never go
+  above it, and never below 20%. All four kinds present, and at least one conceptual item per
+  block. With fewer than three blocks, at least two kinds, one of them kind 1. One discursive
+  sub-item can carry a kind; a full question is better for kind 2.
+- **Lecture first.** Take the setting from the lecture when possible: its in-class games, mini
+  cases, examples and applications. Say which in the `Ref:`. Use another setting only when the
+  lecture offers none for that topic.
+- **Tied to a result.** Each question names the definition, proposition or equilibrium at stake.
+  "Discuss the limitations of the model" is not a question; "which step of the IESDS argument fails
+  if firm B does not know firm A's payoffs?" is.
+- **One defensible answer.** Objective items have one correct option, and the distractors are real
+  confusions (blaming the theory for a bad design, calling one deviating player a rejection,
+  naming an assumption the result does not use). Discursive items have a rubric that scores each
+  element above separately and says which alternative answers also earn full marks.
+- **No invented evidence.** A hypothetical experiment or outcome is labelled hypothetical. A real
+  study or finding is cited from a source that was read; never quote results from memory.
+- **Lists of real book exercises.** Use the books' own conceptual exercises first, verbatim. If a
+  kind is still missing, add original questions in a separate closing block, each marked
+  `Origin: original question on <topic>, built on <lecture slides / section>`. This rule is the
+  standing permission for that block; a topic with no exercise at all still needs the question to
+  the user first.
+
+*Why:* a student can solve for an equilibrium and still not know what evidence would contradict
+it, or which assumption the result depends on.
+*Check:* the final report lists the conceptual items by kind, with their share of the points and
+the lecture setting each one uses.
+
+**Settings from this course's lectures** (check the slides for the exact wording; extend the table
+as lectures are used):
+
+| L | Setting in the slides | Experiment | Works or fails | What is missing |
+|---|---|---|---|---|
+| 1 | Grade game, played in class with random anonymous pairs | Run it with payments: how to make money equal the payoff matrix | Many pick the dominated letter: selfish-payoff model wrong, or grades of the pair matter to them? | Payoffs are stated as grades, not utilities: dominance cannot be claimed yet |
+| 1 | Pharmacies on a 7-block avenue | Let pairs choose blocks once, then again with new partners: do choices move to block 4? | Choices of 3 or 5: which round of elimination was not reached? | One chain does not know the other is rational; or prices are also chosen |
+| 1–2 | Prisoner's dilemma | One-shot with strangers against fixed pairs | Cooperation in fixed pairs does not reject the one-shot prediction | Confessing has a cost outside the matrix |
+| 2 | Battle of the sexes | Does a message before play change coordination? | Pairs miscoordinate: does that contradict Nash equilibrium? | Nothing in rationality selects one of the equilibria |
+| 2 | Cournot and Bertrand | Price-setting with two sellers against three | Prices stay above cost: repetition, price units, or capacity? | Capacity limits remove Bertrand's pure equilibrium (Lecture 3) |
+| 3 | "Work or shirk?" monitoring | Vary the monitoring cost and measure shirking | Cheaper monitoring lowers shirking but leaves the monitoring rate unchanged: which player's indifference explains each? | Monitoring is seen before the choice: the game is no longer simultaneous |
+| 3 | Sequential battle of the sexes (the 4:45 call) | Compare the call with no call | The second mover refuses to follow: spite, or payoffs not induced? | The call cannot be verified: the first move is not observed |
+
 ## 3. Contextualization (hallmark of the style)
 
 - **Every** question is anchored in a **plausible, current Brazilian scenario**: a real
