@@ -439,12 +439,14 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Hidden information
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C7.1 Conditional values and beliefs|C7.1 Conditional values and beliefs]] · [[Listas/theory/maps/conceptual-lectures-01-09#C7.2 A used-car market in the classroom|C7.2 A used-car market in the classroom]] · [[Listas/theory/maps/conceptual-lectures-01-09#C7.4 When a warranty convinces, and when nothing is hidden|C7.4 When a warranty convinces, and when nothing is hidden]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#13. Tadelis 12.5|13. Tadelis 12.5]] · [[Listas/theory/maps/pratica-lecture-07#19. MWG 13.B.1|19. MWG 13.B.1]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#18. MWG 13.C.1|18. MWG 13.C.1]] · [[Listas/theory/maps/pratica-lecture-08#19. MWG 13.C.5|19. MWG 13.C.5]]
 - **PS 4:** [[Listas/theory/maps/ps-4#Question 1|Question 1]]
 
 ### The lemons market
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C7.1 Conditional values and beliefs|C7.1 Conditional values and beliefs]] · [[Listas/theory/maps/conceptual-lectures-01-09#C7.2 A used-car market in the classroom|C7.2 A used-car market in the classroom]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 4|Question 4]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#13. Tadelis 12.5|13. Tadelis 12.5]] · [[Listas/theory/maps/pratica-lecture-07#21. Tadelis 12.7|21. Tadelis 12.7]]
 - **PS 4:** [[Listas/theory/maps/ps-4#Question 1|Question 1]]
@@ -458,6 +460,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Remedies for adverse selection
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C7.4 When a warranty convinces, and when nothing is hidden|C7.4 When a warranty convinces, and when nothing is hidden]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#14. Tadelis 12.6|14. Tadelis 12.6]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#18. MWG 13.C.1|18. MWG 13.C.1]]
 - **PS 4:** [[Listas/theory/maps/ps-4#Question 1|Question 1]]

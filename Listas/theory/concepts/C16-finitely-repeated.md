@@ -253,6 +253,8 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Unraveling with a unique stage equilibrium
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C5.1 Why the last period matters|C5.1 Why the last period matters]] · [[Listas/theory/maps/conceptual-lectures-01-09#C5.2 The shadow of the future in the laboratory|C5.2 The shadow of the future in the laboratory]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 4|Question 4]]
 - **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 6|Question 6]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#2. Gibbons 2.12|2. Gibbons 2.12]]
 - **Practice L5:** [[Listas/theory/maps/pratica-lecture-05#1. Cabral 7.13|1. Cabral 7.13]] · [[Listas/theory/maps/pratica-lecture-05#2. Cabral 7.8|2. Cabral 7.8]] · [[Listas/theory/maps/pratica-lecture-05#21. Tadelis 10.7|21. Tadelis 10.7]]
@@ -260,12 +262,14 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Multiple stage equilibria and rewards
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C5.3 When nobody wants to use the stick|C5.3 When nobody wants to use the stick]]
 - **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 5|Question 5]]
 - **Practice L5:** [[Listas/theory/maps/pratica-lecture-05#2. Cabral 7.8|2. Cabral 7.8]] · [[Listas/theory/maps/pratica-lecture-05#8. Tadelis 9.3|8. Tadelis 9.3]] · [[Listas/theory/maps/pratica-lecture-05#11. Gibbons 2.10|11. Gibbons 2.10]] · [[Listas/theory/maps/pratica-lecture-05#12. Tadelis 9.2|12. Tadelis 9.2]] · [[Listas/theory/maps/pratica-lecture-05#16. Gibbons 2.11|16. Gibbons 2.11]] · [[Listas/theory/maps/pratica-lecture-05#17. Tadelis 9.1|17. Tadelis 9.1]]
 - **PS 2:** [[Listas/theory/maps/ps-2#Question 6|Question 6]]
 
 ### Reputation and finite horizons
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C7.3 Incumbents who fight|C7.3 Incumbents who fight]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#5. Milgrom & Roberts Mathematical Exercise 4|5. Milgrom & Roberts Mathematical Exercise 4]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#14. Muñoz-Garcia Ch. 11 Ex. 5|14. Muñoz-Garcia Ch. 11 Ex. 5]]
 <!-- used-in:end -->

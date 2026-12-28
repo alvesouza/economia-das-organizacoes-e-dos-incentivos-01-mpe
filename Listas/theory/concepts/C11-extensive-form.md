@@ -415,6 +415,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Game trees and information sets
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.4 The 4:45 call that cannot be verified|C3.4 The 4:45 call that cannot be verified]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 11|Question 11]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#3. Muñoz-Garcia Ex. 2|3. Muñoz-Garcia Ex. 2]] · [[Listas/theory/maps/pratica-lecture-01#4. Muñoz-Garcia Ex. 5|4. Muñoz-Garcia Ex. 5]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#2. Tadelis 7.1|2. Tadelis 7.1]] · [[Listas/theory/maps/pratica-lecture-03#4. Tadelis 7.2|4. Tadelis 7.2]] · [[Listas/theory/maps/pratica-lecture-03#6. Tadelis 7.6|6. Tadelis 7.6]] · [[Listas/theory/maps/pratica-lecture-03#8. Tadelis 7.4|8. Tadelis 7.4]] · [[Listas/theory/maps/pratica-lecture-03#9. Tadelis 7.9|9. Tadelis 7.9]] · [[Listas/theory/maps/pratica-lecture-03#10. Tadelis 7.10|10. Tadelis 7.10]] · [[Listas/theory/maps/pratica-lecture-03#11. Tadelis 8.5|11. Tadelis 8.5]] · [[Listas/theory/maps/pratica-lecture-03#12. Tadelis 8.10|12. Tadelis 8.10]] · [[Listas/theory/maps/pratica-lecture-03#13. Tadelis 8.11|13. Tadelis 8.11]]
@@ -427,6 +428,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Perfect and imperfect information
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.4 The 4:45 call that cannot be verified|C3.4 The 4:45 call that cannot be verified]] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.2 What if preparation were secret?|C4.2 What if preparation were secret?]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#4. Muñoz-Garcia Ex. 5|4. Muñoz-Garcia Ex. 5]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#4. Tadelis 7.2|4. Tadelis 7.2]] · [[Listas/theory/maps/pratica-lecture-03#8. Tadelis 7.4|8. Tadelis 7.4]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#7. Tadelis 8.4|7. Tadelis 8.4]] · [[Listas/theory/maps/pratica-lecture-04#11. Tadelis 8.12|11. Tadelis 8.12]]
@@ -435,6 +437,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Strategies as complete contingent plans
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.1 Plans, actions and sequential rationality|C3.1 Plans, actions and sequential rationality]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 11|Question 11]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#3. Muñoz-Garcia Ex. 2|3. Muñoz-Garcia Ex. 2]] · [[Listas/theory/maps/pratica-lecture-01#4. Muñoz-Garcia Ex. 5|4. Muñoz-Garcia Ex. 5]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#2. Tadelis 7.1|2. Tadelis 7.1]] · [[Listas/theory/maps/pratica-lecture-03#3. Muñoz-Garcia Ex. 3|3. Muñoz-Garcia Ex. 3]] · [[Listas/theory/maps/pratica-lecture-03#4. Tadelis 7.2|4. Tadelis 7.2]] · [[Listas/theory/maps/pratica-lecture-03#5. Muñoz-Garcia Ex. 4|5. Muñoz-Garcia Ex. 4]] · [[Listas/theory/maps/pratica-lecture-03#6. Tadelis 7.6|6. Tadelis 7.6]] · [[Listas/theory/maps/pratica-lecture-03#7. Muñoz-Garcia Ex. 9|7. Muñoz-Garcia Ex. 9]] · [[Listas/theory/maps/pratica-lecture-03#8. Tadelis 7.4|8. Tadelis 7.4]] · [[Listas/theory/maps/pratica-lecture-03#9. Tadelis 7.9|9. Tadelis 7.9]] · [[Listas/theory/maps/pratica-lecture-03#10. Tadelis 7.10|10. Tadelis 7.10]] · [[Listas/theory/maps/pratica-lecture-03#12. Tadelis 8.10|12. Tadelis 8.10]] · [[Listas/theory/maps/pratica-lecture-03#13. Tadelis 8.11|13. Tadelis 8.11]] · [[Listas/theory/maps/pratica-lecture-03#18. MWG 9.B.5|18. MWG 9.B.5]]

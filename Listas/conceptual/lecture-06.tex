@@ -1,0 +1,87 @@
+% Conceptual questions, Lecture 6 (folk theorem, bargaining, Bayesian games). Format: macros.tex. Numbers: check.py.
+%T C17-infinitely-repeated#Folk theorem; C15-bargaining#Infinite alternating offers; C20-bayesian-games#Type-contingent strategies; C20-bayesian-games#Bayesian Nash equilibrium
+%H Separate what each result guarantees from what it leaves open, and judge a decision by the belief at the time, not by the outcome.
+\concq{6.1}{What three results say, and what they do not}{theory and concepts}{original question on the folk theorem, bargaining and
+Bayesian equilibrium, built on Lecture 6}{
+\concstem{Answer each part in a few lines, with the hypotheses that matter.}
+\concpart{a}{3}{State the folk theorem of the lecture. Why does the lecture call it both good news and bad news?}{%
+Take a finite stage game with a Nash equilibrium that pays $v_i^*$, and a feasible payoff vector with $v_i>v_i^*$ for every $i$. If $\delta$ is close enough to 1, some subgame-perfect equilibrium of the infinitely repeated game pays (approximately) $v$.
+\concstep{Good news} Cooperation can be sustained without a contract.
+\concstep{Bad news} So can almost anything else, including the repetition of the stage equilibrium. The theorem says what is possible, not what will happen, so it predicts little.
+\concrub{Statement with feasible, $v_i>v_i^*$ and $\delta$ close to 1: 1.5 pts. Both readings: 1.5 pts.}}
+\concpart{b}{4}{In the infinite alternating-offers game with a common $\delta$ the proposer gets $\frac{1}{1+\delta}$. Explain why agreement is immediate, where the proposer's advantage comes from, and why it disappears when offers become very frequent.}{%
+\concstep{Immediate} Delay shrinks the surplus. The proposer offers exactly what the other would get by waiting, and keeps for herself what the delay would destroy. Both know the whole continuation, so nothing is learned by rejecting.
+\concstep{Advantage} Rejecting costs the other side one period. The proposer takes advantage of that: $\frac1{1+\delta}>\frac{\delta}{1+\delta}$ because $\delta<1$.
+\concstep{Frequent offers} When the time between offers goes to 0, $\delta\to1$ and waiting one period costs nothing, so the split tends to $\left(\tfrac12,\tfrac12\right)$. With different discount rates it tends to $\frac{r_2}{r_1+r_2}$ and $\frac{r_1}{r_1+r_2}$: only relative patience is left.
+\concrub{Immediate agreement: 1.5 pts. Source of the advantage: 1.5 pts. Limit: 1 pt.}}
+\concpart{c}{3}{In the Munich example Chamberlain believes that Hitler is friendly with probability 0.6. Conceding gives $0.6\cdot3+0.4\cdot1=2.2$ and not conceding gives 2. Hitler was belligerent. Was conceding a mistake in the sense of Bayesian Nash
+equilibrium? Why must the strategy say what \emph{both} types of Hitler do?}{%
+Not a mistake: a Bayesian Nash equilibrium asks for a best response given the belief at the time, and $2.2>2$. A bad outcome is one of the outcomes the belief already included.
+\concstep{Both types} Hitler knows his type, but Chamberlain does not. To compute 2.2 he needs the plan of each type, including the one that turns out not to exist. Only one type plays; the plan of the other is still part of the equilibrium.
+\concrub{Best response to beliefs: 1.5 pts. Role of the unrealized type: 1.5 pts.}}
+\concref{Lecture 6; Tadelis (2013) \S10.6, pp.~209--214, Ch.~11, pp.~220--237, \S12.1, pp.~246--252.}}
+
+%T C15-bargaining#Ultimatum game; C12-backward-induction-spe#Backward induction; C01-normal-form-games#Other-regarding preferences
+%H Predict offers and acceptances with a smallest money unit, then remove the responder's veto to see why proposers offer more than the minimum.
+\concq{6.2}{Why do proposers share?}{design an experiment}{original question on the ultimatum game, built on Lecture 6
+(``The ultimatum game'')}{
+\concstem{Player 1 proposes how to divide 100 reais, in whole reais. Player 2 accepts or rejects; if she rejects, both get nothing.}
+\concpart{a}{3}{What does backward induction predict if each player cares only about her own money? Is the prediction unique?}{%
+Player 2 accepts any offer of at least 1 real. When offered 0 she is indifferent.
+\concstep{Two solutions} If she accepts 0, player 1 offers 0. If she rejects 0, player 1 offers 1. So the offer is 0 or 1, and it is accepted. The money unit is what makes the second case possible: with a continuous sum, player 1 would have no best offer.
+\concrub{Acceptance rule: 1 pt. Both solutions: 1.5 pts. Role of the unit: 0.5 pt.}}
+\concpart{b}{4}{Suppose that offers turn out to be well above 1. Two explanations: proposers are generous, or they fear a rejection. Design a control group that separates them.}{%
+\begin{itemize}
+\item \textbf{Treatment.} The ultimatum game: anonymous strangers, one decision, real money, roles by lottery.
+\item \textbf{Control.} The same division and the same people pool, but player 2 has no choice: the proposal is carried out. The only difference is the veto.
+\item \textbf{Outcome.} The average offer in each group. In the treatment, also the lowest offer each player 2 would accept, asked before seeing the offer.
+\item \textbf{Reading.} Generosity predicts equal offers in the two groups. Fear of rejection predicts lower offers without the veto. The difference between the groups measures the fear; what is left in the control measures the generosity.
+\end{itemize}
+\concrub{Control that removes only the veto: 2 pts. Anonymity and random roles: 1 pt. Reading of the difference: 1 pt.}}
+\concpart{c}{3}{If responders reject offers of 20, which part of the theory is rejected: backward induction, or the assumption on payoffs? Is a proposer who offers 40 then irrational?}{%
+The payoffs. The responder decides last and has nothing to predict, so rejecting 20 shows that she does not only care about her money.
+\concstep{The proposer} If low offers are often rejected, offering 40 can be the best response. For example, if 40 is always accepted (60 for the proposer) and 20 only half of the time ($0.5\cdot80=40$), then $60>40$. The proposer does carry out the backward induction, with a better model of the responder.
+\concrub{Payoffs, because the last mover predicts nothing: 1.5 pts. Offer of 40 as a best response, with an example: 1.5 pts.}}
+\concref{Lecture 6; Tadelis (2013) \S11.1, pp.~222--224.}}
+
+%T C15-bargaining#Finite alternating offers; C15-bargaining#Outside options and bargaining power; C12-backward-induction-spe#Backward induction
+%H Compute the predicted split from the second-period surplus, then test each rejection against the counteroffer that follows it.
+\concq{6.3}{Rejecting 35 to ask for 30}{works or fails}{original question on alternating offers, built on Lecture 6
+(``Alternating offers: two periods'')}{
+\concstem{In a \emph{hypothetical} two-period experiment, player 1 proposes how to divide 100 reais. If player 2 rejects, only 40 reais are left; she makes a counteroffer, which player 1 accepts or rejects, and after a second rejection both get nothing.}
+\concpart{a}{3}{Find the backward-induction division. Which $\delta_2$ of the lecture's model does this design represent?}{%
+In period 2 player 2 proposes and keeps the 40 (player 1 accepts when indifferent, as in the lecture). So in period 1 she accepts 40 or more, and player 1 offers exactly 40. Division: $(60,40)$, immediately. It is the lecture's $(1-\delta_2,\delta_2)$ with $\delta_2=0.4$.
+\concrub{Period 2: 1 pt. Period 1: 1.5 pts. $\delta_2=0.4$: 0.5 pt.}}
+\concpart{b}{4}{Some players reject an offer of 35 and then ask for 30 for themselves out of the 40 that are left. Can impatience, or a wrong forecast, explain this behaviour? What does it reveal?}{%
+Rejecting 35 is reasonable for someone who cares only about money \emph{if} she then asks for more than 35, for instance the 40 of the solution. Asking for 30 cannot be explained that way: she turned down 35 to get at most 30.
+\concstep{Forecast} It does not help. She knew her own counteroffer when she rejected.
+\concstep{Impatience} It goes in the wrong direction: it makes 35 now even better.
+\concstep{What it reveals} She compares the \emph{division}: 35 out of 100 is an unequal share, and 30 out of 40 is not. Her payoff depends on the share of the other player too.
+\concrub{30 is less than 35 in money: 1.5 pts. Forecast and impatience excluded: 1.5 pts. Relative payoffs: 1 pt.}}
+\concpart{c}{3}{Another team runs the same game, but the sum stays at 100 in period 2, and the second period comes one minute later. They call it ``bargaining with impatient players''. What is wrong, and what does the theory predict for \emph{their} game?}{%
+One minute does not make anyone impatient: here $\delta_2$ is practically 1 and nothing is lost by waiting. The design has no cost of delay, which is the ingredient that gives player 1 any power.
+\concstep{Prediction} Player 2 can reject and keep 100 in period 2. So she accepts only 100 in period 1, and the solution is $(0,100)$. An equal split in this experiment would be very far from the prediction, and would say nothing about impatience.
+\concrub{No cost of delay: 1.5 pts. Prediction $(0,100)$: 1.5 pts.}}
+\concref{Lecture 6; Tadelis (2013) \S11.2, pp.~224--228.}}
+
+%T C20-bayesian-games#Types priors and the Harsanyi transformation; C20-bayesian-games#Bayesian Nash equilibrium; C02-dominance#Strict dominance; C24-signaling#Senders receivers and messages
+%H Check which player's best response in fact uses the prior; only that step depends on its being common knowledge.
+\concq{6.4}{Who needs to know the prior?}{what is missing}{original question on Bayesian games, built on Lecture 6
+(``Application: outsourcing and social responsibility'')}{
+\concstem{The multinational hires ($H$) or not ($N$); the supplier acts responsibly ($R$) or irresponsibly ($I$). Payoffs (supplier, multinational): for the responsible type, $(2,2)$ at $(R,H)$, $(0,-1)$ at $(R,N)$, $(-1,-2)$ at $(I,H)$ and $(-1,0)$ at $(I,N)$; for the irresponsible type,
+$(-1,2)$ at $(R,H)$, $(0,-1)$ at $(R,N)$, $(2,-2)$ at $(I,H)$ and $(1,0)$ at $(I,N)$. The multinational believes that the supplier is responsible with probability $p$ and hires if and only if $p\ge0.4$.}
+\concpart{a}{3}{The lecture assumes that $p$ is common knowledge. Suppose that the supplier does \emph{not} know the multinational's $p$. Does the prediction change?}{%
+No. $R$ is strictly dominant for the responsible type ($2>-1$ and $0>-1$), and $I$ for the irresponsible one ($2>-1$ and $1>0$). The supplier's choice does not depend on whether she expects to be hired. The multinational uses only its \emph{own} belief
+and the fact that suppliers do not play dominated actions. The missing ingredient was not used in this game.
+\concrub{Both dominance checks: 1.5 pts. Why the supplier's belief is irrelevant: 1.5 pts.}}
+\concpart{b}{4}{Change one payoff: the irresponsible type now gets $1.5$, instead of 0, at $(R,N)$. For which probability $h$ of being hired does she still choose $I$? Why does common knowledge of $p$ matter now?}{%
+\concstep{$I$} $2h+1\cdot(1-h)=1+h$.
+\concstep{$R$} $-h+1.5(1-h)=1.5-2.5h$.
+\concstep{Comparison} $I$ is better if $1+h>1.5-2.5h$, that is $h>\tfrac17$.
+\concstep{Why the prior matters} $I$ is no longer dominant. To choose, the irresponsible type must forecast $h$, which depends on the multinational's $p$. If she does not know $p$, she needs a belief about it, the multinational a belief about that belief, and so on. The common prior closes this chain.
+\concrub{Both expected payoffs: 1.5 pts. $h>\tfrac17$: 1 pt. Chain of beliefs: 1.5 pts.}}
+\concpart{c}{3}{The lecture says that certifications raise $p$ and make outsourcing possible. Suppose that a certificate is free and any supplier can print one. What is missing?}{%
+A reason for the irresponsible type \emph{not} to have it. If both types show the certificate, seeing it carries no information and the belief stays at $p$, by Bayes' rule. The certificate raises the belief only if it is verified by a third party, or costs the irresponsible type
+more than she gains.
+\concrub{Both types get it: 1 pt. Belief unchanged: 1 pt. Condition that restores it: 1 pt.}}
+\concref{Lecture 6 (outsourcing application) and Lecture 7; Tadelis (2013) \S12.1--12.2, pp.~246--257.}}

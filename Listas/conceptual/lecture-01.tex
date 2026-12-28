@@ -1,0 +1,157 @@
+% Conceptual questions, Lecture 1 (dominance, IESDS). Format: macros.tex. Numbers: check.py.
+%T C02-dominance#Strict dominance; C02-dominance#Weak dominance; C02-dominance#Dominant-strategy equilibrium; C03-iesds#The procedure; C02-dominance#Pareto efficiency and social dilemmas
+%H Compare the quantifiers of the two definitions, then run the elimination on a small game where only one player has a dominant strategy.
+\concq{1.1}{Strict dominance, weak dominance and what IESDS promises}{theory and concepts}{original question on
+dominance and IESDS, built on Lecture 1 (``Dominance'', ``Dominant-strategy equilibrium'', ``Iterated elimination'')}{
+\concstem{Answer with the definitions of the lecture. ``Dominated'' means dominated by another pure strategy.}
+\concpart{a}{4}{Define \emph{strictly dominated} and \emph{weakly dominated}. Then explain why a rational player
+never plays a strictly dominated strategy, whatever she believes, but may play a weakly dominated one.}{%
+$s_i$ is strictly dominated by $s_i'$ if $u_i(s_i,s_{-i})<u_i(s_i',s_{-i})$ for \emph{all} $s_{-i}\in S_{-i}$.
+It is weakly dominated if $u_i(s_i,s_{-i})\le u_i(s_i',s_{-i})$ for all $s_{-i}$, with a strict inequality for \emph{at least
+one} $s_{-i}$.
+\concstep{Strict} Whatever probabilities player $i$ puts on the rivals' profiles, $s_i'$ pays more in every one of them, so
+its expected payoff is higher. No belief makes $s_i$ a best response.
+\concstep{Weak} The two strategies may tie for some profiles. If player $i$ is certain that the rivals play one of those
+profiles, $s_i$ pays as much as $s_i'$ and can be a best response. It stops being one as soon as she gives positive
+probability to a profile where the inequality is strict.
+\concrub{Each definition with its quantifiers: 1 pt. ``Every belief'' argument: 1 pt. A belief that puts all weight on
+ties: 1 pt. ``Weakly dominated strategies are never played'': max.\ 2 pts.}}
+\concpart{b}{4}{The lecture states that a strict dominant-strategy equilibrium is the unique profile that survives IESDS.
+Give the idea of the proof. Then show that the converse fails, with the game below.
+\begin{center}
+\begin{tabular}{c|cc}
+ & $L$ & $R$\\\hline
+$U$ & $2,\,1$ & $2,\,0$\\
+$D$ & $1,\,0$ & $1,\,1$
+\end{tabular}
+\end{center}}{%
+\concstep{Proof idea} If $s_i^D$ is strictly dominant, it strictly dominates every other strategy of player $i$. So all of
+them are removed in the first round, for every player, and only $s^D$ is left.
+\concstep{Converse} In the game, $U$ strictly dominates $D$ ($2>1$ in both columns). Player 2 has no dominant strategy: $L$ is
+better against $U$ ($1>0$) and $R$ is better against $D$ ($1>0$). Round 1 removes $D$. In what is left, $L$ strictly
+dominates $R$ ($1>0$), so round 2 removes $R$. Only $(U,L)$ survives, but it is not a dominant-strategy equilibrium.
+\concstep{What the second round needs} Player 2 must know that player 1 is rational. A dominant-strategy equilibrium needs
+no such knowledge.
+\concrub{Proof idea: 1.5 pts. Two rounds in the right order: 1.5 pts. Player 2 has no dominant strategy: 1 pt.}}
+\concpart{c}{2}{Does surviving IESDS, or being a dominant-strategy equilibrium, guarantee that a profile is Pareto optimal?
+Justify with the lecture's prisoner's dilemma, where $u(M,M)=(-2,-2)$, $u(M,F)=(-5,-1)$, $u(F,M)=(-1,-5)$ and
+$u(F,F)=(-4,-4)$.}{%
+No. $F$ strictly dominates $M$ ($-1>-2$ and $-4>-5$), so $(F,F)$ is the strict dominant-strategy equilibrium and the only
+survivor of IESDS. But $(M,M)$ gives $-2>-4$ to both and Pareto dominates it. Dominance compares strategies of \emph{one}
+player with the others fixed; Pareto optimality compares \emph{profiles} for all players.
+\concrub{Correct counterexample: 1 pt. The difference between the two comparisons: 1 pt.}}
+\concref{Lecture 1; Tadelis (2013) \S4.1--4.2, pp.~59--68, and \S3.3.3, pp.~56--57.}}
+
+%T C01-normal-form-games#Building payoff functions from a story; C02-dominance#Strict dominance; C01-normal-form-games#Common knowledge and rationality
+%H Turn the matrix into payments that keep the ranking, change one thing between the two groups, and state the joint hypothesis under test.
+\concq{1.2}{Turning the grade game into an experiment}{design an experiment}{original question on dominance, built on
+Lecture 1 (``Example 1: let's play a game!'')}{
+\concstem{In class, each student wrote $\alpha$ or $\beta$ and was matched at random with an anonymous pair. The lecture
+proposed these payoffs:
+\begin{center}
+\begin{tabular}{c|cc}
+ & $\alpha$ & $\beta$\\\hline
+$\alpha$ & $0,\,0$ & $3,\,-1$\\
+$\beta$ & $-1,\,3$ & $1,\,1$
+\end{tabular}
+\end{center}
+You want to test this prediction: \emph{a rational player never plays a strictly dominated strategy}.}
+\concpart{a}{3}{Why does counting how many students wrote $\beta$ in class not test the prediction yet? Propose payments in reais
+that solve the problem, and show that $\beta$ is strictly dominated under them.}{%
+In class the outcomes were \emph{grades}, not payoffs. A student who cares about the pair's grade, or who thinks that a C is
+hardly worse than a B, may prefer $\beta$ without being irrational. Dominance is a property of payoffs, and those were not
+observed.
+\concstep{Payments} Pay $5\times(\text{payoff}+1)$ reais: 5 each at $(\alpha,\alpha)$, 10 each at $(\beta,\beta)$, and 20 to
+$\alpha$ and 0 to $\beta$ when they differ. Nobody loses money, and $\alpha$ still pays strictly more in each column:
+$5>0$ and $20>10$. Adding a constant and multiplying by a positive number does not change a ranking.
+\concrub{Grades are not utilities: 1.5 pts. Payments that keep dominance, checked in both columns: 1.5 pts.}}
+\concpart{b}{4}{Describe the experiment: participants and matching, what each one knows, the treatment and the control, and the
+outcome you measure. The two groups should differ in one thing only.}{%
+\begin{itemize}
+\item \textbf{Participants and matching.} An even number of students per group, assigned to the groups at random. Anonymous
+random pairs, one single decision, no communication, and no information on the pair before or after.
+\item \textbf{Information.} Everyone reads the same matrix of payments and answers two questions about it before playing, so that
+errors of understanding are visible.
+\item \textbf{Treatment and control.} In the control, the payments of part (a), where $\alpha$ is strictly dominant. In the
+treatment, only the payment for $\alpha$ against $\beta$ changes, from 20 to 5. Then $\beta$ is better against $\beta$
+($10>5$) and $\alpha$ is better against $\alpha$ ($5>0$): nothing is dominated.
+\item \textbf{Outcome.} The share of students who choose $\beta$ in each group.
+\end{itemize}
+\concrub{Random anonymous one-shot matching: 1 pt. Common information and comprehension check: 1 pt. One change that removes
+dominance: 1.5 pts. Outcome: 0.5 pt. Full marks for another single change that removes dominance.}}
+\concpart{c}{3}{What does the theory predict in each group? Which result would reject it, and what exactly would be rejected?}{%
+\concstep{Prediction} In the control nobody chooses $\beta$. In the treatment the prediction is silent: both choices are best
+responses to some belief.
+\concstep{Rejection} A share of $\beta$ in the control that is clearly above what mistakes explain (a limit fixed before the data,
+such as the error rate in the comprehension questions). A high share in the \emph{treatment} rejects nothing.
+\concstep{What is rejected} A joint hypothesis: players are rational \emph{and} their payoff is their own money. A high share of
+$\beta$ may only mean that they care about the pair's money. A follow-up against a computer, where no person gains or loses,
+separates the two.
+\concrub{Prediction by group: 1 pt. Rejection rule fixed in advance: 1 pt. Joint hypothesis: 1 pt.}}
+\concref{Lecture 1; Tadelis (2013) \S4.1, pp.~59--63.}}
+
+%T C03-iesds#The procedure; C09-hotelling#Discrete locations and more players; C04-best-response-rationalizability#Beliefs and best responses
+%H Match each choice with the last elimination round it survives, and read that round as a level of knowledge of rationality.
+\concq{1.3}{Do pharmacy choices reject IESDS?}{works or fails}{original question on IESDS, built on Lecture 1 (mini case
+``where to open the pharmacy?'')}{
+\concstem{Two chains choose one of 7 blocks simultaneously; each block has one customer, who goes to the nearest store, and ties are split
+evenly. In the lecture, IESDS removes blocks 1 and 7, then 2 and 6, then 3 and 5, and leaves $(4,4)$. In a \emph{hypothetical}
+class experiment, 80 students play once for money, against an anonymous partner: nobody chooses 1 or 7, 8 choose 2 or 6, 24 choose 3 or 5,
+and 48 choose 4.}
+\concpart{a}{4}{For each group of choices, say what it is compatible with: rationality only, rationality plus the belief that
+the rival is rational, and so on. Check your answer for block 2 and block 3 by finding a rival's block against which each one is a best
+response.}{%
+\begin{itemize}
+\item \textbf{1 or 7:} strictly dominated, not compatible with rationality. Nobody chose them.
+\item \textbf{2 or 6:} survive one round. Compatible with rationality, but not with believing that the rival is rational. Block 2 is
+the best response to block 1: it wins 6 customers.
+\item \textbf{3 or 5:} survive two rounds. Compatible with rationality and the belief that the rival is rational, not with one more
+level. Block 3 is the best response to block 2: it wins blocks 3 to 7, that is 5 customers, against 4.5 with block 4.
+\item \textbf{4:} survives every round, so it is compatible with common knowledge of rationality.
+\end{itemize}
+\concrub{Each group placed at its level: 0.75 pt each. The two best responses: 0.5 pt each.}}
+\concpart{b}{3}{A classmate concludes: ``40\% did not choose block 4, so players are irrational.'' What does the evidence reject, and
+what does it not reject?}{%
+It does not reject rationality: no one played a strictly dominated block. It rejects the stronger hypothesis behind $(4,4)$, that
+rationality is \emph{common knowledge}, or at least that all players believe it up to the third level. A rational player who
+expects the rival at block 2 \emph{should} choose 3.
+\concrub{Rationality not rejected, with the reason: 1.5 pts. Level of common knowledge rejected: 1.5 pts.}}
+\concpart{c}{3}{In a second hypothetical session, the same pairs play 10 rounds and see each other's choice after each round. By round 10,
+90\% choose block 4. Does this confirm that players reason through IESDS? How would you change the design?}{%
+No. Players who see the rival's last choice can reach block 4 by responding to what they saw, step by step, with no reasoning about the
+rival's rationality. The outcome agrees with IESDS, but the mechanism is not identified. Fixed pairs also turn the game into a repeated one.
+\concstep{Better design} One decision without feedback, or several rounds with a new partner each time and results shown only at
+the end. Asking for the expected block of the rival, with a payment for accuracy, shows the level of reasoning directly.
+\concrub{Learning as the alternative explanation: 1.5 pts. Repetition with the same partner: 0.5 pt. Design that removes them: 1 pt.}}
+\concref{Lecture 1; Lecture 2 (epistemic interpretation); Tadelis (2013) \S4.2, pp.~63--69.}}
+
+%T C02-dominance#Strict dominance; C03-iesds#The procedure; C01-normal-form-games#Common knowledge and rationality; M04-inequalities#Solving for a threshold parameter
+%H Add the omitted payoff and redo the dominance check; then keep only the elimination rounds whose knowledge assumption still holds.
+\concq{1.4}{Two arguments with a missing ingredient}{what is missing}{original question on dominance and common knowledge, built
+on Lecture 1 (prisoner's dilemma; pharmacies)}{
+\concstem{Each part describes an argument in which one ingredient of the theory fails.}
+\concpart{a}{4}{``Confessing is strictly dominant, so both suspects confess.'' The matrix is the one in the lecture:
+$u(M,M)=(-2,-2)$, $u(M,F)=(-5,-1)$, $u(F,M)=(-1,-5)$, $u(F,F)=(-4,-4)$. But both belong to a group that punishes whoever confesses, at a cost
+$k\ge0$ to that person. Which ingredient is missing? For which $k$ does the conclusion hold, and what happens for the other values?}{%
+The matrix leaves out a payoff that matters to the players. With it, $F$ pays $-1-k$ against $M$ and $-4-k$ against $F$, while $M$ pays $-2$
+and $-5$.
+\concstep{Against $M$} $-1-k>-2$ if and only if $k<1$.
+\concstep{Against $F$} $-4-k>-5$ if and only if $k<1$.
+\concstep{Conclusion} For $k<1$, $F$ is still strictly dominant. For $k=1$ each player is indifferent and nothing is dominated. For $k>1$, $M$ is strictly dominant and $(M,M)$ is the
+equilibrium. The concept did not fail: it was applied to the wrong payoffs.
+\concrub{Missing payoff named: 1 pt. Both comparisons: 1.5 pts. Three cases: 1.5 pts.}}
+\concpart{b}{4}{In the pharmacy game (7 blocks, survivors $\{4\}$ after three rounds), both chains are rational and A knows that B is rational. But B
+does \emph{not} know that A is rational, and A knows this. Which rounds of elimination can still be made, for each chain? What can be
+predicted?}{%
+\concstep{Round 1} It needs only each chain's own rationality: neither chooses 1 or 7.
+\concstep{Round 2} A chain must believe that the other avoids 1 and 7. A knows that B is rational, so A also drops 2 and 6. B cannot
+exclude that A chooses 1, so B keeps 2 and 6.
+\concstep{Round 3} A would need B to have dropped 2 and 6, which B did not do. It stops.
+\concstep{Prediction} A chooses in $\{3,4,5\}$ and B in $\{2,3,4,5,6\}$. The point prediction $(4,4)$ is lost.
+\concrub{Round 1 for both: 1 pt. Round 2 for A only, with the reason: 2 pts. Final sets: 1 pt. ``$(4,4)$ still holds'': max.\ 1 pt.}}
+\concpart{c}{2}{What would restore the prediction $(4,4)$ in part (b)? Is full common knowledge of rationality necessary?}{%
+Enough mutual knowledge for three rounds: each chain is rational, knows that the other is rational, and knows that the
+other knows it. Common knowledge (every level, without end) is sufficient but not necessary here, because the elimination
+ends after three rounds.
+\concrub{Three levels stated: 1 pt. Sufficient but not necessary: 1 pt.}}
+\concref{Lecture 1; Tadelis (2013) Def.~3.1, p.~45, and \S4.2, pp.~63--69.}}

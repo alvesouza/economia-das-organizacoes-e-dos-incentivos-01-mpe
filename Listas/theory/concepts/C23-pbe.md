@@ -650,12 +650,14 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Sequential rationality
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C7.1 Conditional values and beliefs|C7.1 Conditional values and beliefs]] · [[Listas/theory/maps/conceptual-lectures-01-09#C7.3 Incumbents who fight|C7.3 Incumbents who fight]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 6|Question 6]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#1. Tadelis 15.1|1. Tadelis 15.1]] · [[Listas/theory/maps/pratica-lecture-08#2. Gibbons 4.1|2. Gibbons 4.1]] · [[Listas/theory/maps/pratica-lecture-08#3. Tadelis 15.3|3. Tadelis 15.3]] · [[Listas/theory/maps/pratica-lecture-08#4. Muñoz-Garcia Ch. 9 Ex. 1|4. Muñoz-Garcia Ch. 9 Ex. 1]] · [[Listas/theory/maps/pratica-lecture-08#5. Gibbons 4.3|5. Gibbons 4.3]] · [[Listas/theory/maps/pratica-lecture-08#6. Gibbons 4.4|6. Gibbons 4.4]] · [[Listas/theory/maps/pratica-lecture-08#9. Gibbons 4.2|9. Gibbons 4.2]] · [[Listas/theory/maps/pratica-lecture-08#10. Tadelis 15.5|10. Tadelis 15.5]] · [[Listas/theory/maps/pratica-lecture-08#12. Tadelis 16.4|12. Tadelis 16.4]] · [[Listas/theory/maps/pratica-lecture-08#20. Tadelis 15.6|20. Tadelis 15.6]]
 - **PS 4:** [[Listas/theory/maps/ps-4#Question 3|Question 3]] · [[Listas/theory/maps/ps-4#Question 4|Question 4]] · [[Listas/theory/maps/ps-4#Question 5|Question 5]]
 
 ### Bayes consistency on the path
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C7.1 Conditional values and beliefs|C7.1 Conditional values and beliefs]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 6|Question 6]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#1. Tadelis 15.1|1. Tadelis 15.1]] · [[Listas/theory/maps/pratica-lecture-08#2. Gibbons 4.1|2. Gibbons 4.1]] · [[Listas/theory/maps/pratica-lecture-08#4. Muñoz-Garcia Ch. 9 Ex. 1|4. Muñoz-Garcia Ch. 9 Ex. 1]] · [[Listas/theory/maps/pratica-lecture-08#5. Gibbons 4.3|5. Gibbons 4.3]] · [[Listas/theory/maps/pratica-lecture-08#6. Gibbons 4.4|6. Gibbons 4.4]] · [[Listas/theory/maps/pratica-lecture-08#8. Muñoz-Garcia Ch. 9 Ex. 2|8. Muñoz-Garcia Ch. 9 Ex. 2]] · [[Listas/theory/maps/pratica-lecture-08#9. Gibbons 4.2|9. Gibbons 4.2]] · [[Listas/theory/maps/pratica-lecture-08#11. Muñoz-Garcia Ch. 9 Ex. 5|11. Muñoz-Garcia Ch. 9 Ex. 5]] · [[Listas/theory/maps/pratica-lecture-08#14. Muñoz-Garcia Ch. 11 Ex. 5|14. Muñoz-Garcia Ch. 11 Ex. 5]] · [[Listas/theory/maps/pratica-lecture-08#15. Tadelis 16.6|15. Tadelis 16.6]] · [[Listas/theory/maps/pratica-lecture-08#19. MWG 13.C.5|19. MWG 13.C.5]] · [[Listas/theory/maps/pratica-lecture-08#21. Gibbons 4.7|21. Gibbons 4.7]] · [[Listas/theory/maps/pratica-lecture-08#23. Muñoz-Garcia Ch. 11 Ex. 4|23. Muñoz-Garcia Ch. 11 Ex. 4]]
 - **PS 4:** [[Listas/theory/maps/ps-4#Question 3|Question 3]] · [[Listas/theory/maps/ps-4#Question 4|Question 4]] · [[Listas/theory/maps/ps-4#Question 5|Question 5]]
@@ -668,6 +670,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Why subgame perfection is not enough
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C7.1 Conditional values and beliefs|C7.1 Conditional values and beliefs]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 8|Question 8]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#2. Gibbons 4.1|2. Gibbons 4.1]] · [[Listas/theory/maps/pratica-lecture-08#12. Tadelis 16.4|12. Tadelis 16.4]] · [[Listas/theory/maps/pratica-lecture-08#20. Tadelis 15.6|20. Tadelis 15.6]]
 - **PS 4:** [[Listas/theory/maps/ps-4#Question 5|Question 5]]

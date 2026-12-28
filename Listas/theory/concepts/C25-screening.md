@@ -536,20 +536,24 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Participation constraints
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.2 Do buyers sort themselves?|C9.2 Do buyers sort themselves?]] · [[Listas/theory/maps/conceptual-lectures-01-09#C9.3 Heavy users who buy the small plan|C9.3 Heavy users who buy the small plan]]
 - **Practice L5:** [[Listas/theory/maps/pratica-lecture-05#23. Gibbons 2.8|23. Gibbons 2.8]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#7. Milgrom & Roberts Food for Thought 4|7. Milgrom & Roberts Food for Thought 4]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#3. Cabral 6.10|3. Cabral 6.10]] · [[Listas/theory/maps/pratica-lecture-09#4. Cabral 6.11|4. Cabral 6.11]] · [[Listas/theory/maps/pratica-lecture-09#5. Cabral 6.14|5. Cabral 6.14]] · [[Listas/theory/maps/pratica-lecture-09#7. Muñoz-Garcia Ch. 9 Ex. 8|7. Muñoz-Garcia Ch. 9 Ex. 8]] · [[Listas/theory/maps/pratica-lecture-09#8. Cabral 6.15|8. Cabral 6.15]] · [[Listas/theory/maps/pratica-lecture-09#9. MWG 14.C.7|9. MWG 14.C.7]]
 
 ### Incentive-compatibility constraints
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.1 What the revelation principle says|C9.1 What the revelation principle says]] · [[Listas/theory/maps/conceptual-lectures-01-09#C9.2 Do buyers sort themselves?|C9.2 Do buyers sort themselves?]] · [[Listas/theory/maps/conceptual-lectures-01-09#C9.3 Heavy users who buy the small plan|C9.3 Heavy users who buy the small plan]] · [[Listas/theory/maps/conceptual-lectures-01-09#C9.4 Two silent assumptions of a menu|C9.4 Two silent assumptions of a menu]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#3. Cabral 6.10|3. Cabral 6.10]] · [[Listas/theory/maps/pratica-lecture-09#4. Cabral 6.11|4. Cabral 6.11]] · [[Listas/theory/maps/pratica-lecture-09#5. Cabral 6.14|5. Cabral 6.14]] · [[Listas/theory/maps/pratica-lecture-09#7. Muñoz-Garcia Ch. 9 Ex. 8|7. Muñoz-Garcia Ch. 9 Ex. 8]] · [[Listas/theory/maps/pratica-lecture-09#8. Cabral 6.15|8. Cabral 6.15]] · [[Listas/theory/maps/pratica-lecture-09#9. MWG 14.C.7|9. MWG 14.C.7]]
 
 ### Which constraints bind
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.1 What the revelation principle says|C9.1 What the revelation principle says]] · [[Listas/theory/maps/conceptual-lectures-01-09#C9.2 Do buyers sort themselves?|C9.2 Do buyers sort themselves?]] · [[Listas/theory/maps/conceptual-lectures-01-09#C9.3 Heavy users who buy the small plan|C9.3 Heavy users who buy the small plan]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#3. Cabral 6.10|3. Cabral 6.10]] · [[Listas/theory/maps/pratica-lecture-09#4. Cabral 6.11|4. Cabral 6.11]] · [[Listas/theory/maps/pratica-lecture-09#5. Cabral 6.14|5. Cabral 6.14]] · [[Listas/theory/maps/pratica-lecture-09#7. Muñoz-Garcia Ch. 9 Ex. 8|7. Muñoz-Garcia Ch. 9 Ex. 8]] · [[Listas/theory/maps/pratica-lecture-09#8. Cabral 6.15|8. Cabral 6.15]] · [[Listas/theory/maps/pratica-lecture-09#9. MWG 14.C.7|9. MWG 14.C.7]]
 
 ### Versioning quality and two-part tariffs
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.4 Two silent assumptions of a menu|C9.4 Two silent assumptions of a menu]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#3. Cabral 6.10|3. Cabral 6.10]] · [[Listas/theory/maps/pratica-lecture-09#4. Cabral 6.11|4. Cabral 6.11]] · [[Listas/theory/maps/pratica-lecture-09#5. Cabral 6.14|5. Cabral 6.14]] · [[Listas/theory/maps/pratica-lecture-09#7. Muñoz-Garcia Ch. 9 Ex. 8|7. Muñoz-Garcia Ch. 9 Ex. 8]] · [[Listas/theory/maps/pratica-lecture-09#8. Cabral 6.15|8. Cabral 6.15]] · [[Listas/theory/maps/pratica-lecture-09#9. MWG 14.C.7|9. MWG 14.C.7]]
 
 ### Excluding the low type

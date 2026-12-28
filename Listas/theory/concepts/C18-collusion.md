@@ -638,10 +638,12 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Number of firms demand and monitoring
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.4 Results used outside their conditions|C8.4 Results used outside their conditions]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#2. Cabral 9.1|2. Cabral 9.1]] · [[Listas/theory/maps/pratica-lecture-06#14. Gibbons 2.15|14. Gibbons 2.15]] · [[Listas/theory/maps/pratica-lecture-06#20. Muñoz-Garcia Ch. 6 Ex. 5|20. Muñoz-Garcia Ch. 6 Ex. 5]] · [[Listas/theory/maps/pratica-lecture-06#22. Muñoz-Garcia Ch. 6 Ex. 10|22. Muñoz-Garcia Ch. 6 Ex. 10]] · [[Listas/theory/maps/pratica-lecture-06#23. Gibbons 2.14|23. Gibbons 2.14]]
 
 ### Imperfect monitoring and price wars
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C5.4 A cartel that cannot see its partner|C5.4 A cartel that cannot see its partner]]
 - **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 10|Question 10]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#25. Cabral 9.19|25. Cabral 9.19]]
 

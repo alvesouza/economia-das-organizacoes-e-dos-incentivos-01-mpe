@@ -793,6 +793,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Second-price auction and weak dominance
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.1 Bids, prices and signals|C8.1 Bids, prices and signals]] · [[Listas/theory/maps/conceptual-lectures-01-09#C8.2 The valuation cards, with money|C8.2 The valuation cards, with money]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 1|Question 1]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 2|Question 2]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#23. MWG 8.B.3|23. MWG 8.B.3]] · [[Listas/theory/maps/pratica-lecture-01#24. Tadelis 4.4|24. Tadelis 4.4]]
@@ -802,6 +803,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### First-price auction and bid shading
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.1 Bids, prices and signals|C8.1 Bids, prices and signals]] · [[Listas/theory/maps/conceptual-lectures-01-09#C8.2 The valuation cards, with money|C8.2 The valuation cards, with money]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 3|Question 3]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#17. Tadelis 4.3|17. Tadelis 4.3]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#19. MWG 8.D.3|19. MWG 8.D.3]]
@@ -816,18 +818,21 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Revenue equivalence and expected revenue
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.1 Bids, prices and signals|C8.1 Bids, prices and signals]] · [[Listas/theory/maps/conceptual-lectures-01-09#C8.2 The valuation cards, with money|C8.2 The valuation cards, with money]] · [[Listas/theory/maps/conceptual-lectures-01-09#C8.4 Results used outside their conditions|C8.4 Results used outside their conditions]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 2|Question 2]] · [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 3|Question 3]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#7. Muñoz-Garcia Ch. 8 Ex. 1|7. Muñoz-Garcia Ch. 8 Ex. 1]] · [[Listas/theory/maps/pratica-lecture-07#15. Gibbons 3.6|15. Gibbons 3.6]] · [[Listas/theory/maps/pratica-lecture-07#23. Tadelis 13.5|23. Tadelis 13.5]] · [[Listas/theory/maps/pratica-lecture-07#26. Tadelis 13.6|26. Tadelis 13.6]]
 - **PS 3:** [[Listas/theory/maps/ps-3#Question 11|Question 11]]
 
 ### Common values and the winners curse
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.3 Winners who lose money|C8.3 Winners who lose money]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#24. Tadelis 4.4|24. Tadelis 4.4]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#24. Tadelis 13.10|24. Tadelis 13.10]] · [[Listas/theory/maps/pratica-lecture-07#25. Tadelis 13.8|25. Tadelis 13.8]]
 - **PS 3:** [[Listas/theory/maps/ps-3#Question 12|Question 12]]
 
 ### Reserve prices
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.4 Results used outside their conditions|C8.4 Results used outside their conditions]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#17. Tadelis 13.3|17. Tadelis 13.3]]
 
 ### Double auctions and bilateral trade

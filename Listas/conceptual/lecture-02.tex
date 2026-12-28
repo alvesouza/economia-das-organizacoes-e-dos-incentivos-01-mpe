@@ -1,0 +1,114 @@
+% Conceptual questions, Lecture 2 (Nash equilibrium, oligopoly, mixed strategies). Format: macros.tex. Numbers: check.py.
+%T C05-nash-equilibrium#Definition as mutual best responses; C04-best-response-rationalizability#Never-best responses and rationalizability; C05-nash-equilibrium#Relation to dominance and IESDS; C10-mixed-strategies#The indifference principle
+%H Separate the two requirements of a Nash equilibrium, use the battle of the sexes as the counterexample, and see whose payoffs enter each indifference condition.
+\concq{2.1}{What a Nash equilibrium adds to rationality}{theory and concepts}{original question on Nash equilibrium,
+rationalizability and indifference, built on Lecture 2 (``Best responses and rationalizability'', ``Nash equilibrium'') and Lecture 3 (battle of the
+sexes in mixed strategies)}{
+\concstem{Use the lecture's battle of the sexes. Alex chooses the row, Chris the column.
+\begin{center}
+\begin{tabular}{c|cc}
+ & $O$ & $F$\\\hline
+$O$ & $2,\,1$ & $0,\,0$\\
+$F$ & $0,\,0$ & $1,\,2$
+\end{tabular}
+\end{center}}
+\concpart{a}{4}{Define a Nash equilibrium and a rationalizable strategy. Show that every strategy of this game is rationalizable but that
+$(O,F)$ is not a Nash equilibrium. Which requirement does Nash equilibrium add?}{%
+A Nash equilibrium is a profile $s^*$ with $u_i(s_i^*,s_{-i}^*)\ge u_i(s_i,s_{-i}^*)$ for every $i$ and every $s_i$. A strategy is rationalizable if it
+survives the repeated removal of strategies that are never a best response.
+\concstep{Rationalizable} For Alex, $O$ is a best response to $O$ ($2>0$) and $F$ to $F$ ($1>0$). For Chris, $O$ is a best response to $O$ ($1>0$)
+and $F$ to $F$ ($2>0$). Nothing is ever removed.
+\concstep{Not Nash} At $(O,F)$ Alex gets 0 and would get 1 with $F$.
+\concstep{What is added} At $(O,F)$ each may be rational given a \emph{wrong} belief: Alex expects $O$, Chris expects $F$. Nash equilibrium also requires
+that beliefs be correct.
+\concrub{Definitions: 1.5 pts. Rationalizability checked: 1 pt. $(O,F)$ is not Nash: 0.5 pt. Correct beliefs: 1 pt.}}
+\concpart{b}{3}{State the two implications between Nash equilibrium and IESDS given in the lecture. Is it true that every profile that survives IESDS is a Nash
+equilibrium?}{%
+(1) Every Nash equilibrium survives IESDS. (2) In a finite game, if IESDS leaves a single profile, that profile is a Nash equilibrium, and the only one.
+\concstep{The converse of (1) is false} Here IESDS removes nothing, so $(O,F)$ survives, and it is not a Nash equilibrium. Uniqueness of the survivor is what makes (2)
+work.
+\concrub{Each proposition with its hypothesis: 1 pt. False converse with the example: 1 pt.}}
+\concpart{c}{3}{In the mixed equilibrium, Alex plays $O$ with probability $\tfrac23$ and Chris plays $O$ with probability $\tfrac13$. Alex's payoff at $(O,O)$ now rises from 2 to
+3. Which probability changes, and why?}{%
+\concstep{Chris's probability $q$} It must keep \emph{Alex} indifferent: $3q=1-q$, so $q=\tfrac14$ (it was $2q=1-q$, $q=\tfrac13$).
+\concstep{Alex's probability $p$} It must keep \emph{Chris} indifferent: $p=2(1-p)$, so $p=\tfrac23$ as before.
+\concstep{Reading} Alex likes the opera more, yet it is Chris who changes, and goes there \emph{less}. Each probability is pinned down by the other player's payoffs.
+\concrub{$q=\tfrac14$: 1 pt. $p$ unchanged: 1 pt. Principle of indifference: 1 pt. ``Alex plays $O$ more'': max.\ 0.5 pt.}}
+\concref{Lecture 2; Lecture 3; Tadelis (2013) \S4.3, pp.~69--76, \S5.1, pp.~80--83, \S6.2, pp.~107--114.}}
+
+%T C05-nash-equilibrium#Multiplicity coordination and Pareto ranking; C10-mixed-strategies#Solving 2x2 games; M06-probability#Independence and joint probabilities
+%H Compute what each equilibrium implies for the meeting rate, then test best responses to the observed frequencies instead of the meeting rate itself.
+\concq{2.2}{Does a message help Alex and Chris meet?}{design an experiment}{original question on multiple equilibria, built on
+Lecture 2 (``Example 1: battle of the sexes'')}{
+\concstem{Alex and Chris choose $O$ or $F$ simultaneously. Payoffs (Alex, Chris): $(2,1)$ at $(O,O)$, $(1,2)$ at $(F,F)$ and $(0,0)$ otherwise. In the mixed equilibrium Alex plays $O$ with
+probability $\tfrac23$ and Chris with probability $\tfrac13$. You want to know whether a non-binding message from Alex before the choice changes how often they meet.}
+\concpart{a}{3}{What does Nash equilibrium predict for the probability of meeting without a message? Compute it for each equilibrium.}{%
+At $(O,O)$ and at $(F,F)$ they always meet: probability 1. In the mixed equilibrium,
+$\tfrac23\cdot\tfrac13+\tfrac13\cdot\tfrac23=\tfrac49$. So the theory does not give one number: a pair may meet always or only 44\% of the time, depending on the equilibrium.
+\concrub{Two pure equilibria: 1 pt. $\tfrac49$: 1 pt. Multiplicity means no single prediction: 1 pt.}}
+\concpart{b}{4}{Describe the experiment: participants, matching, information, payments, treatment, control and outcome.}{%
+\begin{itemize}
+\item \textbf{Participants and roles.} Students assigned at random to a group and to the role of Alex or Chris, which they keep.
+\item \textbf{Matching.} A new anonymous partner in each round, so that no pair builds its own convention.
+\item \textbf{Payments.} 10 reais per payoff unit in one round drawn at random at the end, which avoids wealth effects between rounds.
+\item \textbf{Control.} Simultaneous choice without a message.
+\item \textbf{Treatment.} The same, but Alex first sends ``I will go to $O$'' or ``I will go to $F$''. Both know that the message is not binding. Nothing else changes.
+\item \textbf{Outcome.} The share of pairs that meet, and how often each role chooses $O$ after each message.
+\end{itemize}
+\concrub{Random roles and new partners: 1 pt. Payments that reproduce the payoffs: 1 pt. One difference between groups: 1.5 pts. Outcome: 0.5 pt.}}
+\concpart{c}{3}{Would a higher meeting rate with messages reject Nash equilibrium? Which observation \emph{would} speak against it?}{%
+No. The message does not change the payoffs, and $(O,O)$, $(F,F)$ and the mixed profile remain equilibrium choices. A higher rate only says that the message helps to
+\emph{select} an equilibrium, about which the concept is silent.
+\concstep{Evidence against it} Players who do not best-respond to what the others in fact do. Alex should choose $O$ when Chris plays $O$ with
+probability above $\tfrac13$. If in the control Chris-players choose $O$ in 60\% of the rounds and, after many rounds, Alex-players still often choose $F$, their behaviour is not a best response.
+\concrub{Rate alone rejects nothing, with the reason: 1.5 pts. Best-response test with the threshold $\tfrac13$: 1.5 pts.}}
+\concref{Lecture 2; Lecture 3; Tadelis (2013) \S5.1, pp.~80--83, \S6.2, pp.~107--114.}}
+
+%T C08-bertrand#Homogeneous goods and undercutting; C08-bertrand#Asymmetric costs and discrete prices; C05-nash-equilibrium#Definition as mutual best responses
+%H Redo the undercutting argument with the price unit and the capacity used in the session before calling the outcome a rejection.
+\concq{2.3}{Prices above cost in a pricing experiment}{works or fails}{original question on Bertrand competition, built on
+Lecture 2 (``Oligopoly: Bertrand'') and Lecture 3 (capacity constraints)}{
+\concstem{In a \emph{hypothetical} experiment two sellers with unit cost 10 choose prices simultaneously. The cheaper one sells $Q(p)=100-p$ units and ties are split. Prices must be whole numbers. The same pair plays 10 rounds. The average price starts at
+15 and ends at 11. The report says: ``Prices never reached cost, so Bertrand's prediction is false.''}
+\concpart{a}{4}{Find the symmetric pure-strategy Nash equilibria of the one-shot game with whole-number prices. Does a final price of 11 contradict the theory?}{%
+\concstep{$(10,10)$} Profit 0; a higher price sells nothing and a lower one loses money. It is an equilibrium.
+\concstep{$(11,11)$} Each earns $\tfrac12(11-10)(89)=44.5$. Cutting to 10 gives 0 and raising the price gives 0. It is an equilibrium.
+\concstep{$(12,12)$} Each earns $\tfrac12(2)(88)=88$. Cutting to 11 gives $1\cdot89=89>88$. It is not. At a higher common price the cut pays even more, up to the monopoly price, and above it a cut to the monopoly price pays.
+\concstep{Answer} The equilibria are $(10,10)$ and $(11,11)$. A price of 11 agrees with the theory. ``Price equals cost'' is exact only when any
+smaller price cut is possible.
+\concrub{Each of the two equilibria: 1 pt. $(12,12)$ excluded with $89>88$: 1 pt. Conclusion: 1 pt.}}
+\concpart{b}{3}{Name the other feature of the design that prevents this experiment from testing the one-shot prediction, and correct it.}{%
+The same pair plays 10 rounds and sees past prices. That is a repeated game, in which a high price today can be rewarded or a cut punished tomorrow, so early
+prices of 15 say nothing about one-shot behaviour. Correction: a new anonymous rival in each round, with no way to identify past rivals.
+\concrub{Repetition with the same rival: 1.5 pts. Why it matters: 0.5 pt. Correction: 1 pt.}}
+\concpart{c}{3}{In another session each seller can serve at most 60 units, and prices stay above cost even with new rivals in each round. Is this a failure of the theory?}{%
+No. It is a different game. If both charge 10, a seller who raises the price still faces the customers the rival cannot serve ($90-60=30$ units at a price near 10), so charging cost is not a best
+response. The lecture shows that such a game has no pure-strategy equilibrium. Prices above cost that vary are what the theory
+predicts with capacity limits. The step that fails is ``the cheaper firm serves the whole market''.
+\concrub{Residual demand argument: 1.5 pts. No pure equilibrium with capacity: 1 pt. Assumption named: 0.5 pt.}}
+\concref{Lecture 2; Lecture 3; Tadelis (2013) \S5.2.4, pp.~88--93.}}
+
+%T C10-mixed-strategies#Existence of Nash equilibrium; C05-nash-equilibrium#Multiplicity coordination and Pareto ranking; C07-cournot#The Cournot duopoly
+%H Check the hypotheses of the theorem, then the consistency of beliefs, then the mutual best-response condition.
+\concq{2.4}{Three student claims, three missing pieces}{what is missing}{original question on existence, coordination and mutual best
+responses, built on Lectures 2--3}{
+\concstem{Each student gives an argument with a hole. Name what is missing, say which step breaks, and say what can still be concluded.}
+\concpart{a}{3}{``Nash's theorem says that every game has an equilibrium, so the lecture's price game with capacity limits must have a pure-strategy equilibrium.''}{%
+Two pieces are missing. The theorem is about \emph{finite} games, and there prices can take any value in an interval. And it guarantees an equilibrium in
+\emph{mixed} strategies, not in pure ones: matching pennies is finite and has no pure equilibrium.
+\concstep{What remains} The theorem is silent about the price game. The appendix of Lecture 3 finds a mixed equilibrium by construction, not by the theorem.
+\concrub{Finiteness: 1.25 pts. Mixed rather than pure: 1.25 pts. What remains: 0.5 pt.}}
+\concpart{b}{3}{``Alex and Chris are rational and know the game (payoffs $(2,1)$ at $(O,O)$, $(1,2)$ at $(F,F)$, zero otherwise), so they will meet.''}{%
+What is missing is a reason for their beliefs to agree. Rationality, even commonly known, removes nothing here: $O$ and $F$ are best responses to different beliefs. The step ``rational, therefore in
+equilibrium'' breaks.
+\concstep{What remains} If they reach an equilibrium, neither wants to leave it.
+\concstep{What restores it} Something that aligns beliefs: a convention, a credible message, or an observed first move.
+\concrub{Beliefs need not agree: 1.5 pts. What remains: 0.5 pt. One valid remedy: 1 pt.}}
+\concpart{c}{4}{Cournot duopoly with $P=100-q_1-q_2$ and unit cost 10: ``The best response to the cartel output 22.5 is 33.75, so both firms producing 33.75 is the
+equilibrium.''}{%
+The best response must be \emph{mutual}. The output 33.75 answers 22.5, not 33.75.
+\concstep{Check} The best response is $q_i=45-\tfrac12q_j$. Against 33.75 it is $45-16.875=28.125\ne33.75$. So each firm would like to cut its output.
+\concstep{Equilibrium} $q=45-\tfrac12q$ gives $q=30$, with $P=40$ and a profit of $30\cdot30=900$ each. At $(33.75,33.75)$ the price is $32.5$ and each firm earns only $22.5\cdot33.75\approx759.4$.
+\concstep{What remains} The argument does show that the cartel is not an equilibrium of the one-shot game.
+\concrub{Mutual best responses: 1.5 pts. Check with 28.125: 1 pt. Equilibrium: 1 pt. What remains: 0.5 pt.}}
+\concref{Lecture 2; Lecture 3; Tadelis (2013) \S5.2.3, pp.~87--88, \S6.4, pp.~117--123.}}

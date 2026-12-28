@@ -1,0 +1,89 @@
+% Conceptual questions, Lecture 9 (mechanism design, screening). Format: macros.tex. Numbers: check.py.
+%T C26-mechanism-design#Mechanisms and the revelation principle; C26-mechanism-design#Truthful implementation; C25-screening#Which constraints bind; C25-screening#Incentive-compatibility constraints
+%H Follow the ``computer program'' argument, list what it does not claim, and compute what the high type gains by lying.
+\concq{9.1}{What the revelation principle says}{theory and concepts}{original question on mechanism design, built on Lecture 9
+(``Proposition: the revelation principle'', ``Truthful implementation'')}{
+\concstem{Running example of the lecture: a buyer with value $\theta q-p$, where $\theta\in\{1,2\}$ is private, and a seller with cost $c(q)=q^2/2$.}
+\concpart{a}{4}{Define a mechanism and a direct revelation mechanism. State the revelation principle and give the idea of its proof.}{%
+A \emph{mechanism} is a set of actions for each player and a function that assigns an outcome to each profile of actions. It is \emph{direct} if the actions are reports of types and the outcome is the choice rule applied to the reports.
+\concstep{Statement} A choice rule can be implemented in Bayesian Nash equilibrium by some mechanism if and only if telling the truth is a Bayesian Nash equilibrium of its direct mechanism.
+\concstep{Proof idea} Take a mechanism with equilibrium $s^*$. Let the designer ask for the type and play $s_i^*(\hat\theta_i)$ for the player. Reporting another type is the same as playing another type's action in the original mechanism, which was not better. So the truth is an equilibrium. The other direction is immediate: the direct mechanism is a
+mechanism.
+\concrub{Definitions: 1.5 pts. Statement: 1 pt. Proof idea: 1.5 pts.}}
+\concpart{b}{3}{Which of these does the principle claim? (i) Every choice rule can be implemented. (ii) The truth is the only equilibrium of the direct mechanism. (iii) Firms should ask customers for their type.}{%
+None of them.
+(i) It characterizes the rules that can be implemented; those that violate incentive compatibility cannot.
+(ii) It guarantees that the truth is \emph{one} equilibrium. Others may exist.
+(iii) It is a tool for the analysis: it lets us search only among truthful direct mechanisms. In practice the same outcome is obtained with a menu, from which each type chooses.
+\concrub{1 pt for each correct reason.}}
+\concpart{c}{3}{With complete information the seller offers $(q,p)=(1,1)$ to $\theta=1$ and $(2,4)$ to $\theta=2$. Show that this rule cannot be implemented when $\theta$ is private. What must the seller leave to the high type in any menu that gives $q_L>0$ to the low type?}{%
+The high type gets $2\cdot2-4=0$ with her own item and $2\cdot1-1=1$ with the low one. She reports $\theta=1$. The rule is not incentive compatible, so by the revelation principle \emph{no} mechanism implements it.
+\concstep{Information rent} The high type can always take the low item. With $p_L\le q_L$ this gives her at least $2q_L-q_L=q_L$. So any menu must leave her at least $(\theta_H-\theta_L)q_L=q_L$.
+\concrub{Lie that pays: 1 pt. ``No mechanism'': 1 pt. Rent: 1 pt.}}
+\concref{Lecture 9; Tadelis (2013) \S14.1--14.3, pp.~288--299.}}
+
+%T C25-screening#Which constraints bind; C25-screening#Participation constraints; C25-screening#Incentive-compatibility constraints; C28-monopoly-and-surplus#Consumer producer and total surplus
+%H Predict each type's choice from each menu, compute the seller's profit from those choices, and observe the type through the induced value.
+\concq{9.2}{Do buyers sort themselves?}{design an experiment}{original question on screening, built on Lecture 9 (``Screening:
+private information'')}{
+\concstem{A buyer with value $\theta q-p$ has $\theta=2$ with probability $\tfrac14$ and $\theta=1$ with probability $\tfrac34$. The seller's cost is $q^2/2$. Menu A is the complete-information offer: small $(1,1)$ and large $(2,4)$. Menu B is the lecture's screening solution: small $\left(\tfrac23,\tfrac23\right)$ and large $\left(2,\tfrac{10}3\right)$. The buyer
+can also buy nothing.}
+\concpart{a}{4}{Predict what each type buys from each menu and the seller's expected profit. When the buyer is indifferent, take the choice that is better for the seller.}{%
+\concstep{Menu A} Type 1: small gives 0, large gives $2-4<0$; she buys small. Type 2: small gives $2-1=1$, large gives 0; she buys small. Profit: $1-\tfrac12=\tfrac12$ from everybody.
+\concstep{Menu B} Type 1: small gives 0, large gives $2-\tfrac{10}3<0$; small. Type 2: small gives $\tfrac43-\tfrac23=\tfrac23$, large gives $4-\tfrac{10}3=\tfrac23$; indifferent, large.
+\concstep{Profit of B} $\tfrac14\left(\tfrac{10}3-2\right)+\tfrac34\left(\tfrac23-\tfrac29\right)=\tfrac13+\tfrac13=\tfrac23>\tfrac12$.
+\concrub{Choices in A: 1.25 pts. Choices in B: 1.25 pts. Profits: 1.5 pts.}}
+\concpart{b}{3}{Design an experiment that tests whether incentive compatibility, and not simply a preference for small packages, explains the choices.}{%
+\begin{itemize}
+\item \textbf{Induced values.} Each buyer receives $\theta q$ in money and pays $p$. The experimenter assigns $\theta$ at random and so knows the type, which a real seller does not.
+\item \textbf{Treatments.} Menu A or menu B, assigned at random. In menu B the large price is slightly lower (3.3), so that type 2 has a strict preference.
+\item \textbf{Outcome.} The share of type 2 buyers who take the large item in each menu. Someone who just likes small packages would choose them in both.
+\end{itemize}
+\concrub{Induced $\theta$: 1 pt. Two menus and random assignment: 1 pt. Comparison within type 2: 1 pt.}}
+\concpart{c}{3}{Which results support the theory and which reject it? Why is the total number of sales not informative?}{%
+\concstep{Support} Type 2 buys small in A and large in B; type 1 buys small in both.
+\concstep{Rejection} Type 2 chooses the same in both menus, or type 1 often buys the large item, at a loss.
+\concstep{Sales} The theory predicts that everybody buys in both menus. The number of sales is the same if sorting works and if it does not; only the choice \emph{by type} tells the two apart.
+\concrub{Support: 1 pt. Rejection: 1 pt. Sales: 1 pt.}}
+\concref{Lecture 9; Tadelis (2013) Ch.~14, pp.~288--302; MWG (1995) \S14.C.}}
+
+%T C25-screening#Incentive-compatibility constraints; C25-screening#Which constraints bind; C25-screening#Participation constraints; M04-inequalities#Comparing linear functions of a probability
+%H Recompute the high type's two options with her true value; a binding constraint has no margin for an error in the estimate.
+\concq{9.3}{Heavy users who buy the small plan}{works or fails}{original question on screening, built on Lecture 9 (``Screening: which
+constraints bind?'')}{
+\concstem{A phone company estimates that heavy users value data at $\theta_H=2$ and light users at $\theta_L=1$ per unit, and offers the lecture's optimal menu for these numbers: small plan $\left(\tfrac23,\tfrac23\right)$ and large plan $\left(2,\tfrac{10}3\right)$ (quantity, price). In this \emph{hypothetical} case, most heavy users buy the small plan. The
+marketing director says: ``Incentive compatibility does not work in practice.''}
+\concpart{a}{4}{Show that the choice of the heavy users is a best response if their true value is $\theta_H=1.8$. What failed: the theory, or an input?}{%
+\concstep{Large} $1.8\cdot2-\tfrac{10}3=3.6-3.333=0.267$.
+\concstep{Small} $1.8\cdot\tfrac23-\tfrac23=1.2-0.667=0.533$.
+\concstep{Reading} The small plan is better, exactly what incentive compatibility says about a buyer with $\theta=1.8$. The input failed: the menu was calculated with the wrong value. In general the large plan is chosen only if $2\theta-\tfrac{10}3\ge\tfrac23\theta-\tfrac23$, that is $\theta\ge2$.
+\concrub{Both payoffs: 2 pts. Input, not theory: 1 pt. Threshold or general comparison: 1 pt.}}
+\concpart{b}{3}{Why is the optimal menu so sensitive to a small error in $\theta_H$? What could the company do?}{%
+At the optimum the incentive constraint of the high type holds with \emph{equality}: the price of the large plan is raised until she is indifferent. Any overestimate of her value breaks it. The company can lower the price of the large plan a little: at 3 instead of $3.33$, the type with $\theta=1.8$ gets $0.6>0.533$ and buys it. It gives up a small
+margin in exchange for safety.
+\concrub{Binding constraint: 1.5 pts. Margin, with a check: 1.5 pts.}}
+\concpart{c}{3}{Name another explanation, besides a wrong estimate, and data that would distinguish the two.}{%
+Heavy users may not know that they are heavy, or may not have understood the large plan. Then they would prefer the large one if they had calculated well.
+\concstep{Data} Look at the use after the purchase. If they often go over the limit of the small plan and pay extra, they chose badly; if they adapt and change plan when they are shown the calculation, information was missing. If they stay with the small plan after being informed, their value is really lower.
+\concrub{Alternative explanation: 1.5 pts. Data that separate them: 1.5 pts.}}
+\concref{Lecture 9; Tadelis (2013) Ch.~14, pp.~288--302; MWG (1995) \S14.C.}}
+
+%T C26-mechanism-design#Mechanisms and the revelation principle; C25-screening#Incentive-compatibility constraints; C13-commitment-stackelberg#Time inconsistency and tying hands; C25-screening#Versioning quality and two-part tariffs
+%H Find the promise or the restriction that the menu silently uses, remove it, and recompute the best choice of the high type.
+\concq{9.4}{Two silent assumptions of a menu}{what is missing}{original question on commitment and resale, built on Lecture 9
+(``The revelation principle'', ``Screening: the model'')}{
+\concstem{Buyers have value $\theta q-p$, with $\theta_L=1$ and $\theta_H=2$. The menu is: small $\left(\tfrac23,\tfrac23\right)$ and large $\left(2,\tfrac{10}3\right)$ (quantity, price). The high type is expected to choose the large item, with payoff $\tfrac23$.}
+\concpart{a}{4}{The buyer first says which item she wants. The seller, who has now learned that $\theta=2$, cancels the menu and offers $(2,4)$, take it or leave it. What does the high type do if she foresees this? Which step of the revelation principle breaks?}{%
+If she asks for the large item, she ends up with $2\cdot2-4=0$. If she asks for the small one, she looks like a low type and gets $2\cdot\tfrac23-\tfrac23=\tfrac23$. So she hides her type, and nobody asks for the large item.
+\concstep{Broken step} ``The designer runs the program'': the proof assumes that the outcome is $f(\hat\theta)$ whatever the designer learns. Without \emph{commitment}, the report is used against the player, and the original incentives no longer hold.
+\concrub{Payoffs of both reports: 1.5 pts. High type hides: 1 pt. Commitment: 1.5 pts.}}
+\concpart{b}{3}{Now the seller keeps her word, but nothing prevents a customer from buying several small items. What does the high type do?}{%
+Three small items give $q=3\cdot\tfrac23=2$ for $p=3\cdot\tfrac23=2$, against $\tfrac{10}3$ for the same quantity in the large item. Her payoff is $4-2=2>\tfrac23$. In fact each small unit costs 1 and is worth 2 to her, so she would buy even more.
+\concstep{Missing ingredient} One item per customer (and no resale). The incentive constraint compared one small item with one large item; the real alternative was another.
+\concrub{Three small items: 1.5 pts. Assumption: 1.5 pts.}}
+\concpart{c}{3}{Give a real way of restoring each assumption, and say what the seller loses if neither can be restored.}{%
+\concstep{Commitment} A published price list or a contract that binds the seller; a reputation with many future customers.
+\concstep{One item, no resale} Personal contracts, tickets with a name, services consumed at the moment of sale.
+\concstep{Loss} Without them the seller cannot offer different prices per unit for different quantities. She is left with a single price per unit, and loses the extra profit from separating the types.
+\concrub{Each remedy: 1 pt. Loss: 1 pt.}}
+\concref{Lecture 9; Tadelis (2013) Ch.~14, pp.~288--302; Milgrom \& Roberts (1992) Ch.~5; Cabral (2017) Ch.~6.}}

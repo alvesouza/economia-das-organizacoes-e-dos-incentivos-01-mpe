@@ -472,17 +472,19 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Stackelberg leadership
 
-- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 12|Question 12]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 8|Question 8]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 12|Question 12]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#3. Gibbons 2.6|3. Gibbons 2.6]] · [[Listas/theory/maps/pratica-lecture-04#4. Muñoz-Garcia Ex. 11|4. Muñoz-Garcia Ex. 11]] · [[Listas/theory/maps/pratica-lecture-04#7. Tadelis 8.4|7. Tadelis 8.4]] · [[Listas/theory/maps/pratica-lecture-04#8. Muñoz-Garcia Ex. 12|8. Muñoz-Garcia Ex. 12]]
 - **PS 2:** [[Listas/theory/maps/ps-2#Question 4|Question 4]] · [[Listas/theory/maps/ps-2#Question 5|Question 5]]
 
 ### First-mover advantage and disadvantage
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.4 The 4:45 call that cannot be verified|C3.4 The 4:45 call that cannot be verified]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#5. Muñoz-Garcia Ex. 4|5. Muñoz-Garcia Ex. 4]] · [[Listas/theory/maps/pratica-lecture-03#18. MWG 9.B.5|18. MWG 9.B.5]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#8. Tadelis 11.3|8. Tadelis 11.3]] · [[Listas/theory/maps/pratica-lecture-06#12. Tadelis 11.5|12. Tadelis 11.5]]
 
 ### Entry deterrence and credible commitment
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C4.2 What if preparation were secret?|C4.2 What if preparation were secret?]] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.4 Talk, refunds and credibility|C4.4 Talk, refunds and credibility]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 11|Question 11]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#6. Tadelis 7.6|6. Tadelis 7.6]] · [[Listas/theory/maps/pratica-lecture-03#13. Tadelis 8.11|13. Tadelis 8.11]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#1. Tadelis 8.8|1. Tadelis 8.8]] · [[Listas/theory/maps/pratica-lecture-04#5. Tadelis 8.13|5. Tadelis 8.13]] · [[Listas/theory/maps/pratica-lecture-04#6. Tadelis 8.6|6. Tadelis 8.6]] · [[Listas/theory/maps/pratica-lecture-04#10. Tadelis 8.7|10. Tadelis 8.7]]
@@ -492,6 +494,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Time inconsistency and tying hands
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.4 Two silent assumptions of a menu|C9.4 Two silent assumptions of a menu]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#9. Tadelis 8.15|9. Tadelis 8.15]] · [[Listas/theory/maps/pratica-lecture-04#12. Tadelis 8.16|12. Tadelis 8.16]]
 - **PS 2:** [[Listas/theory/maps/ps-2#Question 1|Question 1]]
 

@@ -506,6 +506,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Backward induction
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.1 Plans, actions and sequential rationality|C3.1 Plans, actions and sequential rationality]] · [[Listas/theory/maps/conceptual-lectures-01-09#C3.3 Chris refuses to follow|C3.3 Chris refuses to follow]] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.3 Neutral offers to an unprepared UK|C4.3 Neutral offers to an unprepared UK]] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.4 Talk, refunds and credibility|C4.4 Talk, refunds and credibility]] · [[Listas/theory/maps/conceptual-lectures-01-09#C6.2 Why do proposers share?|C6.2 Why do proposers share?]] · [[Listas/theory/maps/conceptual-lectures-01-09#C6.3 Rejecting 35 to ask for 30|C6.3 Rejecting 35 to ask for 30]]
 - **Exam-style list, Aulas 1-2:** [[Listas/theory/maps/lista-aulas-01-02#Question 5|Question 5]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 9|Question 9]]
 - **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 11|Question 11]]
@@ -519,6 +520,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Subgames
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.4 The 4:45 call that cannot be verified|C3.4 The 4:45 call that cannot be verified]] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.1 What subgame perfection checks and Nash equilibrium does not|C4.1 What subgame perfection checks and Nash equilibrium does not]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 9|Question 9]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#11. Tadelis 8.5|11. Tadelis 8.5]] · [[Listas/theory/maps/pratica-lecture-03#12. Tadelis 8.10|12. Tadelis 8.10]] · [[Listas/theory/maps/pratica-lecture-03#16. MWG 9.B.4|16. MWG 9.B.4]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#2. Gibbons 2.12|2. Gibbons 2.12]] · [[Listas/theory/maps/pratica-lecture-04#7. Tadelis 8.4|7. Tadelis 8.4]]
@@ -529,9 +531,10 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Subgame-perfect equilibrium
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C4.1 What subgame perfection checks and Nash equilibrium does not|C4.1 What subgame perfection checks and Nash equilibrium does not]]
 - **Real lists only:** [[Listas/theory/maps/extra-real-lists#Muñoz-Garcia Ch. 6 Ex. 8|Muñoz-Garcia Ch. 6 Ex. 8]]
 - **Exam-style list, Aulas 1-2:** [[Listas/theory/maps/lista-aulas-01-02#Question 6|Question 6]]
-- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 8|Question 8]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 9|Question 9]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#3. Muñoz-Garcia Ex. 3|3. Muñoz-Garcia Ex. 3]] · [[Listas/theory/maps/pratica-lecture-03#5. Muñoz-Garcia Ex. 4|5. Muñoz-Garcia Ex. 4]] · [[Listas/theory/maps/pratica-lecture-03#7. Muñoz-Garcia Ex. 9|7. Muñoz-Garcia Ex. 9]] · [[Listas/theory/maps/pratica-lecture-03#11. Tadelis 8.5|11. Tadelis 8.5]] · [[Listas/theory/maps/pratica-lecture-03#12. Tadelis 8.10|12. Tadelis 8.10]] · [[Listas/theory/maps/pratica-lecture-03#13. Tadelis 8.11|13. Tadelis 8.11]] · [[Listas/theory/maps/pratica-lecture-03#16. MWG 9.B.4|16. MWG 9.B.4]] · [[Listas/theory/maps/pratica-lecture-03#18. MWG 9.B.5|18. MWG 9.B.5]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#1. Tadelis 8.8|1. Tadelis 8.8]] · [[Listas/theory/maps/pratica-lecture-04#2. Gibbons 2.12|2. Gibbons 2.12]] · [[Listas/theory/maps/pratica-lecture-04#5. Tadelis 8.13|5. Tadelis 8.13]] · [[Listas/theory/maps/pratica-lecture-04#6. Tadelis 8.6|6. Tadelis 8.6]] · [[Listas/theory/maps/pratica-lecture-04#7. Tadelis 8.4|7. Tadelis 8.4]] · [[Listas/theory/maps/pratica-lecture-04#10. Tadelis 8.7|10. Tadelis 8.7]]
 - **Practice L5:** [[Listas/theory/maps/pratica-lecture-05#1. Cabral 7.13|1. Cabral 7.13]] · [[Listas/theory/maps/pratica-lecture-05#2. Cabral 7.8|2. Cabral 7.8]] · [[Listas/theory/maps/pratica-lecture-05#3. Muñoz-Garcia Ex. 18|3. Muñoz-Garcia Ex. 18]] · [[Listas/theory/maps/pratica-lecture-05#4. Gibbons 2.22|4. Gibbons 2.22]]
@@ -541,7 +544,8 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Nash equilibria with non-credible threats
 
-- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 10|Question 10]]
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.1 Plans, actions and sequential rationality|C3.1 Plans, actions and sequential rationality]] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.1 What subgame perfection checks and Nash equilibrium does not|C4.1 What subgame perfection checks and Nash equilibrium does not]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 9|Question 9]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 10|Question 10]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 8|Question 8]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#3. Muñoz-Garcia Ex. 3|3. Muñoz-Garcia Ex. 3]] · [[Listas/theory/maps/pratica-lecture-03#4. Tadelis 7.2|4. Tadelis 7.2]] · [[Listas/theory/maps/pratica-lecture-03#5. Muñoz-Garcia Ex. 4|5. Muñoz-Garcia Ex. 4]] · [[Listas/theory/maps/pratica-lecture-03#6. Tadelis 7.6|6. Tadelis 7.6]] · [[Listas/theory/maps/pratica-lecture-03#8. Tadelis 7.4|8. Tadelis 7.4]] · [[Listas/theory/maps/pratica-lecture-03#12. Tadelis 8.10|12. Tadelis 8.10]] · [[Listas/theory/maps/pratica-lecture-03#13. Tadelis 8.11|13. Tadelis 8.11]] · [[Listas/theory/maps/pratica-lecture-03#18. MWG 9.B.5|18. MWG 9.B.5]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#1. Tadelis 8.8|1. Tadelis 8.8]] · [[Listas/theory/maps/pratica-lecture-04#4. Muñoz-Garcia Ex. 11|4. Muñoz-Garcia Ex. 11]] · [[Listas/theory/maps/pratica-lecture-04#5. Tadelis 8.13|5. Tadelis 8.13]] · [[Listas/theory/maps/pratica-lecture-04#6. Tadelis 8.6|6. Tadelis 8.6]] · [[Listas/theory/maps/pratica-lecture-04#7. Tadelis 8.4|7. Tadelis 8.4]] · [[Listas/theory/maps/pratica-lecture-04#10. Tadelis 8.7|10. Tadelis 8.7]] · [[Listas/theory/maps/pratica-lecture-04#11. Tadelis 8.12|11. Tadelis 8.12]]
@@ -562,5 +566,6 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Existence of an optimum and tie-breaking
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.1 Plans, actions and sequential rationality|C3.1 Plans, actions and sequential rationality]]
 - **Practice L4:** [[Listas/theory/maps/pratica-lecture-04#5. Tadelis 8.13|5. Tadelis 8.13]] · [[Listas/theory/maps/pratica-lecture-04#10. Tadelis 8.7|10. Tadelis 8.7]] · [[Listas/theory/maps/pratica-lecture-04#11. Tadelis 8.12|11. Tadelis 8.12]]
 <!-- used-in:end -->

@@ -736,6 +736,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Building payoff functions from a story
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C1.2 Turning the grade game into an experiment|C1.2 Turning the grade game into an experiment]] · [[Listas/theory/maps/conceptual-lectures-01-09#C3.3 Chris refuses to follow|C3.3 Chris refuses to follow]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 1|Question 1]] · [[Listas/theory/maps/lista-lecture-01#Question 5|Question 5]] · [[Listas/theory/maps/lista-lecture-01#Question 6|Question 6]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 3|Question 3]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#1. Tadelis 3.2|1. Tadelis 3.2]] · [[Listas/theory/maps/pratica-lecture-01#2. Tadelis 3.4|2. Tadelis 3.4]] · [[Listas/theory/maps/pratica-lecture-01#9. Tadelis 3.6|9. Tadelis 3.6]] · [[Listas/theory/maps/pratica-lecture-01#10. Tadelis 3.7|10. Tadelis 3.7]] · [[Listas/theory/maps/pratica-lecture-01#16. Tadelis 4.7|16. Tadelis 4.7]] · [[Listas/theory/maps/pratica-lecture-01#17. Tadelis 4.3|17. Tadelis 4.3]]
@@ -760,6 +761,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Common knowledge and rationality
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C1.2 Turning the grade game into an experiment|C1.2 Turning the grade game into an experiment]] · [[Listas/theory/maps/conceptual-lectures-01-09#C1.4 Two arguments with a missing ingredient|C1.4 Two arguments with a missing ingredient]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 3|Question 3]] · [[Listas/theory/maps/lista-lecture-01#Question 4|Question 4]] · [[Listas/theory/maps/lista-lecture-01#Question 6|Question 6]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#5. Muñoz-Garcia Ex. 13|5. Muñoz-Garcia Ex. 13]] · [[Listas/theory/maps/pratica-lecture-01#6. Tadelis 4.5|6. Tadelis 4.5]] · [[Listas/theory/maps/pratica-lecture-01#14. Muñoz-Garcia Ex. 12|14. Muñoz-Garcia Ex. 12]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#1. Gibbons 3.1|1. Gibbons 3.1]]
@@ -778,5 +780,6 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Other-regarding preferences
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.3 Chris refuses to follow|C3.3 Chris refuses to follow]] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.3 Neutral offers to an unprepared UK|C4.3 Neutral offers to an unprepared UK]] · [[Listas/theory/maps/conceptual-lectures-01-09#C6.2 Why do proposers share?|C6.2 Why do proposers share?]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#4. Muñoz-Garcia Ex. 1|4. Muñoz-Garcia Ex. 1]]
 <!-- used-in:end -->

@@ -41,15 +41,15 @@ Mock exam G1 (Lectures 1–3: dominance and IESDS; Nash and mixed strategies; ba
 
 ## Question 4
 <!-- ex: mock-exam-g1-q4 -->
-- **Statement:** `Prova/mock-exam-G1-lectures-1-3.tex`, Question 4 (a–d) · **Solution:** `Prova/mock-exam-G1-lectures-1-3-key.pdf`, Question 4
-- **Theory used:** [[Listas/theory/concepts/C07-cournot#Asymmetric costs|asymmetric Cournot]] · [[Listas/theory/concepts/C06-continuous-games#Best-response functions from first-order conditions|best responses from FOCs]] · [[Listas/theory/concepts/C03-iesds#IESDS in continuous games|IESDS in continuous games]] · [[Listas/theory/concepts/C05-nash-equilibrium#Relation to dominance and IESDS|Nash and IESDS]]
-- **Math used:** [[Listas/theory/math/M02-optimization#Corner solutions and non-negativity|corner solutions]] · [[Listas/theory/math/M03-linear-systems#Two equations by substitution|two equations by substitution]] · [[Listas/theory/math/M08-algebra-tools#Linear recursions and fixed points|linear recursions]]
+- **Statement:** `Prova/mock-exam-G1-lectures-1-3.tex`, Question 4 (a–d; conceptual) · **Solution:** `Prova/mock-exam-G1-lectures-1-3-key.pdf`, Question 4
+- **Theory used:** [[Listas/theory/concepts/C02-dominance#Dominant-strategy equilibrium|Dominant-strategy equilibrium]] · [[Listas/theory/concepts/C02-dominance#Strict dominance|Strict dominance]] · [[Listas/theory/concepts/C03-iesds#Order independence and weak elimination|Order independence and weak elimination]] · [[Listas/theory/concepts/C16-finitely-repeated#Unraveling with a unique stage equilibrium|Unraveling with a unique stage equilibrium]]
+- **Math used:** [[Listas/theory/math/M10-counting-and-proofs#Proof by contradiction|Proof by contradiction]]
 - **How the theory enters (method, no answers):**
-  - (a) First-order conditions with the non-negativity corner, then solve the two best responses (M02, M03).
-  - (b) Show that the surviving set is an interval whose ends are best responses to the rival's ends; write the recursion and its width (C03; M08 recursion).
-  - (c) Iterate the recursion with numbers and count rounds; draw the best responses and the nested rectangles.
-  - (d) Sign the equilibrium formulas; test Pareto optimality with a small joint output cut.
-- **Trap:** asserting the recursion without the dominance argument; treating convergence as finite.
+  - (a) Write the definition with its quantifiers; prove uniqueness by contradiction.
+  - (b) Eliminate in two orders and redo the comparisons after each round; find the inequality that disappears.
+  - (c) Build the two matrices from the partnership and compare rows column by column; change only the cost between groups.
+  - (d) Ask which game was played: once, or many times with the same partner.
+- **Trap:** reading data from a repeated game as if it were a one-shot game.
 
 ## Question 5
 <!-- ex: mock-exam-g1-q5 -->
@@ -85,25 +85,25 @@ Mock exam G1 (Lectures 1–3: dominance and IESDS; Nash and mixed strategies; ba
 
 ## Question 8
 <!-- ex: mock-exam-g1-q8 -->
-- **Statement:** `Prova/mock-exam-G1-lectures-1-3.tex`, Question 8 (a–d) · **Solution:** `Prova/mock-exam-G1-lectures-1-3-key.pdf`, Question 8
-- **Theory used:** [[Listas/theory/concepts/C07-cournot#n firms and the competitive limit|Cournot with n firms]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|subgame-perfect equilibrium]] · [[Listas/theory/concepts/C28-monopoly-and-surplus#Consumer producer and total surplus|total surplus]]
-- **Math used:** [[Listas/theory/math/M03-linear-systems#Many identical equations and the sum trick|sum trick]] · [[Listas/theory/math/M02-optimization#Maximizing over a finite set or a kinked function|maximizing over integers]] · [[Listas/theory/math/M10-counting-and-proofs#Counting with the multiplication principle|counting]]
+- **Statement:** `Prova/mock-exam-G1-lectures-1-3.tex`, Question 8 (a–d; conceptual) · **Solution:** `Prova/mock-exam-G1-lectures-1-3-key.pdf`, Question 8
+- **Theory used:** [[Listas/theory/concepts/C10-mixed-strategies#The indifference principle|The indifference principle]] · [[Listas/theory/concepts/C10-mixed-strategies#Existence of Nash equilibrium|Existence of Nash equilibrium]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|Solving 2x2 games]] · [[Listas/theory/concepts/C07-cournot#The Cournot duopoly|The Cournot duopoly]] · [[Listas/theory/concepts/C13-commitment-stackelberg#Stackelberg leadership|Stackelberg leadership]]
+- **Math used:** [[Listas/theory/math/M02-optimization#Corner solutions and non-negativity|Corner solutions and non-negativity]] · [[Listas/theory/math/M04-inequalities#Comparing linear functions of a probability|Comparing linear functions of a probability]]
 - **How the theory enters (method, no answers):**
-  - (a) Solve the output subgame for given $n$ with the sum trick (C07; M03).
-  - (b) Replace subgames by their equilibrium payoffs; write the entry-stage equilibrium conditions; count the sets of entrants (C12; M10).
-  - (c) Build total surplus from consumer surplus and profits; compare integers (C28; M02).
-  - (d) Treat $n$ as continuous, differentiate, compare the two closed forms.
-- **Trap:** stage-1 analysis with outputs that are not equilibria of the subgame.
+  - (a) Separate what makes a player willing to mix from what fixes her probabilities.
+  - (b) Drop one hypothesis of the theorem at a time and look for a game without an equilibrium.
+  - (c) Solve the follower first, then the leader, and compare the same deviation in the two games.
+  - (d) Write one indifference condition per player, and compare the predicted probabilities with the data.
+- **Trap:** attributing a player's probabilities to her own payoffs.
 
 ## Question 9
 <!-- ex: mock-exam-g1-q9 -->
-- **Statement:** `Prova/mock-exam-G1-lectures-1-3.tex`, Question 9 (a–b) · **Solution:** `Prova/mock-exam-G1-lectures-1-3-key.pdf`, Question 9
-- **Theory used:** [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|subgames]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|backward induction]] · [[Listas/theory/concepts/C10-mixed-strategies#Solving 2x2 games|mixed equilibria]]
-- **Math used:** [[Listas/theory/math/M04-inequalities#Comparing linear functions of a probability|comparing linear functions of a probability]]
+- **Statement:** `Prova/mock-exam-G1-lectures-1-3.tex`, Question 9 (a–b; conceptual) · **Solution:** `Prova/mock-exam-G1-lectures-1-3-key.pdf`, Question 9
+- **Theory used:** [[Listas/theory/concepts/C12-backward-induction-spe#Subgames|Subgames]] · [[Listas/theory/concepts/C12-backward-induction-spe#Subgame-perfect equilibrium|Subgame-perfect equilibrium]] · [[Listas/theory/concepts/C12-backward-induction-spe#Backward induction|Backward induction]] · [[Listas/theory/concepts/C12-backward-induction-spe#Nash equilibria with non-credible threats|Nash equilibria with non-credible threats]]
+- **Math used:** [[Listas/theory/math/M06-probability#Expected value and linearity|Expected value and linearity]]
 - **How the theory enters (method, no answers):**
-  - (a) List every equilibrium of the simultaneous subgame, mixed included, and fold each back to the first move (C12, C10).
-  - (b) Solve the last vote first, then the first vote over the induced outcomes (C12 · Backward induction).
-- **Trap:** dropping the mixed subgame equilibrium; using forward-induction arguments.
+  - (a) Test each statement against the definition of subgame and of SPE, reached or not.
+  - (b) Solve by backward induction, find who departs from it, and ask what that player had to predict.
+- **Trap:** blaming backward induction for the choice of the last mover.
 
 ## Question 10
 <!-- ex: mock-exam-g1-q10 -->

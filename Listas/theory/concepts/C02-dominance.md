@@ -420,8 +420,9 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Strict dominance
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C1.1 Strict dominance, weak dominance and what IESDS promises|C1.1 Strict dominance, weak dominance and what IESDS promises]] · [[Listas/theory/maps/conceptual-lectures-01-09#C1.2 Turning the grade game into an experiment|C1.2 Turning the grade game into an experiment]] · [[Listas/theory/maps/conceptual-lectures-01-09#C1.4 Two arguments with a missing ingredient|C1.4 Two arguments with a missing ingredient]] · [[Listas/theory/maps/conceptual-lectures-01-09#C6.4 Who needs to know the prior?|C6.4 Who needs to know the prior?]] · [[Listas/theory/maps/conceptual-lectures-01-09#C7.3 Incumbents who fight|C7.3 Incumbents who fight]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 1|Question 1]] · [[Listas/theory/maps/lista-lecture-01#Question 2|Question 2]] · [[Listas/theory/maps/lista-lecture-01#Question 3|Question 3]] · [[Listas/theory/maps/lista-lecture-01#Question 5|Question 5]] · [[Listas/theory/maps/lista-lecture-01#Question 6|Question 6]]
-- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 1|Question 1]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 3|Question 3]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 12|Question 12]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 1|Question 1]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 3|Question 3]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 4|Question 4]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 12|Question 12]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#1. Tadelis 3.2|1. Tadelis 3.2]] · [[Listas/theory/maps/pratica-lecture-01#2. Tadelis 3.4|2. Tadelis 3.4]] · [[Listas/theory/maps/pratica-lecture-01#4. Muñoz-Garcia Ex. 5|4. Muñoz-Garcia Ex. 5]] · [[Listas/theory/maps/pratica-lecture-01#5. Muñoz-Garcia Ex. 13|5. Muñoz-Garcia Ex. 13]] · [[Listas/theory/maps/pratica-lecture-01#6. Tadelis 4.5|6. Tadelis 4.5]] · [[Listas/theory/maps/pratica-lecture-01#7. Gibbons 1.2|7. Gibbons 1.2]] · [[Listas/theory/maps/pratica-lecture-01#8. Muñoz-Garcia Ex. 9|8. Muñoz-Garcia Ex. 9]] · [[Listas/theory/maps/pratica-lecture-01#9. Tadelis 3.6|9. Tadelis 3.6]] · [[Listas/theory/maps/pratica-lecture-01#10. Tadelis 3.7|10. Tadelis 3.7]] · [[Listas/theory/maps/pratica-lecture-01#11. Tadelis 4.1|11. Tadelis 4.1]] · [[Listas/theory/maps/pratica-lecture-01#13. MWG 8.B.1|13. MWG 8.B.1]] · [[Listas/theory/maps/pratica-lecture-01#14. Muñoz-Garcia Ex. 12|14. Muñoz-Garcia Ex. 12]] · [[Listas/theory/maps/pratica-lecture-01#17. Tadelis 4.3|17. Tadelis 4.3]] · [[Listas/theory/maps/pratica-lecture-01#18. Tadelis 4.10|18. Tadelis 4.10]] · [[Listas/theory/maps/pratica-lecture-01#19. Muñoz-Garcia Ex. 16|19. Muñoz-Garcia Ex. 16]] · [[Listas/theory/maps/pratica-lecture-01#20. MWG 8.B.4|20. MWG 8.B.4]] · [[Listas/theory/maps/pratica-lecture-01#22. MWG 8.B.7|22. MWG 8.B.7]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#6. Muñoz-Garcia Ex. 1 (Ch. 3)|6. Muñoz-Garcia Ex. 1 (Ch. 3)]] · [[Listas/theory/maps/pratica-lecture-02#13. Gibbons 1.5|13. Gibbons 1.5]] · [[Listas/theory/maps/pratica-lecture-02#19. MWG 8.D.3|19. MWG 8.D.3]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#3. Muñoz-Garcia Ex. 3|3. Muñoz-Garcia Ex. 3]] · [[Listas/theory/maps/pratica-lecture-03#9. Tadelis 7.9|9. Tadelis 7.9]] · [[Listas/theory/maps/pratica-lecture-03#15. Tadelis 6.3|15. Tadelis 6.3]]
@@ -434,6 +435,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Weak dominance
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C1.1 Strict dominance, weak dominance and what IESDS promises|C1.1 Strict dominance, weak dominance and what IESDS promises]]
 - **Real lists only:** [[Listas/theory/maps/extra-real-lists#Muñoz-Garcia Ch. 6 Ex. 8|Muñoz-Garcia Ch. 6 Ex. 8]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 1|Question 1]] · [[Listas/theory/maps/lista-lecture-01#Question 3|Question 3]] · [[Listas/theory/maps/lista-lecture-01#Question 5|Question 5]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 6|Question 6]]
@@ -446,8 +448,9 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Dominant-strategy equilibrium
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C1.1 Strict dominance, weak dominance and what IESDS promises|C1.1 Strict dominance, weak dominance and what IESDS promises]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 1|Question 1]] · [[Listas/theory/maps/lista-lecture-01#Question 2|Question 2]] · [[Listas/theory/maps/lista-lecture-01#Question 5|Question 5]]
-- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 2|Question 2]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 2|Question 2]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 4|Question 4]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#4. Muñoz-Garcia Ex. 5|4. Muñoz-Garcia Ex. 5]] · [[Listas/theory/maps/pratica-lecture-01#11. Tadelis 4.1|11. Tadelis 4.1]] · [[Listas/theory/maps/pratica-lecture-01#12. Tadelis 4.2|12. Tadelis 4.2]] · [[Listas/theory/maps/pratica-lecture-01#23. MWG 8.B.3|23. MWG 8.B.3]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#9. Tadelis 5.1|9. Tadelis 5.1]] · [[Listas/theory/maps/pratica-lecture-02#10. Tadelis 5.2|10. Tadelis 5.2]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#1. Tadelis 14.1|1. Tadelis 14.1]]
@@ -455,6 +458,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Pareto efficiency and social dilemmas
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C1.1 Strict dominance, weak dominance and what IESDS promises|C1.1 Strict dominance, weak dominance and what IESDS promises]]
 - **Exam-style list, Aulas 1-2:** [[Listas/theory/maps/lista-aulas-01-02#Question 4|Question 4]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 1|Question 1]] · [[Listas/theory/maps/lista-lecture-01#Question 2|Question 2]] · [[Listas/theory/maps/lista-lecture-01#Question 6|Question 6]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 1|Question 1]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 3|Question 3]]

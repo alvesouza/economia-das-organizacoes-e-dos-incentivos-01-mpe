@@ -1,0 +1,92 @@
+% Conceptual questions, Lecture 8 (signaling and auctions). Format: macros.tex. Numbers: check.py.
+%T C21-auctions#Second-price auction and weak dominance; C21-auctions#First-price auction and bid shading; C21-auctions#Revenue equivalence and expected revenue; C24-signaling#Separating equilibria
+%H Separate what the bid decides from what it costs, then check which hypotheses the revenue theorem uses and that it speaks about averages.
+\concq{8.1}{Bids, prices and signals}{theory and concepts}{original question on auctions and signaling, built on Lecture 8
+(``Why bidding your value is weakly dominant'', ``Revenue equivalence'', ``Spence (1973)'')}{
+\concstem{Private values, risk-neutral bidders.}
+\concpart{a}{4}{Why is it weakly dominant to bid your value in a second-price auction? Why is it not \emph{strictly} dominant? Why does the argument fail in a first-price auction?}{%
+\concstep{Weakly dominant} The bid decides \emph{whether} you win; the highest rival bid $B$ decides \emph{what} you pay. Bidding your value $\theta$ makes you win exactly when $\theta>B$, that is when winning is profitable. Bidding less can only lose a profitable object, and bidding more can only win at a loss.
+\concstep{Not strictly} Against many rival bids the payoffs are equal. If $B$ is above both bids you lose with either of them and get 0.
+\concstep{First price} Your bid is also the price. Bidding $\theta$ gives 0 even when you win. You gain by bidding less, and how much less depends on what you believe the rivals bid, so no bid is best against everything.
+\concrub{Role of the bid and of the price: 1.5 pts. Tie that excludes strict dominance: 1 pt. First price: 1.5 pts.}}
+\concpart{b}{3}{State the revenue equivalence theorem with its conditions. Two bidders with values uniform on $[0,1]$ have $\theta_1=0.9$ and $\theta_2=0.3$. What does each format raise? Does this contradict the theorem?}{%
+If types are independent, bidders are risk neutral, the highest type wins and the lowest type expects 0, every such auction gives the seller the same \emph{expected} revenue and each type the same expected payoff.
+\concstep{Example} Second price: 0.3. First price, with bids $\theta/2$: 0.45. No contradiction, because equality holds on average over the draws, not in each one. With $0.9$ and $0.8$ the order is the opposite ($0.8$ against $0.45$). Both average $\tfrac13$.
+\concrub{Four conditions: 1.5 pts. Example: 1 pt. Expected, not realized: 0.5 pt.}}
+\concpart{c}{3}{In the lecture's Spence model a separating equilibrium exists if and only if $c_H\le w\le c_L$. Explain each inequality. Does the degree create value for society in this model?}{%
+\concstep{$c_H\le w$} The high type prefers paying for the degree and being hired to not studying.
+\concstep{$w\le c_L$} The low type does not imitate: the wage does not cover her cost.
+\concstep{Society} Education does not raise productivity, so the cost $c_H$ is spent only to reveal information. Its gain is a better decision by the firm (hiring only high types). The private return, $w-c_H$, is not the social return: society gains only if the improvement in hiring is worth more than the cost of the degree.
+\concrub{Each inequality: 1 pt. Private against social return: 1 pt.}}
+\concref{Lecture 8; Tadelis (2013) \S13.1, pp.~272--282, \S16.1, pp.~319--323.}}
+
+%T C21-auctions#First-price auction and bid shading; C21-auctions#Second-price auction and weak dominance; C21-auctions#Revenue equivalence and expected revenue; M06-probability#Expected utility and risk attitudes
+%H Compare bids with the theoretical bid function in each format; the second-price group is the control for everything that is not risk aversion.
+\concq{8.2}{The valuation cards, with money}{design an experiment}{original question on first- and second-price auctions, built on
+Lecture 8 (``Quick question'': valuation cards)}{
+\concstem{In class, each student received a card with a private value and submitted one bid for a second-price and one for a first-price auction. Now make it an experiment with groups of \emph{two} bidders and values drawn independently and uniformly between 0 and 100 reais.}
+\concpart{a}{3}{What does the theory predict for the bid of a bidder with value $\theta$ in each format, and for the average revenue?}{%
+Second price: bid $\theta$. First price with two bidders: bid $\theta/2$. The average revenue is the same: $100/3\approx33.3$ reais in both.
+\concrub{Each bid function: 1 pt. Revenue: 1 pt.}}
+\concpart{b}{4}{Design the experiment. Explain how you give people a private value, how each group differs, and what you record.}{%
+\begin{itemize}
+\item \textbf{Private value.} The winner receives $\theta$ minus the price in money; the loser receives nothing. The value on the card is then the bidder's real value.
+\item \textbf{Treatments.} First price and second price, with random assignment. The draws of the values are the same in both groups, so that differences in revenue do not come from luck.
+\item \textbf{Matching and information.} A new anonymous rival in each round. Everybody knows the distribution, and nobody sees the rival's value.
+\item \textbf{Repetition.} Many rounds, one of them paid, drawn at the end.
+\item \textbf{Record.} The pair (value, bid) in every round, and the revenue.
+\end{itemize}
+\concrub{Induced value: 1.5 pts. Only the price rule changes: 1 pt. Matching and information: 1 pt. Pairs (value, bid): 0.5 pt.}}
+\concpart{c}{3}{Suppose that second-price bids are close to $\theta$, and first-price bids are close to $0.7\,\theta$. What is rejected? Give an explanation compatible with both results.}{%
+The bid function $\theta/2$, and with it revenue equivalence in this sample: the first price raises more. It is not Nash equilibrium as such that fails, but the package ``equilibrium with risk neutrality''.
+\concstep{Explanation} Risk aversion. In a first-price auction a higher bid buys a higher probability of winning, like insurance, so risk-averse bidders shade less. In the second-price auction bidding $\theta$ is weakly dominant whatever the attitude to risk, so those bids do not change. This is why the second-price group is a useful control: careless or
+confused bidders would make mistakes there too.
+\concrub{What is rejected: 1 pt. Risk aversion and first price: 1 pt. No effect on the second price: 1 pt.}}
+\concref{Lecture 8; Tadelis (2013) \S13.1, pp.~272--282.}}
+
+%T C21-auctions#Common values and the winners curse; M06-probability#Conditional probability; M06-probability#Expected value and linearity
+%H Compute the expected profit of the naive bid conditional on winning, then ask whether losses are part of any equilibrium.
+\concq{8.3}{Winners who lose money}{works or fails}{original question on common values, built on Lecture 8 (``Common values: an
+example'', ``The winner's curse'')}{
+\concstem{An oil field is worth 10, 20 or 30 with probabilities $\tfrac14$, $\tfrac12$, $\tfrac14$. Two firms get a signal: both $L$ if the value is 10, both $H$ if it is 30, and one of each if it is 20. In a \emph{hypothetical} first-price experiment most firms bid their expected value given the signal,
+15 with $L$ and 25 with $H$, and the winners lose money on average.}
+\concpart{a}{3}{Compute the expected profit of a firm with signal $H$ when both follow this rule (ties are split by lot). Where is the mistake in the rule?}{%
+Given $H$, the value is 20 or 30 with probability $\tfrac12$ each.
+\concstep{Value 20} The rival has $L$ and bids 15. The firm wins and gets $20-25=-5$.
+\concstep{Value 30} The rival also bids 25. The firm wins half of the time and gets $30-25=5$.
+\concstep{Total} $\tfrac12(-5)+\tfrac12\cdot\tfrac12\cdot5=-1.25$.
+\concstep{Mistake} The rule uses $E[v\mid H]$ instead of the expected value given the signal \emph{and the fact of winning}. The firm wins more often when the rival's signal is bad.
+\concrub{Two cases: 1.5 pts. $-1.25$: 0.5 pt. Conditioning on winning: 1 pt.}}
+\concpart{b}{4}{Do average losses reject Bayesian Nash equilibrium for these players? Do they reject the theory of auctions with private values?}{%
+\concstep{Equilibrium} Yes, for these players and with money payoffs. In an equilibrium no type expects a negative profit, because she could bid 0 and get at least 0. Average losses for a whole type mean that she is not best-responding.
+\concstep{What is wrong} Not the rules nor the information, but the step from signal to value. Equilibrium assumes that bidders understand what winning reveals.
+\concstep{Private values} It says nothing about them. There the bidder knows what the object is worth to her, and winning does not bring news on the value. The winner's curse needs a common component.
+\concrub{Non-negative expected profit in equilibrium: 2 pts. Step that fails: 1 pt. Private values not affected: 1 pt.}}
+\concpart{c}{3}{Before concluding, which two features of the design would you check?}{%
+\concstep{Averages} One loss proves nothing: even good bidding loses in some draws. The test needs the average profit over many rounds, for each signal.
+\concstep{Limited losses} If participants start with no money, they cannot really lose. Then a high bid is a bet with other people's money, and overbidding can be rational. They need an initial balance large enough to cover the losses.
+Other valid checks: whether the information about the signals was understood, and whether losses fall with experience.
+\concrub{Each check with its reason: 1.5 pts.}}
+\concref{Lecture 8; Tadelis (2013) \S13.2, pp.~282--285.}}
+
+%T C24-signaling#Education signaling; C24-signaling#Separating equilibria; C21-auctions#Reserve prices; C21-auctions#Revenue equivalence and expected revenue; C18-collusion#Number of firms demand and monitoring
+%H Go back to the list of conditions of each result and find the one that the case violates.
+\concq{8.4}{Results used outside their conditions}{what is missing}{original question on signaling, collusion and reserve prices,
+built on Lecture 8 (``Separating equilibrium'', ``When revenue equivalence fails'')}{
+\concstem{Each part uses a result of the lecture in a case in which one of its conditions fails.}
+\concpart{a}{3}{A university makes the degree equally easy for everybody: $c_H=c_L=c$. Can the degree still separate the types when the wage is $w>0$?}{%
+A separating equilibrium needs $c_H\le w\le c_L$. With equal costs, $c\le w\le c$, which holds only if $w=c$, when both types are indifferent. For $w>c$ both want the degree, and for $w<c$ nobody does.
+\concstep{Missing ingredient} The \emph{difference} in costs between types. It is not the cost by itself that makes a signal credible: an expensive degree that costs the same for everybody reveals nothing.
+\concrub{Condition applied: 1.5 pts. Difference in costs: 1.5 pts.}}
+\concpart{b}{4}{Three construction firms agree beforehand that firm 1 will win a public auction and that the others will bid almost 0. The government chose a second-price auction because ``by revenue equivalence, the format does not matter''. Which condition fails? In which format is the agreement easier to keep, and why?}{%
+The theorem compares equilibria in which each bidder acts on her own. Here the bids are coordinated, so the price is no longer decided by the second-highest value.
+\concstep{Second price} Firm 1 bids its true value, wins and pays almost 0. If firm 2 cheats, it must bid more than firm 1's value to win, and then it pays firm 1's bid: a loss if its value is lower. Cheating does not pay, so the agreement keeps itself.
+\concstep{First price} To pay little, firm 1 must also bid little. Then firm 2 can win with a slightly higher bid, at a large profit. The agreement needs a future punishment, as in the repeated games of Lecture 5.
+\concstep{Answer} The first-price auction is harder to rig with one contract.
+\concrub{Condition: 1 pt. Second price: 1.5 pts. First price: 1.5 pts.}}
+\concpart{c}{3}{Two bidders with values uniform on $[0,1]$. With no reserve price the seller expects $\tfrac13$; with a reserve price of $\tfrac12$ she expects $\tfrac5{12}$. A student says that this contradicts revenue equivalence. What did the student miss?}{%
+The condition that the bidder with the highest type always wins. With the reserve the object is not sold when both values are below $\tfrac12$ (probability $\tfrac14$), so the two auctions do not allocate the object in the same way, and the theorem does not compare them.
+\concstep{Check} One value above the reserve: probability $\tfrac12$, price $\tfrac12$. Both above: probability $\tfrac14$, average price $\tfrac23$. Total: $\tfrac14+\tfrac16=\tfrac5{12}$.
+\concstep{What the theorem still says} First and second price with the \emph{same} reserve raise the same on average.
+\concrub{Different allocation: 1.5 pts. Check or probability of no sale: 0.75 pt. Same reserve: 0.75 pt.}}
+\concref{Lecture 8; Tadelis (2013) \S13.1, pp.~272--282, \S16.1, pp.~319--323.}}

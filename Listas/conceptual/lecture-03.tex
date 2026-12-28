@@ -1,0 +1,100 @@
+% Conceptual questions, Lecture 3 (mixed strategies, dynamic games). Format: macros.tex. Numbers: check.py.
+%T C11-extensive-form#Strategies as complete contingent plans; C12-backward-induction-spe#Backward induction; C12-backward-induction-spe#Nash equilibria with non-credible threats; C12-backward-induction-spe#Existence of an optimum and tie-breaking
+%H Write the second mover's plans for both histories, test each profile on and off the path, and build a tie to see where uniqueness comes from.
+\concq{3.1}{Plans, actions and sequential rationality}{theory and concepts}{original question on strategies and backward
+induction, built on Lecture 3 (``Sequential battle of the sexes'', ``Strategies'', ``Backward induction'')}{
+\concstem{In the sequential battle of the sexes Alex goes to $O$ or $F$, Chris sees it, and then chooses $O$ or $F$. Payoffs (Alex, Chris): $(2,1)$ if both go to $O$, $(1,2)$ if both go to
+$F$, and $(0,0)$ otherwise.}
+\concpart{a}{3}{What is the difference between an action and a strategy? How many of each does Chris have, and why does the theory ask for a plan even at a node that will not be reached?}{%
+An action is a choice at one information set. A strategy assigns an action to \emph{every} information set of the player. Chris has two actions, $O$ and $F$, and two information sets (after $O$ and after $F$), hence
+$2\times2=4$ strategies: $OO$, $OF$, $FO$, $FF$ (first letter after $O$).
+\concstep{Why plan for unreached nodes} Alex compares $O$ with $F$ using what Chris \emph{would} do after each. Without the plan at the node not reached, Alex's best response is not defined.
+\concrub{Definitions: 1 pt. Count: 1 pt. Role of the unreached node: 1 pt.}}
+\concpart{b}{4}{Show that $(F,FF)$ is a Nash equilibrium. Explain precisely which requirement of the lecture it fails, and give the backward-induction solution.}{%
+\concstep{Nash} Given $FF$, Alex gets 1 with $F$ and 0 with $O$. Given $F$, Chris gets 2 by choosing $F$ and 0 otherwise. No one gains by deviating.
+\concstep{What fails} Sequential rationality: at the node after $O$, Chris's plan $F$ gives 0 and $O$ gives 1. Nash equilibrium does not see it, because that node is not reached.
+\concstep{Backward induction} Chris chooses $O$ after $O$ ($1>0$) and $F$ after $F$ ($2>0$). Alex then compares 2 with 1 and chooses $O$. The solution is $(O,OF)$, with payoffs $(2,1)$.
+\concrub{Nash check for both: 1.5 pts. Off-path failure with payoffs: 1.5 pts. Solution written as a strategy, not only as a path: 1 pt.}}
+\concpart{c}{3}{The lecture says that the backward-induction solution is unique if no player gets the same payoff at two terminal nodes. Show with a small example of your own that uniqueness can fail
+without this condition.}{%
+Player 1 chooses $L$ or $R$. After $R$ the game ends with $(1,1)$. After $L$, player 2 chooses $a$, with payoffs $(2,1)$, or $b$, with $(0,1)$. Player 2 is
+indifferent after $L$.
+\concstep{Two solutions} If she plans $a$, player 1 chooses $L$ ($2>1$). If she plans $b$, player 1 chooses $R$ ($1>0$). Both $(L,a)$ and $(R,b)$ are sequentially rational, with different
+outcomes. Ties leave the last mover free, and her choice changes the earlier ones.
+\concrub{Valid example with a tie: 1.5 pts. Two solutions checked: 1.5 pts. Any correct example earns full marks.}}
+\concref{Lecture 3; Tadelis (2013) \S7.2, pp.~137--145, \S8.1, pp.~152--153.}}
+
+%T C10-mixed-strategies#The indifference principle; C10-mixed-strategies#Solving 2x2 games; M06-probability#Expected value and linearity
+%H Derive each probability from the other player's indifference, choose a treatment that moves only one of them, and compare it with the naive prediction.
+\concq{3.2}{Testing ``work or shirk?''}{design an experiment}{original question on mixed-strategy equilibrium, built on Lecture 3
+(mini case ``Work or shirk?'')}{
+\concstem{An employee works ($W$) or shirks ($S$); at the same time the manager monitors ($M$) or not ($N$). Payoffs (employee, manager): $(w-g,\,v-w-h)$ at $(W,M)$; $(w-g,\,v-w)$ at $(W,N)$;
+$(0,\,-h)$ at $(S,M)$; $(w,\,-w)$ at $(S,N)$. In the lecture $w=10$, $g=2$, $v=20$ and $h=1$.}
+\concpart{a}{3}{Derive the equilibrium probability of shirking, $p$, and of monitoring, $q$. What does the theory predict when only the monitoring cost rises from $h=1$ to $h=5$?}{%
+\concstep{Employee indifferent} $w-g=(1-q)w$, so $q=g/w=0.2$.
+\concstep{Manager indifferent} Monitoring costs $h$ and saves the wage $w$ when the employee shirks: $h=pw$, so $p=h/w=0.1$.
+\concstep{Prediction} With $h=5$, $p=5/10=0.5$ and $q$ stays at $0.2$. The manager's cost changes the \emph{employee's} behaviour, not the manager's.
+\concrub{$q$: 1 pt. $p$: 1 pt. Shirking rises and monitoring does not change: 1 pt.}}
+\concpart{b}{4}{Design an experiment that tests this prediction. Say how you deal with negative payoffs, with the words ``shirk'' and ``monitor'', and with the matching.}{%
+\begin{itemize}
+\item \textbf{Roles and matching.} Random fixed roles; a new anonymous partner in each round; simultaneous choices.
+\item \textbf{Payments.} The payoffs of the game plus a constant of 20 points for everyone, converted into money. The constant removes losses and does not change any
+comparison between a player's options.
+\item \textbf{Neutral words.} ``Option A/B'' instead of shirk and monitor, so that shame or duty do not add payoffs that are not in the matrix.
+\item \textbf{Treatment and control.} $h=1$ in one group and $h=5$ in the other, and the same $w$, $g$ and $v$. Participants are assigned at random.
+\item \textbf{Outcome.} The frequencies of $S$ and of $M$ in the later rounds, after the players know the game.
+\end{itemize}
+\concrub{Payments with a constant: 1 pt. Neutral words, with the reason: 1 pt. Random matching and assignment: 1 pt. Only $h$ changes: 1 pt.}}
+\concpart{c}{3}{Which result would reject the equilibrium prediction? What would someone who thinks ``a more expensive tool is used less'' predict instead?}{%
+\concstep{Naive prediction} Monitoring falls when $h$ rises, and shirking may not react.
+\concstep{Equilibrium prediction} Monitoring stays at 0.2 and shirking rises from 0.1 to 0.5.
+\concstep{Rejection} Monitoring that falls clearly while shirking stays constant. If monitoring falls a little \emph{and} shirking rises a lot, the direction for shirking is right and the evidence is mixed: it should be reported so, not
+as a success. The gap between 0.1 and 0.5 is large, so a moderate sample can detect it; that is why $h=5$ is a better treatment than $h=0.5$, for which $p$ would be 0.05.
+\concrub{Both predictions: 1 pt. Rejecting pattern: 1 pt. Mixed evidence or size of the effect: 1 pt.}}
+\concref{Lecture 3; Tadelis (2013) \S6.2, pp.~107--114.}}
+
+%T C12-backward-induction-spe#Backward induction; C01-normal-form-games#Other-regarding preferences; C01-normal-form-games#Building payoff functions from a story
+%H Ask whether the last mover needs to predict anything; if not, a deviation there speaks about payoffs, and a random first move tells which.
+\concq{3.3}{Chris refuses to follow}{works or fails}{original question on backward induction, built on Lecture 3 (``Sequential
+battle of the sexes'')}{
+\concstem{In a \emph{hypothetical} experiment, pairs of strangers play the sequential battle of the sexes once. Alex moves first and Chris sees the move. Payments in tens of reais (Alex, Chris): $(2,1)$ if both choose $O$, $(1,2)$ if both choose
+$F$, $(0,0)$ otherwise. After Alex chooses $O$, 30\% of the Chris-players choose $F$.}
+\concpart{a}{3}{What does backward induction predict for Chris after $O$? Can the 30\% be explained by a wrong belief about what Alex will do?}{%
+It predicts $O$, which pays 1 instead of 0. A wrong belief cannot explain the 30\%: Chris moves last and has \emph{seen} Alex's choice, so there is nothing left to predict. This is a
+decision problem with one player.
+\concrub{Prediction: 1 pt. No belief is involved at the last node: 2 pts.}}
+\concpart{b}{4}{Give one explanation in which the design is to blame and one in which the players' payoffs are not the ones in the matrix. In each case, what remains of the theory?}{%
+\concstep{Design} Some players did not understand the payments, or 10 reais is too little to matter. Then the matrix of the game was not induced and the theory was not tested.
+\concstep{Payoffs} Chris gives up 10 reais to punish Alex for having taken the better outcome. Her utility depends on more than her own money. Sequential rationality can still hold: with a loss of more
+than 1 from an unfair outcome, $F$ is her best response after $O$.
+\concstep{What remains} In the second case the method survives and the matrix does not. If a fraction $r$ of the Chris-players refuse, Alex still prefers $O$ as long as
+$2(1-r)>1$, that is $r<\tfrac12$, so 30\% does not change Alex's prediction.
+\concrub{Design explanation: 1 pt. Payoff explanation: 1 pt. What survives: 1 pt. Threshold $\tfrac12$ or equivalent reasoning on Alex: 1 pt.}}
+\concpart{c}{3}{Propose one extra treatment that separates ``Chris did not understand'' from ``Chris punishes Alex''.}{%
+Let a coin choose the first move, and tell Chris so. The payments are the same, but Alex made no choice, so there is nothing to punish.
+\concstep{Reading} If refusals disappear, they were a reaction to Alex's choice. If they stay at 30\%, Chris did not understand, or cares about the unequal split itself. Comparing with a comprehension question separates these last two.
+\concrub{Treatment that removes Alex's intention and keeps the payments: 1.5 pts. Reading of both outcomes: 1.5 pts.}}
+\concref{Lecture 3; Tadelis (2013) \S8.1, pp.~152--153.}}
+
+%T C11-extensive-form#Perfect and imperfect information; C11-extensive-form#Game trees and information sets; C12-backward-induction-spe#Subgames; C13-commitment-stackelberg#First-mover advantage and disadvantage
+%H Draw the second mover's information set in both versions; backward induction needs singletons, and an unverifiable call does not create them.
+\concq{3.4}{The 4:45 call that cannot be verified}{what is missing}{original question on information sets and commitment, built on
+Lecture 3 (``Sequential battle of the sexes'', ``Perfect vs.\ imperfect information'')}{
+\concstem{In the lecture Alex is already at the opera or at the football game when calling Chris at 4:45 to say ``I am here''. Payoffs (Alex, Chris): $(2,1)$ if both go to the opera, $(1,2)$ if both go to football, $(0,0)$
+otherwise. Now suppose that Chris cannot tell where the call comes from.}
+\concpart{a}{3}{Which ingredient of the lecture's solution is missing? Describe Chris's information sets in the two versions.}{%
+Alex's move is no longer \emph{observed}.
+\concstep{Lecture} Chris has two singleton information sets, one after each move of Alex. The game has perfect information.
+\concstep{Now} For each message, Alex may be in either place. Both nodes are in the same information set of Chris. The first move is hidden, and only a message is seen.
+\concrub{Observability: 1.5 pts. Information sets in both versions: 1.5 pts.}}
+\concpart{b}{4}{Which step of the backward induction fails? Does it follow that they will not meet at the opera?}{%
+\concstep{Failed step} ``Chris chooses the best action after each of Alex's moves.'' Chris cannot condition on the move, so there is no subgame at that point and nothing to solve first. The locations are chosen as in the
+simultaneous game, with equilibria $(O,O)$, $(F,F)$ and a mixed one.
+\concstep{Meeting is possible, not implied} If Chris believes the message ``opera'', Alex wants to be there ($2>0$), so the message can be believed and $(O,O)$ is an equilibrium. But if Chris ignores messages and goes to football, going to football is
+Alex's best response. The unique prediction is lost, not the possibility.
+\concrub{Failed step: 1.5 pts. Equilibria of the simultaneous game: 1 pt. ``Possible but not unique'': 1.5 pts. ``They never meet'': max.\ 2 pts.}}
+\concpart{c}{3}{Give two changes that would restore the lecture's prediction, and say what they have in common.}{%
+(1) A photo or a shared location that proves where Alex is. (2) A non-refundable ticket for the opera, bought and shown to Chris, which makes going elsewhere pointless for Alex. In both, Alex's choice is made first, cannot be undone, and is
+\emph{seen} by Chris. Moving first without being observed gives no advantage.
+\concrub{Each valid change: 1 pt. Observed and irreversible: 1 pt.}}
+\concref{Lecture 3; Tadelis (2013) \S7.1--7.2, pp.~130--145.}}

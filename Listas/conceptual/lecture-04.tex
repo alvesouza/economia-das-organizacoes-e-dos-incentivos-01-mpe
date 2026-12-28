@@ -1,0 +1,103 @@
+% Conceptual questions, Lecture 4 (credible threats, subgame perfection). Format: macros.tex. Numbers: check.py.
+%T C12-backward-induction-spe#Subgames; C12-backward-induction-spe#Subgame-perfect equilibrium; C12-backward-induction-spe#Nash equilibria with non-credible threats
+%H Apply the two conditions of the definition of a subgame, then test the threat in the subgame where it would have to be carried out.
+\concq{4.1}{What subgame perfection checks and Nash equilibrium does not}{theory and concepts}{original question on
+subgames and subgame-perfect equilibrium, built on Lecture 4 (``Subgames and subgame-perfect equilibrium'', ``Back to the Brexit game'')}{
+\concstem{In the Brexit game of the lecture the UK prepares or not, the EU sees it and offers a favorable, neutral or unfavorable deal, and the UK accepts or rejects. If the UK did not prepare, the
+expected payoffs (UK, EU) are $(-28.6,-7.6)$ when it accepts the unfavorable deal, $(-22.2,-14)$ when it accepts the favorable deal, and $(-35,-18)$ when it rejects any deal.}
+\concpart{a}{3}{Define a proper subgame. How many subgames does the \emph{simultaneous} battle of the sexes have when it is drawn as a tree, and why?}{%
+A subgame starts at a single node whose information set contains only that node, includes everything that follows it, and does not cut any information set.
+\concstep{Count} The tree has the first player's node and two nodes of the second player, both in the same information set. A subgame starting at either one would cut that set. So there is only one subgame: the
+whole game.
+\concrub{Definition with the conditions: 1.5 pts. One subgame, with the reason: 1.5 pts.}}
+\concpart{b}{4}{In the profile (DF, FF) the UK does not prepare and ``accepts only a favorable deal'', and the EU always offers the favorable deal. It is a Nash equilibrium. Why does Nash equilibrium accept it, and in which
+subgame does it fail?}{%
+\concstep{Why it is accepted} On the path, the offer is favorable and is accepted. The plan ``reject the unfavorable deal'' is never used, so changing it does not change the UK's payoff. For the EU, given this plan, any other offer after no
+preparation would be rejected ($-18<-14$).
+\concstep{Where it fails} In the subgame that starts after ``no preparation, unfavorable offer''. There the UK compares $-28.6$ (accept) with $-35$ (reject), so rejecting is not a best response.
+\concstep{Consequence} The EU's generosity rests on a threat that would not be carried out. The threat is not credible.
+\concrub{Off-path plan does not affect payoffs: 1.5 pts. Correct subgame with both payoffs: 1.5 pts. EU's side or the word ``credible'' explained: 1 pt.}}
+\concpart{c}{3}{True or false, with a reason: (i) every subgame-perfect equilibrium is a Nash equilibrium; (ii) if the only subgame is the whole game, every Nash equilibrium is subgame perfect.}{%
+(i) True. The whole game is one of the subgames, so the profile must be a Nash equilibrium of it.
+(ii) True. The definition requires a Nash equilibrium in every subgame, and there is only one to check. Then subgame perfection adds nothing, which is the reason why Lecture 7 needs beliefs.
+\concrub{(i): 1.5 pts. (ii): 1.5 pts. Half of each for an answer without a reason.}}
+\concref{Lecture 4; Tadelis (2013) \S8.2, pp.~153--159.}}
+
+%T C13-commitment-stackelberg#Entry deterrence and credible commitment; C10-mixed-strategies#Solving 2x2 games; C11-extensive-form#Perfect and imperfect information
+%H Solve the game with preparation seen by the EU by backward induction and the one with secret preparation by indifference; the gap is what the experiment measures.
+\concq{4.2}{What if preparation were secret?}{design an experiment}{original question on observability and commitment, built on
+Lecture 4 (``Lessons from the case'': ``What if preparation were secret?'')}{
+\concstem{Expected payoffs (UK, EU) of the lecture's Brexit game. $F$, $N$, $U$ are the favorable, neutral and unfavorable deals.
+\begin{center}
+\begin{tabular}{l|ccc|c}
+ & $F$ accepted & $N$ accepted & $U$ accepted & rejected\\\hline
+Prepared & $-24.7,\,-14$ & $-27.9,\,-10.8$ & $-31.1,\,-7.6$ & $-27.5,\,-18$\\
+Not prepared & $-22.2,\,-14$ & $-25.4,\,-10.8$ & $-28.6,\,-7.6$ & $-35,\,-18$
+\end{tabular}
+\end{center}
+When the EU sees the preparation, the UK prepares and gets $F$.}
+\concpart{a}{4}{Suppose that the EU does not see whether the UK prepared. Taking as given that the UK then accepts or rejects optimally, show that there is no pure-strategy equilibrium and find the mixed one.}{%
+After preparing the UK accepts only $F$; without preparation it accepts everything. For the EU, $N$ is worse than $U$ if the UK did not prepare ($-10.8<-7.6$) and equal if it did ($-18$ in both), so only $F$ and $U$ matter.
+\concstep{No pure equilibrium} If the EU offers $F$, the UK prefers not to prepare ($-22.2>-24.7$), and then the EU prefers $U$. If the EU offers $U$, the UK prefers to prepare ($-27.5>-28.6$), and then the EU prefers $F$ ($-14>-18$).
+\concstep{UK prepares with probability $\pi$} The EU is indifferent if $-14=-18\pi-7.6(1-\pi)$, so $10.4\pi=6.4$ and $\pi=8/13\approx0.615$.
+\concstep{EU offers $F$ with probability $f$} The UK is indifferent if $-24.7f-27.5(1-f)=-22.2f-28.6(1-f)$, so $1.1=3.6f$ and $f=11/36\approx0.306$.
+\concrub{Cycle of best responses: 1.5 pts. $\pi$: 1.25 pts. $f$: 1.25 pts.}}
+\concpart{b}{3}{Design an experiment that measures the value of being observed. State the treatment, the control, the payments and the outcomes.}{%
+Random roles, new anonymous partners, and payments equal to the table plus a constant of 40 points, so that nobody loses money. In the \emph{control} the EU-player sees the preparation before offering; in the \emph{treatment} she does not, and is told so. Everything
+else is equal, including the cost of preparing. Outcomes: how often the UK prepares, how often $F$ is offered, and the UK's average payoff.
+\concrub{Only observability changes, and both know it: 1.5 pts. Payments: 0.75 pt. Outcomes: 0.75 pt.}}
+\concpart{c}{3}{What does the theory predict for each outcome in the two groups? Which result would reject the idea that observability is what makes the investment work?}{%
+\concstep{Observed} Preparation in all rounds, $F$ always offered, UK payoff $-24.7$.
+\concstep{Secret} Preparation in about 62\% of the rounds, $F$ in about 31\%, UK payoff $-27.5+2.8\cdot\tfrac{11}{36}\approx-26.6$. The value of being observed is about 1.9.
+\concstep{Rejection} The same share of favorable offers in both groups. It would mean that the EU-players respond to the preparation for another reason, or that they do not respond to it at all.
+\concrub{Predictions in the two groups: 2 pts. Rejecting result: 1 pt.}}
+\concref{Lecture 4; Tadelis (2013) \S8.2--8.3, pp.~153--169.}}
+
+%T C12-backward-induction-spe#Backward induction; C01-normal-form-games#Other-regarding preferences; M04-inequalities#Solving for a threshold parameter
+%H Replace the predicted last move by the observed frequency and recompute the earlier player's best response before judging her.
+\concq{4.3}{Neutral offers to an unprepared UK}{works or fails}{original question on backward induction with observed behaviour,
+built on Lecture 4 (``Backward induction (1)'' and ``(2)'')}{
+\concstem{In a \emph{hypothetical} experiment with the lecture's Brexit payoffs, look only at rounds in which the UK did not prepare. If it accepts, the payoffs (UK, EU) are $(-28.6,-7.6)$ with the unfavorable deal and $(-25.4,-10.8)$ with the neutral deal; if it rejects, $(-35,-18)$. The UK-players
+always accept the neutral deal but reject the unfavorable one in a share $r$ of the cases.}
+\concpart{a}{3}{In the data $r=35\%$ and most EU-players offer the neutral deal. A report says that ``the EU-players fail at backward induction''. Is it right?}{%
+Compute the EU's best response to what the UK-players in fact do. The unfavorable deal gives $-7.6(1-r)-18r=-7.6-10.4r$; the neutral deal gives $-10.8$.
+\concstep{Threshold} The unfavorable deal is better if $10.4r<3.2$, that is $r<4/13\approx0.308$.
+\concstep{Answer} With $r=0.35$ the neutral deal is the best response ($-11.24<-10.8$). The report is wrong: the EU-players anticipate the last move correctly.
+\concrub{Expected payoff of the unfavorable deal: 1 pt. Threshold: 1 pt. Conclusion: 1 pt.}}
+\concpart{b}{4}{Then who departs from the subgame-perfect equilibrium, and which assumption fails? Does the result show that subgame perfection is a bad concept?}{%
+The UK-players who reject: they give up $6.4$ ($-28.6$ against $-35$) in the last move, where nothing is left to predict. What fails is the assumption that their payoff is the money in the table, or that they understood it. They may be willing to pay
+to punish an offer they consider abusive.
+\concstep{The concept} Subgame perfection says that each player best-responds in every subgame \emph{given her payoffs}. With the players' real payoffs it may describe the data well; with the wrong ones it cannot. The test
+rejects the pair ``subgame perfection and money payoffs''.
+\concrub{Last mover identified, with the cost of rejecting: 1.5 pts. Assumption: 1 pt. Joint hypothesis: 1.5 pts.}}
+\concpart{c}{3}{How would you find out whether the rejections punish the EU-player's intention or come from confusion?}{%
+Let a computer draw the offer at random, tell the UK-player so, and keep the payments. Rejections of the unfavorable deal that disappear were a punishment; those that remain point to confusion or to dislike of the outcome itself. A question on the
+payment of each option, before playing, isolates confusion.
+\concrub{Treatment without intention: 1.5 pts. Interpretation of both outcomes: 1.5 pts.}}
+\concref{Lecture 4; Tadelis (2013) \S8.1--8.2, pp.~152--159.}}
+
+%T C13-commitment-stackelberg#Entry deterrence and credible commitment; C12-backward-induction-spe#Backward induction; M06-probability#Expected value and linearity
+%H Recompute the last move with the changed ingredient and see whether the threat to reject is still a best response.
+\concq{4.4}{Talk, refunds and credibility}{what is missing}{original question on commitment, built on Lecture 4
+(``Lessons from the case'')}{
+\concstem{In the lecture the UK can spend 5 (sunk) to prepare for a hard Brexit. Parliament approves an accepted deal with probability 0.8; otherwise a hard Brexit follows. The UK's costs are 19, 23 and 27 with a favorable, neutral and unfavorable deal
+(plus 5 if it prepared), 35 in a hard Brexit without preparation and 27.5 with it. In expected payoffs, a UK that prepared gets $-24.7$, $-27.9$ and $-31.1$ if it accepts each deal, and $-27.5$ if it rejects. The EU's expected payoffs are $-14$, $-10.8$ and $-7.6$ if each deal is accepted, and $-18$ if it is rejected.}
+\concpart{a}{3}{The UK does not prepare, but announces on television: ``we will reject any unfavorable deal''. Which ingredient is missing for the threat to work?}{%
+Commitment. The announcement does not change any payoff, so when the unfavorable offer arrives the UK still compares $-28.6$ (accept) with $-35$ (reject) and accepts. The EU anticipates it and ignores the announcement. The step that breaks is
+``the EU believes the threat''.
+\concrub{Payoffs unchanged: 1 pt. Comparison at the last node: 1 pt. EU anticipates it: 1 pt.}}
+\concpart{b}{4}{Now the UK can prepare, but the 5 is \emph{refunded} if there is a deal. Find what the UK accepts after preparing, the EU's offer and the UK's payoff. Which ingredient of the lecture's result has disappeared?}{%
+With the refund, a deal that Parliament approves costs 19, 23 or 27. The hard Brexit still costs 27.5.
+\begin{itemize}
+\item Favorable: $0.8(-19)+0.2(-27.5)=-20.7$.
+\item Neutral: $0.8(-23)+0.2(-27.5)=-23.9$.
+\item Unfavorable: $0.8(-27)+0.2(-27.5)=-27.1$.
+\end{itemize}
+All three are better than $-27.5$, so the UK accepts anything. The EU offers the unfavorable deal ($-7.6$ is its best payoff), and the UK gets $-27.1$, against $-24.7$ in the lecture.
+\concstep{What disappeared} The cost was \emph{sunk}. Preparation worked because the 5 was lost with or without a deal, which made every deal less attractive than walking away, except the favorable one. A refund looks good for the UK and makes it worse off.
+\concrub{Three expected payoffs: 1.5 pts. UK accepts all and EU offers the unfavorable deal: 1 pt. Sunk cost as the ingredient: 1.5 pts.}}
+\concpart{c}{3}{Propose another way to make the threat credible without spending on preparation, and explain which payoff or which player it changes at the last node.}{%
+One example: pass a law before the negotiation under which only Parliament can accept a deal, with a majority known to vote against the unfavorable one. The last mover is then a player who prefers to reject it. Another: a public penalty, legally binding, that the government pays if it signs an unfavorable deal, larger than
+$35-28.6=6.4$. In both cases rejecting becomes a best response \emph{at the last node}, and the EU sees it before making the offer.
+\concrub{Valid mechanism: 1.5 pts. What changes at the last node: 1 pt. Observed by the EU: 0.5 pt.}}
+\concref{Lecture 4; Tadelis (2013) \S8.2--8.3, pp.~153--169.}}

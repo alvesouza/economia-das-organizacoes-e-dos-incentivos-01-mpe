@@ -387,7 +387,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Consumer producer and total surplus
 
-- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 8|Question 8]]
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.2 Do buyers sort themselves?|C9.2 Do buyers sort themselves?]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#8. Cabral 6.15|8. Cabral 6.15]]
 
 ### Third-degree price discrimination

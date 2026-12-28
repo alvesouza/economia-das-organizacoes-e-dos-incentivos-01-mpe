@@ -417,10 +417,12 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Mechanisms and the revelation principle
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.1 What the revelation principle says|C9.1 What the revelation principle says]] · [[Listas/theory/maps/conceptual-lectures-01-09#C9.4 Two silent assumptions of a menu|C9.4 Two silent assumptions of a menu]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#1. Tadelis 14.1|1. Tadelis 14.1]] · [[Listas/theory/maps/pratica-lecture-09#6. MWG 23.B.2|6. MWG 23.B.2]] · [[Listas/theory/maps/pratica-lecture-09#9. MWG 14.C.7|9. MWG 14.C.7]] · [[Listas/theory/maps/pratica-lecture-09#10. MWG 23.B.4|10. MWG 23.B.4]]
 
 ### Truthful implementation
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C9.1 What the revelation principle says|C9.1 What the revelation principle says]]
 - **Practice L9:** [[Listas/theory/maps/pratica-lecture-09#1. Tadelis 14.1|1. Tadelis 14.1]] · [[Listas/theory/maps/pratica-lecture-09#2. MWG 23.B.3|2. MWG 23.B.3]] · [[Listas/theory/maps/pratica-lecture-09#6. MWG 23.B.2|6. MWG 23.B.2]] · [[Listas/theory/maps/pratica-lecture-09#10. MWG 23.B.4|10. MWG 23.B.4]]
 
 ### VCG and the pivot mechanism

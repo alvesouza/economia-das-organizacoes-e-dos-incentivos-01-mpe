@@ -1,0 +1,44 @@
+% Macros of the conceptual questions (rules/00_estilo_avaliacao.md §2, "Conceptual questions").
+% One source per lecture, conceptual/lecture-0N.tex, printed in two ways:
+%   \concsolfalse (default): statement of each part, then space to solve (lists, blank exams);
+%   \concsoltrue:            full statement, then each part's text again right before its solution (§4).
+% The theory metadata (%T, %H lines) and the Markdown copies are read by ../make_conceptual.py.
+\newif\ifconcsol
+\newcommand{\concspace}{\par\textit{Resolution:}\vspace{2.6cm}\par}
+\newcommand{\concrule}{\noindent\textcolor{blue!55!black}{\rule{\linewidth}{0.5pt}}\par}
+\newcommand{\concrub}[1]{\par\smallskip{\small\noindent\textbf{Rubric.} #1\par}}
+\newcommand{\concstep}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+% Part text repeated before its solution, kept on the page where the solution starts.
+\newcommand{\concrepeat}[2]{\par\needspace{7\baselineskip}\medskip\noindent
+  \textcolor{blue!55!black}{\textbf{Statement of part (#1).}}\ {\small\itshape #2\par}\nopagebreak\smallskip}
+% \concbody{<\concstem{...} \concpart{letter}{points}{statement}{solution} ... \concref{...}>}
+\newcommand{\concbody}[1]{%
+  \begingroup
+  \def\concstem##1{##1\par}%
+  \def\concref##1{}%
+  \def\concpart##1##2##3##4{\par\smallskip\noindent\textbf{(##1)} (##2 points) ##3\par\ifconcsol\else\concspace\fi}%
+  \ifconcsol\concrule\noindent\textcolor{blue!55!black}{\textbf{Statement}}\par\nopagebreak\fi
+  #1\par\ifconcsol\concrule\fi
+  \endgroup
+  \ifconcsol
+  \begingroup
+  \def\concstem##1{}%
+  \def\concref##1{\par\smallskip{\footnotesize\noindent\textcolor{black!60}{\textbf{Ref:} ##1}\par}}%
+  \def\concpart##1##2##3##4{\concrepeat{##1}{##3}\noindent\textbf{Solution.}\ ##4\par}%
+  #1\par
+  \endgroup\fi}
+% \concq{number}{title}{kind}{origin}{body}: one question, 10 points.
+\newcommand{\concq}[5]{\par\needspace{12\baselineskip}\bigskip\noindent
+  \textbf{Conceptual question C#1.}\ \textit{#2} \hfill{\small[#3; 10 points]}\par
+  {\small\noindent\textcolor{black!70}{\textbf{Origin.} #4}\par}\smallskip
+  \concbody{#5}}
+% Heading and inclusion, for the lists and for the solutions.
+\newcommand{\conchead}[1]{\par\needspace{16\baselineskip}\bigskip
+  \noindent{\large\bfseries\textcolor{blue!55!black}{Conceptual questions, Lecture #1}}\par
+  \noindent{\small Original questions, not from the books: the theory asked directly, an experiment, whether a
+  test works or fails, and what is missing. Settings come from the lecture. Outcomes called
+  ``hypothetical'' are invented for the question.\par}}
+\newcommand{\conceptuallist}[1]{\concsolfalse\conchead{#1}\input{conceptual/lecture-0#1}}
+\newcommand{\conceptualsol}[1]{\clearpage\phantomsection
+  \addcontentsline{toc}{section}{Conceptual questions, Lecture #1}%
+  \concsoltrue\conchead{#1}\input{../conceptual/lecture-0#1}}

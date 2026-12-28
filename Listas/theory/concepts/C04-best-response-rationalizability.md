@@ -325,6 +325,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Beliefs and best responses
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C1.3 Do pharmacy choices reject IESDS?|C1.3 Do pharmacy choices reject IESDS?]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#8. Muñoz-Garcia Ex. 9|8. Muñoz-Garcia Ex. 9]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#1. Muñoz-Garcia Ex. 2 (Ch. 2)|1. Muñoz-Garcia Ex. 2 (Ch. 2)]] · [[Listas/theory/maps/pratica-lecture-02#6. Muñoz-Garcia Ex. 1 (Ch. 3)|6. Muñoz-Garcia Ex. 1 (Ch. 3)]] · [[Listas/theory/maps/pratica-lecture-02#18. MWG 8.C.1|18. MWG 8.C.1]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#3. Gibbons 3.4|3. Gibbons 3.4]]
@@ -338,6 +339,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Never-best responses and rationalizability
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C2.1 What a Nash equilibrium adds to rationality|C2.1 What a Nash equilibrium adds to rationality]]
 - **Exam-style list, Lecture 1:** [[Listas/theory/maps/lista-lecture-01#Question 4|Question 4]] · [[Listas/theory/maps/lista-lecture-01#Question 6|Question 6]]
 - **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 6|Question 6]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#18. Tadelis 4.10|18. Tadelis 4.10]]

@@ -333,7 +333,8 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Expected value and linearity
 
-- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 7|Question 7]]
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C3.2 Testing ``work or shirk?''|C3.2 Testing ``work or shirk?'']] · [[Listas/theory/maps/conceptual-lectures-01-09#C4.4 Talk, refunds and credibility|C4.4 Talk, refunds and credibility]] · [[Listas/theory/maps/conceptual-lectures-01-09#C7.2 A used-car market in the classroom|C7.2 A used-car market in the classroom]] · [[Listas/theory/maps/conceptual-lectures-01-09#C8.3 Winners who lose money|C8.3 Winners who lose money]]
+- **Mock exam G1 (L1-3):** [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 7|Question 7]] · [[Listas/theory/maps/mock-exam-G1-lectures-1-3#Question 9|Question 9]]
 - **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 4|Question 4]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 8|Question 8]]
 - **Practice L1:** [[Listas/theory/maps/pratica-lecture-01#17. Tadelis 4.3|17. Tadelis 4.3]] · [[Listas/theory/maps/pratica-lecture-01#22. MWG 8.B.7|22. MWG 8.B.7]] · [[Listas/theory/maps/pratica-lecture-01#23. MWG 8.B.3|23. MWG 8.B.3]] · [[Listas/theory/maps/pratica-lecture-01#24. Tadelis 4.4|24. Tadelis 4.4]]
@@ -350,6 +351,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Independence and joint probabilities
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C2.2 Does a message help Alex and Chris meet?|C2.2 Does a message help Alex and Chris meet?]]
 - **Practice L2:** [[Listas/theory/maps/pratica-lecture-02#16. Tadelis 6.8|16. Tadelis 6.8]]
 - **Practice L3:** [[Listas/theory/maps/pratica-lecture-03#10. Tadelis 7.10|10. Tadelis 7.10]]
 - **Practice L6:** [[Listas/theory/maps/pratica-lecture-06#17. Milgrom & Roberts Mathematical Exercise 3|17. Milgrom & Roberts Mathematical Exercise 3]] · [[Listas/theory/maps/pratica-lecture-06#23. Gibbons 2.14|23. Gibbons 2.14]]
@@ -359,6 +361,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Conditional probability
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.3 Winners who lose money|C8.3 Winners who lose money]]
 - **Mock exam G3 (L7-8):** [[Listas/theory/maps/mock-exam-G3-lectures-7-8#Question 6|Question 6]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#1. Gibbons 3.1|1. Gibbons 3.1]] · [[Listas/theory/maps/pratica-lecture-07#18. Tadelis 12.8|18. Tadelis 12.8]] · [[Listas/theory/maps/pratica-lecture-07#25. Tadelis 13.8|25. Tadelis 13.8]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#17. Gibbons 4.16|17. Gibbons 4.16]] · [[Listas/theory/maps/pratica-lecture-08#20. Tadelis 15.6|20. Tadelis 15.6]]
@@ -375,6 +378,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Expected utility and risk attitudes
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C8.2 The valuation cards, with money|C8.2 The valuation cards, with money]]
 - **Practice L7:** [[Listas/theory/maps/pratica-lecture-07#6. Muñoz-Garcia Ch. 8 Ex. 4|6. Muñoz-Garcia Ch. 8 Ex. 4]]
 - **Practice L8:** [[Listas/theory/maps/pratica-lecture-08#19. MWG 13.C.5|19. MWG 13.C.5]]
 <!-- used-in:end -->

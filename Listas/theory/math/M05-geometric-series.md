@@ -257,6 +257,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Infinite geometric sum
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C5.4 A cartel that cannot see its partner|C5.4 A cartel that cannot see its partner]]
 - **Exam-style list, Aulas 1-2:** [[Listas/theory/maps/lista-aulas-01-02#Question 2|Question 2]]
 - **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 8|Question 8]] · [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 10|Question 10]]
 - **Practice L5:** [[Listas/theory/maps/pratica-lecture-05#5. Tadelis 10.2|5. Tadelis 10.2]] · [[Listas/theory/maps/pratica-lecture-05#10. Tadelis 10.3|10. Tadelis 10.3]] · [[Listas/theory/maps/pratica-lecture-05#15. Muñoz-Garcia Ex. 9|15. Muñoz-Garcia Ex. 9]] · [[Listas/theory/maps/pratica-lecture-05#21. Tadelis 10.7|21. Tadelis 10.7]]
@@ -275,6 +276,7 @@ Questions whose solution uses each section (from the theory maps; the real-exerc
 
 ### Discount factor as patience or continuation probability
 
+- **Conceptual questions:** [[Listas/theory/maps/conceptual-lectures-01-09#C5.2 The shadow of the future in the laboratory|C5.2 The shadow of the future in the laboratory]]
 - **Real lists only:** [[Listas/theory/maps/extra-real-lists#Muñoz-Garcia Ch. 6 Ex. 8|Muñoz-Garcia Ch. 6 Ex. 8]]
 - **Exam-style list, Aulas 1-2:** [[Listas/theory/maps/lista-aulas-01-02#Question 5|Question 5]]
 - **Mock exam G2 (L4-6):** [[Listas/theory/maps/mock-exam-G2-lectures-4-6#Question 11|Question 11]]

@@ -5,7 +5,7 @@ For every `Listas/pratica-lecture-0N.md`, each `#### n. Label` block is converte
 The list stays the single source: rerun this script after editing a list, then recompile the PDF.
 
 Kept from each block: the source line, the verbatim statement, any "Referred to in the statement"
-material and notes. Dropped: the HTML id comment and the "Moved here from" bookkeeping line.
+material and notes. Dropped: the HTML id comment and the "Moved here from" and "Theory used" bookkeeping lines.
 Image paths `figures/...` become `../figures/...` (relative to the solutions folder); Obsidian
 links `[[target|text]]` become `text`.
 
@@ -33,7 +33,7 @@ def clean(body: str) -> str:
     """Drop bookkeeping lines and rewrite paths and wiki links before conversion."""
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     body = "\n".join(l for l in body.splitlines()
-                     if not re.match(r"\s*\**\*?Moved here from", l))
+                     if not re.match(r"\s*\**\*?(Moved here from|Theory used\b)", l))
     body = body.replace("](figures/", "](../figures/")
     body = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", body)
     body = re.sub(r"\[\[([^\]]+)\]\]", r"\1", body)

@@ -98,33 +98,19 @@ for _ in range(40):
     po = pareto_optimal_counts(nn, kk, dd)
     assert po == {m for m in range(nn + 1) if dd * m < kk}, (nn, kk, dd, po)
 
-# Q4: asymmetric Cournot IESDS. A_i = a - c_i.
-A1, A2 = 90.0, 75.0
-q1s, q2s = (2 * A1 - A2) / 3, (2 * A2 - A1) / 3
-assert (q1s, q2s) == (35.0, 20.0)
-L = [0.0, 0.0]; H = [A1 / 2, A2 / 2]          # round 1
-hist = [(tuple(L), tuple(H))]
-for _ in range(2):
-    L, H = [(A1 - H[1]) / 2, (A2 - H[0]) / 2], [(A1 - L[1]) / 2, (A2 - L[0]) / 2]
-    hist.append((tuple(L), tuple(H)))
-assert hist[0] == ((0, 0), (45, 37.5))
-assert hist[1] == ((26.25, 15), (45, 37.5))
-assert hist[2] == ((26.25, 15), (37.5, 24.375))
-L, H, rnd = [0.0, 0.0], [A1 / 2, A2 / 2], 1
-while max(H[0] - L[0], H[1] - L[1]) >= 1:
-    L, H = [(A1 - H[1]) / 2, (A2 - H[0]) / 2], [(A1 - L[1]) / 2, (A2 - L[0]) / 2]
-    rnd += 1
-assert rnd == 7 and close(H[0] - L[0], 0.703125) and close(H[1] - L[1], 0.5859375)
-assert L[0] <= q1s <= H[0] and L[1] <= q2s <= H[1]
-a_, c1_, c2_ = sp.symbols('a c1 c2')
-q1e, q2e = (2 * (a_ - c1_) - (a_ - c2_)) / 3, (2 * (a_ - c2_) - (a_ - c1_)) / 3
-assert sp.diff(q1e, c1_) == sp.Rational(-2, 3) and sp.diff(q1e, c2_) == sp.Rational(1, 3)
-assert sp.diff(q1e, a_) == sp.Rational(1, 3)
-assert sp.simplify(a_ - q1e - q2e - (a_ + c1_ + c2_) / 3) == 0
-# NE is not Pareto optimal for the firms: equal small cut raises both profits.
-pi = lambda q1, q2, c: (100 - q1 - q2 - c) * q1
-assert pi(34, 19, 10) > pi(35, 20, 10) and pi(19, 34, 25) > pi(20, 35, 25)
-assert (pi(35, 20, 10), pi(20, 35, 25)) == (1225, 400)
+# Q4b: order of elimination of weakly dominated strategies matters.
+v1 = {('T', 'L'): 3, ('T', 'R'): 1, ('M', 'L'): 3, ('M', 'R'): 5, ('B', 'L'): 1, ('B', 'R'): 5}
+v2 = {('T', 'L'): 2, ('T', 'R'): 1, ('M', 'L'): 2, ('M', 'R'): 2, ('B', 'L'): 1, ('B', 'R'): 2}
+weak = lambda u, s, t, opp: all(u(s, o) >= u(t, o) for o in opp) and any(u(s, o) > u(t, o) for o in opp)
+row, col = (lambda r, c: v1[(r, c)]), (lambda c, r: v2[(r, c)])
+assert weak(row, 'M', 'T', 'LR') and weak(row, 'M', 'B', 'LR')
+assert weak(col, 'R', 'L', 'MB') and {(v1[(r, 'R')], v2[(r, 'R')]) for r in 'MB'} == {(5, 2)}
+assert weak(col, 'L', 'R', 'TM') and {(v1[(r, 'L')], v2[(r, 'L')]) for r in 'TM'} == {(3, 2)}
+# Q4c: partnership, value 4 per unit of effort shared equally, cost c.  Q4d: ten rounds against grim play.
+part = lambda e, o, c: 2 * (e + o) - c * e
+assert [part(e, o, 3) for e, o in ((1, 1), (1, 0), (0, 1), (0, 0))] == [1, -1, 2, 0]
+assert [part(e, o, 1) for e, o in ((1, 1), (1, 0), (0, 1), (0, 0))] == [3, 1, 2, 0]
+assert 9 * part(1, 1, 3) + part(0, 1, 3) == 11 and part(0, 1, 3) + 9 * part(0, 0, 3) == 2
 
 # ---------------- Block 2 ----------------
 # Q5a: Bertrand, c1 < c2, ties to firm 1. Pure NE = {(p,p): c1 <= p <= c2}. Grid check.
@@ -207,36 +193,24 @@ new = dict(base); new[aL] = sp.Rational(70, 100)
 assert (xs.subs(new), ys.subs(new), V.subs(new)) == (sp.Rational(8, 13), sp.Rational(9, 13), sp.Rational(101, 130))
 assert close(float(sp.Rational(8, 13)), 0.6153846, 1e-6) and close(float(sp.Rational(101, 130)), 0.7769231, 1e-6)
 
-# Q8: free entry Cournot.
-nn = sp.symbols('n', positive=True)
-Ssym, Fsym = sp.symbols('S F', positive=True)
-W = Ssym * nn * (nn + 2) / (2 * (nn + 1) ** 2) - nn * Fsym
-assert sp.simplify(sp.diff(W, nn) - (Ssym / (nn + 1) ** 3 - Fsym)) == 0
-S_val, F_val = 6400, 90
-pi_n = lambda m: Fr(S_val, (m + 1) ** 2)
-nstar = max(m for m in range(1, 100) if pi_n(m) >= F_val)
-assert nstar == 7 and pi_n(7) == 100 and pi_n(8) < 90
-Wn = lambda m: Fr(S_val * m * (m + 2), 2 * (m + 1) ** 2) - m * F_val
-nopt = max(range(0, 30), key=Wn)
-assert nopt == 3 and Wn(3) == 2730 and Wn(4) == 2712 and Wn(7) == 2520 and Wn(3) - Wn(7) == 210
-assert 20 + Fr(80, 8) == 30 and 20 + Fr(80, 4) == 40 and pi_n(3) - 90 == 310
-assert close((6400 / 90) ** 0.5 - 1, 7.4327, 1e-3) and close((6400 / 90) ** (1 / 3) - 1, 3.1431, 1e-3)
-assert comb(10, 7) == 120
+# Q8c: P = 100 - Q, c = 10, sequential outputs.
+fol = lambda x: Fr(90 - x) / 2
+prof = lambda x, y: (90 - x - y) * x
+assert max(range(0, 91), key=lambda x: prof(x, fol(x))) == 45 and fol(45) == Fr(45, 2)
+assert prof(45, fol(45)) == Fr(2025, 2) and prof(fol(45), 45) == Fr(2025, 4)
+assert prof(30, 30) == 900 and prof(45, 30) == 675 and 100 - 45 - fol(45) == Fr(65, 2)
+# Q8d: monitoring game, effort cost 2, monitoring cost 1, value v of work, wage w.
+for w, qm, ps in ((10, Fr(1, 5), Fr(1, 10)), (20, Fr(1, 10), Fr(1, 20))):
+    assert w - 2 == (1 - qm) * w
+    for v in (25, 40):
+        assert (1 - ps) * (v - w) - 1 == (1 - ps) * (v - w) + ps * (-w)
 
 # ---------------- Block 3 ----------------
-# Q9a: Out (2,0) or In then BoS-like game; SPE: (In-U, L), (Out-D, R), (Out-mix, mix).
-sub_ne = pure_ne({('U', 'L'): 3, ('U', 'R'): 0, ('D', 'L'): 0, ('D', 'R'): 1},
-                 {('U', 'L'): 1, ('U', 'R'): 0, ('D', 'L'): 0, ('D', 'R'): 3}, 'UD', 'LR')
-assert sub_ne == [('U', 'L'), ('D', 'R')]
-p = Fr(3, 4); q = Fr(1, 4)          # P(U), P(L)
-assert p * 1 == (1 - p) * 3 and 3 * q == 1 - q and 3 * q == Fr(3, 4) < 2
-
-# Q9b: agenda A vs B, winner vs C; preferences 1: A>B>C, 2: B>C>A, 3: C>A>B.
-pref = {1: 'ABC', 2: 'BCA', 3: 'CAB'}
-maj = lambda x, y: x if sum(pref[i].index(x) < pref[i].index(y) for i in pref) >= 2 else y
-sincere = maj(maj('A', 'B'), 'C')
-soph = maj(maj('A', 'C'), maj('B', 'C'))   # first vote is between the final outcomes
-assert sincere == 'C' and soph == 'B'
+# Q9b: bonus game. SPE (Low; no, no); 45% bonus after High makes High a best response; High is not dominated.
+bon = {('H', 1): (3, 3), ('H', 0): (0, 5), ('L', 1): (5, 0), ('L', 0): (1, 1)}
+last = {e: max((0, 1), key=lambda b: bon[(e, b)][1]) for e in 'HL'}
+assert last == {'H': 0, 'L': 0} and bon[('L', 0)][0] > bon[('H', 0)][0]
+assert Fr(45, 100) * 3 == Fr(27, 20) > bon[('L', 0)][0] and bon[('H', 1)][0] > bon[('L', 0)][0]
 
 # Q11: entry deterrence with sunk capacity.
 M, Dd, F0, g, K, DE, Lo = 10, 4, 1, 5, 3, 2, 1
@@ -270,8 +244,7 @@ assert sp.simplify(lead - (aa - cc) / (2 * bb)) == 0
 assert sp.simplify((aa - bb * (lead + q2r.subs(q1, lead)) - cc) * lead - (aa - cc) ** 2 / (8 * bb)) == 0
 assert sp.simplify((aa - bb * (lead + q2r.subs(q1, lead)) - cc) * q2r.subs(q1, lead) - (aa - cc) ** 2 / (16 * bb)) == 0
 
-# Q12d: closed form p* = (eps - S/72)/(5S/144); Q4d numbers of the Pareto example.
+# Q12d: closed form p* = (eps - S/72)/(5S/144).
 assert sp.Rational(200 - Fr(225, 2)) / (5 * sp.Rational(8100) / 144) == pE
-assert pi(34, 19, 10) == 1258 and pi(19, 34, 25) == 418
 
 print("all checks passed")
